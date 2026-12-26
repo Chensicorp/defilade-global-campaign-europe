@@ -1,0 +1,752 @@
+{
+ "_note": "Stable country keys (ISO 3166-1 alpha-3; Kosovo = XKX). map_regions = existing ids in mod/gc_campaign/data/regions.json; a region can be shared by several countries until the map is split; empty = no region on the map yet. lonlat = capital.",
+ "as_of": "2026-12-23",
+ "countries": {
+  "ALB": {
+   "name_ru": "Албания",
+   "name_en": "Albania",
+   "capital": "Tirana",
+   "lonlat": [
+    19.82,
+    41.33
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#b5483a"
+  },
+  "AUT": {
+   "name_ru": "Австрия",
+   "name_en": "Austria",
+   "capital": "Vienna",
+   "lonlat": [
+    16.37,
+    48.21
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "austria"
+   ],
+   "color": "#d8d0c0"
+  },
+  "BEL": {
+   "name_ru": "Бельгия",
+   "name_en": "Belgium",
+   "capital": "Brussels",
+   "lonlat": [
+    4.35,
+    50.85
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#c9a227"
+  },
+  "BGR": {
+   "name_ru": "Болгария",
+   "name_en": "Bulgaria",
+   "capital": "Sofia",
+   "lonlat": [
+    23.32,
+    42.7
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_e"
+   ],
+   "color": "#5f9e6e"
+  },
+  "BIH": {
+   "name_ru": "Босния и Герцеговина",
+   "name_en": "Bosnia and Herzegovina",
+   "capital": "Sarajevo",
+   "lonlat": [
+    18.41,
+    43.86
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#8a9a3b"
+  },
+  "BLR": {
+   "name_ru": "Беларусь",
+   "name_en": "Belarus",
+   "capital": "Minsk",
+   "lonlat": [
+    27.57,
+    53.9
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "belarus"
+   ],
+   "color": "#7fae5b"
+  },
+  "CHE": {
+   "name_ru": "Швейцария",
+   "name_en": "Switzerland",
+   "capital": "Bern",
+   "lonlat": [
+    7.45,
+    46.95
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "alps"
+   ],
+   "color": "#b05c5c"
+  },
+  "CYP": {
+   "name_ru": "Кипр",
+   "name_en": "Cyprus",
+   "capital": "Nicosia",
+   "lonlat": [
+    33.37,
+    35.17
+   ],
+   "group": "mediterranean",
+   "map_regions": [],
+   "color": "#d9a066"
+  },
+  "CZE": {
+   "name_ru": "Чехия",
+   "name_en": "Czechia",
+   "capital": "Prague",
+   "lonlat": [
+    14.42,
+    50.09
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "bohemia"
+   ],
+   "color": "#5b7fae"
+  },
+  "DEU": {
+   "name_ru": "Германия",
+   "name_en": "Germany",
+   "capital": "Berlin",
+   "lonlat": [
+    13.4,
+    52.52
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "germany_n",
+    "rhineland",
+    "bavaria",
+    "saxony"
+   ],
+   "color": "#6b7278"
+  },
+  "DNK": {
+   "name_ru": "Дания",
+   "name_en": "Denmark",
+   "capital": "Copenhagen",
+   "lonlat": [
+    12.57,
+    55.68
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "denmark"
+   ],
+   "color": "#a8505f"
+  },
+  "ESP": {
+   "name_ru": "Испания",
+   "name_en": "Spain",
+   "capital": "Madrid",
+   "lonlat": [
+    -3.7,
+    40.42
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "iberia"
+   ],
+   "color": "#d6b23c"
+  },
+  "EST": {
+   "name_ru": "Эстония",
+   "name_en": "Estonia",
+   "capital": "Tallinn",
+   "lonlat": [
+    24.75,
+    59.44
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#4f8fb8"
+  },
+  "FIN": {
+   "name_ru": "Финляндия",
+   "name_en": "Finland",
+   "capital": "Helsinki",
+   "lonlat": [
+    24.94,
+    60.17
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "finland"
+   ],
+   "color": "#9cc3dd"
+  },
+  "FRA": {
+   "name_ru": "Франция",
+   "name_en": "France",
+   "capital": "Paris",
+   "lonlat": [
+    2.35,
+    48.86
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "france_n",
+    "france_s"
+   ],
+   "color": "#3a5fa8"
+  },
+  "GBR": {
+   "name_ru": "Великобритания",
+   "name_en": "United Kingdom",
+   "capital": "London",
+   "lonlat": [
+    -0.13,
+    51.51
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "britain"
+   ],
+   "color": "#b3475c"
+  },
+  "GRC": {
+   "name_ru": "Греция",
+   "name_en": "Greece",
+   "capital": "Athens",
+   "lonlat": [
+    23.73,
+    37.98
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "greece"
+   ],
+   "color": "#6fa8dc"
+  },
+  "HRV": {
+   "name_ru": "Хорватия",
+   "name_en": "Croatia",
+   "capital": "Zagreb",
+   "lonlat": [
+    15.98,
+    45.81
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#7a6fae"
+  },
+  "HUN": {
+   "name_ru": "Венгрия",
+   "name_en": "Hungary",
+   "capital": "Budapest",
+   "lonlat": [
+    19.04,
+    47.5
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "hungary"
+   ],
+   "color": "#8f6b4e"
+  },
+  "IRL": {
+   "name_ru": "Ирландия",
+   "name_en": "Ireland",
+   "capital": "Dublin",
+   "lonlat": [
+    -6.26,
+    53.35
+   ],
+   "group": "europe_west",
+   "map_regions": [],
+   "color": "#58a067"
+  },
+  "ISL": {
+   "name_ru": "Исландия",
+   "name_en": "Iceland",
+   "capital": "Reykjavik",
+   "lonlat": [
+    -21.94,
+    64.15
+   ],
+   "group": "europe_north",
+   "map_regions": [],
+   "color": "#7c9fb5"
+  },
+  "ITA": {
+   "name_ru": "Италия",
+   "name_en": "Italy",
+   "capital": "Rome",
+   "lonlat": [
+    12.5,
+    41.9
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "italy_n",
+    "italy_s"
+   ],
+   "color": "#4c9a5a"
+  },
+  "LTU": {
+   "name_ru": "Литва",
+   "name_en": "Lithuania",
+   "capital": "Vilnius",
+   "lonlat": [
+    25.28,
+    54.69
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#c2b04a"
+  },
+  "LUX": {
+   "name_ru": "Люксембург",
+   "name_en": "Luxembourg",
+   "capital": "Luxembourg",
+   "lonlat": [
+    6.13,
+    49.61
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#77b7c9"
+  },
+  "LVA": {
+   "name_ru": "Латвия",
+   "name_en": "Latvia",
+   "capital": "Riga",
+   "lonlat": [
+    24.11,
+    56.95
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#8c3f4d"
+  },
+  "MDA": {
+   "name_ru": "Молдова",
+   "name_en": "Moldova",
+   "capital": "Chisinau",
+   "lonlat": [
+    28.86,
+    47.01
+   ],
+   "group": "europe_east",
+   "map_regions": [],
+   "color": "#b98d3e"
+  },
+  "MKD": {
+   "name_ru": "Северная Македония",
+   "name_en": "North Macedonia",
+   "capital": "Skopje",
+   "lonlat": [
+    21.43,
+    42.0
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#cf7a3c"
+  },
+  "MLT": {
+   "name_ru": "Мальта",
+   "name_en": "Malta",
+   "capital": "Valletta",
+   "lonlat": [
+    14.51,
+    35.9
+   ],
+   "group": "mediterranean",
+   "map_regions": [],
+   "color": "#c98f8f"
+  },
+  "MNE": {
+   "name_ru": "Черногория",
+   "name_en": "Montenegro",
+   "capital": "Podgorica",
+   "lonlat": [
+    19.26,
+    42.44
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#a37b5a"
+  },
+  "NLD": {
+   "name_ru": "Нидерланды",
+   "name_en": "Netherlands",
+   "capital": "Amsterdam",
+   "lonlat": [
+    4.9,
+    52.37
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#e08a3c"
+  },
+  "NOR": {
+   "name_ru": "Норвегия",
+   "name_en": "Norway",
+   "capital": "Oslo",
+   "lonlat": [
+    10.75,
+    59.91
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "scandinavia"
+   ],
+   "color": "#4a6a8f"
+  },
+  "POL": {
+   "name_ru": "Польша",
+   "name_en": "Poland",
+   "capital": "Warsaw",
+   "lonlat": [
+    21.01,
+    52.23
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "poland_n",
+    "poland_s",
+    "pomerania",
+    "silesia"
+   ],
+   "color": "#c96a7a"
+  },
+  "PRT": {
+   "name_ru": "Португалия",
+   "name_en": "Portugal",
+   "capital": "Lisbon",
+   "lonlat": [
+    -9.14,
+    38.72
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "iberia"
+   ],
+   "color": "#3f8f7a"
+  },
+  "ROU": {
+   "name_ru": "Румыния",
+   "name_en": "Romania",
+   "capital": "Bucharest",
+   "lonlat": [
+    26.1,
+    44.43
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "romania"
+   ],
+   "color": "#c7a63f"
+  },
+  "RUS": {
+   "name_ru": "Россия",
+   "name_en": "Russia",
+   "capital": "Moscow",
+   "lonlat": [
+    37.62,
+    55.76
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "moscow",
+    "russia_nw",
+    "russia_w",
+    "russia_s"
+   ],
+   "color": "#8c2f2f"
+  },
+  "SRB": {
+   "name_ru": "Сербия",
+   "name_en": "Serbia",
+   "capital": "Belgrade",
+   "lonlat": [
+    20.46,
+    44.79
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#a35656"
+  },
+  "SVK": {
+   "name_ru": "Словакия",
+   "name_en": "Slovakia",
+   "capital": "Bratislava",
+   "lonlat": [
+    17.11,
+    48.15
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "slovakia"
+   ],
+   "color": "#5e87c0"
+  },
+  "SVN": {
+   "name_ru": "Словения",
+   "name_en": "Slovenia",
+   "capital": "Ljubljana",
+   "lonlat": [
+    14.51,
+    46.06
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#6fb39a"
+  },
+  "SWE": {
+   "name_ru": "Швеция",
+   "name_en": "Sweden",
+   "capital": "Stockholm",
+   "lonlat": [
+    18.07,
+    59.33
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "scandinavia"
+   ],
+   "color": "#d1c04f"
+  },
+  "UKR": {
+   "name_ru": "Украина",
+   "name_en": "Ukraine",
+   "capital": "Kyiv",
+   "lonlat": [
+    30.52,
+    50.45
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "ukraine_w",
+    "ukraine_c",
+    "ukraine_s",
+    "ukraine_e"
+   ],
+   "color": "#e3c948"
+  },
+  "XKX": {
+   "name_ru": "Косово",
+   "name_en": "Kosovo",
+   "capital": "Pristina",
+   "lonlat": [
+    21.17,
+    42.66
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#5a6fb0"
+  },
+  "ARM": {
+   "name_ru": "Армения",
+   "name_en": "Armenia",
+   "capital": "Yerevan",
+   "lonlat": [
+    44.51,
+    40.18
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#c77f3b"
+  },
+  "AZE": {
+   "name_ru": "Азербайджан",
+   "name_en": "Azerbaijan",
+   "capital": "Baku",
+   "lonlat": [
+    49.87,
+    40.41
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#4fa3a0"
+  },
+  "GEO": {
+   "name_ru": "Грузия",
+   "name_en": "Georgia",
+   "capital": "Tbilisi",
+   "lonlat": [
+    44.79,
+    41.72
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#d9d3c7"
+  },
+  "TUR": {
+   "name_ru": "Турция",
+   "name_en": "Turkey",
+   "capital": "Ankara",
+   "lonlat": [
+    32.86,
+    39.93
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#b8453f"
+  },
+  "ISR": {
+   "name_ru": "Израиль",
+   "name_en": "Israel",
+   "capital": "Jerusalem",
+   "lonlat": [
+    35.21,
+    31.77
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#5f8fd0"
+  },
+  "PSE": {
+   "name_ru": "Палестина",
+   "name_en": "Palestine",
+   "capital": "Ramallah",
+   "lonlat": [
+    35.2,
+    31.9
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#3f7a4f"
+  },
+  "LBN": {
+   "name_ru": "Ливан",
+   "name_en": "Lebanon",
+   "capital": "Beirut",
+   "lonlat": [
+    35.5,
+    33.89
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#7fb08a"
+  },
+  "SYR": {
+   "name_ru": "Сирия",
+   "name_en": "Syria",
+   "capital": "Damascus",
+   "lonlat": [
+    36.29,
+    33.51
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#6b8f5a"
+  },
+  "JOR": {
+   "name_ru": "Иордания",
+   "name_en": "Jordan",
+   "capital": "Amman",
+   "lonlat": [
+    35.93,
+    31.95
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#9a7f5f"
+  },
+  "EGY": {
+   "name_ru": "Египет",
+   "name_en": "Egypt",
+   "capital": "Cairo",
+   "lonlat": [
+    31.24,
+    30.04
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#cbb27a"
+  },
+  "LBY": {
+   "name_ru": "Ливия",
+   "name_en": "Libya",
+   "capital": "Tripoli",
+   "lonlat": [
+    13.19,
+    32.89
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#5a8a6a"
+  },
+  "TUN": {
+   "name_ru": "Тунис",
+   "name_en": "Tunisia",
+   "capital": "Tunis",
+   "lonlat": [
+    10.17,
+    36.81
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#c05a4a"
+  },
+  "DZA": {
+   "name_ru": "Алжир",
+   "name_en": "Algeria",
+   "capital": "Algiers",
+   "lonlat": [
+    3.06,
+    36.75
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#4a8f5f"
+  },
+  "MAR": {
+   "name_ru": "Марокко",
+   "name_en": "Morocco",
+   "capital": "Rabat",
+   "lonlat": [
+    -6.84,
+    34.02
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#a8453a"
+  }
+ }
+}

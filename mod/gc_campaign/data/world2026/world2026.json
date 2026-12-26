@@ -1,0 +1,5057 @@
+{
+ "_note": "Мир на 23.12.2026 для кампании. Блок game — игровые оценки, посчитанные формулами из MODEL.md, а не реальные показатели. leader указывает, чей портрет показывать.",
+ "schema_version": 1,
+ "as_of": "2026-12-23",
+ "alliances": {
+  "NATO": {
+   "name_ru": "НАТО",
+   "source": "nato",
+   "defence_pact": true
+  },
+  "EU": {
+   "name_ru": "Европейский союз",
+   "source": "general",
+   "defence_pact": false
+  },
+  "CSTO": {
+   "name_ru": "ОДКБ",
+   "source": "csto",
+   "defence_pact": true
+  },
+  "CSTO_FROZEN": {
+   "name_ru": "ОДКБ, участие заморожено",
+   "source": "csto",
+   "defence_pact": false
+  },
+  "UNION_STATE": {
+   "name_ru": "Союзное государство России и Беларуси",
+   "source": "general",
+   "defence_pact": true
+  },
+  "ARAB_LEAGUE": {
+   "name_ru": "Лига арабских государств",
+   "source": "general",
+   "defence_pact": false
+  }
+ },
+ "field_sources": {
+  "gdp_usd_bn_2026": "gdp",
+  "debt_pct_gdp_2025": "debt",
+  "population": "pop",
+  "active": "army",
+  "reserve": "army",
+  "democracy_index_2025": "eiu"
+ },
+ "wars": [
+  {
+   "id": "ukraine",
+   "name_ru": "Война России против Украины",
+   "sides": [
+    [
+     "RUS"
+    ],
+    [
+     "UKR"
+    ]
+   ],
+   "since": "2022-02-24",
+   "status_ru": "идёт, с перерывами на праздничные перемирия"
+  },
+  {
+   "id": "gaza",
+   "name_ru": "Израиль и ХАМАС",
+   "sides": [
+    [
+     "ISR"
+    ],
+    [
+     "PSE"
+    ]
+   ],
+   "since": "2023-10-07",
+   "status_ru": "с октября 2025 действует мирный план, удары продолжаются"
+  },
+  {
+   "id": "lebanon",
+   "name_ru": "Израиль и «Хезболла»",
+   "sides": [
+    [
+     "ISR"
+    ],
+    [
+     "HEZBOLLAH"
+    ]
+   ],
+   "since": "2026-03-02",
+   "status_ru": "перемирие с апреля 2026, часть юга Ливана занята"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2026-12-27",
+   "event_ru": "Выборы президента Сербии"
+  },
+  {
+   "date": "2026-12-28",
+   "event_ru": "Присяга Саддама Хафтара"
+  },
+  {
+   "date": "2027-01-01",
+   "event_ru": "Смена президента Швейцарии"
+  },
+  {
+   "date": "2027-02",
+   "event_ru": "Кристиан Фройдинг сменит Карстена Бройера в Германии",
+   "source": "deu_gs"
+  }
+ ],
+ "countries": {
+  "ALB": {
+   "name_ru": "Албания",
+   "name_en": "Albania",
+   "capital": "Tirana",
+   "lonlat": [
+    19.82,
+    41.33
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#b5483a",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.2,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Bajram Begaj",
+    "name_ru": "Байрам Бегай",
+    "since": "2022-07-24"
+   },
+   "head_of_government": {
+    "name_en": "Edi Rama",
+    "name_ru": "Эди Рама",
+    "since": "2013-09-15",
+    "party": "Socialist Party"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/edi_rama.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 33.3,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 52.6,
+    "population": 2335930
+   },
+   "military": {
+    "active": 7500,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 1.48,
+    "spending_source": "icds_2026"
+   },
+   "game": {
+    "supply_per_turn": 60,
+    "manpower_per_turn": 8,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "AUT": {
+   "name_ru": "Австрия",
+   "name_en": "Austria",
+   "capital": "Vienna",
+   "lonlat": [
+    16.37,
+    48.21
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "austria"
+   ],
+   "color": "#d8d0c0",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.42,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Alexander Van der Bellen",
+    "name_ru": "Александр Ван дер Беллен",
+    "since": "2017-01-26"
+   },
+   "head_of_government": {
+    "name_en": "Christian Stocker",
+    "name_ru": "Кристиан Штокер",
+    "since": "2025-03-03",
+    "party": "ÖVP"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/christian_stocker.jpg",
+   "alliances": [
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 623.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 80.5,
+    "population": 9217573
+   },
+   "military": {
+    "active": 22200,
+    "reserve": 109200,
+    "spending_pct_gdp_2025": 1.1,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 157,
+    "manpower_per_turn": 15,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "BEL": {
+   "name_ru": "Бельгия",
+   "name_en": "Belgium",
+   "capital": "Brussels",
+   "lonlat": [
+    4.35,
+    50.85
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#c9a227",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.77,
+    "status": "caretaker",
+    "note_ru": "Правительство подало в отставку, король принял её 12.12.2026; премьер временно исполняет обязанности"
+   },
+   "head_of_state": {
+    "name_en": "Philippe",
+    "name_ru": "Филипп",
+    "since": "2013-07-21"
+   },
+   "head_of_government": {
+    "name_en": "Bart De Wever",
+    "name_ru": "Барт Де Вевер",
+    "since": "2025-02-03",
+    "party": "N-VA"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/bart_de_wever.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 776.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 106.3,
+    "population": 11942772
+   },
+   "military": {
+    "active": 23500,
+    "reserve": 5900,
+    "spending_pct_gdp_2025": 2.0,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 236,
+    "manpower_per_turn": 17,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 50,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "bel"
+   ],
+   "checked": "2026-12-23"
+  },
+  "BGR": {
+   "name_ru": "Болгария",
+   "name_en": "Bulgaria",
+   "capital": "Sofia",
+   "lonlat": [
+    23.32,
+    42.7
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_e"
+   ],
+   "color": "#5f9e6e",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.34,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Iliana Iotova",
+    "name_ru": "Илияна Йотова",
+    "since": "2026-01-23"
+   },
+   "head_of_government": {
+    "name_en": "Rumen Radev",
+    "name_ru": "Румен Радев",
+    "since": "2026-05-08",
+    "party": "Progressive Bulgaria"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/rumen_radev.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 148.1,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 27.1,
+    "population": 6423207
+   },
+   "military": {
+    "active": 36950,
+    "reserve": 3000,
+    "spending_pct_gdp_2025": 2.06,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 128,
+    "manpower_per_turn": 13,
+    "army_units": 7,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "BIH": {
+   "name_ru": "Босния и Герцеговина",
+   "name_en": "Bosnia and Herzegovina",
+   "capital": "Sarajevo",
+   "lonlat": [
+    18.41,
+    43.86
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#8a9a3b",
+   "government": {
+    "system": "federal parliamentary republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 5.23,
+    "status": "divided",
+    "note_ru": "Главой государства указана председатель Президиума (трое членов, председатель меняется)"
+   },
+   "head_of_state": {
+    "name_en": "Željka Cvijanović",
+    "name_ru": "Желька Цвиянович",
+    "since": "2026-11-16"
+   },
+   "head_of_government": {
+    "name_en": "Borjana Krišto",
+    "name_ru": "Боряна Кришто",
+    "since": "2023-01-25",
+    "party": "HDZ BiH"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/borjana_kristo.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 36.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 29.9,
+    "population": 3412000
+   },
+   "military": {
+    "active": 10650,
+    "reserve": 6000,
+    "spending_pct_gdp_2025": 0.73,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 44,
+    "manpower_per_turn": 9,
+    "army_units": 4,
+    "posture": "peace",
+    "stability": 45,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "BLR": {
+   "name_ru": "Беларусь",
+   "name_en": "Belarus",
+   "capital": "Minsk",
+   "lonlat": [
+    27.57,
+    53.9
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "belarus"
+   ],
+   "color": "#7fae5b",
+   "government": {
+    "system": "presidential republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 1.99,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Alexander Lukashenko",
+    "name_ru": "Александр Лукашенко",
+    "since": "1994-07-20"
+   },
+   "head_of_government": {
+    "name_en": "Alexander Turchin",
+    "name_ru": "Александр Турчин",
+    "since": "2025-03-10",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/alexander_lukashenko.jpg",
+   "alliances": [
+    "CSTO",
+    "UNION_STATE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 102.0,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 33.1,
+    "population": 9056080
+   },
+   "military": {
+    "active": 48600,
+    "reserve": 289500,
+    "spending_pct_gdp_2025": 2.4,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 133,
+    "manpower_per_turn": 15,
+    "army_units": 8,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "CHE": {
+   "name_ru": "Швейцария",
+   "name_en": "Switzerland",
+   "capital": "Bern",
+   "lonlat": [
+    7.45,
+    46.95
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "alps"
+   ],
+   "color": "#b05c5c",
+   "government": {
+    "system": "directorial republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.32,
+    "status": "normal",
+    "note_ru": "Президент Конфедерации меняется каждый год 1 января"
+   },
+   "head_of_state": {
+    "name_en": "Guy Parmelin",
+    "name_ru": "Ги Пармелен",
+    "since": "2026-01-01"
+   },
+   "head_of_government": {
+    "name_en": "Guy Parmelin",
+    "name_ru": "Ги Пармелен",
+    "since": "2026-01-01",
+    "party": "SVP/UDC"
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/guy_parmelin.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 1146.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 39.4,
+    "population": 9154896
+   },
+   "military": {
+    "active": 21300,
+    "reserve": 196450,
+    "spending_pct_gdp_2025": 0.8,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 182,
+    "manpower_per_turn": 15,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "CYP": {
+   "name_ru": "Кипр",
+   "name_en": "Cyprus",
+   "capital": "Nicosia",
+   "lonlat": [
+    33.37,
+    35.17
+   ],
+   "group": "mediterranean",
+   "map_regions": [],
+   "color": "#d9a066",
+   "government": {
+    "system": "presidential republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.45,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Nikos Christodoulides",
+    "name_ru": "Никос Христодулидис",
+    "since": "2023-02-28"
+   },
+   "head_of_government": {
+    "name_en": "Nikos Christodoulides",
+    "name_ru": "Никос Христодулидис",
+    "since": "2023-02-28",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/nikos_christodoulides.jpg",
+   "alliances": [
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 45.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 55.3,
+    "population": 983000
+   },
+   "military": {
+    "active": 12000,
+    "reserve": 60000,
+    "spending_pct_gdp_2025": 1.61,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 51,
+    "manpower_per_turn": 5,
+    "army_units": 4,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "CZE": {
+   "name_ru": "Чехия",
+   "name_en": "Czechia",
+   "capital": "Prague",
+   "lonlat": [
+    14.42,
+    50.09
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "bohemia"
+   ],
+   "color": "#5b7fae",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.15,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Petr Pavel",
+    "name_ru": "Петр Павел",
+    "since": "2023-03-09"
+   },
+   "head_of_government": {
+    "name_en": "Andrej Babiš",
+    "name_ru": "Андрей Бабиш",
+    "since": "2025-12-15",
+    "party": "ANO 2011"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/andrej_babis.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 432.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 44.6,
+    "population": 10903655
+   },
+   "military": {
+    "active": 26600,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 1.8,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 167,
+    "manpower_per_turn": 17,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "DEU": {
+   "name_ru": "Германия",
+   "name_en": "Germany",
+   "capital": "Berlin",
+   "lonlat": [
+    13.4,
+    52.52
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "germany_n",
+    "rhineland",
+    "bavaria",
+    "saxony"
+   ],
+   "color": "#6b7278",
+   "government": {
+    "system": "federal parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.73,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Frank-Walter Steinmeier",
+    "name_ru": "Франк-Вальтер Штайнмайер",
+    "since": "2017-03-19"
+   },
+   "head_of_government": {
+    "name_en": "Friedrich Merz",
+    "name_ru": "Фридрих Мерц",
+    "since": "2025-05-06",
+    "party": "CDU"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/friedrich_merz.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 5452.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 62.9,
+    "population": 83298787
+   },
+   "military": {
+    "active": 179850,
+    "reserve": 34100,
+    "spending_pct_gdp_2025": 2.3,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 672,
+    "manpower_per_turn": 46,
+    "army_units": 16,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "DNK": {
+   "name_ru": "Дания",
+   "name_en": "Denmark",
+   "capital": "Copenhagen",
+   "lonlat": [
+    12.57,
+    55.68
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "denmark"
+   ],
+   "color": "#a8505f",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.42,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Frederik X",
+    "name_ru": "Фредерик X",
+    "since": "2024-01-14"
+   },
+   "head_of_government": {
+    "name_en": "Mette Frederiksen",
+    "name_ru": "Метте Фредериксен",
+    "since": "2019-06-27",
+    "party": "Social Democrats"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/mette_frederiksen.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 503.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 27.5,
+    "population": 6038638
+   },
+   "military": {
+    "active": 13100,
+    "reserve": 44200,
+    "spending_pct_gdp_2025": 3.3,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 245,
+    "manpower_per_turn": 12,
+    "army_units": 4,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ESP": {
+   "name_ru": "Испания",
+   "name_en": "Spain",
+   "capital": "Madrid",
+   "lonlat": [
+    -3.7,
+    40.42
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "iberia"
+   ],
+   "color": "#d6b23c",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.2,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Felipe VI",
+    "name_ru": "Филипп VI",
+    "since": "2014-06-19"
+   },
+   "head_of_government": {
+    "name_en": "Pedro Sánchez",
+    "name_ru": "Педро Санчес",
+    "since": "2018-06-02",
+    "party": "PSOE"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/pedro_sanchez.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 2091.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 100.4,
+    "population": 49801559
+   },
+   "military": {
+    "active": 122200,
+    "reserve": 13800,
+    "spending_pct_gdp_2025": 2.1,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 398,
+    "manpower_per_turn": 35,
+    "army_units": 13,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "EST": {
+   "name_ru": "Эстония",
+   "name_en": "Estonia",
+   "capital": "Tallinn",
+   "lonlat": [
+    24.75,
+    59.44
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#4f8fb8",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.07,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Ülle Madise",
+    "name_ru": "Юлле Мадизе",
+    "since": "2026-10-12"
+   },
+   "head_of_government": {
+    "name_en": "Kristen Michal",
+    "name_ru": "Кристен Михал",
+    "since": "2024-07-23",
+    "party": "Reform Party"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/kristen_michal.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 51.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 24.2,
+    "population": 1360745
+   },
+   "military": {
+    "active": 7100,
+    "reserve": 41200,
+    "spending_pct_gdp_2025": 3.37,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 79,
+    "manpower_per_turn": 6,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "FIN": {
+   "name_ru": "Финляндия",
+   "name_en": "Finland",
+   "capital": "Helsinki",
+   "lonlat": [
+    24.94,
+    60.17
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "finland"
+   ],
+   "color": "#9cc3dd",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.37,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Alexander Stubb",
+    "name_ru": "Александр Стубб",
+    "since": "2024-03-01"
+   },
+   "head_of_government": {
+    "name_en": "Petteri Orpo",
+    "name_ru": "Петтери Орпо",
+    "since": "2023-06-20",
+    "party": "National Coalition"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/petteri_orpo.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 337.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 89.3,
+    "population": 5659324
+   },
+   "military": {
+    "active": 23850,
+    "reserve": 233000,
+    "spending_pct_gdp_2025": 2.6,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 178,
+    "manpower_per_turn": 12,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "FRA": {
+   "name_ru": "Франция",
+   "name_en": "France",
+   "capital": "Paris",
+   "lonlat": [
+    2.35,
+    48.86
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "france_n",
+    "france_s"
+   ],
+   "color": "#3a5fa8",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.05,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Emmanuel Macron",
+    "name_ru": "Эмманюэль Макрон",
+    "since": "2017-05-14"
+   },
+   "head_of_government": {
+    "name_en": "Sébastien Lecornu",
+    "name_ru": "Себастьен Лекорню",
+    "since": "2025-09-09",
+    "party": "Renaissance"
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/emmanuel_macron.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 3596.1,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 116.0,
+    "population": 69081996
+   },
+   "military": {
+    "active": 203900,
+    "reserve": 38100,
+    "spending_pct_gdp_2025": 2.0,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 509,
+    "manpower_per_turn": 42,
+    "army_units": 17,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "GBR": {
+   "name_ru": "Великобритания",
+   "name_en": "United Kingdom",
+   "capital": "London",
+   "lonlat": [
+    -0.13,
+    51.51
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "britain"
+   ],
+   "color": "#b3475c",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.34,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Charles III",
+    "name_ru": "Карл III",
+    "since": "2022-09-08"
+   },
+   "head_of_government": {
+    "name_en": "Andy Burnham",
+    "name_ru": "Энди Бернем",
+    "since": "2026-07-20",
+    "party": "Labour"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/andy_burnham.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 4264.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 102.3,
+    "population": 69487000
+   },
+   "military": {
+    "active": 141100,
+    "reserve": 70450,
+    "spending_pct_gdp_2025": 2.4,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 607,
+    "manpower_per_turn": 42,
+    "army_units": 14,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "GRC": {
+   "name_ru": "Греция",
+   "name_en": "Greece",
+   "capital": "Athens",
+   "lonlat": [
+    23.73,
+    37.98
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "greece"
+   ],
+   "color": "#6fa8dc",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.07,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Konstantinos Tasoulas",
+    "name_ru": "Константинос Тасулас",
+    "since": "2025-03-13"
+   },
+   "head_of_government": {
+    "name_en": "Kyriakos Mitsotakis",
+    "name_ru": "Кириакос Мицотакис",
+    "since": "2023-06-26",
+    "party": "New Democracy"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/kyriakos_mitsotakis.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 307.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 145.7,
+    "population": 10372335
+   },
+   "military": {
+    "active": 131650,
+    "reserve": 264500,
+    "spending_pct_gdp_2025": 3.0,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 223,
+    "manpower_per_turn": 16,
+    "army_units": 14,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "HRV": {
+   "name_ru": "Хорватия",
+   "name_en": "Croatia",
+   "capital": "Zagreb",
+   "lonlat": [
+    15.98,
+    45.81
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#7a6fae",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.5,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Zoran Milanović",
+    "name_ru": "Зоран Миланович",
+    "since": "2020-02-18"
+   },
+   "head_of_government": {
+    "name_en": "Andrej Plenković",
+    "name_ru": "Андрей Пленкович",
+    "since": "2016-10-19",
+    "party": "HDZ"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/andrej_plenkovic.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 116.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 55.9,
+    "population": 3874993
+   },
+   "military": {
+    "active": 16800,
+    "reserve": 2100,
+    "spending_pct_gdp_2025": 2.03,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 113,
+    "manpower_per_turn": 10,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "HUN": {
+   "name_ru": "Венгрия",
+   "name_en": "Hungary",
+   "capital": "Budapest",
+   "lonlat": [
+    19.04,
+    47.5
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "hungary"
+   ],
+   "color": "#8f6b4e",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.58,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "András Baka",
+    "name_ru": "Андраш Бака",
+    "since": "2026-08-19"
+   },
+   "head_of_government": {
+    "name_en": "Péter Magyar",
+    "name_ru": "Петер Мадьяр",
+    "since": "2026-05-09",
+    "party": "Tisza"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/peter_magyar.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 271.1,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 75.2,
+    "population": 9488428
+   },
+   "military": {
+    "active": 32150,
+    "reserve": 20000,
+    "spending_pct_gdp_2025": 2.06,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 174,
+    "manpower_per_turn": 15,
+    "army_units": 7,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "IRL": {
+   "name_ru": "Ирландия",
+   "name_en": "Ireland",
+   "capital": "Dublin",
+   "lonlat": [
+    -6.26,
+    53.35
+   ],
+   "group": "europe_west",
+   "map_regions": [],
+   "color": "#58a067",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.33,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Catherine Connolly",
+    "name_ru": "Кэтрин Коннолли",
+    "since": "2025-11-11"
+   },
+   "head_of_government": {
+    "name_en": "Micheál Martin",
+    "name_ru": "Михол Мартин",
+    "since": "2025-01-23",
+    "party": "Fianna Fáil"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/micheal_martin.jpg",
+   "alliances": [
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 779.4,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 32.9,
+    "population": 5525600
+   },
+   "military": {
+    "active": 9500,
+    "reserve": 4050,
+    "spending_pct_gdp_2025": 0.22,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 79,
+    "manpower_per_turn": 12,
+    "army_units": 4,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ISL": {
+   "name_ru": "Исландия",
+   "name_en": "Iceland",
+   "capital": "Reykjavik",
+   "lonlat": [
+    -21.94,
+    64.15
+   ],
+   "group": "europe_north",
+   "map_regions": [],
+   "color": "#7c9fb5",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.38,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Halla Tómasdóttir",
+    "name_ru": "Халла Томасдоттир",
+    "since": "2024-08-01"
+   },
+   "head_of_government": {
+    "name_en": "Kristrún Frostadóttir",
+    "name_ru": "Криструн Фростадоттир",
+    "since": "2024-12-21",
+    "party": "Social Democratic Alliance"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/kristrun_frostadottir.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 43.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 56.1,
+    "population": 396500
+   },
+   "military": {
+    "active": 0,
+    "reserve": null,
+    "spending_pct_gdp_2025": 0,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 5,
+    "manpower_per_turn": 3,
+    "army_units": 0,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ITA": {
+   "name_ru": "Италия",
+   "name_en": "Italy",
+   "capital": "Rome",
+   "lonlat": [
+    12.5,
+    41.9
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "italy_n",
+    "italy_s"
+   ],
+   "color": "#4c9a5a",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.58,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Sergio Mattarella",
+    "name_ru": "Серджо Маттарелла",
+    "since": "2015-02-03"
+   },
+   "head_of_government": {
+    "name_en": "Giorgia Meloni",
+    "name_ru": "Джорджа Мелони",
+    "since": "2022-10-22",
+    "party": "Brothers of Italy"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/giorgia_meloni.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 2738.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 137.1,
+    "population": 58943673
+   },
+   "military": {
+    "active": 160400,
+    "reserve": 14500,
+    "spending_pct_gdp_2025": 1.9,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 433,
+    "manpower_per_turn": 38,
+    "army_units": 15,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LTU": {
+   "name_ru": "Литва",
+   "name_en": "Lithuania",
+   "capital": "Vilnius",
+   "lonlat": [
+    25.28,
+    54.69
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#c2b04a",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.55,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Gitanas Nausėda",
+    "name_ru": "Гитанас Науседа",
+    "since": "2019-07-12"
+   },
+   "head_of_government": {
+    "name_en": "Mindaugas Sinkevičius",
+    "name_ru": "Миндаугас Синкявичюс",
+    "since": "2026-07-14",
+    "party": "Social Democratic Party"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/mindaugas_sinkevicius.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 105.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 39.8,
+    "population": 2887761
+   },
+   "military": {
+    "active": 16100,
+    "reserve": 12950,
+    "spending_pct_gdp_2025": 3.08,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 108,
+    "manpower_per_turn": 8,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LUX": {
+   "name_ru": "Люксембург",
+   "name_en": "Luxembourg",
+   "capital": "Luxembourg",
+   "lonlat": [
+    6.13,
+    49.61
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#77b7c9",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.08,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Guillaume V",
+    "name_ru": "Гийом V",
+    "since": "2025-10-03"
+   },
+   "head_of_government": {
+    "name_en": "Luc Frieden",
+    "name_ru": "Люк Фриден",
+    "since": "2023-11-17",
+    "party": "CSV"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/luc_frieden.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 110.4,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 27.0,
+    "population": 690959
+   },
+   "military": {
+    "active": 1100,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 2.0,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 89,
+    "manpower_per_turn": 4,
+    "army_units": 1,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LVA": {
+   "name_ru": "Латвия",
+   "name_en": "Latvia",
+   "capital": "Riga",
+   "lonlat": [
+    24.11,
+    56.95
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "baltics"
+   ],
+   "color": "#8c3f4d",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.73,
+    "status": "normal",
+    "note_ru": "После выборов в октябре Сейм утвердил новый кабинет 17.11.2026"
+   },
+   "head_of_state": {
+    "name_en": "Edgars Rinkēvičs",
+    "name_ru": "Эдгарс Ринкевичс",
+    "since": "2023-07-08"
+   },
+   "head_of_government": {
+    "name_en": "Andris Kulbergs",
+    "name_ru": "Андрис Кулбергс",
+    "since": "2026-05-28",
+    "party": "United List"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/andris_kulbergs.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 53.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 46.9,
+    "population": 1832100
+   },
+   "military": {
+    "active": 6600,
+    "reserve": 16000,
+    "spending_pct_gdp_2025": 3.61,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 102,
+    "manpower_per_turn": 7,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "lva"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MDA": {
+   "name_ru": "Молдова",
+   "name_en": "Moldova",
+   "capital": "Chisinau",
+   "lonlat": [
+    28.86,
+    47.01
+   ],
+   "group": "europe_east",
+   "map_regions": [],
+   "color": "#b98d3e",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 5.86,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Maia Sandu",
+    "name_ru": "Майя Санду",
+    "since": "2020-12-24"
+   },
+   "head_of_government": {
+    "name_en": "Vasile Tofan",
+    "name_ru": "Василе Тофан",
+    "since": "2026-07-22",
+    "party": "PAS"
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/maia_sandu.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 21.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 36.6,
+    "population": 2365600
+   },
+   "military": {
+    "active": 5150,
+    "reserve": 58000,
+    "spending_pct_gdp_2025": 0.56,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 33,
+    "manpower_per_turn": 8,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "mda"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MKD": {
+   "name_ru": "Северная Македония",
+   "name_en": "North Macedonia",
+   "capital": "Skopje",
+   "lonlat": [
+    21.43,
+    42.0
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#cf7a3c",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.28,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Gordana Siljanovska-Davkova",
+    "name_ru": "Гордана Силяновская-Давкова",
+    "since": "2024-05-12"
+   },
+   "head_of_government": {
+    "name_en": "Hristijan Mickoski",
+    "name_ru": "Христиан Мицкоский",
+    "since": "2024-06-23",
+    "party": "VMRO-DPMNE"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/hristijan_mickoski.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 21.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 52.5,
+    "population": 1819074
+   },
+   "military": {
+    "active": 8000,
+    "reserve": 4850,
+    "spending_pct_gdp_2025": 2.0,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 56,
+    "manpower_per_turn": 7,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MLT": {
+   "name_ru": "Мальта",
+   "name_en": "Malta",
+   "capital": "Valletta",
+   "lonlat": [
+    14.51,
+    35.9
+   ],
+   "group": "mediterranean",
+   "map_regions": [],
+   "color": "#c98f8f",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.93,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Myriam Spiteri Debono",
+    "name_ru": "Мириам Спитери Дебоно",
+    "since": "2024-04-04"
+   },
+   "head_of_government": {
+    "name_en": "Robert Abela",
+    "name_ru": "Роберт Абела",
+    "since": "2020-01-13",
+    "party": "Labour"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/robert_abela.jpg",
+   "alliances": [
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 30.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 46.8,
+    "population": 588254
+   },
+   "military": {
+    "active": 1700,
+    "reserve": 260,
+    "spending_pct_gdp_2025": 0.45,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 22,
+    "manpower_per_turn": 4,
+    "army_units": 2,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MNE": {
+   "name_ru": "Черногория",
+   "name_en": "Montenegro",
+   "capital": "Podgorica",
+   "lonlat": [
+    19.26,
+    42.44
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#a37b5a",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.73,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Jakov Milatović",
+    "name_ru": "Яков Милатович",
+    "since": "2023-05-20"
+   },
+   "head_of_government": {
+    "name_en": "Milojko Spajić",
+    "name_ru": "Милойко Спаич",
+    "since": "2023-10-31",
+    "party": "Europe Now"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/milojko_spajic.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 10.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 67.1,
+    "population": 622902
+   },
+   "military": {
+    "active": 2885,
+    "reserve": 2800,
+    "spending_pct_gdp_2025": 2.03,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 39,
+    "manpower_per_turn": 4,
+    "army_units": 2,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NLD": {
+   "name_ru": "Нидерланды",
+   "name_en": "Netherlands",
+   "capital": "Amsterdam",
+   "lonlat": [
+    4.9,
+    52.37
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "benelux"
+   ],
+   "color": "#e08a3c",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.93,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Willem-Alexander",
+    "name_ru": "Виллем-Александр",
+    "since": "2013-04-30"
+   },
+   "head_of_government": {
+    "name_en": "Rob Jetten",
+    "name_ru": "Роб Йеттен",
+    "since": "2026-02-23",
+    "party": "D66"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/rob_jetten.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 1449.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 43.3,
+    "population": 18171612
+   },
+   "military": {
+    "active": 33650,
+    "reserve": 6350,
+    "spending_pct_gdp_2025": 2.2,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 339,
+    "manpower_per_turn": 21,
+    "army_units": 7,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "NOR": {
+   "name_ru": "Норвегия",
+   "name_en": "Norway",
+   "capital": "Oslo",
+   "lonlat": [
+    10.75,
+    59.91
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "scandinavia"
+   ],
+   "color": "#4a6a8f",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.81,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Haakon VIII",
+    "name_ru": "Хокон VIII",
+    "since": "2026-08-28"
+   },
+   "head_of_government": {
+    "name_en": "Jonas Gahr Støre",
+    "name_ru": "Йонас Гар Стёре",
+    "since": "2021-10-14",
+    "party": "Labour"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/jonas_gahr_store.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 599.4,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 45.0,
+    "population": 5636904
+   },
+   "military": {
+    "active": 25400,
+    "reserve": 40000,
+    "spending_pct_gdp_2025": 3.3,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 267,
+    "manpower_per_turn": 12,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "POL": {
+   "name_ru": "Польша",
+   "name_en": "Poland",
+   "capital": "Warsaw",
+   "lonlat": [
+    21.01,
+    52.23
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "poland_n",
+    "poland_s",
+    "pomerania",
+    "silesia"
+   ],
+   "color": "#c96a7a",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.65,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Karol Nawrocki",
+    "name_ru": "Кароль Навроцкий",
+    "since": "2025-08-06"
+   },
+   "head_of_government": {
+    "name_en": "Donald Tusk",
+    "name_ru": "Дональд Туск",
+    "since": "2023-12-13",
+    "party": "Civic Platform"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/donald_tusk.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 1134.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 58.8,
+    "population": 37232000
+   },
+   "military": {
+    "active": 173000,
+    "reserve": 37500,
+    "spending_pct_gdp_2025": 4.5,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 525,
+    "manpower_per_turn": 31,
+    "army_units": 16,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "PRT": {
+   "name_ru": "Португалия",
+   "name_en": "Portugal",
+   "capital": "Lisbon",
+   "lonlat": [
+    -9.14,
+    38.72
+   ],
+   "group": "europe_west",
+   "map_regions": [
+    "iberia"
+   ],
+   "color": "#3f8f7a",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "full_democracy",
+    "democracy_index_2025": 8.28,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "António José Seguro",
+    "name_ru": "Антониу Жозе Сегуру",
+    "since": "2026-03-09"
+   },
+   "head_of_government": {
+    "name_en": "Luís Montenegro",
+    "name_ru": "Луиш Монтенегру",
+    "since": "2024-04-02",
+    "party": "PSD"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/luis_montenegro.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 380.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 89.9,
+    "population": 11424031
+   },
+   "military": {
+    "active": 26050,
+    "reserve": 23500,
+    "spending_pct_gdp_2025": 2.0,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 203,
+    "manpower_per_turn": 17,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ROU": {
+   "name_ru": "Румыния",
+   "name_en": "Romania",
+   "capital": "Bucharest",
+   "lonlat": [
+    26.1,
+    44.43
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "romania"
+   ],
+   "color": "#c7a63f",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.11,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Nicușor Dan",
+    "name_ru": "Никушор Дан",
+    "since": "2025-05-26"
+   },
+   "head_of_government": {
+    "name_en": "Luca Niculescu",
+    "name_ru": "Лука Никулеску",
+    "since": "2026-10-20",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/nicusor_dan.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 480.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 60.6,
+    "population": 19041322
+   },
+   "military": {
+    "active": 69900,
+    "reserve": 55000,
+    "spending_pct_gdp_2025": 2.3,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 244,
+    "manpower_per_turn": 22,
+    "army_units": 10,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "rou"
+   ],
+   "checked": "2026-12-23"
+  },
+  "RUS": {
+   "name_ru": "Россия",
+   "name_en": "Russia",
+   "capital": "Moscow",
+   "lonlat": [
+    37.62,
+    55.76
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "moscow",
+    "russia_nw",
+    "russia_w",
+    "russia_s"
+   ],
+   "color": "#8c2f2f",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 2.03,
+    "status": "war",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Vladimir Putin",
+    "name_ru": "Владимир Путин",
+    "since": "2012-05-07"
+   },
+   "head_of_government": {
+    "name_en": "Mikhail Mishustin",
+    "name_ru": "Михаил Мишустин",
+    "since": "2020-01-16",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/vladimir_putin.jpg",
+   "alliances": [
+    "CSTO",
+    "UNION_STATE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 2656.5,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 17.2,
+    "population": 146028325
+   },
+   "military": {
+    "active": 1264000,
+    "reserve": 1500000,
+    "spending_pct_gdp_2025": 7.5,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 1198,
+    "manpower_per_turn": 60,
+    "army_units": 43,
+    "posture": "war",
+    "stability": 55,
+    "war_support": 55,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SRB": {
+   "name_ru": "Сербия",
+   "name_en": "Serbia",
+   "capital": "Belgrade",
+   "lonlat": [
+    20.46,
+    44.79
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#a35656",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.3,
+    "status": "caretaker",
+    "note_ru": "Исполняющий обязанности президента; выборы президента 27.12.2026. Кандидат в премьеры Деян Шошкич выдвинут 23.12.2026, ещё не вступил в должность"
+   },
+   "head_of_state": {
+    "name_en": "Aleksandar Čupić",
+    "name_ru": "Александар Чупич",
+    "since": "2026-11-19"
+   },
+   "head_of_government": {
+    "name_en": "Đuro Macut",
+    "name_ru": "Джуро Мацут",
+    "since": "2025-04-16",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/aleksandar_cupic.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 112.0,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 42.4,
+    "population": 6532019
+   },
+   "military": {
+    "active": 28150,
+    "reserve": 50150,
+    "spending_pct_gdp_2025": 2.76,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 149,
+    "manpower_per_turn": 13,
+    "army_units": 6,
+    "posture": "peace",
+    "stability": 60,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "srb2",
+    "srb"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SVK": {
+   "name_ru": "Словакия",
+   "name_en": "Slovakia",
+   "capital": "Bratislava",
+   "lonlat": [
+    17.11,
+    48.15
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "slovakia"
+   ],
+   "color": "#5e87c0",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 6.94,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Peter Pellegrini",
+    "name_ru": "Петер Пеллегрини",
+    "since": "2024-06-15"
+   },
+   "head_of_government": {
+    "name_en": "Robert Fico",
+    "name_ru": "Роберт Фицо",
+    "since": "2023-10-25",
+    "party": "Smer"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/robert_fico.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 168.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 61.6,
+    "population": 5403009
+   },
+   "military": {
+    "active": 15850,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 2.04,
+    "spending_source": "nato_2025e"
+   },
+   "game": {
+    "supply_per_turn": 136,
+    "manpower_per_turn": 12,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SVN": {
+   "name_ru": "Словения",
+   "name_en": "Slovenia",
+   "capital": "Ljubljana",
+   "lonlat": [
+    14.51,
+    46.06
+   ],
+   "group": "europe_central",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#6fb39a",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.82,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Nataša Pirc Musar",
+    "name_ru": "Наташа Пирц-Мусар",
+    "since": "2022-12-22"
+   },
+   "head_of_government": {
+    "name_en": "Janez Janša",
+    "name_ru": "Янез Янша",
+    "since": "2026-05-22",
+    "party": "SDS"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/janez_jansa.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 86.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 65.9,
+    "population": 2136385
+   },
+   "military": {
+    "active": 6200,
+    "reserve": 950,
+    "spending_pct_gdp_2025": 1.57,
+    "spending_source": "icds_2026"
+   },
+   "game": {
+    "supply_per_turn": 70,
+    "manpower_per_turn": 7,
+    "army_units": 3,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SWE": {
+   "name_ru": "Швеция",
+   "name_en": "Sweden",
+   "capital": "Stockholm",
+   "lonlat": [
+    18.07,
+    59.33
+   ],
+   "group": "europe_north",
+   "map_regions": [
+    "scandinavia"
+   ],
+   "color": "#d1c04f",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "full_democracy",
+    "democracy_index_2025": 9.35,
+    "status": "normal",
+    "note_ru": "Второй кабинет сформирован 04.12.2026"
+   },
+   "head_of_state": {
+    "name_en": "Carl XVI Gustaf",
+    "name_ru": "Карл XVI Густав",
+    "since": "1973-09-15"
+   },
+   "head_of_government": {
+    "name_en": "Ulf Kristersson",
+    "name_ru": "Ульф Кристерссон",
+    "since": "2022-10-18",
+    "party": "Moderates"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/ulf_kristersson.jpg",
+   "alliances": [
+    "NATO",
+    "EU"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 760.5,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 34.9,
+    "population": 10621103
+   },
+   "military": {
+    "active": 14850,
+    "reserve": 21500,
+    "spending_pct_gdp_2025": 2.5,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 262,
+    "manpower_per_turn": 16,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "swe"
+   ],
+   "checked": "2026-12-23"
+  },
+  "UKR": {
+   "name_ru": "Украина",
+   "name_en": "Ukraine",
+   "capital": "Kyiv",
+   "lonlat": [
+    30.52,
+    50.45
+   ],
+   "group": "europe_east",
+   "map_regions": [
+    "ukraine_w",
+    "ukraine_c",
+    "ukraine_s",
+    "ukraine_e"
+   ],
+   "color": "#e3c948",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 4.79,
+    "status": "war",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Volodymyr Zelenskyy",
+    "name_ru": "Владимир Зеленский",
+    "since": "2019-05-20"
+   },
+   "head_of_government": {
+    "name_en": "Serhii Koretskyi",
+    "name_ru": "Сергей Корецкий",
+    "since": "2026-07-16",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/volodymyr_zelenskyy.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 225.3,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 108.7,
+    "population": 28700000
+   },
+   "military": {
+    "active": 677000,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 40,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 901,
+    "manpower_per_turn": 27,
+    "army_units": 31,
+    "posture": "war",
+    "stability": 45,
+    "war_support": 70,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "XKX": {
+   "name_ru": "Косово",
+   "name_en": "Kosovo",
+   "capital": "Pristina",
+   "lonlat": [
+    21.17,
+    42.66
+   ],
+   "group": "balkans",
+   "map_regions": [
+    "balkans_w"
+   ],
+   "color": "#5a6fb0",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": null,
+    "democracy_index_2025": null,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Justina Shiroka Pula",
+    "name_ru": "Юстина Широка Пула",
+    "since": "2026-10-07"
+   },
+   "head_of_government": {
+    "name_en": "Albin Kurti",
+    "name_ru": "Альбин Курти",
+    "since": "2021-03-22",
+    "party": "Vetëvendosje"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/albin_kurti.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 14.1,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 17.5,
+    "population": 1582322
+   },
+   "military": {
+    "active": 3000,
+    "reserve": 0,
+    "spending_pct_gdp_2025": null,
+    "spending_source": null
+   },
+   "game": {
+    "supply_per_turn": 50,
+    "manpower_per_turn": 6,
+    "army_units": 2,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": [
+     "mil_share"
+    ]
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ARM": {
+   "name_ru": "Армения",
+   "name_en": "Armenia",
+   "capital": "Yerevan",
+   "lonlat": [
+    44.51,
+    40.18
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#c77f3b",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 5.35,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Vahagn Khachaturyan",
+    "name_ru": "Ваагн Хачатурян",
+    "since": "2022-03-13"
+   },
+   "head_of_government": {
+    "name_en": "Nikol Pashinyan",
+    "name_ru": "Никол Пашинян",
+    "since": "2018-05-08",
+    "party": "Civil Contract"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/nikol_pashinyan.jpg",
+   "alliances": [
+    "CSTO_FROZEN"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 31.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 49.0,
+    "population": 3103900
+   },
+   "military": {
+    "active": 42900,
+    "reserve": 210000,
+    "spending_pct_gdp_2025": 6.09,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 118,
+    "manpower_per_turn": 9,
+    "army_units": 8,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "AZE": {
+   "name_ru": "Азербайджан",
+   "name_en": "Azerbaijan",
+   "capital": "Baku",
+   "lonlat": [
+    49.87,
+    40.41
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#4fa3a0",
+   "government": {
+    "system": "presidential republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 2.8,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Ilham Aliyev",
+    "name_ru": "Ильхам Алиев",
+    "since": "2003-10-31"
+   },
+   "head_of_government": {
+    "name_en": "Ali Asadov",
+    "name_ru": "Али Асадов",
+    "since": "2019-10-08",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/ilham_aliyev.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 78.4,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 20.1,
+    "population": 10273450
+   },
+   "military": {
+    "active": 68200,
+    "reserve": 300000,
+    "spending_pct_gdp_2025": 6.47,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 214,
+    "manpower_per_turn": 16,
+    "army_units": 10,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "GEO": {
+   "name_ru": "Грузия",
+   "name_en": "Georgia",
+   "capital": "Tbilisi",
+   "lonlat": [
+    44.79,
+    41.72
+   ],
+   "group": "caucasus",
+   "map_regions": [],
+   "color": "#d9d3c7",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 4.36,
+    "status": "normal",
+    "note_ru": "Оппозиция не признаёт президента"
+   },
+   "head_of_state": {
+    "name_en": "Mikheil Kavelashvili",
+    "name_ru": "Михаил Кавелашвили",
+    "since": "2024-12-29"
+   },
+   "head_of_government": {
+    "name_en": "Irakli Kobakhidze",
+    "name_ru": "Ираклий Кобахидзе",
+    "since": "2024-02-08",
+    "party": "Georgian Dream"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/irakli_kobakhidze.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 42.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 34.3,
+    "population": 3941100
+   },
+   "military": {
+    "active": 20650,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 1.75,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 73,
+    "manpower_per_turn": 10,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "TUR": {
+   "name_ru": "Турция",
+   "name_en": "Turkey",
+   "capital": "Ankara",
+   "lonlat": [
+    32.86,
+    39.93
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#b8453f",
+   "government": {
+    "system": "presidential republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 4.26,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Recep Tayyip Erdoğan",
+    "name_ru": "Реджеп Тайип Эрдоган",
+    "since": "2014-08-28"
+   },
+   "head_of_government": {
+    "name_en": "Recep Tayyip Erdoğan",
+    "name_ru": "Реджеп Тайип Эрдоган",
+    "since": "2014-08-28",
+    "party": "AKP"
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/recep_tayyip_erdogan.jpg",
+   "alliances": [
+    "NATO"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 1640.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 23.5,
+    "population": 86092168
+   },
+   "military": {
+    "active": 355200,
+    "reserve": 378700,
+    "spending_pct_gdp_2025": 1.9,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 474,
+    "manpower_per_turn": 46,
+    "army_units": 23,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "ISR": {
+   "name_ru": "Израиль",
+   "name_en": "Israel",
+   "capital": "Jerusalem",
+   "lonlat": [
+    35.21,
+    31.77
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#5f8fd0",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "flawed_democracy",
+    "democracy_index_2025": 7.8,
+    "status": "war",
+    "note_ru": "Правительство меньшинства, 58 голосов против 50. Иерусалим указан столицей по израильскому закону, большинство стран это не признаёт"
+   },
+   "head_of_state": {
+    "name_en": "Isaac Herzog",
+    "name_ru": "Ицхак Герцог",
+    "since": "2021-07"
+   },
+   "head_of_government": {
+    "name_en": "Gadi Eisenkot",
+    "name_ru": "Гади Айзенкот",
+    "since": "2026-12-10",
+    "party": "Yashar"
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/gadi_eisenkot.jpg",
+   "alliances": [],
+   "economy": {
+    "gdp_usd_bn_2026": 719.8,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 68.5,
+    "population": 10305000
+   },
+   "military": {
+    "active": 169500,
+    "reserve": 465000,
+    "spending_pct_gdp_2025": 7.8,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 450,
+    "manpower_per_turn": 16,
+    "army_units": 16,
+    "posture": "mobilised",
+    "stability": 55,
+    "war_support": 70,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "isr_pm"
+   ],
+   "checked": "2026-12-23"
+  },
+  "PSE": {
+   "name_ru": "Палестина",
+   "name_en": "Palestine",
+   "capital": "Ramallah",
+   "lonlat": [
+    35.2,
+    31.9
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#3f7a4f",
+   "government": {
+    "system": "semi-presidential, divided",
+    "regime": "authoritarian",
+    "democracy_index_2025": 3.44,
+    "status": "divided",
+    "note_ru": "Аббас руководит Палестинской администрацией на части Западного берега; Газа ей фактически не подчиняется"
+   },
+   "head_of_state": {
+    "name_en": "Mahmoud Abbas",
+    "name_ru": "Махмуд Аббас",
+    "since": "2005-05"
+   },
+   "head_of_government": {
+    "name_en": "Mohammad Mustafa",
+    "name_ru": "Мухаммад Мустафа",
+    "since": "2024-03",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/mahmoud_abbas.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 16.0,
+    "gdp_year": 2024,
+    "debt_pct_gdp_2025": null,
+    "population": 5557096
+   },
+   "military": {
+    "active": null,
+    "reserve": null,
+    "spending_pct_gdp_2025": null,
+    "spending_source": null
+   },
+   "game": {
+    "supply_per_turn": 54,
+    "manpower_per_turn": 12,
+    "army_units": 5,
+    "posture": "peace",
+    "stability": 45,
+    "war_support": 30,
+    "estimated_from": [
+     "active",
+     "mil_share"
+    ]
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LBN": {
+   "name_ru": "Ливан",
+   "name_en": "Lebanon",
+   "capital": "Beirut",
+   "lonlat": [
+    35.5,
+    33.89
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#7fb08a",
+   "government": {
+    "system": "parliamentary republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 3.81,
+    "status": "divided",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Joseph Aoun",
+    "name_ru": "Жозеф Аун",
+    "since": "2025-01"
+   },
+   "head_of_government": {
+    "name_en": "Nawaf Salam",
+    "name_ru": "Наваф Салам",
+    "since": "2025-02",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/joseph_aoun.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 34.5,
+    "gdp_year": 2025,
+    "debt_pct_gdp_2025": 139.4,
+    "population": 5895466
+   },
+   "military": {
+    "active": 60000,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 2.51,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 88,
+    "manpower_per_turn": 12,
+    "army_units": 9,
+    "posture": "peace",
+    "stability": 35,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "SYR": {
+   "name_ru": "Сирия",
+   "name_en": "Syria",
+   "capital": "Damascus",
+   "lonlat": [
+    36.29,
+    33.51
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#6b8f5a",
+   "government": {
+    "system": "transitional government",
+    "regime": "authoritarian",
+    "democracy_index_2025": 1.37,
+    "status": "divided",
+    "note_ru": "Переходный президент"
+   },
+   "head_of_state": {
+    "name_en": "Ahmed al-Sharaa",
+    "name_ru": "Ахмед аш-Шараа",
+    "since": "2024-12"
+   },
+   "head_of_government": {
+    "name_en": "Ahmed al-Sharaa",
+    "name_ru": "Ахмед аш-Шараа",
+    "since": "2025-03",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/ahmed_al_sharaa.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": null,
+    "gdp_year": null,
+    "debt_pct_gdp_2025": null,
+    "population": 26472497
+   },
+   "military": {
+    "active": null,
+    "reserve": null,
+    "spending_pct_gdp_2025": null,
+    "spending_source": null
+   },
+   "game": {
+    "supply_per_turn": 61,
+    "manpower_per_turn": 26,
+    "army_units": 12,
+    "posture": "peace",
+    "stability": 45,
+    "war_support": 30,
+    "estimated_from": [
+     "gdp",
+     "active",
+     "mil_share"
+    ]
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "JOR": {
+   "name_ru": "Иордания",
+   "name_en": "Jordan",
+   "capital": "Amman",
+   "lonlat": [
+    35.93,
+    31.95
+   ],
+   "group": "middle_east",
+   "map_regions": [],
+   "color": "#9a7f5f",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "authoritarian",
+    "democracy_index_2025": 3.28,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Abdullah II",
+    "name_ru": "Абдалла II",
+    "since": "1999-02"
+   },
+   "head_of_government": {
+    "name_en": "Jafar Hassan",
+    "name_ru": "Джафар Хасан",
+    "since": "2024-09",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/abdullah_ii.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 64.9,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 82.8,
+    "population": 11937000
+   },
+   "military": {
+    "active": 100500,
+    "reserve": 65000,
+    "spending_pct_gdp_2025": 4.56,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 163,
+    "manpower_per_turn": 17,
+    "army_units": 12,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "EGY": {
+   "name_ru": "Египет",
+   "name_en": "Egypt",
+   "capital": "Cairo",
+   "lonlat": [
+    31.24,
+    30.04
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#cbb27a",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 2.79,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Abdel Fattah el-Sisi",
+    "name_ru": "Абдель Фаттах ас-Сиси",
+    "since": "2014-06"
+   },
+   "head_of_government": {
+    "name_en": "Mostafa Madbouly",
+    "name_ru": "Мустафа Мадбули",
+    "since": "2018-06",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/abdel_fattah_el_sisi.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 429.6,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 86.8,
+    "population": 108613296
+   },
+   "military": {
+    "active": 438500,
+    "reserve": 479000,
+    "spending_pct_gdp_2025": 0.61,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 154,
+    "manpower_per_turn": 52,
+    "army_units": 25,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "LBY": {
+   "name_ru": "Ливия",
+   "name_en": "Libya",
+   "capital": "Tripoli",
+   "lonlat": [
+    13.19,
+    32.89
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#5a8a6a",
+   "government": {
+    "system": "provisional, divided",
+    "regime": "authoritarian",
+    "democracy_index_2025": 2.31,
+    "status": "divided",
+    "note_ru": "Признанное ООН правительство в Триполи; восток под властью правительства Усамы Хамада и армии Хафтаров"
+   },
+   "head_of_state": {
+    "name_en": "Mohamed al-Menfi",
+    "name_ru": "Мухаммед аль-Менфи",
+    "since": "2021-03"
+   },
+   "head_of_government": {
+    "name_en": "Abdul Hamid Dbeibeh",
+    "name_ru": "Абдул-Хамид Дбейба",
+    "since": "2021-03",
+    "party": null
+   },
+   "leader": "head_of_government",
+   "leader_photo": "photos/abdul_hamid_dbeibeh.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 52.5,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": null,
+    "population": 7539852
+   },
+   "military": {
+    "active": null,
+    "reserve": null,
+    "spending_pct_gdp_2025": null,
+    "spending_source": null
+   },
+   "game": {
+    "supply_per_turn": 97,
+    "manpower_per_turn": 14,
+    "army_units": 9,
+    "posture": "peace",
+    "stability": 45,
+    "war_support": 30,
+    "estimated_from": [
+     "active",
+     "mil_share"
+    ]
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "TUN": {
+   "name_ru": "Тунис",
+   "name_en": "Tunisia",
+   "capital": "Tunis",
+   "lonlat": [
+    10.17,
+    36.81
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#c05a4a",
+   "government": {
+    "system": "presidential republic",
+    "regime": "hybrid",
+    "democracy_index_2025": 4.65,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Kais Saied",
+    "name_ru": "Каис Саид",
+    "since": "2019-10"
+   },
+   "head_of_government": {
+    "name_en": "Sarra Zaafrani Zenzri",
+    "name_ru": "Сарра Заафрани Зензри",
+    "since": "2025-03",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/kais_saied.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 60.7,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 81.3,
+    "population": 11992843
+   },
+   "military": {
+    "active": 35800,
+    "reserve": 0,
+    "spending_pct_gdp_2025": 2.5,
+    "spending_source": "geofactbook_2025"
+   },
+   "game": {
+    "supply_per_turn": 117,
+    "manpower_per_turn": 17,
+    "army_units": 7,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "DZA": {
+   "name_ru": "Алжир",
+   "name_en": "Algeria",
+   "capital": "Algiers",
+   "lonlat": [
+    3.06,
+    36.75
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#4a8f5f",
+   "government": {
+    "system": "semi-presidential republic",
+    "regime": "authoritarian",
+    "democracy_index_2025": 3.55,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Abdelmadjid Tebboune",
+    "name_ru": "Абдельмаджид Теббун",
+    "since": "2019-12"
+   },
+   "head_of_government": {
+    "name_en": "Sifi Ghrieb",
+    "name_ru": "Сифи Гриеб",
+    "since": "2025-08",
+    "party": null
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/abdelmadjid_tebboune.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 317.2,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 54.1,
+    "population": 47400000
+   },
+   "military": {
+    "active": 139000,
+    "reserve": 150000,
+    "spending_pct_gdp_2025": 8.8,
+    "spending_source": "sipri_2025"
+   },
+   "game": {
+    "supply_per_turn": 501,
+    "manpower_per_turn": 34,
+    "army_units": 14,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob"
+   ],
+   "checked": "2026-12-23"
+  },
+  "MAR": {
+   "name_ru": "Марокко",
+   "name_en": "Morocco",
+   "capital": "Rabat",
+   "lonlat": [
+    -6.84,
+    34.02
+   ],
+   "group": "africa_north",
+   "map_regions": [],
+   "color": "#a8453a",
+   "government": {
+    "system": "constitutional monarchy",
+    "regime": "hybrid",
+    "democracy_index_2025": 4.97,
+    "status": "normal",
+    "note_ru": null
+   },
+   "head_of_state": {
+    "name_en": "Mohammed VI",
+    "name_ru": "Мухаммед VI",
+    "since": "1999-07"
+   },
+   "head_of_government": {
+    "name_en": "Fatima Ezzahra El Mansouri",
+    "name_ru": "Фатима Эззахра эль-Мансури",
+    "since": "2026-10",
+    "party": "PAM"
+   },
+   "leader": "head_of_state",
+   "leader_photo": "photos/mohammed_vi.jpg",
+   "alliances": [
+    "ARAB_LEAGUE"
+   ],
+   "economy": {
+    "gdp_usd_bn_2026": 194.3,
+    "gdp_year": 2026,
+    "debt_pct_gdp_2025": 67.1,
+    "population": 37254695
+   },
+   "military": {
+    "active": 195800,
+    "reserve": 150000,
+    "spending_pct_gdp_2025": 3.54,
+    "spending_source": "wiki_milex_2025"
+   },
+   "game": {
+    "supply_per_turn": 249,
+    "manpower_per_turn": 31,
+    "army_units": 17,
+    "posture": "peace",
+    "stability": 70,
+    "war_support": 30,
+    "estimated_from": []
+   },
+   "sources": [
+    "cidob",
+    "mar"
+   ],
+   "checked": "2026-12-23"
+  }
+ },
+ "territories": [
+  {
+   "id": "crimea",
+   "name_ru": "Крым и Севастополь",
+   "name_en": "Crimea",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": 100,
+   "recognition_ru": "Большинство стран и Генассамблея ООН считают территорией Украины; Россия объявила своей",
+   "lonlat": [
+    34.1,
+    45.0
+   ],
+   "note_ru": "Под контролем России с 2014 года",
+   "sources": [
+    "ds_oblasts",
+    "occ"
+   ]
+  },
+  {
+   "id": "luhansk",
+   "name_ru": "Луганская область",
+   "name_en": "Luhansk Oblast",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": 98.7,
+   "recognition_ru": "Большинство стран и Генассамблея ООН считают территорией Украины; Россия объявила своей",
+   "lonlat": [
+    39.0,
+    48.9
+   ],
+   "note_ru": null,
+   "sources": [
+    "ds_oblasts"
+   ]
+  },
+  {
+   "id": "donetsk",
+   "name_ru": "Донецкая область",
+   "name_en": "Donetsk Oblast",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": 79.8,
+   "recognition_ru": "Большинство стран и Генассамблея ООН считают территорией Украины; Россия объявила своей",
+   "lonlat": [
+    37.7,
+    48.1
+   ],
+   "note_ru": "Россия заявляет 92%, ISW на 18.12 даёт 79,82%",
+   "sources": [
+    "isw18",
+    "ds_oblasts",
+    "ds_dec"
+   ]
+  },
+  {
+   "id": "zaporizhzhia",
+   "name_ru": "Запорожская область",
+   "name_en": "Zaporizhzhia Oblast",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": 75.7,
+   "recognition_ru": "Большинство стран и Генассамблея ООН считают территорией Украины; Россия объявила своей",
+   "lonlat": [
+    35.6,
+    47.2
+   ],
+   "note_ru": "Россия заявляет 85%, ISW на 18.12 даёт 75,67%. Город Запорожье под контролем Украины",
+   "sources": [
+    "isw18",
+    "ds_dec"
+   ]
+  },
+  {
+   "id": "kherson",
+   "name_ru": "Херсонская область",
+   "name_en": "Kherson Oblast",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": 72.1,
+   "recognition_ru": "Большинство стран и Генассамблея ООН считают территорией Украины; Россия объявила своей",
+   "lonlat": [
+    33.6,
+    46.5
+   ],
+   "note_ru": "Левый берег Днепра. Город Херсон под контролем Украины",
+   "sources": [
+    "ds_oblasts"
+   ]
+  },
+  {
+   "id": "ukraine_north_pockets",
+   "name_ru": "Приграничные участки Харьковской, Сумской, Днепропетровской и Николаевской областей",
+   "name_en": "Pockets in Kharkiv, Sumy, Dnipropetrovsk and Mykolaiv oblasts",
+   "recognized_as": "UKR",
+   "de_facto_control": "RUS",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признаны территорией Украины",
+   "lonlat": [
+    37.0,
+    50.0
+   ],
+   "note_ru": "Небольшие участки, точных долей на декабрь не нашлось",
+   "sources": [
+    "ds_oblasts",
+    "occ"
+   ]
+  },
+  {
+   "id": "gaza",
+   "name_ru": "Сектор Газа",
+   "name_en": "Gaza Strip",
+   "recognized_as": "PSE",
+   "de_facto_control": "ISR",
+   "share_controlled_pct": 64,
+   "recognition_ru": "Большинство стран считает палестинской территорией",
+   "lonlat": [
+    34.4,
+    31.4
+   ],
+   "note_ru": "Израиль держит примерно 60–64% по оценкам за апрель–май 2026, остальное под ХАМАС. Международные силы на 23.12 ещё не введены",
+   "sources": [
+    "yellow",
+    "isf"
+   ]
+  },
+  {
+   "id": "west_bank",
+   "name_ru": "Западный берег",
+   "name_en": "West Bank",
+   "recognized_as": "PSE",
+   "de_facto_control": "ISR",
+   "share_controlled_pct": null,
+   "recognition_ru": "Большинство стран считает палестинской территорией под оккупацией",
+   "lonlat": [
+    35.25,
+    32.0
+   ],
+   "note_ru": "Общий военный контроль у Израиля, города частично под Палестинской администрацией",
+   "sources": [
+    "general"
+   ]
+  },
+  {
+   "id": "golan",
+   "name_ru": "Голанские высоты",
+   "name_en": "Golan Heights",
+   "recognized_as": "SYR",
+   "de_facto_control": "ISR",
+   "share_controlled_pct": null,
+   "recognition_ru": "Аннексию 1981 года большинство стран не признаёт",
+   "lonlat": [
+    35.8,
+    33.0
+   ],
+   "note_ru": null,
+   "sources": [
+    "golan"
+   ]
+  },
+  {
+   "id": "syria_buffer",
+   "name_ru": "Буферная зона и сирийская сторона Хермона",
+   "name_en": "Syrian buffer zone and Mount Hermon",
+   "recognized_as": "SYR",
+   "de_facto_control": "ISR",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признана территорией Сирии",
+   "lonlat": [
+    35.9,
+    33.2
+   ],
+   "note_ru": "11 израильских позиций, 8 из них в зоне разъединения (отчёт ООН на 10.11.2026)",
+   "sources": [
+    "golan"
+   ]
+  },
+  {
+   "id": "south_lebanon",
+   "name_ru": "Южный Ливан",
+   "name_en": "Southern Lebanon",
+   "recognized_as": "LBN",
+   "de_facto_control": "ISR",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признан территорией Ливана",
+   "lonlat": [
+    35.4,
+    33.2
+   ],
+   "note_ru": "Около 570–600 км² по данным на лето 2026; в декабре армия готовит сокращение войск, срок ухода не назван",
+   "sources": [
+    "leb",
+    "leb2"
+   ]
+  },
+  {
+   "id": "suwayda",
+   "name_ru": "Сувейда",
+   "name_en": "Suwayda",
+   "recognized_as": "SYR",
+   "de_facto_control": "DRUZE",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признана территорией Сирии",
+   "lonlat": [
+    36.57,
+    32.7
+   ],
+   "note_ru": "Друзские районы вне контроля временного правительства, данные на сентябрь 2026",
+   "sources": [
+    "syr"
+   ]
+  },
+  {
+   "id": "libya_east",
+   "name_ru": "Восточная и южная Ливия",
+   "name_en": "Eastern and southern Libya",
+   "recognized_as": "LBY",
+   "de_facto_control": "LNA",
+   "share_controlled_pct": null,
+   "recognition_ru": "ООН признаёт правительство в Триполи",
+   "lonlat": [
+    20.1,
+    32.1
+   ],
+   "note_ru": "Ливийская национальная армия, с 21.12.2026 её возглавляет Саддам Хафтар. Сделка об объединении страны застопорилась",
+   "sources": [
+    "haftar",
+    "lby"
+   ]
+  },
+  {
+   "id": "western_sahara",
+   "name_ru": "Западная Сахара",
+   "name_en": "Western Sahara",
+   "recognized_as": "DISPUTED",
+   "de_facto_control": "MAR",
+   "share_controlled_pct": 80,
+   "recognition_ru": "Статус не определён; ООН считает несамоуправляющейся территорией",
+   "lonlat": [
+    -13.0,
+    25.0
+   ],
+   "note_ru": "Марокко держит около 80% до песчаного вала, остальное под Полисарио. Мандат миссии ООН истёк в ноябре 2026",
+   "sources": [
+    "wsa"
+   ]
+  },
+  {
+   "id": "transnistria",
+   "name_ru": "Приднестровье",
+   "name_en": "Transnistria",
+   "recognized_as": "MDA",
+   "de_facto_control": "TRANSNISTRIA",
+   "share_controlled_pct": 100,
+   "recognition_ru": "Ни одна страна ООН не признаёт",
+   "lonlat": [
+    29.6,
+    46.85
+   ],
+   "note_ru": "13.12.2026 выборы выиграл Виталий Нягу, дата вступления в должность не найдена; до него регион возглавлял Вадим Красносельский",
+   "sources": [
+    "tra",
+    "cidob"
+   ]
+  },
+  {
+   "id": "abkhazia",
+   "name_ru": "Абхазия",
+   "name_en": "Abkhazia",
+   "recognized_as": "GEO",
+   "de_facto_control": "ABKHAZIA",
+   "share_controlled_pct": 100,
+   "recognition_ru": "Россия и ещё несколько стран признают независимость, большинство считает территорией Грузии",
+   "lonlat": [
+    41.0,
+    43.0
+   ],
+   "note_ru": "Бадра Гунба, президент с 02.04.2025",
+   "sources": [
+    "abk"
+   ]
+  },
+  {
+   "id": "south_ossetia",
+   "name_ru": "Южная Осетия",
+   "name_en": "South Ossetia",
+   "recognized_as": "GEO",
+   "de_facto_control": "SOUTH_OSSETIA",
+   "share_controlled_pct": 100,
+   "recognition_ru": "Россия и ещё несколько стран признают независимость, большинство считает территорией Грузии",
+   "lonlat": [
+    43.97,
+    42.23
+   ],
+   "note_ru": "Выборы в сентябре 2026 выиграл Марат Камболов",
+   "sources": [
+    "oss"
+   ]
+  },
+  {
+   "id": "northern_cyprus",
+   "name_ru": "Северный Кипр",
+   "name_en": "Northern Cyprus",
+   "recognized_as": "CYP",
+   "de_facto_control": "NORTHERN_CYPRUS",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признаёт только Турция",
+   "lonlat": [
+    33.4,
+    35.3
+   ],
+   "note_ru": "Президент Туфан Эрхюрман с 24.10.2025",
+   "sources": [
+    "cidob"
+   ]
+  },
+  {
+   "id": "kosovo",
+   "name_ru": "Косово",
+   "name_en": "Kosovo",
+   "recognized_as": "XKX",
+   "de_facto_control": "XKX",
+   "share_controlled_pct": null,
+   "recognition_ru": "Признано примерно половиной стран ООН; Сербия, Россия и пять стран ЕС не признают",
+   "lonlat": [
+    21.0,
+    42.6
+   ],
+   "note_ru": "В данных это отдельная страна XKX, потому что у неё своё правительство и армия",
+   "sources": [
+    "general"
+   ]
+  }
+ ],
+ "front_ukraine": {
+  "as_of": "2026-12-22",
+  "occupied_share_of_ukraine_pct": 19.4,
+  "occupied_km2": 117000,
+  "summary_ru": "Россия удерживает около 19,4% Украины вместе с Крымом. За 2026 год по DeepState она прибавила около 890 км² с учётом отбитого Украиной. Самые тяжёлые бои у Доброполья и Константиновки.",
+  "truce_ru": "Объявлены три перемирия по киевскому времени: 23.12 23:01 – 25.12 23:01, 30.12 23:01 – 01.01 23:01, 05.01 23:01 – 07.01 23:01. Соблюдаются ли они, на момент сбора неизвестно.",
+  "truce_source": "truce",
+  "coordinates_note": "Координаты городов приблизительные, внесены по памяти. Линию фронта между точками рисовать как схему.",
+  "points": [
+   {
+    "id": "krasnopillia",
+    "name_ru": "Краснополье (Сумы)",
+    "lonlat": [
+     35.26,
+     50.77
+    ],
+    "holder": "UKR",
+    "status_ru": "Рядом российские приграничные атаки, без смены контроля городов",
+    "confidence": "medium",
+    "sources": [
+     "isw18",
+     "sounding"
+    ]
+   },
+   {
+    "id": "hoptivka",
+    "name_ru": "Гоптовка (север Харькова)",
+    "lonlat": [
+     36.27,
+     50.36
+    ],
+    "holder": "UKR",
+    "status_ru": "Очищена украинскими силами, по словам командования Нацгвардии",
+    "confidence": "medium",
+    "sources": [
+     "isw18"
+    ]
+   },
+   {
+    "id": "kupiansk",
+    "name_ru": "Купянск",
+    "lonlat": [
+     37.61,
+     49.71
+    ],
+    "holder": "UKR",
+    "status_ru": "Украина удерживает, Россия давит с востока",
+    "confidence": "medium",
+    "sources": [
+     "isw18",
+     "leaflet"
+    ]
+   },
+   {
+    "id": "lyman",
+    "name_ru": "Лиман",
+    "lonlat": [
+     37.81,
+     48.99
+    ],
+    "holder": "UKR",
+    "status_ru": "Украина продвигается северо-восточнее",
+    "confidence": "high",
+    "sources": [
+     "isw18",
+     "leaflet"
+    ]
+   },
+   {
+    "id": "kostiantynivka",
+    "name_ru": "Константиновка",
+    "lonlat": [
+     37.71,
+     48.53
+    ],
+    "holder": "CONTESTED",
+    "status_ru": "Бои в городе. Россия заявляет о взятии, ISW не подтверждает",
+    "confidence": "high",
+    "sources": [
+     "isw18",
+     "leaflet"
+    ]
+   },
+   {
+    "id": "druzhkivka",
+    "name_ru": "Дружковка",
+    "lonlat": [
+     37.53,
+     48.62
+    ],
+    "holder": "UKR",
+    "status_ru": "Российские войска примерно в 10,7 км",
+    "confidence": "high",
+    "sources": [
+     "isw18"
+    ]
+   },
+   {
+    "id": "dobropillia",
+    "name_ru": "Доброполье",
+    "lonlat": [
+     37.08,
+     48.47
+    ],
+    "holder": "UKR",
+    "status_ru": "Самые интенсивные бои. Россия заявляет о взятии, ISW видит её в 3,8 км",
+    "confidence": "high",
+    "sources": [
+     "isw18"
+    ]
+   },
+   {
+    "id": "pokrovsk",
+    "name_ru": "Покровск",
+    "lonlat": [
+     37.18,
+     48.28
+    ],
+    "holder": "RUS",
+    "status_ru": "Под контролем России с конца января 2026, по оценке ISW",
+    "confidence": "high",
+    "sources": [
+     "pokrovsk"
+    ]
+   },
+   {
+    "id": "huliaipole",
+    "name_ru": "Гуляйполе",
+    "lonlat": [
+     36.26,
+     47.66
+    ],
+    "holder": "RUS",
+    "status_ru": "Россия атакует к западу от города; контроль выведен из описания боёв",
+    "confidence": "low",
+    "sources": [
+     "isw18",
+     "sounding"
+    ]
+   },
+   {
+    "id": "orikhiv",
+    "name_ru": "Орехов",
+    "lonlat": [
+     35.79,
+     47.57
+    ],
+    "holder": "UKR",
+    "status_ru": "Россия заявила о взятии 9.12, украинская сторона отрицает, ISW продвижения не видит",
+    "confidence": "medium",
+    "sources": [
+     "isw18",
+     "leaflet"
+    ]
+   },
+   {
+    "id": "zaporizhzhia_city",
+    "name_ru": "Запорожье",
+    "lonlat": [
+     35.14,
+     47.84
+    ],
+    "holder": "UKR",
+    "status_ru": "Фронт в 18–26 км",
+    "confidence": "high",
+    "sources": [
+     "leaflet"
+    ]
+   },
+   {
+    "id": "kherson_city",
+    "name_ru": "Херсон",
+    "lonlat": [
+     32.62,
+     46.64
+    ],
+    "holder": "UKR",
+    "status_ru": "Фронт по Днепру",
+    "confidence": "medium",
+    "sources": [
+     "isw18"
+    ]
+   },
+   {
+    "id": "komar",
+    "name_ru": "Комар (операция на юго-востоке)",
+    "lonlat": [
+     36.79,
+     47.96
+    ],
+    "holder": "UKR",
+    "status_ru": "Освобождён осенью, российская карта это отрицает",
+    "confidence": "medium",
+    "sources": [
+     "ua_south",
+     "leaflet"
+    ]
+   }
+  ]
+ },
+ "commanders": [
+  {
+   "country": "UKR",
+   "side": "UKR",
+   "name_en": "Mykhailo Drapatyi",
+   "name_ru": "Михаил Драпатый",
+   "post_ru": "Главнокомандующий ВСУ",
+   "since": "2026-07-21",
+   "photo": "photos/mykhailo_drapatyi.jpg",
+   "game": {
+    "level": 5,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "ua_cinc"
+  },
+  {
+   "country": "UKR",
+   "side": "UKR",
+   "name_en": "Ihor Skybiuk",
+   "name_ru": "Игорь Скибюк",
+   "post_ru": "Начальник Генштаба",
+   "since": "2026-07-22",
+   "photo": "photos/ihor_skybiuk.jpg",
+   "game": {
+    "level": 4,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "ua_gs"
+  },
+  {
+   "country": "UKR",
+   "side": "UKR",
+   "name_en": "Oleh Apostol",
+   "name_ru": "Олег Апостол",
+   "post_ru": "Командующий Десантно-штурмовыми войсками",
+   "since": null,
+   "photo": "photos/oleh_apostol.jpg",
+   "game": {
+    "level": 3,
+    "trait": "assault"
+   },
+   "note_ru": null,
+   "source": "ua_south"
+  },
+  {
+   "country": "UKR",
+   "side": "UKR",
+   "name_en": "Andriy Biletsky",
+   "name_ru": "Андрей Билецкий",
+   "post_ru": "Командующий группировкой «Центр» ВСУ",
+   "since": null,
+   "photo": "photos/andriy_biletsky.jpg",
+   "game": {
+    "level": 3,
+    "trait": "assault"
+   },
+   "note_ru": null,
+   "source": "ua_center"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Valery Gerasimov",
+   "name_ru": "Валерий Герасимов",
+   "post_ru": "Начальник Генштаба, командующий объединённой группировкой",
+   "since": "2023-01-11",
+   "photo": "photos/valery_gerasimov.jpg",
+   "game": {
+    "level": 5,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Andrey Mordvichev",
+   "name_ru": "Андрей Мордвичев",
+   "post_ru": "Главнокомандующий Сухопутными войсками",
+   "since": "2025-05-15",
+   "photo": "photos/andrey_mordvichev.jpg",
+   "game": {
+    "level": 4,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "ru_ground"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Yevgeny Nikiforov",
+   "name_ru": "Евгений Никифоров",
+   "post_ru": "Командующий группировкой «Север»",
+   "since": null,
+   "photo": "photos/yevgeny_nikiforov.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Sergey Kuzovlev",
+   "name_ru": "Сергей Кузовлев",
+   "post_ru": "Командующий группировкой «Запад»",
+   "since": null,
+   "photo": "photos/sergey_kuzovlev.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Sergey Medvedev",
+   "name_ru": "Сергей Медведев",
+   "post_ru": "Командующий группировкой «Юг»",
+   "since": null,
+   "photo": "photos/sergey_medvedev.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Andrey Ivanayev",
+   "name_ru": "Андрей Иванаев",
+   "post_ru": "Командующий группировкой «Центр»",
+   "since": "2026-08-05",
+   "photo": "photos/andrey_ivanayev.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Pyotr Bolgarev",
+   "name_ru": "Пётр Болгарев",
+   "post_ru": "Командующий группировкой «Восток»",
+   "since": "2026-08-05",
+   "photo": "photos/pyotr_bolgarev.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "RUS",
+   "side": "RUS",
+   "name_en": "Mikhail Teplinsky",
+   "name_ru": "Михаил Теплинский",
+   "post_ru": "Командующий группировкой «Днепр»",
+   "since": null,
+   "photo": "photos/mikhail_teplinsky.jpg",
+   "game": {
+    "level": 3,
+    "trait": "assault"
+   },
+   "note_ru": null,
+   "source": "ru_groups"
+  },
+  {
+   "country": "ISR",
+   "side": "ISR",
+   "name_en": "Eyal Zamir",
+   "name_ru": "Эяль Замир",
+   "post_ru": "Начальник Генштаба ЦАХАЛ",
+   "since": "2025-03-05",
+   "photo": "photos/eyal_zamir.jpg",
+   "game": {
+    "level": 4,
+    "trait": "armor"
+   },
+   "note_ru": null,
+   "source": "zamir"
+  },
+  {
+   "country": "BLR",
+   "side": "BLR",
+   "name_en": "Uladzimir Bely",
+   "name_ru": "Владимир Белый",
+   "post_ru": "Начальник Генштаба",
+   "since": "2026-09-28",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "blr_gs"
+  },
+  {
+   "country": "EGY",
+   "side": "EGY",
+   "name_en": "Ahmed Fathy Khalifa",
+   "name_ru": "Ахмед Фатхи Халифа",
+   "post_ru": "Начальник Генштаба",
+   "since": "2024-07-03",
+   "photo": "photos/ahmed_fathy_khalifa.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "egy_gs"
+  },
+  {
+   "country": "DZA",
+   "side": "DZA",
+   "name_en": "Saïd Chengriha",
+   "name_ru": "Саид Шенгриха",
+   "post_ru": "Начальник штаба армии",
+   "since": "2019-12-23",
+   "photo": "photos/said_chengriha.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "dza_gs"
+  },
+  {
+   "country": "SRB",
+   "side": "SRB",
+   "name_en": "Tiosav Janković",
+   "name_ru": "Тиосав Янкович",
+   "post_ru": "И. о. начальника Генштаба",
+   "since": "2026-12",
+   "photo": null,
+   "game": {
+    "level": 2,
+    "trait": "air"
+   },
+   "note_ru": "Временно, до назначения нового начальника",
+   "source": "srb_gs"
+  },
+  {
+   "country": "LBY",
+   "side": "LNA",
+   "name_en": "Saddam Haftar",
+   "name_ru": "Саддам Хафтар",
+   "post_ru": "Главнокомандующий Ливийской национальной армией (восток)",
+   "since": "2026-12-21",
+   "photo": "photos/saddam_haftar.jpg",
+   "game": {
+    "level": 3,
+    "trait": "line"
+   },
+   "note_ru": "Присяга назначена на 28.12.2026",
+   "source": "haftar"
+  },
+  {
+   "country": "ALB",
+   "side": "ALB",
+   "name_en": "Arben Kingji",
+   "name_ru": "Арбен Кингжи",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2022",
+   "photo": "photos/arben_kingji.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "BEL",
+   "side": "BEL",
+   "name_en": "Frederik Vansina",
+   "name_ru": "Фредерик Вансина",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": null,
+   "photo": "photos/frederik_vansina.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "BGR",
+   "side": "BGR",
+   "name_en": "Emil Eftimov",
+   "name_ru": "Эмил Ефтимов",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": null,
+   "photo": "photos/emil_eftimov.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "HRV",
+   "side": "HRV",
+   "name_en": "Tihomir Kundid",
+   "name_ru": "Тихомир Кундид",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-03-08",
+   "photo": "photos/tihomir_kundid.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "CZE",
+   "side": "CZE",
+   "name_en": "Miroslav Hlaváč",
+   "name_ru": "Мирослав Главач",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2026-07-01",
+   "photo": "photos/miroslav_hlavac.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "DNK",
+   "side": "DNK",
+   "name_en": "Michael Hyldgaard",
+   "name_ru": "Микаэль Хюльдгор",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025-06-01",
+   "photo": "photos/michael_hyldgaard.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "EST",
+   "side": "EST",
+   "name_en": "Andrus Merilo",
+   "name_ru": "Андрус Мерило",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024",
+   "photo": "photos/andrus_merilo.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "FIN",
+   "side": "FIN",
+   "name_en": "Janne Jaakkola",
+   "name_ru": "Янне Яаккола",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-04-01",
+   "photo": "photos/janne_jaakkola.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "FRA",
+   "side": "FRA",
+   "name_en": "Fabien Mandon",
+   "name_ru": "Фабьен Мандон",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025-09-01",
+   "photo": "photos/fabien_mandon.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "DEU",
+   "side": "DEU",
+   "name_en": "Carsten Breuer",
+   "name_ru": "Карстен Бройер",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2023-03-17",
+   "photo": "photos/carsten_breuer.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": "В начале февраля 2027 его сменит Кристиан Фройдинг",
+   "source": "chod"
+  },
+  {
+   "country": "GRC",
+   "side": "GRC",
+   "name_en": "Dimitrios Choupis",
+   "name_ru": "Димитриос Хупис",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-01-12",
+   "photo": "photos/dimitrios_choupis.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "HUN",
+   "side": "HUN",
+   "name_en": "Sándor Zsolt",
+   "name_ru": "Шандор Жолт",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2026",
+   "photo": "photos/sandor_zsolt.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "ITA",
+   "side": "ITA",
+   "name_en": "Luciano Portolano",
+   "name_ru": "Лучано Портолано",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-10-04",
+   "photo": "photos/luciano_portolano.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "LVA",
+   "side": "LVA",
+   "name_en": "Kaspars Pudāns",
+   "name_ru": "Каспарс Пуданс",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025-01-27",
+   "photo": "photos/kaspars_pudans.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "LTU",
+   "side": "LTU",
+   "name_en": "Raimundas Vaikšnoras",
+   "name_ru": "Раймундас Вайкшнорас",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-07-24",
+   "photo": "photos/raimundas_vaiksnoras.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "MNE",
+   "side": "MNE",
+   "name_en": "Miodrag Vuksanović",
+   "name_ru": "Миодраг Вуксанович",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025-06-03",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "NLD",
+   "side": "NLD",
+   "name_en": "Onno Eichelsheim",
+   "name_ru": "Онно Эйхельсхейм",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2021-04-15",
+   "photo": "photos/onno_eichelsheim.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "MKD",
+   "side": "MKD",
+   "name_en": "Saško Lafčiski",
+   "name_ru": "Сашко Лафчиски",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "NOR",
+   "side": "NOR",
+   "name_en": "Eirik Kristoffersen",
+   "name_ru": "Эйрик Кристофферсен",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": null,
+   "photo": "photos/eirik_kristoffersen.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "POL",
+   "side": "POL",
+   "name_en": "Wiesław Kukuła",
+   "name_ru": "Веслав Кукула",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": null,
+   "photo": "photos/wieslaw_kukula.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "PRT",
+   "side": "PRT",
+   "name_en": "João Cartaxo Alves",
+   "name_ru": "Жуан Картасу Алвеш",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2026-03-01",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "ROU",
+   "side": "ROU",
+   "name_en": "Gheorghiță Vlad",
+   "name_ru": "Георгицэ Влад",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2023-11-30",
+   "photo": "photos/gheorghita_vlad.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "SVK",
+   "side": "SVK",
+   "name_en": "Miroslav Lorinc",
+   "name_ru": "Мирослав Лоринц",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2026-04",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "SVN",
+   "side": "SVN",
+   "name_en": "Boštjan Močnik",
+   "name_ru": "Боштян Мочник",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025",
+   "photo": "photos/bostjan_mocnik.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "ESP",
+   "side": "ESP",
+   "name_en": "Teodoro Esteban López Calderón",
+   "name_ru": "Теодоро Эстебан Лопес Кальдерон",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2021-01-27",
+   "photo": "photos/teodoro_esteban_lopez_calderon.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "SWE",
+   "side": "SWE",
+   "name_en": "Michael Claesson",
+   "name_ru": "Микаэль Клаэссон",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2024-10-01",
+   "photo": "photos/michael_claesson.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "GBR",
+   "side": "GBR",
+   "name_en": "Richard Knighton",
+   "name_ru": "Ричард Найтон",
+   "post_ru": "Начальник обороны (высший военный пост)",
+   "since": "2025-09",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "chod"
+  },
+  {
+   "country": "LUX",
+   "side": "LUX",
+   "name_en": "Claude Robinet",
+   "name_ru": "Клод Робине",
+   "post_ru": "Начальник штаба армии",
+   "since": "2026-09-28",
+   "photo": null,
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "lux_gs"
+  },
+  {
+   "country": "TUR",
+   "side": "TUR",
+   "name_en": "Selçuk Bayraktaroğlu",
+   "name_ru": "Сельчук Байрактароглу",
+   "post_ru": "Начальник Генштаба",
+   "since": "2025-08-05",
+   "photo": "photos/selcuk_bayraktaroglu.jpg",
+   "game": {
+    "level": 3,
+    "trait": "staff"
+   },
+   "note_ru": null,
+   "source": "tur_gs"
+  }
+ ],
+ "sources": {
+  "cidob": {
+   "title": "CIDOB, «Dirigentes», список на 23.11.2026",
+   "url": "https://www.cidob.org/sites/default/files/2026-11/Dirigentes_23_11_26.pdf",
+   "date": "2026-11-23"
+  },
+  "isr_pm": {
+   "title": "Times of Israel: Eisenkot sworn in",
+   "url": "https://www.timesofisrael.com/gadi-eisenkot-sworn-in-as-israels-15th-prime-minister-ending-netanyahu-era/",
+   "date": "2026-12-10"
+  },
+  "bel": {
+   "title": "Euronews: король принял отставку Де Вевера",
+   "url": "https://www.euronews.com/2026/12/12/belgian-government-collapses-as-king-accepts-pm-bart-de-wevers-resignation",
+   "date": "2026-12-12"
+  },
+  "swe": {
+   "title": "Government.se: Sweden’s new Government",
+   "url": "https://www.government.se/press-releases/2026/12/261204-swedens-new-government/",
+   "date": "2026-12-04"
+  },
+  "lva": {
+   "title": "Brussels Signal: Latvian parliament approves government",
+   "url": "https://brusselssignal.eu/2026/11/latvian-parliament-approves-new-right-wing-coalition-government/",
+   "date": "2026-11-18"
+  },
+  "srb": {
+   "title": "LB.ua: Student List picks PM candidate",
+   "url": "https://en.lb.ua/news/2026/12/23/55830_serbias_student_list_picks.html",
+   "date": "2026-12-23"
+  },
+  "srb2": {
+   "title": "Wikipedia: 2026 in Serbia",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Serbia",
+   "date": "2026-12-21"
+  },
+  "rou": {
+   "title": "Radio Romania International, 23.12.2026",
+   "url": "https://www.rri.ro/en/news-and-current-affairs/newsflash/december-23-2026-id1097449.html",
+   "date": "2026-12-23"
+  },
+  "mar": {
+   "title": "Al Jazeera: Morocco’s first woman prime minister",
+   "url": "https://www.aljazeera.com/news/2026/9/29/truly-historic-moroccos-king-appoints-first-woman-prime-minister",
+   "date": "2026-09-29"
+  },
+  "mda": {
+   "title": "Wikipedia: 2026 in Moldova",
+   "url": "https://en.wikipedia.org/wiki/2026_in_Moldova",
+   "date": "2026-12-21"
+  },
+  "gdp": {
+   "title": "МВФ, оценка ВВП на 2026 (по Wikipedia, List of countries by GDP (nominal))",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_by_GDP_(nominal)",
+   "date": "2026-12-14"
+  },
+  "debt": {
+   "title": "МВФ WEO, апрель 2026, долг за 2025 (по WorldStats)",
+   "url": "https://worldstats.io/rankings/debt-to-gdp-by-country",
+   "date": "2026-12-23"
+  },
+  "pop": {
+   "title": "Wikipedia: List of countries and dependencies by population",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population",
+   "date": "2026-12-21"
+  },
+  "army": {
+   "title": "IISS Military Balance (по Wikipedia, Largest military)",
+   "url": "https://en.wikipedia.org/wiki/Largest_military",
+   "date": "2026-11-30"
+  },
+  "eiu": {
+   "title": "EIU Democracy Index 2025 (по World Population Review)",
+   "url": "https://worldpopulationreview.com/country-rankings/democracy-index-by-country",
+   "date": "2026-12-22"
+  },
+  "sipri_2025": {
+   "title": "SIPRI, военные расходы 2025",
+   "url": "https://www.sipri.org/sites/default/files/2026-04/2604_milex_2025.pdf",
+   "date": "2026-04"
+  },
+  "wiki_milex_2025": {
+   "title": "SIPRI 2025 (по Wikipedia, military expenditures)",
+   "url": "https://en.wikipedia.org/wiki/List_of_countries_with_highest_military_expenditures",
+   "date": "2026-11-02"
+  },
+  "geofactbook_2025": {
+   "title": "GeoFactbook: Military expenditure % GDP 2025",
+   "url": "https://geofactbook.com/fact/military-expenditure-of-gdp/2025",
+   "date": "2026-12-23"
+  },
+  "nato_2025e": {
+   "title": "НАТО, расходы на оборону, оценка 2025",
+   "url": "https://nato.int/content/dam/nato/webready/documents/finance/def-exp-2025-en.pdf",
+   "date": "2025-06-03"
+  },
+  "icds_2026": {
+   "title": "ICDS: Defence spending, July 2026",
+   "url": "https://icds.ee/en/defence-spending-who-is-doing-what-july-2026/",
+   "date": "2026-07-09"
+  },
+  "nato": {
+   "title": "Wikipedia: NATO",
+   "url": "https://en.wikipedia.org/wiki/NATO",
+   "date": "2026-12-21"
+  },
+  "csto": {
+   "title": "Orbis: CSTO members",
+   "url": "https://learnorbis.com/world/alliances/csto",
+   "date": "2026-12-14"
+  },
+  "chod": {
+   "title": "Wikipedia: NATO Military Committee",
+   "url": "https://en.wikipedia.org/wiki/NATO_Military_Committee",
+   "date": "2026-10-12"
+  },
+  "ru_groups": {
+   "title": "РБК: кто возглавил группировки",
+   "url": "https://amp.rbc.ru/rbcnews/politics/05/08/2026/6a7315789a7947919485207a",
+   "date": "2026-08-05"
+  },
+  "ru_ground": {
+   "title": "Wikipedia: Commander-in-Chief of the Russian Ground Forces",
+   "url": "https://en.wikipedia.org/wiki/Commander-in-Chief_of_the_Russian_Ground_Forces",
+   "date": "2026-09-14"
+  },
+  "ua_cinc": {
+   "title": "Wikipedia: Commander-in-Chief of the Armed Forces of Ukraine",
+   "url": "https://en.wikipedia.org/wiki/Commander-in-Chief_of_the_Armed_Forces_of_Ukraine",
+   "date": "2026-12-07"
+  },
+  "ua_gs": {
+   "title": "Wikipedia: Ihor Skybiuk",
+   "url": "https://en.wikipedia.org/wiki/Ihor_Skybiuk",
+   "date": "2026-10-26"
+  },
+  "ua_south": {
+   "title": "Wikipedia: 2026 Southern Ukraine counteroffensive",
+   "url": "https://en.wikipedia.org/wiki/2026_Southern_Ukraine_counteroffensive",
+   "date": "2026-12-21"
+  },
+  "zamir": {
+   "title": "Wikipedia: Chief of the General Staff (Israel)",
+   "url": "https://en.wikipedia.org/wiki/Chief_of_the_General_Staff_(Israel)",
+   "date": "2026-12-14"
+  },
+  "blr_gs": {
+   "title": "Charter97: назначения 28.09.2026",
+   "url": "https://charter97.org/en/news/2026/9/28/699966",
+   "date": "2026-09-28"
+  },
+  "ua_center": {
+   "title": "Kyiv Independent: Biletskyi takes charge of Center forces",
+   "url": "https://kyivindependent.com/ukraine-appoints-new-commander-of-third-army-corps-as-biletskyi-takes-charge-of-center-forces/",
+   "date": "2026-10-20"
+  },
+  "lux_gs": {
+   "title": "L’essentiel: le colonel Robinet succède au général Thull",
+   "url": "https://www.lessentiel.lu/fr/story/defense-l-armee-luxembourgeoise-change-de-patron-ce-lundi-103633648",
+   "date": "2026-09-28"
+  },
+  "egy_gs": {
+   "title": "Wikipedia: Chief of Staff of the Armed Forces (Egypt)",
+   "url": "https://en.wikipedia.org/wiki/Chief_of_Staff_of_the_Armed_Forces_(Egypt)",
+   "date": "2026-11-23"
+  },
+  "dza_gs": {
+   "title": "Wikipedia: Saïd Chengriha",
+   "url": "https://en.wikipedia.org/wiki/Sa%C3%AFd_Chengriha",
+   "date": "2026-12-21"
+  },
+  "tur_gs": {
+   "title": "Wikipedia: Chief of the Turkish General Staff",
+   "url": "https://en.wikipedia.org/wiki/Chief_of_the_Turkish_General_Staff",
+   "date": "2026-09-28"
+  },
+  "haftar": {
+   "title": "The National: Saddam Haftar replaces father",
+   "url": "https://thenationalnews.com/news/mena/2026/12/21/saddam-haftar-replaces-father-as-eastern-libyas-army-chief",
+   "date": "2026-12-21"
+  },
+  "srb_gs": {
+   "title": "B92: Milan Mojsilović retires",
+   "url": "https://www.b92.net/english/society/285352/milan-mojsilovic-retires-as-chief-of-the-serbian-armed-forces-general-staff/vest",
+   "date": "2026-12"
+  },
+  "deu_gs": {
+   "title": "ES&T: Freuding wird Generalinspekteur",
+   "url": "https://esut.de/2026/11/meldungen/76599/freuding-generalinspekteur-bundeswehr/",
+   "date": "2026-11"
+  },
+  "ds_oblasts": {
+   "title": "Orbis по карте DeepState на 30.10.2026",
+   "url": "https://learnorbis.com/world/disputed-territories/russian-occupied-ukraine",
+   "date": "2026-12-20"
+  },
+  "isw18": {
+   "title": "ISW/CTP, сводка за 18.12.2026",
+   "url": "https://www.criticalthreats.org/analysis/russian-offensive-campaign-assessment-december-18-2026",
+   "date": "2026-12-18"
+  },
+  "ds_dec": {
+   "title": "Euromaidan Press: карта Кремля и DeepState",
+   "url": "https://euromaidanpress.com/2026/12/10/kremlin-map-hands-russia-land-its-troops-do-not-hold-ukraines-deepstate-monitors-put-gap-at-about-3150-km%C2%B2/",
+   "date": "2026-12-10"
+  },
+  "leaflet": {
+   "title": "Project Leaflet: Ukraine Front Line, December 2026",
+   "url": "https://www.projectleaflet.com/post/ukraine-front-line-december-2026-mid-month-update-8-100-claimed-and-83-counted",
+   "date": "2026-12-16"
+  },
+  "sounding": {
+   "title": "Sounding Maps: The Front Line in 2026",
+   "url": "https://soundingmaps.com/russia-ukraine-territory-map/",
+   "date": "2026-12-16"
+  },
+  "pokrovsk": {
+   "title": "Wikipedia: Pokrovsk offensive",
+   "url": "https://en.wikipedia.org/wiki/Pokrovsk_offensive",
+   "date": "2026-12-21"
+  },
+  "truce": {
+   "title": "РБК-Украина: три праздничных перемирия",
+   "url": "https://newsukraine.rbc.ua/news/ukraine-and-russia-agree-to-three-holiday-1797935531.html",
+   "date": "2026-12-23"
+  },
+  "occ": {
+   "title": "Wikipedia: Russian occupation of Ukraine",
+   "url": "https://en.wikipedia.org/wiki/Russian_occupation_of_Ukraine",
+   "date": "2026-12-07"
+  },
+  "yellow": {
+   "title": "Wikipedia: Yellow Line (Gaza)",
+   "url": "https://en.wikipedia.org/wiki/Yellow_Line_(Gaza)",
+   "date": "2026-12-21"
+  },
+  "isf": {
+   "title": "The Defense Post: Gaza stabilization force",
+   "url": "https://thedefensepost.com/2026/12/23/gaza-stabilization-force-guide/",
+   "date": "2026-12-23"
+  },
+  "leb": {
+   "title": "Wikipedia: Israeli occupation of Southern Lebanon (2026)",
+   "url": "https://en.wikipedia.org/wiki/Israeli_occupation_of_Southern_Lebanon_(2026)",
+   "date": "2026-12-14"
+  },
+  "leb2": {
+   "title": "Tafs.uz со ссылкой на Haaretz",
+   "url": "https://tafs.uz/en/2026/12/23/israeli-army-prepares-plan-to-reduce-presence-in-southern-lebanon-haaretz",
+   "date": "2026-12-23"
+  },
+  "golan": {
+   "title": "Al Jazeera: Why are Israeli troops in Syria?",
+   "url": "https://www.aljazeera.com/news/2026/12/17/strike-on-un-peacekeepers-why-are-israeli-troops-in-syria",
+   "date": "2026-12-17"
+  },
+  "syr": {
+   "title": "House of Commons Library: Syria in 2026",
+   "url": "https://commonslibrary.parliament.uk/research-briefings/cbp-10430/",
+   "date": "2026-09-02"
+  },
+  "lby": {
+   "title": "RocketNews: Libya unification deal falters",
+   "url": "https://rocketnews.com/2026/12/deal-to-unify-libya-after-15-years-of-east-west-division-falters-over-incendiary-report/",
+   "date": "2026-12-22"
+  },
+  "wsa": {
+   "title": "Middle East Eye: collapse of Western Sahara UN mission",
+   "url": "https://www.middleeasteye.net/news/alternative-to-diplomacy-is-war-polisario-warns-risks-after-collapse-western-sahara-un-mission",
+   "date": "2026-11-06"
+  },
+  "tra": {
+   "title": "Novaya Gazeta Europe: выборы в Приднестровье",
+   "url": "https://novayagazeta.eu/articles/2026/12/16/we-need-to-negotiate-en",
+   "date": "2026-12-16"
+  },
+  "abk": {
+   "title": "Wikipedia: Badra Gunba",
+   "url": "https://en.wikipedia.org/wiki/Badra_Gunba",
+   "date": "2026-11-02"
+  },
+  "oss": {
+   "title": "Georgia Today: Marat Kambolov wins de facto vote",
+   "url": "https://georgiatoday.ge/russian-career-bureaucrat-marat-kambolov-wins-de-facto-presidential-vote-in-breakaway-south-ossetia/",
+   "date": "2026-09"
+  },
+  "general": {
+   "title": "Общеизвестный факт, по свежим источникам отдельно не проверялся",
+   "url": null,
+   "date": null
+  }
+ }
+}

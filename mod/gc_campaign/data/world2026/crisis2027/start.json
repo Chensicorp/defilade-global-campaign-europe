@@ -1,0 +1,2588 @@
+{
+ "schema_version": 1,
+ "as_of": "2026-12-23",
+ "fiction": true,
+ "start_year": 2027,
+ "start_month": 7,
+ "note": "Вымышленный мир. Стартовые числа заменяют показатели world2026.json; debt_add и supply_add прибавляются. effects точек применяются один раз при новой игре.",
+ "alliances": {
+  "SHIELD": {
+   "name_ru": "Восточный щит",
+   "defence_pact": true,
+   "note": "Страны, которые решили защищаться сами."
+  },
+  "NATO": {
+   "name_ru": "НАТО",
+   "defence_pact": true,
+   "note": "Запад и юг Европы, союз на бумаге."
+  }
+ },
+ "flags": [],
+ "peace": [
+  [
+   "ISR",
+   "PSE"
+  ]
+ ],
+ "rules": {
+  "stability_drift": -0.4
+ },
+ "countries": {
+  "ALB": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "ARM": {
+   "stability": 55,
+   "war_support": 45,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "CSTO"
+  },
+  "AUT": {
+   "stability": 55,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "AZE": {
+   "stability": 58,
+   "war_support": 50,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "BEL": {
+   "stability": 35,
+   "war_support": 28,
+   "debt_add": 9,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "BGR": {
+   "stability": 57,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "BIH": {
+   "stability": 32,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "BLR": {
+   "stability": 57,
+   "war_support": 25,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "CSTO"
+  },
+  "CHE": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "CYP": {
+   "stability": 51,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "CZE": {
+   "stability": 57,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "DEU": {
+   "stability": 52,
+   "war_support": 32,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "DNK": {
+   "stability": 55,
+   "war_support": 42,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "DZA": {
+   "stability": 55,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "EGY": {
+   "stability": 53,
+   "war_support": 28,
+   "debt_add": 9,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "ESP": {
+   "stability": 43,
+   "war_support": 28,
+   "debt_add": 12,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "EST": {
+   "stability": 55,
+   "war_support": 52,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "FIN": {
+   "stability": 58,
+   "war_support": 50,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "FRA": {
+   "stability": 43,
+   "war_support": 34,
+   "debt_add": 14,
+   "supply_add": 0,
+   "alliance": "NATO",
+   "leader": {
+    "name": "New president",
+    "name_ru": "Новый президент",
+    "title": "head of state",
+    "photo": "",
+    "why": "Избран весной 2027 года на выборах, результат которых проигравшие не признали."
+   }
+  },
+  "GBR": {
+   "stability": 43,
+   "war_support": 38,
+   "debt_add": 9,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "GEO": {
+   "stability": 51,
+   "war_support": 38,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "GRC": {
+   "stability": 46,
+   "war_support": 40,
+   "debt_add": 12,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "HRV": {
+   "stability": 59,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "HUN": {
+   "stability": 57,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "IRL": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "IRN": {
+   "stability": 44,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "IRQ": {
+   "stability": 42,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "ISL": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "ISR": {
+   "stability": 41,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "ITA": {
+   "stability": 44,
+   "war_support": 28,
+   "debt_add": 14,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "JOR": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "KAZ": {
+   "stability": 47,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "CSTO"
+  },
+  "KWT": {
+   "stability": 48,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "LBN": {
+   "stability": 32,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "LBY": {
+   "stability": 32,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "LTU": {
+   "stability": 55,
+   "war_support": 52,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "LUX": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "LVA": {
+   "stability": 55,
+   "war_support": 50,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "MAR": {
+   "stability": 56,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "MDA": {
+   "stability": 51,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "MKD": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "MLT": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "MNE": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "NLD": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "NOR": {
+   "stability": 55,
+   "war_support": 44,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "POL": {
+   "stability": 56,
+   "war_support": 50,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "PRT": {
+   "stability": 59,
+   "war_support": 28,
+   "debt_add": 9,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "PSE": {
+   "stability": 32,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "ROU": {
+   "stability": 57,
+   "war_support": 40,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "RUS": {
+   "stability": 39,
+   "war_support": 50,
+   "debt_add": 4,
+   "supply_add": -800,
+   "alliance": "CSTO"
+  },
+  "SAU": {
+   "stability": 49,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "SRB": {
+   "stability": 45,
+   "war_support": 40,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "SVK": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "SVN": {
+   "stability": 58,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "NATO"
+  },
+  "SWE": {
+   "stability": 57,
+   "war_support": 44,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": "SHIELD"
+  },
+  "SYR": {
+   "stability": 32,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "TUN": {
+   "stability": 55,
+   "war_support": 28,
+   "debt_add": 9,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "TUR": {
+   "stability": 55,
+   "war_support": 48,
+   "debt_add": 8,
+   "supply_add": 0,
+   "alliance": ""
+  },
+  "UKR": {
+   "stability": 52,
+   "war_support": 66,
+   "debt_add": 4,
+   "supply_add": 500,
+   "alliance": "",
+   "aid": {
+    "supply": 250,
+    "manpower": 120
+   }
+  },
+  "XKX": {
+   "stability": 55,
+   "war_support": 28,
+   "debt_add": 4,
+   "supply_add": 0,
+   "alliance": ""
+  }
+ },
+ "hotspots": [
+  {
+   "region": "syr_east",
+   "country": "SYR",
+   "type": "extremist",
+   "level": 3,
+   "movement": "bd_levant",
+   "title": "Чёрный Рассвет: Левант",
+   "text": "Главная группировка экстремистской сети, созданной бывшими боевиками ИГ. Больше всего от неё пострадали местные мусульмане, они же составляют основу отрядов, которые с ней воюют.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bd_levant",
+     "region": "syr_east",
+     "units": {
+      "rifles": 10,
+      "mg": 3,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "syr_east",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "irq_anbar",
+   "country": "IRQ",
+   "type": "extremist",
+   "level": 3,
+   "movement": "bd_iraq",
+   "title": "Чёрный Рассвет: Анбар",
+   "text": "Боевики, бежавшие весной из иракских тюрем, и присоединившиеся к ним контрабандисты. Контролируют пустыню на западе Ирака.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bd_iraq",
+     "region": "irq_anbar",
+     "units": {
+      "rifles": 9,
+      "mg": 3,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "irq_anbar",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "egy_sinai",
+   "country": "EGY",
+   "type": "extremist",
+   "level": 3,
+   "movement": "bd_sinai",
+   "title": "Чёрный Рассвет: Синай",
+   "text": "Небольшие отряды в горах Синая. Берут деньги с водителей на дорогах и запугивают жителей деревень.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bd_sinai",
+     "region": "egy_sinai",
+     "units": {
+      "rifles": 20,
+      "mg": 5
+     }
+    },
+    {
+     "do": "fort",
+     "region": "egy_sinai",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "dza_hoggar",
+   "country": "DZA",
+   "type": "extremist",
+   "level": 3,
+   "movement": "bd_sahara",
+   "title": "Чёрный Рассвет: Сахара",
+   "text": "Вооружённые колонны, которые пришли из стран Сахеля и захватывают топливо и золотые прииски на юге Алжира.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bd_sahara",
+     "region": "dza_hoggar",
+     "units": {
+      "rifles": 12,
+      "mg": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "dza_hoggar",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "rus_caucasus",
+   "country": "RUS",
+   "type": "extremist",
+   "level": 3,
+   "movement": "bd_caucasus",
+   "title": "Чёрный Рассвет: Горы",
+   "text": "Подпольная группировка в горах Северного Кавказа. Нападает и на российские войска, и на местных жителей, которые отказываются ей помогать.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bd_caucasus",
+     "region": "rus_caucasus",
+     "units": {
+      "rifles": 21,
+      "mg": 4,
+      "at": 4
+     }
+    },
+    {
+     "do": "fort",
+     "region": "rus_caucasus",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "lby_benghazi",
+   "country": "LBY",
+   "type": "separatist",
+   "level": 3,
+   "movement": "lna",
+   "title": "Армия Востока",
+   "text": "Военное руководство востока Ливии. Перестало признавать правительство в Триполи и управляет Бенгази самостоятельно.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "lna",
+     "region": "lby_benghazi",
+     "units": {
+      "rifles": 9,
+      "mg": 3,
+      "at": 2,
+      "artillery": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "lby_benghazi",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "lby_fezzan",
+   "country": "LBY",
+   "type": "rebels",
+   "level": 3,
+   "movement": "tribes_south",
+   "title": "Совет южных племён",
+   "text": "Союз племён на юге Ливии. Охраняет нефтяные промыслы и дороги и берёт плату за проезд.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "tribes_south",
+     "region": "lby_fezzan",
+     "units": {
+      "rifles": 7,
+      "mg": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "lby_fezzan",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "irn_kermanshah",
+   "country": "IRN",
+   "type": "separatist",
+   "level": 3,
+   "movement": "kurd_iran",
+   "title": "Рожхелат",
+   "text": "Союз курдских партий, который занял запад Ирана после ослабления власти в Тегеране.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "kurd_iran",
+     "region": "irn_kermanshah",
+     "units": {
+      "rifles": 13,
+      "mg": 4,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "irn_kermanshah",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "tur_southeast",
+   "country": "TUR",
+   "type": "separatist",
+   "level": 3,
+   "movement": "kurd_turkey",
+   "title": "Советы Юго-Востока",
+   "text": "Курдские советы и вооружённые отряды на юго-востоке Турции. Возобновили борьбу после срыва мирных переговоров.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "kurd_turkey",
+     "region": "tur_southeast",
+     "units": {
+      "rifles": 16,
+      "mg": 5,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "tur_southeast",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "esp_catalonia",
+   "country": "ESP",
+   "type": "separatist",
+   "level": 3,
+   "movement": "catalonia",
+   "title": "Каталонская Республика",
+   "text": "Правительство в Барселоне, которое в июне объявило о независимости Каталонии. Мадрид его не признаёт.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "catalonia",
+     "region": "esp_catalonia",
+     "units": {
+      "rifles": 9,
+      "mg": 2,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "esp_catalonia",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "gbr_ulster",
+   "country": "GBR",
+   "type": "separatist",
+   "level": 3,
+   "movement": "ulster",
+   "title": "Объединённое командование Ольстера",
+   "text": "Ирландские республиканские отряды. Заняли Белфаст после недели уличных боёв с полицией.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "ulster",
+     "region": "gbr_ulster",
+     "units": {
+      "rifles": 11,
+      "mg": 3
+     }
+    },
+    {
+     "do": "fort",
+     "region": "gbr_ulster",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "fra_marseille",
+   "country": "FRA",
+   "type": "rebels",
+   "level": 3,
+   "movement": "committees",
+   "title": "Комитеты хлеба",
+   "text": "Забастовочные комитеты, которые взялись за оружие, когда полиция открыла огонь по очередям за хлебом. Единого руководителя у них нет.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "committees",
+     "region": "fra_marseille",
+     "units": {
+      "rifles": 14,
+      "mg": 3
+     }
+    },
+    {
+     "do": "fort",
+     "region": "fra_marseille",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "deu_saxony",
+   "country": "DEU",
+   "type": "rebels",
+   "level": 3,
+   "movement": "patrols",
+   "title": "Железный Дозор",
+   "text": "Вооружённые отряды крайне правых, захватившие несколько ратуш. Обещают навести порядок; пострадавшие и полиция обвиняют их в нападениях на приезжих.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "patrols",
+     "region": "deu_saxony",
+     "units": {
+      "rifles": 13,
+      "mg": 3
+     }
+    },
+    {
+     "do": "fort",
+     "region": "deu_saxony",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "ita_calabria",
+   "country": "ITA",
+   "type": "rebels",
+   "level": 3,
+   "movement": "garrisons",
+   "title": "Мятежные гарнизоны",
+   "text": "Воинские части, полгода не получавшие жалованья. Отказались выполнять приказы и сами управляют своими базами.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "garrisons",
+     "region": "ita_calabria",
+     "units": {
+      "rifles": 10,
+      "mg": 2,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "ita_calabria",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "rus_ufa",
+   "country": "RUS",
+   "type": "separatist",
+   "level": 3,
+   "movement": "bashkir",
+   "title": "Уральский Йыйын",
+   "text": "Собрание представителей башкирских сёл и заводов в Уфе. Выступает против отправки местных жителей на войну.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "bashkir",
+     "region": "rus_ufa",
+     "units": {
+      "rifles": 25,
+      "mg": 5
+     }
+    },
+    {
+     "do": "fort",
+     "region": "rus_ufa",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "nor_north",
+   "country": "NOR",
+   "type": "grey",
+   "level": 3,
+   "movement": "grey",
+   "title": "Люди без знаков",
+   "text": "Хорошо вооружённые солдаты без знаков различия. Страны, где они появились, обвиняют Россию. Москва это отрицает.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "grey",
+     "region": "nor_north",
+     "units": {
+      "rifles": 8,
+      "mg": 3,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "nor_north",
+     "add": 3
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "bih_srpska",
+   "country": "BIH",
+   "type": "separatist",
+   "level": 3,
+   "movement": "srpska",
+   "title": "Республика Сербская",
+   "text": "Одна из двух частей Боснии, со своей полицией, бюджетом, а теперь и армией. Её руководство говорит о независимости, но перемирие пока соблюдается.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "srpska",
+     "region": "bih_srpska",
+     "units": {
+      "rifles": 4,
+      "mg": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "bih_srpska",
+     "add": 3
+    },
+    {
+     "do": "peace",
+     "a": "BIH",
+     "b": "srpska"
+    }
+   ],
+   "facts": [
+    "rs_bosnia"
+   ]
+  },
+  {
+   "region": "mda_transnistria",
+   "country": "MDA",
+   "type": "separatist",
+   "level": 3,
+   "movement": "transnistria",
+   "title": "Приднестровье",
+   "text": "Непризнанная республика на левом берегу Днестра. На её территории стоят российские войска и находятся большие склады старых боеприпасов.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "transnistria",
+     "region": "mda_transnistria",
+     "units": {
+      "rifles": 4,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "mda_transnistria",
+     "add": 3
+    },
+    {
+     "do": "peace",
+     "a": "MDA",
+     "b": "transnistria"
+    }
+   ],
+   "facts": [
+    "transnistria"
+   ]
+  },
+  {
+   "region": "geo_west",
+   "country": "GEO",
+   "type": "separatist",
+   "level": 3,
+   "movement": "abkhazia",
+   "title": "Абхазия",
+   "text": "Область к западу от реки Ингури, которую Грузия не контролирует с начала девяностых годов.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "abkhazia",
+     "region": "geo_west",
+     "units": {
+      "rifles": 4,
+      "at": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "geo_west",
+     "add": 3
+    },
+    {
+     "do": "peace",
+     "a": "GEO",
+     "b": "abkhazia"
+    }
+   ],
+   "facts": [
+    "world_data"
+   ]
+  },
+  {
+   "region": "cyp_north",
+   "country": "CYP",
+   "type": "separatist",
+   "level": 3,
+   "movement": "ncyprus",
+   "title": "Северный Кипр",
+   "text": "Непризнанное государство на севере Кипра. Его поддерживает только Турция.",
+   "effects": [
+    {
+     "do": "rise",
+     "movement": "ncyprus",
+     "region": "cyp_north",
+     "units": {
+      "rifles": 4,
+      "mg": 2
+     }
+    },
+    {
+     "do": "fort",
+     "region": "cyp_north",
+     "add": 3
+    },
+    {
+     "do": "peace",
+     "a": "CYP",
+     "b": "ncyprus"
+    }
+   ],
+   "facts": [
+    "world_data"
+   ]
+  },
+  {
+   "region": "alb_albania",
+   "country": "ALB",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Контрабандисты в порту Дурреса",
+   "text": "Вооружённые банды контрабандистов контролируют часть порта. Полиция уступает им в численности и оружии.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "arm_armenia",
+   "country": "ARM",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Спор о дороге через Сюник",
+   "text": "Соглашение о дороге на юге Армении гарантировал главный союзник. После его ухода обе стороны снова стянули войска.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "arm_armenia",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "syunik"
+   ]
+  },
+  {
+   "region": "aze_azerbaijan",
+   "country": "AZE",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Баку требует дорогу в Нахичевань",
+   "text": "Азербайджан требует дорогу через Армению и готов добиваться её силой, пока Еревану никто не помогает.",
+   "effects": [],
+   "facts": [
+    "syunik"
+   ]
+  },
+  {
+   "region": "aut_vienna",
+   "country": "AUT",
+   "type": "extremist",
+   "level": 2,
+   "movement": "bd_europe",
+   "title": "Вена после теракта",
+   "text": "После взрыва вокзал закрыт. Группы молодчиков нападают на жителей кварталов, где живут приезжие.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "aut_vienna",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "tesat"
+   ]
+  },
+  {
+   "region": "aut_west",
+   "country": "AUT",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Тироль закрыл перевал Бреннер",
+   "text": "Местные власти перекрыли главную дорогу между Австрией и Италией, не согласовав это с Веной и Римом.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "bel_brussels",
+   "country": "BEL",
+   "type": "extremist",
+   "level": 2,
+   "movement": "bd_europe",
+   "title": "Бельгия год живёт без правительства",
+   "text": "Партии не могут договориться о новом кабинете. В Брюсселе один из кварталов у канала оцеплен после столкновений.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "bel_brussels",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "tesat",
+    "world_data"
+   ]
+  },
+  {
+   "region": "bgr_sofia",
+   "country": "BGR",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Два митинга у парламента в Софии",
+   "text": "Сторонники и противники правительства каждый день собираются у парламента. Полиция не даёт им сойтись.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "bgr_varna",
+   "country": "BGR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Морские мины у Варны",
+   "text": "Каждую неделю у побережья находят новые мины. Суда стоят в порту.",
+   "effects": [],
+   "facts": [
+    "romania_ships"
+   ]
+  },
+  {
+   "region": "bih_bosnia",
+   "country": "BIH",
+   "type": "separatism",
+   "level": 2,
+   "movement": null,
+   "title": "В Боснии строят блокпосты",
+   "text": "Республика Сербская вышла из общих органов власти. Правительство в Сараеве укрепляет дороги вдоль внутренней границы.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "bih_bosnia",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "rs_bosnia"
+   ]
+  },
+  {
+   "region": "blr_minsk",
+   "country": "BLR",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Поджоги на железных дорогах Беларуси",
+   "text": "Открытых протестов нет, но по ночам неизвестные выводят из строя оборудование на дорогах, по которым идут военные поезда.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "blr_brest",
+   "country": "BLR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Лагерь мигрантов под Брестом",
+   "text": "Белорусские власти снова собирают у польской границы людей, которым обещали путь в Германию.",
+   "effects": [],
+   "facts": [
+    "belarus_border"
+   ]
+  },
+  {
+   "region": "blr_vitebsk",
+   "country": "BLR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Российские войска остались после учений",
+   "text": "Войска приехали под Витебск на неделю и стоят там уже третий месяц.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "che_bern",
+   "country": "CHE",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Швейцарские банки ограничили выдачу денег",
+   "text": "У отделений банков стоят очереди. Правительство выставило охрану.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "cyp_cyprus",
+   "country": "CYP",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Перестрелки на линии раздела Кипра",
+   "text": "Миротворцы оставили три поста. Их сразу заняли войска двух сторон.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "cyp_cyprus",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "aegean",
+    "world_data"
+   ]
+  },
+  {
+   "region": "cze_prague",
+   "country": "CZE",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Пожар на чешском складе боеприпасов",
+   "text": "Это третий такой пожар за весну. Полиция подозревает диверсию.",
+   "effects": [],
+   "facts": [
+    "hybrid_2026"
+   ]
+  },
+  {
+   "region": "cze_moravia",
+   "country": "CZE",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Забастовка металлургов в Остраве",
+   "text": "Рабочие заняли завод и не пускают на него руководство.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "deu_berlin",
+   "country": "DEU",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Демонстрации в Берлине",
+   "text": "Каждый день у правительственных зданий проходят митинги. Вечером в центре действует комендантский час.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "deu_berlin",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "saxony_anhalt"
+   ]
+  },
+  {
+   "region": "deu_hamburg",
+   "country": "DEU",
+   "type": "hybrid",
+   "level": 2,
+   "movement": null,
+   "title": "Порт Гамбурга остановлен",
+   "text": "После кибератаки не работают терминалы. На причалах портятся грузы.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "deu_hamburg",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "hybrid_2026"
+   ]
+  },
+  {
+   "region": "deu_ruhr",
+   "country": "DEU",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_europe",
+   "title": "Аресты в Рурской области",
+   "text": "Полиция нашла три тайных склада оружия «Чёрного Рассвета». Следователи считают, что есть и другие.",
+   "effects": [],
+   "facts": [
+    "tesat"
+   ]
+  },
+  {
+   "region": "deu_hanover",
+   "country": "DEU",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Неизвестные дроны над верфями",
+   "text": "По ночам дроны летают над верфями, где ремонтируют военные корабли. Определить, кто их запускает, не удалось.",
+   "effects": [],
+   "facts": [
+    "hybrid_2026"
+   ]
+  },
+  {
+   "region": "deu_munich",
+   "country": "DEU",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Добровольные отряды в Баварии",
+   "text": "Мэры разрешили добровольцам патрулировать улицы вместе с полицией.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "dnk_denmark",
+   "country": "DNK",
+   "type": "hybrid",
+   "level": 2,
+   "movement": null,
+   "title": "Танкеры в датских проливах",
+   "text": "Танкеры без флага возят российскую нефть через проливы под охраной военных кораблей.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "dnk_denmark",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "hybrid_2027"
+   ]
+  },
+  {
+   "region": "dza_sahara",
+   "country": "DZA",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_sahara",
+   "title": "Боевики у газовых промыслов Алжира",
+   "text": "Отряды «Чёрного Рассвета» приближаются к промыслам, откуда газ идёт в Европу.",
+   "effects": [],
+   "facts": [
+    "sahara"
+   ]
+  },
+  {
+   "region": "dza_constantine",
+   "country": "DZA",
+   "type": "separatism",
+   "level": 1,
+   "movement": null,
+   "title": "Кабилия не принимает чиновников",
+   "text": "Города этой горной области перестали выполнять распоряжения столицы.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "egy_cairo",
+   "country": "EGY",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "В Каире хлеб продают по талонам",
+   "text": "Из-за нехватки зерна введены нормы. Люди занимают очередь у пекарен с ночи.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "egy_cairo",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "egypt_prices"
+   ]
+  },
+  {
+   "region": "egy_west",
+   "country": "EGY",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_sahara",
+   "title": "Нападения на дороге в Сиву",
+   "text": "У ливийской границы пропало несколько военных колонн.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "esp_basque",
+   "country": "ESP",
+   "type": "separatism",
+   "level": 1,
+   "movement": "basque",
+   "title": "Бильбао следит за Каталонией",
+   "text": "Баскские партии обсуждают, последовать ли примеру Барселоны. Решения пока нет.",
+   "effects": [],
+   "facts": [
+    "catalonia"
+   ]
+  },
+  {
+   "region": "esp_madrid",
+   "country": "ESP",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Митинг в Мадриде против переговоров",
+   "text": "Участники требуют ввести войска в Каталонию и называют переговоры изменой.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "esp_madrid",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "catalonia"
+   ]
+  },
+  {
+   "region": "esp_andalusia",
+   "country": "ESP",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Беженцы в порту Альхесираса",
+   "text": "Тысячи людей, прибывших из Африки, живут в палатках прямо в порту.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "est_estonia",
+   "country": "EST",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Перебои связи в Таллине",
+   "text": "Морские кабели повреждают почти каждую неделю. Банки всё чаще работают только с наличными.",
+   "effects": [],
+   "facts": [
+    "hybrid_2027"
+   ]
+  },
+  {
+   "region": "est_narva",
+   "country": "EST",
+   "type": "hybrid",
+   "level": 2,
+   "movement": "grey",
+   "title": "Неизвестные вооружённые люди в Нарве",
+   "text": "На улицах появились российские флаги, а у моста люди в одинаковой одежде, которые называют себя туристами.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "est_narva",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "narva",
+    "estonia_border"
+   ]
+  },
+  {
+   "region": "fin_lapland",
+   "country": "FIN",
+   "type": "hybrid",
+   "level": 1,
+   "movement": "grey",
+   "title": "Чужие стоянки в Лапландии",
+   "text": "Оленеводы нашли следы военных лагерей в тридцати километрах от российской границы.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "fin_helsinki",
+   "country": "FIN",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Повреждены кабели в Финском заливе",
+   "text": "Связь с Эстонией прерывается чаще, чем ремонтные суда успевают её восстановить.",
+   "effects": [],
+   "facts": [
+    "hybrid_2027"
+   ]
+  },
+  {
+   "region": "fra_paris",
+   "country": "FRA",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Баррикады вокруг Парижа",
+   "text": "Протестующие перекрыли кольцевую дорогу. Армия охраняет мосты и правительственные здания.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "fra_paris",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "france_crisis"
+   ]
+  },
+  {
+   "region": "fra_nord",
+   "country": "FRA",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Лагерь беженцев в Кале",
+   "text": "В лагере живут сорок тысяч человек. По ночам на него нападают группы местных молодчиков.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "fra_nord",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "fra_lyon",
+   "country": "FRA",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_europe",
+   "title": "Угрозы имаму в Лионе",
+   "text": "Имам помог полиции задержать террористов и теперь живёт под охраной. Семьи уезжают из соседних домов.",
+   "effects": [],
+   "facts": [
+    "tesat"
+   ]
+  },
+  {
+   "region": "fra_toulouse",
+   "country": "FRA",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Диверсии на авиазаводе в Тулузе",
+   "text": "Сборка самолётов остановлена после третьей диверсии подряд.",
+   "effects": [],
+   "facts": [
+    "hybrid_2027"
+   ]
+  },
+  {
+   "region": "geo_georgia",
+   "country": "GEO",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Два правительства в Тбилиси",
+   "text": "Правительство и оппозиция не признают друг друга. У Гори замечена российская бронетехника.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "geo_georgia",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "georgia",
+    "world_data"
+   ]
+  },
+  {
+   "region": "gbr_scotland",
+   "country": "GBR",
+   "type": "separatism",
+   "level": 1,
+   "movement": "scotland",
+   "title": "Шотландия готовит референдум",
+   "text": "Парламент в Эдинбурге назначил голосование о независимости без согласия Лондона.",
+   "effects": [],
+   "facts": [
+    "scotland"
+   ]
+  },
+  {
+   "region": "gbr_london",
+   "country": "GBR",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "В Лондоне не работает метро",
+   "text": "Причиной стал сбой компьютерных сетей. По вечерам в пригородах происходят грабежи.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "gbr_london",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "uk_cyber"
+   ]
+  },
+  {
+   "region": "gbr_north",
+   "country": "GBR",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Поджоги гостиниц на севере Англии",
+   "text": "Горят гостиницы, в которых разместили беженцев. Полиция усилила охрану.",
+   "effects": [],
+   "facts": [
+    "ulster_riots"
+   ]
+  },
+  {
+   "region": "grc_crete",
+   "country": "GRC",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Спор из-за кабеля у Крита",
+   "text": "Греческие и турецкие корабли следят друг за другом в районе, где Афины прокладывают кабель.",
+   "effects": [],
+   "facts": [
+    "aegean"
+   ]
+  },
+  {
+   "region": "grc_athens",
+   "country": "GRC",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "В Афинах не хватает наличных",
+   "text": "Банкоматы не выдают деньги. У парламента каждый вечер происходят столкновения с полицией.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "grc_athens",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "hrv_dalmatia",
+   "country": "HRV",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Хорватские добровольцы едут в Боснию",
+   "text": "В Книне открыт пункт, где записывают желающих воевать в Боснии.",
+   "effects": [],
+   "facts": [
+    "rs_bosnia"
+   ]
+  },
+  {
+   "region": "hun_budapest",
+   "country": "HUN",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Утечка документов в Будапеште",
+   "text": "Опубликованы бумаги о выплатах венгерским политикам из российского посольства. В городе начались протесты.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "hun_east",
+   "country": "HUN",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Нападения на рома в Затисье",
+   "text": "В восточных деревнях по ночам ходят вооружённые группы. Семьи рома уезжают.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "irl_dublin",
+   "country": "IRL",
+   "type": "separatism",
+   "level": 1,
+   "movement": null,
+   "title": "Ирландия закрыла границу с Ольстером",
+   "text": "Дублин не намерен вмешиваться в бои, но принимает раненых из Белфаста.",
+   "effects": [],
+   "facts": [
+    "ulster_bombs"
+   ]
+  },
+  {
+   "region": "irn_tehran",
+   "country": "IRN",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Борьба за власть в Тегеране",
+   "text": "После войны в столице не хватает электричества. О своей власти объявили сразу три группы.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "irn_tehran",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "iran_war"
+   ]
+  },
+  {
+   "region": "irn_khuzestan",
+   "country": "IRN",
+   "type": "separatism",
+   "level": 1,
+   "movement": null,
+   "title": "Нефтяные станции Хузестана",
+   "text": "Насосные станции заняли вооружённые люди, которые не подчиняются Тегерану.",
+   "effects": [],
+   "facts": [
+    "iran_war"
+   ]
+  },
+  {
+   "region": "irn_tabriz",
+   "country": "IRN",
+   "type": "separatism",
+   "level": 1,
+   "movement": null,
+   "title": "Протесты в Тебризе",
+   "text": "Жители открыто требуют самоуправления. Полиция не вмешивается.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "irq_mosul",
+   "country": "IRQ",
+   "type": "extremist",
+   "level": 2,
+   "movement": "bd_iraq",
+   "title": "Жители уезжают из Мосула",
+   "text": "Боевики «Чёрного Рассвета» приближаются к городу. В 2014 году его уже захватывали.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "irq_mosul",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "is_iraq"
+   ]
+  },
+  {
+   "region": "irq_baghdad",
+   "country": "IRQ",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Вооружённые отряды в Багдаде",
+   "text": "Отряды соперничающих партий заняли позиции у правительственных зданий.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "isl_iceland",
+   "country": "ISL",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Чужие подводные лодки у Исландии",
+   "text": "Главный союзник покинул базу в Рейкьянесе и увёз радары. Следить за морем теперь почти некому.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "isr_north",
+   "country": "ISR",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Обстрелы севера Израиля",
+   "text": "Ракеты падают на города Галилеи. Жители ночуют в убежищах.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "isr_north",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "lebanon"
+   ]
+  },
+  {
+   "region": "isr_center",
+   "country": "ISR",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Протесты на улице Каплан",
+   "text": "В Тель-Авиве каждую неделю проходят многотысячные митинги против продолжения войны.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "ita_sicily",
+   "country": "ITA",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Беженцы прибывают на Сицилию",
+   "text": "За июнь морем прибыло больше людей, чем за весь прошлый год.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "ita_sicily",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "ita_milan",
+   "country": "ITA",
+   "type": "separatism",
+   "level": 1,
+   "movement": "padania",
+   "title": "Север Италии не платит налоги",
+   "text": "Мэры четырёхсот городов перестали перечислять деньги в Рим.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "ita_rome",
+   "country": "ITA",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_europe",
+   "title": "Солдаты на улицах Рима",
+   "text": "После терактов военные проверяют документы и вещи у всех, кто идёт к собору Святого Петра.",
+   "effects": [],
+   "facts": [
+    "tesat"
+   ]
+  },
+  {
+   "region": "ita_sardinia",
+   "country": "ITA",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Брошенные базы на Сардинии",
+   "text": "Войска главного союзника ушли, и склады разграбили в первую же ночь.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "jor_jordan",
+   "country": "JOR",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_levant",
+   "title": "Пропали иорданские патрули",
+   "text": "Несколько патрулей у границы с Ираком не вышли на связь.",
+   "effects": [],
+   "facts": [
+    "is_iraq"
+   ]
+  },
+  {
+   "region": "kaz_west",
+   "country": "KAZ",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Забастовка в Жанаозене",
+   "text": "Нефтяники прекратили работу. Москва предложила Казахстану помощь в наведении порядка.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "kaz_aktobe",
+   "country": "KAZ",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Спор о севере Казахстана",
+   "text": "В российских каналах публикуют карты, на которых северные города Казахстана отнесены к России.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "kwt_kuwait",
+   "country": "KWT",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Кувейт не может вывезти нефть",
+   "text": "Хранилища заполнены, но страховщики не пускают танкеры в Персидский залив.",
+   "effects": [],
+   "facts": [
+    "iran_war"
+   ]
+  },
+  {
+   "region": "lbn_lebanon",
+   "country": "LBN",
+   "type": "extremist",
+   "level": 2,
+   "movement": null,
+   "title": "Бейрут разделён на части",
+   "text": "Сторонники «Хезболлы» перекрыли главные дороги, армия удерживает мосты.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "lbn_lebanon",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "lebanon"
+   ]
+  },
+  {
+   "region": "lby_tripoli",
+   "country": "LBY",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Бои в Триполи",
+   "text": "Четыре вооружённые бригады делят столицу Ливии и воюют между собой.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "lby_tripoli",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "libya"
+   ]
+  },
+  {
+   "region": "lby_sirte",
+   "country": "LBY",
+   "type": "dispute",
+   "level": 1,
+   "movement": "lna",
+   "title": "Две армии у Сирта",
+   "text": "Войска Триполи и Бенгази стоят по разные стороны города. Жители уходят.",
+   "effects": [],
+   "facts": [
+    "libya"
+   ]
+  },
+  {
+   "region": "ltu_lithuania",
+   "country": "LTU",
+   "type": "hybrid",
+   "level": 2,
+   "movement": null,
+   "title": "Литва остановила поезда в Калининград",
+   "text": "Россия требует открыть сообщение. Рядом проходит единственная сухопутная дорога из Польши в страны Балтии.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "ltu_lithuania",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "suwalki"
+   ]
+  },
+  {
+   "region": "lux_luxembourg",
+   "country": "LUX",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Фонды Люксембурга закрыли выплаты",
+   "text": "Вкладчики заняли офисы нескольких фондов и требуют вернуть деньги.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "lva_latvia",
+   "country": "LVA",
+   "type": "hybrid",
+   "level": 2,
+   "movement": null,
+   "title": "Напряжение в Латгалии",
+   "text": "Пограничники каждый день сообщают о попытках прорыва. Местные телеканалы взломаны и показывают чужие передачи.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "lva_latvia",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "belarus_border"
+   ]
+  },
+  {
+   "region": "mar_marrakesh",
+   "country": "MAR",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Удары дронов по Марокко",
+   "text": "Отряды Полисарио атакуют дорогу, по которой вывозят фосфаты.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "mar_marrakesh",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "sahara"
+   ]
+  },
+  {
+   "region": "mar_east",
+   "country": "MAR",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Войска на границе Марокко и Алжира",
+   "text": "Обе страны стянули к границе танковые части.",
+   "effects": [],
+   "facts": [
+    "sahara"
+   ]
+  },
+  {
+   "region": "mda_moldova",
+   "country": "MDA",
+   "type": "separatism",
+   "level": 2,
+   "movement": null,
+   "title": "Гагаузия спорит с Кишинёвом",
+   "text": "Власти автономии отказались выполнять указы правительства. На Днестре появились новые посты.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "mda_moldova",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "gagauzia",
+    "transnistria"
+   ]
+  },
+  {
+   "region": "mkd_macedonia",
+   "country": "MKD",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Совместные патрули в Тетове",
+   "text": "После драк между македонцами и албанцами город охраняют смешанные патрули.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "mlt_malta",
+   "country": "MLT",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Спасённые беженцы на Мальте",
+   "text": "Лагеря переполнены. Новые лодки приходят почти каждый день, многие люди гибнут в пути.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "mne_montenegro",
+   "country": "MNE",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Столкновение у монастыря в Черногории",
+   "text": "Участники крестного хода перекрыли дорогу и не пускают полицию.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "nld_amsterdam",
+   "country": "NLD",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Война за порт Роттердама",
+   "text": "Наркоторговцы угрожают портовым рабочим и таможенникам. Полиция взяла причалы под охрану.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "nor_oslo",
+   "country": "NOR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Норвегия усиливает охрану газопроводов",
+   "text": "Норвежский газ получает половина Европы. Для охраны платформ и труб не хватает кораблей.",
+   "effects": [],
+   "facts": [
+    "gas_low",
+    "svalbard"
+   ]
+  },
+  {
+   "region": "pol_podlasie",
+   "country": "POL",
+   "type": "hybrid",
+   "level": 2,
+   "movement": null,
+   "title": "Прорывы на польской границе",
+   "text": "Ограждение на границе с Беларусью повреждено в девяти местах. С той стороны запускают шары и дроны.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "pol_podlasie",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "belarus_border",
+    "suwalki"
+   ]
+  },
+  {
+   "region": "pol_pomerania",
+   "country": "POL",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Взрывчатка в порту Гданьска",
+   "text": "Водолазы обнаружили заряды под причалом и обезвредили их. Ведётся следствие.",
+   "effects": [],
+   "facts": [
+    "hybrid_2026"
+   ]
+  },
+  {
+   "region": "pol_warsaw",
+   "country": "POL",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Политический кризис в Варшаве",
+   "text": "Президент и правительство отказываются работать вместе. Их сторонники проводят марши в один и тот же день.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "pol_lublin",
+   "country": "POL",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Помощь Украине идёт через Жешув",
+   "text": "Через этот город проходит почти вся военная помощь. Охрану усилили, опасаясь диверсий.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "prt_lisbon",
+   "country": "PRT",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Отключения света в Лиссабоне",
+   "text": "После второй крупной аварии жители вышли на улицы и требуют отставки министра.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "pse_gaza",
+   "country": "PSE",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Перемирие в Газе",
+   "text": "Стрельбы почти нет. Город разрушен, жителям не хватает воды, еды и лекарств.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "pse_gaza",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "world_data"
+   ]
+  },
+  {
+   "region": "pse_westbank",
+   "country": "PSE",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Блокпосты на Западном берегу",
+   "text": "Дороги контролируют разные вооружённые группы. Поездка в соседний город может занять день.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "pse_westbank",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "world_data"
+   ]
+  },
+  {
+   "region": "rou_dobruja",
+   "country": "ROU",
+   "type": "hybrid",
+   "level": 2,
+   "movement": "grey",
+   "title": "Неизвестные солдаты в дельте Дуная",
+   "text": "Вооружённые люди без знаков различия заняли три острова. Огня они не открывают, но рыбаков туда не пускают.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "rou_dobruja",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "romania_ships"
+   ]
+  },
+  {
+   "region": "rou_bucharest",
+   "country": "ROU",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Спор о выборах в Румынии",
+   "text": "Выборы отменили, провели снова и опять оспорили. Доверие к властям сильно упало.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "rus_kaliningrad",
+   "country": "RUS",
+   "type": "dispute",
+   "level": 2,
+   "movement": null,
+   "title": "Калининград снабжают по морю",
+   "text": "Сухопутное сообщение прервано. Каждый российский конвой сопровождают военные корабли соседних стран.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "rus_kaliningrad",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "suwalki"
+   ]
+  },
+  {
+   "region": "rus_belgorod",
+   "country": "RUS",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Обстрелы Белгородской области",
+   "text": "Область постоянно обстреливают. Местные власти просят помощи с эвакуацией.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "rus_moscow",
+   "country": "RUS",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Нормы на топливо в Москве",
+   "text": "Бензин продают по спискам, мобильная связь работает несколько часов в день.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "rus_kazan",
+   "country": "RUS",
+   "type": "separatism",
+   "level": 1,
+   "movement": "bashkir",
+   "title": "Казань обсуждает события в Уфе",
+   "text": "В Казани впервые за тридцать лет собрался совет старейшин.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "rus_stavropol",
+   "country": "RUS",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_caucasus",
+   "title": "Посты вокруг Минеральных Вод",
+   "text": "Из-за нападений боевиков поезда на Кавказ ходят только днём.",
+   "effects": [],
+   "facts": [
+    "caucasus_fsb"
+   ]
+  },
+  {
+   "region": "sau_east",
+   "country": "SAU",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Дроны атакуют нефтяную область",
+   "text": "На востоке Саудовской Аравии повреждены два нефтяных завода.",
+   "effects": [],
+   "facts": [
+    "iran_war"
+   ]
+  },
+  {
+   "region": "srb_belgrade",
+   "country": "SRB",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Протесты студентов в Белграде",
+   "text": "Студенты заняли площадь и требуют новых выборов. Мост перекрыли ветераны, которые поддерживают власть.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "srb_belgrade",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "srb_south",
+   "country": "SRB",
+   "type": "separatism",
+   "level": 1,
+   "movement": null,
+   "title": "Напряжение в Прешевской долине",
+   "text": "На домах появились надписи албанских отрядов, воевавших здесь в 2001 году.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "svk_slovakia",
+   "country": "SVK",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Споры в Словакии о выходе из НАТО",
+   "text": "Страна получает российский газ, но её соседи перестали делиться с ней военными сведениями.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "svn_slovenia",
+   "country": "SVN",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Лагеря мигрантов у Марибора",
+   "text": "Через Словению на север снова идут тысячи людей. Австрия закрыла границу.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "swe_stockholm",
+   "country": "SWE",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Война банд в Стокгольме",
+   "text": "Почти каждую ночь в городе происходят взрывы. Банды нанимают для них школьников.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "swe_stockholm",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "swe_skane",
+   "country": "SWE",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Пожары на подстанциях в Сконе",
+   "text": "Вокруг Мальмё сгорело несколько электроподстанций. Полиция подозревает диверсию.",
+   "effects": [],
+   "facts": [
+    "hybrid_2027"
+   ]
+  },
+  {
+   "region": "syr_damascus",
+   "country": "SYR",
+   "type": "separatism",
+   "level": 2,
+   "movement": null,
+   "title": "Сувейда не подчиняется Дамаску",
+   "text": "Горную область на юге Сирии контролируют вооружённые отряды друзов.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "syr_damascus",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "suwayda"
+   ]
+  },
+  {
+   "region": "syr_aleppo",
+   "country": "SYR",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_levant",
+   "title": "Опасная дорога в Алеппо",
+   "text": "Днём трассу M5 охраняет армия, ночью на ней грабят и похищают людей.",
+   "effects": [],
+   "facts": [
+    "is_iraq"
+   ]
+  },
+  {
+   "region": "tun_tunis",
+   "country": "TUN",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Всеобщая забастовка в Тунисе",
+   "text": "Крупнейший профсоюз объявил забастовку, не назвав дату окончания.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "tun_tunis",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "tunisia"
+   ]
+  },
+  {
+   "region": "tun_south",
+   "country": "TUN",
+   "type": "extremist",
+   "level": 1,
+   "movement": "bd_sahara",
+   "title": "Армия ушла с юга Туниса",
+   "text": "Военные закрыли пустынные районы для поездок и отвели оттуда посты. Дорогами пользуются контрабандисты.",
+   "effects": [],
+   "facts": [
+    "tunisia"
+   ]
+  },
+  {
+   "region": "tur_istanbul",
+   "country": "TUR",
+   "type": "riots",
+   "level": 2,
+   "movement": null,
+   "title": "Кризис в Стамбуле",
+   "text": "Площадь Таксим закрыта для митингов. Лира быстро дешевеет.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "tur_istanbul",
+     "turns": 6
+    }
+   ],
+   "facts": []
+  },
+  {
+   "region": "tur_izmir",
+   "country": "TUR",
+   "type": "dispute",
+   "level": 1,
+   "movement": null,
+   "title": "Турецкий флот у греческих островов",
+   "text": "После учений десантные корабли остались у греческих островов.",
+   "effects": [],
+   "facts": [
+    "aegean"
+   ]
+  },
+  {
+   "region": "ukr_odesa",
+   "country": "UKR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Одесский порт под обстрелом",
+   "text": "Суда с зерном атакуют ракетами и дронами. Кораблей для их охраны почти нет.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "ukr_kyiv",
+   "country": "UKR",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Киеву не хватает ракет для обороны",
+   "text": "Главный союзник прекратил поставки. По оценке военных, запаса хватит на несколько недель.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "ukr_kovel",
+   "country": "UKR",
+   "type": "hybrid",
+   "level": 1,
+   "movement": null,
+   "title": "Белорусские войска у границы Волыни",
+   "text": "Войска стоят напротив Ковеля. Разведка не знает, учения это или подготовка к наступлению.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "ukr_kerch",
+   "country": "RUS",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Крымский мост закрыт",
+   "text": "Движение остановлено после повреждений. Полуостров снабжают паромами.",
+   "effects": [],
+   "facts": []
+  },
+  {
+   "region": "xkx_kosovo",
+   "country": "XKX",
+   "type": "riots",
+   "level": 1,
+   "movement": null,
+   "title": "Споры в Приштине о мосте в Митровице",
+   "text": "Демонстранты требуют занять мост, который контролируют сербские отряды. Правительство просит не спешить.",
+   "effects": [],
+   "facts": [
+    "kosovo_north"
+   ]
+  },
+  {
+   "region": "xkx_north",
+   "country": "XKX",
+   "type": "separatism",
+   "level": 2,
+   "movement": "ibar",
+   "title": "Миротворцы ушли из Митровицы",
+   "text": "Международные силы оставили мост через Ибар. Сербские отряды снова его перегородили.",
+   "effects": [
+    {
+     "do": "unrest",
+     "region": "xkx_north",
+     "turns": 6
+    }
+   ],
+   "facts": [
+    "kosovo_north"
+   ]
+  }
+ ]
+}

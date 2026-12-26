@@ -1,0 +1,343 @@
+{
+ "_note": "The Ukrainian campaign: allies with interests of their own (core/gc_allies.gd) and the country behind the front (core/gc_home.gd). likes: 'course:LINE:TO', 'foreign_land', 'unrest' count every week; the rest once, when it happens. gift: works from trust 65 on (keys of gc_politics.KEYS). deals: what the ally asks for; half of 'give' comes with the signature, half when the word is kept.",
+ "country": "UKR",
+ "hold": 35,
+ "trade": 1,
+ "allies": {
+  "POL": {
+   "base": 60,
+   "wants": "Poland wants to keep Russian troops as far from its border as possible.",
+   "voice": "Польша считает украинский фронт защитой собственной границы. Варшава готова помогать, пока Киев воюет активно и возвращает занятые земли.",
+   "likes": {
+    "op_success": 3,
+    "land_back": 2.5,
+    "land_lost": -3,
+    "op_failed": -1,
+    "course:lives:1": 0.15,
+    "course:friends:1": -0.2
+   },
+   "gift": {
+    "capacity": 0.15
+   },
+   "rivals": [
+    "DEU"
+   ],
+   "deals": [
+    {
+     "kind": "take",
+     "weeks": 10,
+     "give": {
+      "supply": 420,
+      "manpower": 140
+     }
+    },
+    {
+     "kind": "course",
+     "line": "call",
+     "to": 1,
+     "weeks": 10,
+     "give": {
+      "supply": 360,
+      "manpower": 100
+     }
+    }
+   ],
+   "image": "warsaw"
+  },
+  "DEU": {
+   "base": 52,
+   "wants": "Germany fears that strikes deep inside Russia will widen the war.",
+   "voice": "Германия даёт деньги и технику, но опасается, что война расширится. Берлин просит не наносить удары в глубине России и не занимать её территорию.",
+   "likes": {
+    "deep_strike": -2.5,
+    "foreign_land": -0.25,
+    "course:lives:-1": 0.25,
+    "course:friends:-1": 0.2,
+    "course:word:-1": 0.1,
+    "course:word:1": -0.25,
+    "op_failed": -1,
+    "unrest": -0.2
+   },
+   "gift": {
+    "b_armour": 0.15
+   },
+   "rivals": [
+    "POL"
+   ],
+   "deals": [
+    {
+     "kind": "no_strikes",
+     "weeks": 8,
+     "give": {
+      "supply": 480,
+      "manpower": 80
+     }
+    },
+    {
+     "kind": "no_foreign",
+     "weeks": 10,
+     "give": {
+      "supply": 460,
+      "manpower": 80
+     }
+    },
+    {
+     "kind": "stability",
+     "value": 48,
+     "weeks": 10,
+     "give": {
+      "supply": 420,
+      "manpower": 80
+     }
+    }
+   ],
+   "image": "bundestag"
+  },
+  "GBR": {
+   "base": 60,
+   "wants": "The British government needs successes that will justify the aid to its voters.",
+   "voice": "Британское правительство хочет показать избирателям, что помощь приносит результат. Лондон ждёт успешных наступлений и выполнения обещаний.",
+   "likes": {
+    "op_success": 3,
+    "op_failed": -2.5,
+    "deep_strike": 0.4,
+    "kept": 4,
+    "broken": -5,
+    "course:friends:1": -0.15
+   },
+   "gift": {
+    "intel": 0.15
+   },
+   "rivals": [
+    "FRA"
+   ],
+   "deals": [
+    {
+     "kind": "take",
+     "weeks": 8,
+     "give": {
+      "supply": 460,
+      "manpower": 100
+     }
+    },
+    {
+     "kind": "course",
+     "line": "friends",
+     "to": -1,
+     "weeks": 10,
+     "give": {
+      "supply": 340,
+      "manpower": 60
+     }
+    }
+   ],
+   "image": "conference_empty"
+  },
+  "FRA": {
+   "base": 50,
+   "wants": "France wants joint European decisions and a leading role in the talks.",
+   "voice": "Франция добивается, чтобы Европа принимала решения совместно и при её участии. Париж просит сообщать о планах заранее.",
+   "likes": {
+    "course:friends:-1": 0.35,
+    "course:friends:1": -0.35,
+    "foreign_land": -0.15,
+    "vote": 6,
+    "decree": -4,
+    "op_success": 1,
+    "unrest": -0.15
+   },
+   "gift": {
+    "b_guns": 0.12
+   },
+   "rivals": [
+    "GBR",
+    "TUR"
+   ],
+   "deals": [
+    {
+     "kind": "stability",
+     "value": 46,
+     "weeks": 8,
+     "give": {
+      "supply": 440,
+      "manpower": 80
+     }
+    },
+    {
+     "kind": "course",
+     "line": "friends",
+     "to": -1,
+     "weeks": 12,
+     "give": {
+      "supply": 420,
+      "manpower": 60
+     }
+    },
+    {
+     "kind": "vote",
+     "weeks": 16,
+     "give": {
+      "supply": 520,
+      "manpower": 100
+     }
+    }
+   ],
+   "image": "paris"
+  },
+  "SWE": {
+   "base": 58,
+   "wants": "They ask for open accounts of the aid, a free press and fair elections.",
+   "voice": "Швеция внимательно следит за расходованием помощи. Стокгольм ждёт открытых отчётов, свободной прессы и честных выборов.",
+   "likes": {
+    "course:word:-1": 0.35,
+    "course:word:1": -0.45,
+    "course:lives:-1": 0.2,
+    "course:lives:1": -0.25,
+    "vote": 9,
+    "decree": -7,
+    "broken": -3,
+    "unrest": -0.1
+   },
+   "gift": {
+    "losses": -0.08
+   },
+   "rivals": [],
+   "deals": [
+    {
+     "kind": "course",
+     "line": "word",
+     "to": -1,
+     "weeks": 10,
+     "give": {
+      "supply": 340,
+      "manpower": 80
+     }
+    },
+    {
+     "kind": "vote",
+     "weeks": 16,
+     "give": {
+      "supply": 460,
+      "manpower": 100
+     }
+    }
+   ],
+   "image": "gotland"
+  },
+  "ROU": {
+   "base": 55,
+   "wants": "Romania wants security on the Danube and at its border.",
+   "voice": "Румыния опасается, что бои подойдут к её границе. Бухарест просит удержать Одессу и юг Украины.",
+   "likes": {
+    "land_lost": -2.5,
+    "land_back": 1.5,
+    "op_success": 1,
+    "foreign_land": -0.05
+   },
+   "gift": {
+    "reach": -0.15
+   },
+   "rivals": [],
+   "deals": [
+    {
+     "kind": "hold",
+     "region": "ukr_odesa",
+     "weeks": 10,
+     "give": {
+      "supply": 300,
+      "manpower": 80
+     }
+    },
+    {
+     "kind": "hold",
+     "region": "ukr_mykolaiv",
+     "weeks": 10,
+     "give": {
+      "supply": 320,
+      "manpower": 80
+     }
+    }
+   ],
+   "image": "constanta_port"
+  },
+  "TUR": {
+   "base": 45,
+   "wants": "Turkey wants safe shipping in the Black Sea and trades with both sides.",
+   "voice": "Турция торгует и с Украиной, и с Россией. Анкара предлагает посредничество и просит не расширять войну на Чёрном море.",
+   "likes": {
+    "deep_strike": -1.5,
+    "course:friends:1": 0.3,
+    "course:friends:-1": -0.1,
+    "foreign_land": -0.15,
+    "op_success": 0.5
+   },
+   "gift": {
+    "prep": 0.12
+   },
+   "rivals": [
+    "FRA"
+   ],
+   "deals": [
+    {
+     "kind": "no_strikes",
+     "weeks": 10,
+     "give": {
+      "supply": 440,
+      "manpower": 40
+     }
+    },
+    {
+     "kind": "course",
+     "line": "friends",
+     "to": 1,
+     "weeks": 8,
+     "give": {
+      "supply": 400,
+      "manpower": 40
+     }
+    }
+   ],
+   "image": "anatolia"
+  }
+ },
+ "home": {
+  "weary": 26,
+  "majority": 58,
+  "martial_first": 6,
+  "martial_every": 13,
+  "campaign": 8
+ },
+ "cards": [
+  {
+   "id": "home_martial",
+   "kind": "politics",
+   "image": "rada",
+   "title": "Парламент решает, продлить ли военное положение",
+   "text": "Военное положение заканчивается через неделю. Продлить его может только парламент. Пока оно действует, выборы не проводятся.\n\nПравительство считает, что голосовать под обстрелами опасно. Оппозиция напоминает, что срок полномочий власти давно истёк и люди должны сами решить, кто будет руководить страной."
+  },
+  {
+   "id": "home_result_won",
+   "kind": "politics",
+   "image": "polling_room",
+   "title": "Правительство победило на выборах",
+   "text": "В Украине прошли выборы. Голосовали в школах, на станциях метро и на фронте. Несмотря на воздушные тревоги, люди часами стояли в очередях.\n\nПравительство получило большинство голосов и продолжит работу. Наблюдатели из союзных стран признали выборы честными.",
+   "option": "Продолжить работу"
+  },
+  {
+   "id": "home_result_lost",
+   "kind": "politics",
+   "image": "ballot",
+   "title": "Оппозиция победила на выборах",
+   "text": "В Украине прошли выборы. Голосовали в школах, на станциях метро и на фронте. К полуночи стало ясно, что правительство проиграло.\n\nПрежний премьер поздравил победителей и передал новому кабинету дела. Командование армии заявило, что будет подчиняться законно избранной власти.",
+   "option": "Передать власть новому правительству"
+  },
+  {
+   "id": "home_fall",
+   "kind": "politics",
+   "image": "winter_city",
+   "title": "Правительство ушло в отставку",
+   "text": "Парламентская коалиция распалась, и правительство ушло в отставку. Решения прежнего кабинета приостановлены.\n\nСоюзники спрашивают, кто теперь отвечает за их помощь. На фронте ждут приказов. Временный кабинет придётся собрать из тех партий, которые согласны работать вместе.",
+   "option": "Собрать временный кабинет"
+  }
+ ]
+}

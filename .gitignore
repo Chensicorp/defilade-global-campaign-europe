@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.godot/
+*.uid
+*.import
+*.ogv
+*.reel

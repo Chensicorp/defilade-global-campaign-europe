@@ -1,0 +1,135 @@
+{
+ "_note": "Starting scenario: two blocs and neutral states in between. Neutral regions defend with a garrison and join whoever takes them.",
+ "name": "Europe: The Living Front",
+ "start_turn": 1,
+ "start_month": 3,
+ "factions": {
+  "WEST": {
+   "name": "Western Alliance",
+   "color": "#3a6fd8",
+   "capital": "france_n",
+   "stock": {
+    "supply": 2400,
+    "manpower": 1600
+   },
+   "ai": true,
+   "side": 0
+  },
+  "EAST": {
+   "name": "Eastern Coalition",
+   "color": "#c8402f",
+   "capital": "moscow",
+   "stock": {
+    "supply": 2400,
+    "manpower": 2000
+   },
+   "ai": true,
+   "side": 1
+  }
+ },
+ "owners": {
+  "iberia": "WEST",
+  "france_s": "WEST",
+  "france_n": "WEST",
+  "britain": "WEST",
+  "benelux": "WEST",
+  "rhineland": "WEST",
+  "alps": "WEST",
+  "italy_n": "WEST",
+  "italy_s": "WEST",
+  "germany_n": "WEST",
+  "denmark": "WEST",
+  "bavaria": "WEST",
+  "saxony": "WEST",
+  "austria": "WEST",
+  "bohemia": "WEST",
+  "pomerania": "WEST",
+  "moscow": "EAST",
+  "russia_nw": "EAST",
+  "russia_w": "EAST",
+  "russia_s": "EAST",
+  "belarus": "EAST",
+  "ukraine_c": "EAST",
+  "ukraine_e": "EAST",
+  "ukraine_s": "EAST",
+  "baltics": "EAST",
+  "romania": "EAST"
+ },
+ "neutral_garrison": {
+  "rifles": 2,
+  "mg": 1
+ },
+ "armies": [
+  {
+   "faction": "WEST",
+   "region": "pomerania",
+   "units": {
+    "rifles": 6,
+    "mg": 2,
+    "at": 2,
+    "tank": 2,
+    "mortar": 1
+   }
+  },
+  {
+   "faction": "WEST",
+   "region": "bohemia",
+   "units": {
+    "rifles": 5,
+    "mg": 2,
+    "at": 1,
+    "ifv": 2,
+    "artillery": 1
+   }
+  },
+  {
+   "faction": "WEST",
+   "region": "rhineland",
+   "units": {
+    "rifles": 4,
+    "mg": 1,
+    "tank": 1
+   }
+  },
+  {
+   "faction": "EAST",
+   "region": "belarus",
+   "units": {
+    "rifles": 8,
+    "mg": 2,
+    "at": 2,
+    "tank": 2,
+    "artillery": 1
+   }
+  },
+  {
+   "faction": "EAST",
+   "region": "ukraine_c",
+   "units": {
+    "rifles": 7,
+    "mg": 2,
+    "ifv": 2,
+    "mortar": 2
+   }
+  },
+  {
+   "faction": "EAST",
+   "region": "russia_w",
+   "units": {
+    "rifles": 5,
+    "mg": 1,
+    "tank": 1
+   }
+  },
+  {
+   "faction": "EAST",
+   "region": "moscow",
+   "units": {
+    "rifles": 6,
+    "mg": 2,
+    "at": 2,
+    "tank": 1
+   }
+  }
+ ]
+}

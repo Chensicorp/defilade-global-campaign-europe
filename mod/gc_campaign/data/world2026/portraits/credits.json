@@ -1,0 +1,5 @@
+{
+ "_note": "Portraits of invented people only. Generated for this mod with Google Gemini (image model) from written descriptions, then cut from sheets by tools/portraits_cut.py. No real person was used as a reference and none is depicted; any likeness is accidental. Real public figures keep their own photographs from ../photos with their authors and licences.",
+ "made": "2026-12-24",
+ "sheets": {"staff": "the General Staff and its new chief", "rus": "replacements, honest officers and invented Russian generals", "ukr": "invented Ukrainian commanders and civilians", "eur": "invented European commanders and civilians", "south": "invented commanders and civilians of the south and east"}
+}

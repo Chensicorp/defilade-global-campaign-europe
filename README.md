@@ -1,0 +1,79 @@
+# Global Campaign: Europe
+
+**You plan the war on the map. Then you go down and fight it.**
+
+A strategic campaign mod for Defilade. You run a war over a map of Europe:
+armies, supply, operations, politics. Your battles are fought in Defilade itself, and their results move the front.
+
+This repository holds the source of the mod. **To play, download the release from
+[Nexus Mods](https://www.nexusmods.com/defilade/mods/315)**; the full description is there too.
+
+> **Spoilers.** The story of both campaigns lies here as plain text (`data/world2026/`, and some of the tests).
+> If you want to play it first, stay out of those files.
+
+> **Fiction.** The campaign starts in July 2027, in an invented crisis. Countries, borders and some office holders are real;
+> the events and conversations are made up. The mod is not made for or by any side of the war.
+
+## Install from source
+
+You need Defilade for Windows and
+[Defilade Script Extender and Mod Menu](https://www.nexusmods.com/defilade/mods/3) (DefiladeSE). Neither is included here.
+
+1. Install DefiladeSE and check that F9 opens its menu in the game.
+2. Copy the folder `mod/gc_campaign` into `Defilade\mods\`, so that you get `Defilade\mods\gc_campaign\main.gd`.
+3. Start the game and press **GLOBAL CAMPAIGN: EUROPE** at the top left of the main menu.
+
+The mod is plain GDScript and JSON. There is no build step.
+
+## Work on it without the game
+
+The map, the turns and all windows run in stock [Godot 4.7](https://godotengine.org/download). Battles are auto-resolved there.
+
+- **Open the map (Windows):** run `Campaign map.bat`. It looks for `GODOT_GUI`, then for Godot on `PATH`.
+- **Open the map (any system):**
+  `godot --path mod/gc_campaign --script res://ui/gc_standalone.gd`
+- **Run the tests** (Python 3.10 or newer, no packages needed):
+  `python -I tools/run_core_tests.py --godot path/to/godot`
+  The mod is made for Windows. On Linux a few checks of text width fail, because the system font is wider; the rest should pass.
+
+## Where things are
+
+| Path | What it is |
+|---|---|
+| `mod/gc_campaign/main.gd` | Entry point: menu button, starting battles, reading their results |
+| `mod/gc_campaign/core/` | Rules without any interface: world, turns, AI, supply, operations, politics, events, battle setup |
+| `mod/gc_campaign/ui/` | The map, the windows and the cards |
+| `mod/gc_campaign/data/` | Regions, countries, balance numbers, story texts, photos |
+| `mod/gc_campaign/data/world2026/lang/en/` | English texts, by file. The Russian originals are in the data files themselves |
+| `mod/gc_campaign/tests/` | `test_*.gd` are tests; `*_report.gd` print balance numbers over many simulated wars |
+
+Good to know before you edit:
+
+- Mod files load each other by relative path (`"../core/..."`). `res://` paths work in the tests but not inside Defilade.
+- A new Russian text needs its English pair in `lang/en/`; a test checks this.
+- A new photo needs an author, a licence and a source in the `credits.json` next to it.
+
+## Contributing
+
+Bug reports and ideas are welcome in [Issues](../../issues). For a bug, please give the game version, the DefiladeSE version,
+your country and the week. The mod keeps a journal of each session in
+`%APPDATA%\Godot\app_userdata\Defilade\gc_campaign\journal`. Look through it before you attach it: an error can contain
+a folder path with your Windows user name.
+
+For a change to the code, open a pull request, and say what you checked in the game and what only in the tests.
+Please don't add files from Defilade or DefiladeSE.
+
+## Licence
+
+**Code and texts:** the licence is being decided. Until a `LICENSE` file appears here, you may read the source and propose changes,
+but please ask before you publish your own version.
+
+**Photos and map data** are not covered by that. Each photo keeps its own free licence (CC BY, CC BY-SA, public domain and others).
+Authors, licences and sources are listed in [CREDITS.txt](mod/gc_campaign/CREDITS.txt). Map data: [Natural Earth](https://www.naturalearthdata.com), public domain.
+
+## Credits
+
+- Defilade is made by RBGames. This is an unofficial fan mod and contains no game files.
+- DefiladeSE by P3LAY: required, not included.
+- The code, interface, translations and story texts were written with Claude (Anthropic) under the author's direction.
+  The portraits of invented people were generated with Google Gemini.

@@ -1,0 +1,68 @@
+extends "res://tests/gc_test.gd"
+## The levels of difficulty: what they change and what they leave alone.
+
+const Campaign := preload("res://core/gc_campaign.gd")
+const D := preload("res://core/gc_difficulty.gd")
+
+func _new(who: String, level: String):
+	D.chosen = level
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, who)
+	D.chosen = D.NORMAL
+	return c
+
+func _men(level: String, f: String) -> float:
+	return float(_new("UKR", level).sim.income(f)["manpower"])
+
+func test_the_enemy_gets_less_or_more_and_the_rest_of_the_world_the_same() -> void:
+	check(_men("recruit", "RUS") < _men("officer", "RUS"))
+	check(_men("general", "RUS") > _men("officer", "RUS"))
+	check(_men("recruit", "UKR") > _men("officer", "UKR"))
+	eq(_men("general", "UKR"), _men("officer", "UKR"))
+	eq(_men("general", "FRA"), _men("officer", "FRA"))
+
+func test_the_works_follow_the_level() -> void:
+	var made := D.LEVELS.map(func(l): return _new("UKR", l).sim).map(func(s): s.machines.park("RUS"); return s.machines.flow("RUS"))
+	check(str(made[0]) != str(made[1]) and str(made[1]) != str(made[2]), str(made))
+
+func test_the_country_tires_by_the_level() -> void:
+	var up := []
+	for l in D.LEVELS:
+		var c = _new("UKR", l)
+		var h: Dictionary = c.sim.home.of("UKR")
+		var was := float(h["weary"])
+		c.sim.home.tire("UKR", 10.0, "time")
+		up.append(float(h["weary"]) - was)
+		was = float(h["weary"])
+		c.sim.home.tire("UKR", -5.0, "rest")
+		check(absf(was - float(h["weary"]) - 5.0) < 0.001, "rest is worth the same everywhere")
+	check(up[0] < up[1] and up[1] < up[2], str(up))
+
+func test_the_kremlin_is_patient_by_the_level() -> void:
+	var down := []
+	for l in D.LEVELS:
+		var c = _new("RUS", l)
+		c.sim.staff.choose("hydra")
+		var was := float(c.sim.staff.s()["trust"])
+		c.sim.staff._add("trust", -10.0)
+		down.append(was - float(c.sim.staff.s()["trust"]))
+	check(down[0] < down[1] and down[1] < down[2], str(down))
+
+func test_the_level_is_saved_and_an_old_save_is_an_officer() -> void:
+	var c = _new("UKR", "general")
+	var d = JSON.parse_string(JSON.stringify(c.world.to_dict()))
+	var w = Campaign.World.new()
+	w.from_dict(d.duplicate(true))
+	eq(D.of(w), "general")
+	d.erase("difficulty")
+	w.from_dict(d)
+	eq(D.of(w), D.NORMAL)
+	eq(D.income(w, "RUS"), 1.0)
+
+func test_names_in_both_languages() -> void:
+	var lang: String = D.Words.Tx.lang
+	for l in ["ru", "en"]:
+		D.Words.Tx.lang = l
+		eq(D.LEVELS.map(D.name_of).filter(func(x): return x != "").size(), 3)
+		check(D.about("recruit") != D.about("officer") and D.about("officer") != D.about("general"))
+	D.Words.Tx.lang = lang

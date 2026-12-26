@@ -1,0 +1,14 @@
+{
+ "_note": "Natural Earth I with shaded relief, water and drainages, 1:10m, public domain. Built by tools/basemap_build.py.",
+ "file": "basemap.jpg",
+ "bounds": [
+  -75.0,
+  0.0,
+  100.0,
+  85.0
+ ],
+ "size": [
+  10500,
+  5100
+ ]
+}

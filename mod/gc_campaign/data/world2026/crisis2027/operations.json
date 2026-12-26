@@ -1,0 +1,712 @@
+{
+ "schema_version": 1,
+ "fiction": true,
+ "operations": [
+  {
+   "id": "op_landing",
+   "name": "Морской десант",
+   "text": "Высадить войска на берег противника. Если за один бой закрепиться не удастся, вывезти людей обратно будет нельзя.",
+   "by": "any",
+   "target": "enemy_port",
+   "when": [
+    {
+     "war": [
+      "THIS",
+      "TARGET"
+     ]
+    }
+   ],
+   "cost": {
+    "supply": 250,
+    "manpower": 600
+   },
+   "cooldown": 10,
+   "ai": 3,
+   "outcomes": [
+    {
+     "chance": 0.8,
+     "text": "Десант высадился на берег и начал бой.",
+     "effects": [
+      {
+       "do": "landing",
+       "faction": "THIS",
+       "region": "HERE",
+       "units": {
+        "rifles": 6,
+        "mg": 1,
+        "at": 1,
+        "ifv": 2
+       }
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "chance": 0.2,
+     "text": "Корабли попали в шторм и на минное поле. Высадка сорвалась, есть потери.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_airborne",
+   "name": "Воздушный десант",
+   "text": "Высадить парашютистов за линией фронта, чтобы захватить мосты, станции и дороги.",
+   "by": "any",
+   "target": "enemy_region",
+   "when": [
+    {
+     "war": [
+      "THIS",
+      "TARGET"
+     ]
+    }
+   ],
+   "cost": {
+    "supply": 180,
+    "manpower": 400
+   },
+   "cooldown": 8,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Парашютисты заняли мосты и станции. Снабжение противника прервано на трое суток.",
+     "effects": [
+      {
+       "do": "infra",
+       "region": "HERE",
+       "add": -1
+      },
+      {
+       "do": "unrest",
+       "region": "HERE",
+       "turns": 3
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "chance": 0.4,
+     "text": "Противовоздушная оборона противника обнаружила самолёты. Часть их сбита, остальные повернули назад.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_raid",
+   "name": "Рейд спецназа",
+   "text": "Отправить небольшую группу, чтобы уничтожить штаб или склад противника.",
+   "by": "any",
+   "target": "enemy_region",
+   "when": [
+    {
+     "war": [
+      "THIS",
+      "TARGET"
+     ]
+    }
+   ],
+   "cost": {
+    "supply": 60,
+    "manpower": 100
+   },
+   "cooldown": 4,
+   "ai": 3,
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Группа взорвала склад и вернулась без потерь.",
+     "effects": [
+      {
+       "do": "fort",
+       "region": "HERE",
+       "add": -1
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "TARGET",
+       "add": -60
+      }
+     ]
+    },
+    {
+     "chance": 0.4,
+     "text": "Группа не вернулась. Её судьба неизвестна.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_polite",
+   "name": "Вежливые люди",
+   "text": "Занять регион соседней страны силами солдат без знаков различия, не объявляя войны. Лучше всего удаётся там, где местная власть слаба.",
+   "by": [
+    "RUS"
+   ],
+   "target": "weak_neighbour",
+   "when": [
+    {
+     "peace": [
+      "THIS",
+      "TARGET"
+     ]
+    },
+    {
+     "stat": "stability",
+     "of": "TARGET",
+     "op": "<",
+     "value": 45
+    }
+   ],
+   "cost": {
+    "supply": 300,
+    "manpower": 500
+   },
+   "cooldown": 16,
+   "ai": 1,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "За ночь солдаты без знаков различия заняли административные здания и дороги. Регион больше не подчиняется своему правительству.",
+     "effects": [
+      {
+       "do": "rise",
+       "movement": "grey",
+       "region": "HERE",
+       "units": {
+        "rifles": 5,
+        "mg": 2,
+        "at": 1
+       }
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "TARGET",
+       "add": -6
+      }
+     ]
+    },
+    {
+     "chance": 0.5,
+     "text": "Местные войска были предупреждены и задержали отряд. Пленных показали журналистам, разразился международный скандал.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "TARGET",
+       "add": 10
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_cyber",
+   "name": "Кибератака на страну",
+   "text": "Вывести из строя компьютерные сети банков, железных дорог и государственных учреждений.",
+   "by": "any",
+   "target": "country",
+   "when": [],
+   "cost": {
+    "supply": 80
+   },
+   "cooldown": 6,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Сутки не работали банки и железные дороги. Жители недовольны своим правительством.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "TARGET",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "TARGET",
+       "add": -60
+      }
+     ]
+    },
+    {
+     "chance": 0.4,
+     "text": "Следователи установили, кто организовал атаку. Доказательства опубликованы.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "TARGET",
+       "add": 3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_proxy",
+   "name": "Оружие мятежникам",
+   "text": "Тайно отправить деньги и оружие восставшим в другой стране.",
+   "by": "any",
+   "target": "movement_region",
+   "when": [],
+   "cost": {
+    "supply": 150
+   },
+   "cooldown": 8,
+   "ai": 1,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Груз доставлен, мятежники получили оружие.",
+     "effects": [
+      {
+       "do": "reinforce",
+       "region": "HERE",
+       "units": {
+        "rifles": 3,
+        "at": 1
+       }
+      }
+     ]
+    },
+    {
+     "chance": 0.3,
+     "text": "Груз перехватили на границе и показали по телевидению.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "HOST",
+       "add": 4
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_crackdown",
+   "name": "Усмирение",
+   "text": "Ввести войска в регион, охваченный беспорядками.",
+   "by": "any",
+   "target": "own_unrest",
+   "when": [],
+   "cost": {
+    "supply": 80,
+    "manpower": 200
+   },
+   "cooldown": 4,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Войска заняли улицы, беспорядки прекратились.",
+     "effects": [
+      {
+       "do": "unrest_clear",
+       "region": "HERE"
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    },
+    {
+     "chance": 0.3,
+     "text": "Появление войск вызвало новые столкновения, беспорядки усилились.",
+     "effects": [
+      {
+       "do": "unrest",
+       "region": "HERE",
+       "turns": 6
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -5
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_talks",
+   "name": "Переговоры на месте",
+   "text": "Отправить представителей, которым доверяют местные жители, и договориться о прекращении беспорядков.",
+   "by": "any",
+   "target": "own_unrest",
+   "when": [],
+   "cost": {
+    "supply": 60
+   },
+   "cooldown": 4,
+   "ai": 3,
+   "outcomes": [
+    {
+     "chance": 0.6,
+     "text": "Стороны договорились, жители сами разобрали баррикады.",
+     "effects": [
+      {
+       "do": "unrest_clear",
+       "region": "HERE"
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "chance": 0.4,
+     "text": "Переговоры прошли, но договориться не удалось.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_amnesty",
+   "name": "Мир с движением",
+   "text": "Предложить перемирие движению, которое контролирует регион. С боевиками «Чёрного Рассвета» переговоры невозможны.",
+   "by": "any",
+   "target": "movement_region_own_core",
+   "when": [],
+   "cost": {
+    "supply": 100
+   },
+   "cooldown": 8,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.5,
+     "text": "Перемирие подписано, стрельба прекратилась. Регион остаётся под управлением движения.",
+     "effects": [
+      {
+       "do": "peace",
+       "a": "THIS",
+       "b": "MOVEMENT"
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "chance": 0.5,
+     "text": "Движение отвергло предложение и выслало представителя правительства.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_hunt",
+   "name": "Охота на ячейки",
+   "text": "Провести аресты террористов силами полиции и разведки вместе с местными общинами.",
+   "by": "any",
+   "target": "own_region",
+   "when": [
+    {
+     "stat": "stability",
+     "of": "THIS",
+     "op": "<",
+     "value": 60
+    }
+   ],
+   "cost": {
+    "supply": 70
+   },
+   "cooldown": 6,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.75,
+     "text": "Полиция задержала участников сети и нашла их оружие.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "chance": 0.25,
+     "text": "Подозреваемые скрылись за час до прихода полиции.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_evacuate",
+   "name": "Эвакуация",
+   "text": "Вывезти мирных жителей из опасного района.",
+   "by": "any",
+   "target": "own_frontier",
+   "when": [],
+   "cost": {
+    "supply": 90
+   },
+   "cooldown": 6,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 1.0,
+     "text": "Автобусы с жителями благополучно добрались до безопасного места.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 15
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_convoy",
+   "name": "Морской конвой",
+   "text": "Провести торговые суда через опасные воды под охраной военных кораблей.",
+   "by": "any",
+   "target": "own_port",
+   "when": [],
+   "cost": {
+    "supply": 50
+   },
+   "cooldown": 6,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.75,
+     "text": "Все суда дошли до порта.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": 180
+      }
+     ]
+    },
+    {
+     "chance": 0.25,
+     "text": "Конвой попал под удар, два судна горят у входа в порт.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_peacekeepers",
+   "name": "Миротворцы к соседу",
+   "text": "Отправить войска в соседнюю страну по просьбе её правительства, чтобы прекратить беспорядки.",
+   "by": "any",
+   "target": "neighbour",
+   "when": [
+    {
+     "peace": [
+      "THIS",
+      "TARGET"
+     ]
+    },
+    {
+     "stat": "stability",
+     "of": "TARGET",
+     "op": "<",
+     "value": 40
+    }
+   ],
+   "cost": {
+    "supply": 150,
+    "manpower": 300
+   },
+   "cooldown": 12,
+   "ai": 1,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Миротворцы заняли посты, стрельба прекратилась.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "TARGET",
+       "add": 6
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "chance": 0.3,
+     "text": "Миротворцы попали под обстрел, есть погибшие. Дома спрашивают, зачем их туда отправили.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -5
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "op_counterintel",
+   "name": "Контрразведка",
+   "text": "Поручить контрразведке найти вражеских агентов и диверсантов.",
+   "by": "any",
+   "target": "country_self",
+   "when": [],
+   "cost": {
+    "supply": 80
+   },
+   "cooldown": 8,
+   "ai": 2,
+   "outcomes": [
+    {
+     "chance": 0.7,
+     "text": "Арестована группа, которая разрушала железные дороги.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    },
+    {
+     "chance": 0.3,
+     "text": "На противника работал генерал из нашего штаба. Он арестован, страна потрясена.",
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -4
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

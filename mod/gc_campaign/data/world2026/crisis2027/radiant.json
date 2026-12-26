@@ -1,0 +1,6743 @@
+{
+ "schema_version": 1,
+ "events": [
+  {
+   "id": "r_guns_mud",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Орудия под {city.ins} увязли в грязи",
+     "text": "После дождей дорога к позициям {city.by} превратилась в кашу. Два тягача {unit.gen} сели по самые оси вместе с орудиями, которые они везли на новую позицию.\n\nКомандир бригады {officer} просит решение до темноты: днём колонну могут заметить дроны. Жители соседнего села предлагают свои тракторы. Они поедут без света и без защиты.\n\nМожно оставить орудия под сетями и дождаться, пока дорога подсохнет. Всё это время пехота на участке будет воевать без их поддержки."
+    },
+    {
+     "title": "Артиллерия {unit.gen} застряла на просёлке",
+     "text": "Донесение из штаба {unit.gen}: батарея, которую ночью переводили {city.to}, не дошла до места. Полевую дорогу размыло, орудия стоят в низине в четырёх километрах от передовой.\n\nРасчёты накрыли их ветками, но с воздуха колею видно хорошо. {officer} докладывает, что своих тягачей не хватает, а в селе рядом есть семь исправных тракторов, и их хозяева готовы помочь.\n\nДругой вариант: замаскировать батарею и ждать сухой погоды. Синоптики обещают её через несколько дней."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "mud",
+      "rain"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Вытащить орудия крестьянскими тракторами",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "Тракторы вышли в полночь, к рассвету все орудия стояли на новой позиции. Трактористам выдали топливо на посевную.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "b_guns",
+         "add": 0.06,
+         "turns": 4
+        }
+       ]
+      },
+      {
+       "chance": 0.3,
+       "text": "Дрон заметил свет на дороге, и по колонне ударила артиллерия противника. Одно орудие потеряно, тракторист и двое солдат ранены.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": -2
+        },
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -10
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -40
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Укрыть их и ждать сухой дороги",
+     "hint": "",
+     "after": "Батарею спрятали под сетями. Через пять дней дорога подсохла, и орудия ушли своим ходом. На участке это время обходились миномётами.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "b_guns",
+       "add": -0.05,
+       "turns": 3
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "tank_column"
+  },
+  {
+   "id": "r_fog",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Густой туман закрыл позиции {city.by}",
+     "text": "Третий день над {city.ins} стоит туман. Дроны на земле, наблюдатели видят не дальше сорока шагов. Прошлой ночью часовые {unit.gen} слышали перед окопами голоса и звон металла.\n\n{officer} предполагает, что противник подтягивает людей к самым заграждениям. Другое объяснение проще: там могут минировать поле или вывозить раненых.\n\nМожно послать разведку и узнать точно. Можно открыть огонь на звук, но тогда противник поймёт, где стоят наши пулемёты."
+    },
+    {
+     "title": "Перед окопами {unit.gen} слышны чужие голоса",
+     "text": "Из-за тумана участок {city.by} остался без воздушной разведки. Командир {officer} доложил, что ночью с нейтральной полосы доносились шаги и приглушённая команда. Утром на проволоке нашли свежий срез.\n\nСколько там людей и чего они хотят, неизвестно. Добровольцы готовы проползти вперёд и посмотреть. Если они наткнутся на засаду, помочь им будет трудно.\n\nМиномётчики предлагают накрыть полосу огнём, не дожидаясь разведки."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "fog"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Послать разведчиков",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Разведчики вернулись под утро с пленным и схемой прохода в минном поле. Готовившуюся атаку удалось сорвать огнём.",
+       "effects": [
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "intel",
+         "add": 0.12,
+         "turns": 5
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Группа наткнулась на засаду. Двое погибли, остальные вынесли раненых. О противнике узнали только то, что он рядом.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -8
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": -2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Накрыть полосу огнём",
+     "hint": "",
+     "after": "Миномёты стреляли сорок минут. Голоса стихли. На следующий день противник обстрелял пулемётные гнёзда, которые сам же и засёк ночью.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -50
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": -5
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "fog_soldiers"
+  },
+  {
+   "id": "r_mail",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Почтальон добрался до окопов {city.by}",
+     "text": "Почтальон Галина Рудь привезла {unit.dat} мешок писем и посылок. Она ездит на старом фургоне с надписью «Почта» и добирается туда, куда не идут военные грузовики.\n\nВ этот раз машину обстреляли, и на борту насчитали девять пробоин. Галина просит не запрещать ей поездки. По её словам, люди {city.by} ждут писем больше, чем сухих пайков.\n\nШтаб считает маршрут слишком опасным для гражданских и предлагает передать доставку военным, хотя это будет дольше."
+    },
+    {
+     "title": "Почтовый фургон попал под обстрел у {city.gen}",
+     "text": "Каждую среду на позиции {unit.gen} приезжает гражданский почтальон, шестидесятилетний Фёдор Ильич. Сегодня его фургон обстреляли на подъезде к передовой. Письма уцелели, водитель отделался царапинами.\n\nКомандир {officer} пишет, что солдаты сами вышли на дорогу его встречать, и просит дать фургону сопровождение.\n\nВоенные юристы возражают: гражданскому нечего делать на линии огня. Они предлагают оставлять почту {rear.in}, откуда её будут забирать попутными машинами."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Дать фургону бронемашину для сопровождения",
+     "hint": "",
+     "after": "Почта снова приходит каждую неделю. Солдаты пишут домой чаще, и в тылу это заметили.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      }
+     ]
+    },
+    {
+     "text": "Передать доставку военным",
+     "hint": "",
+     "after": "Гражданских под обстрел больше не посылают. Письма теперь идут по две-три недели.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "field_phone"
+  },
+  {
+   "id": "r_mobik_letter",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Новобранцы {unit.gen} просят ещё неделю обучения",
+     "text": "{unit.dat} прислали пополнение: сорок шесть человек, большинство месяц назад работали на складах и в автобусных парках. Командир {officer} проверил их на стрельбище {city.by} и доложил, что в бой их вести рано.\n\nОн просит неделю, чтобы научить их окапываться и перевязывать раненых. Люди на передовой не менялись двадцать дней и еле держатся на ногах.\n\nЕсли отправить новичков сейчас, уставшие смогут отдохнуть. Если дать неделю, передовая будет ждать замену."
+    },
+    {
+     "title": "Пополнение для {unit.gen} не готово к бою",
+     "text": "Комиссия осмотрела пополнение, прибывшее {city.to}. Часть солдат ни разу не бросала боевую гранату, трое впервые держали автомат три недели назад. Документы при этом оформлены так, будто курс пройден полностью.\n\nКомандир бригады {officer} предлагает оставить людей на неделю у инструкторов. На передовой в это время не хватает рук, чтобы сменить дежурных у пулемётов.\n\nШтаб торопит: участок неспокойный, и каждый человек на счету."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Дать неделю на обучение",
+     "hint": "",
+     "after": "Новичков неделю гоняли по учебным окопам. На передовую они вышли, уже зная, что делать под обстрелом. Те, кого они сменили, проспали почти сутки.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": -0.04,
+       "turns": 8
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Отправить на передовую сейчас",
+     "hint": "",
+     "after": "Уставшие роты получили отдых. В первую же неделю новички потеряли шестерых: они не успели укрыться от обстрела.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 30
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": 0.04,
+       "turns": 6
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "conscripts"
+  },
+  {
+   "id": "r_drone_shop",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 2,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Школьный кружок {city.in} собирает дроны для фронта",
+     "text": "Учитель физики и четырнадцать старшеклассников {city.in} собрали за месяц шестьдесят дронов. Деньги на детали дали родители и местный рынок.\n\n{unit} испытала первую партию и просит ещё. Учитель говорит, что они делали бы вчетверо больше, если бы получили подвал с вентиляцией и постоянные поставки аккумуляторов.\n\nСлужба безопасности напоминает, что любая мастерская становится целью для ракет, а в школе учатся дети."
+    },
+    {
+     "title": "Мастерская дронов {city.in} просит помощи",
+     "text": "{city.in} в бывшей пекарне работает мастерская, о которой в городе знают почти все. Там по вечерам паяют дроны бухгалтер, два автомеханика и студенты колледжа. За месяц они отправили {unit.dat} шестьдесят аппаратов.\n\nДеньги кончаются. Мастерская просит государство оплатить детали и найти помещение побольше.\n\nКонтрразведка недовольна: слишком многим известен адрес. Она предлагает закрыть мастерскую и перевести мастеров на военный завод."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Выделить деньги и найти надёжное помещение",
+     "hint": "",
+     "after": "Мастерская переехала в подвал старого завода и утроила выпуск. Адрес теперь знают только водители.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -60
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "works",
+       "add": 0.05,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "text": "Перевести мастеров на военный завод",
+     "hint": "",
+     "after": "Часть людей согласилась, остальные вернулись к прежней работе. Завод получил опытных мастеров, а город лишился общего дела.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "works",
+       "add": 0.03,
+       "turns": 8
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    },
+    {
+     "text": "Не вмешиваться",
+     "hint": "",
+     "after": "Мастерская работает, пока хватает пожертвований. Дронов стало меньше, но каждую неделю на фронт уходит коробка с надписью «От соседей».",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "drone"
+  },
+  {
+   "id": "r_bridge",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Сапёры предлагают взорвать мост у {city.gen}",
+     "text": "На дороге {near.from} {city.to} остался единственный мост, который выдержит танк. Сапёры {unit.gen} заложили под него заряд и ждут приказа.\n\n{officer} считает, что мост надо взорвать сейчас, пока участок спокоен. По этому же мосту каждый день уходят жители окрестных сёл, и по нему же придётся идти нашим войскам, если они двинутся вперёд.\n\nСапёры могут держать заряд наготове. Но провод однажды уже перебило осколком."
+    },
+    {
+     "title": "Командир {unit.gen} просит разрешения уничтожить мост",
+     "text": "Разведка сообщает, что {near.in} собирают технику. Если она пойдёт {city.to}, ей понадобится мост через узкую, но топкую реку. Обход займёт у противника больше суток.\n\nКомандир {officer} предлагает взорвать мост заранее. Глава сельсовета просит подождать: на том берегу остаются сорок семей, больница возит к ним врача.\n\nМожно заминировать мост и поставить охрану. Тогда всё решат минуты, если атака начнётся внезапно."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Взорвать мост сейчас",
+     "hint": "",
+     "after": "Пролёт рухнул в реку на рассвете. Танкам здесь больше не пройти, ни чужим, ни нашим. Жителей с того берега перевозят на лодках.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "fort",
+       "region": "HERE",
+       "add": 1
+      },
+      {
+       "do": "infra",
+       "region": "HERE",
+       "add": -1
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "text": "Заминировать и оставить под охраной",
+     "hint": "",
+     "after": "У моста дежурят четыре сапёра. По нему по-прежнему ездит врач, а на пульте в блиндаже горит лампочка: цепь исправна.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -20
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "checkpoint"
+  },
+  {
+   "id": "r_evac",
+   "radiant": true,
+   "kind": "democracy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Жители {raion.gen} отказываются уезжать",
+     "text": "Бои подошли близко, и власти {raion.gen} просят людей уехать. Автобусы {rear.to} стоят на площади второй день. Уехала треть, остальные говорят, что не бросят дома, скотину и могилы.\n\nПолиция обошла сёла и нашла больше двухсот детей. По закону их можно вывезти и без согласия родителей.\n\nВолонтёры просят ещё несколько дней. Они предлагают показать людям жильё {rear.in}: многие боятся оказаться в спортзале на матрасах."
+    },
+    {
+     "title": "Автобусы из {raion.gen} уходят полупустыми",
+     "text": "Сегодня {city.from} {rear.to} ушли четыре автобуса. В каждом по десять-двенадцать человек, хотя мест втрое больше. Остальные жители сидят по подвалам и надеются, что обойдётся.\n\nГлава района говорит, что люди уже дважды уезжали и дважды возвращались в разграбленные дома. Третьего раза они не хотят.\n\nВ подвалах есть дети. Полиция готова забирать их принудительно. Волонтёры считают, что уговорами удастся вывезти почти всех, если дать время."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Вывезти детей принудительно",
+     "hint": "",
+     "after": "Полиция увезла детей вместе с матерями за один день. На дороге кричали и плакали. Через неделю несколько семей прислали благодарность.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "grief",
+       "add": -0.05,
+       "turns": 8
+      }
+     ]
+    },
+    {
+     "text": "Дать волонтёрам время и показать людям жильё",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "Первые семьи съездили {rear.to}, увидели тёплые комнаты и позвонили соседям. За неделю уехали почти все, у кого есть дети.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -50
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -2
+        }
+       ]
+      },
+      {
+       "chance": 0.35,
+       "text": "На третий день обстрел накрыл сельский клуб. Погибли пятеро, среди них ребёнок. Остальные уехали в тот же вечер.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -4
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -30
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "kherson"
+  },
+  {
+   "id": "r_mine_field",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "FREED",
+   "weight": 3,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Фермеры {raion.gen} просят разминировать поля",
+     "text": "Земли вокруг {city.gen} снова наши, но пахать их нельзя. Фермеры прислали карту: красным отмечены места, где за две недели подорвались три трактора и корова.\n\nСапёров мало, и все они работают у {unit.gen}, расчищая дороги для войск. {officer} готов отпустить один взвод, но предупреждает, что тогда подвоз пойдёт медленнее.\n\nБез урожая {raion} будет до следующего лета жить на привозном хлебе."
+    },
+    {
+     "title": "Под {city.ins} подорвался комбайн",
+     "text": "На поле {city.by} сегодня подорвался комбайн. Водитель жив, машина сгорела. Это четвёртый случай с тех пор, как отсюда ушёл противник.\n\nКрестьяне начали проверять землю сами: ходят цепью с палками и граблями. Глава района требует прислать сапёров, пока не погиб кто-нибудь ещё.\n\nСапёрный взвод {unit.gen} сейчас чистит дороги к передовой. Если перевести его на поля, снаряды будут возить в объезд."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Перевести сапёров на поля",
+     "hint": "",
+     "after": "За две недели очистили шестьсот гектаров, и на них сразу вышли тракторы. Колонны со снарядами всё это время ходили в объезд.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": 40
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": -0.05,
+       "turns": 4
+      }
+     ]
+    },
+    {
+     "text": "Сначала закончить дороги для войск",
+     "hint": "",
+     "after": "Дороги к фронту открыты. На полях поставили таблички с черепом. Крестьяне по-прежнему ходят с граблями.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": 0.06,
+       "turns": 5
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "harvest"
+  },
+  {
+   "id": "r_school_cellar",
+   "radiant": true,
+   "kind": "democracy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Школа {city.in} переехала в подвал",
+     "text": "{city.in} занятия идут в подвале бывшего универмага. Сто двадцать детей учатся в две смены, между классами вместо стен висят одеяла.\n\nДиректор просит генератор и второй выход: пожарные говорят, что с одной дверью подвал может стать ловушкой.\n\nМинистерство предлагает закрыть школу и учить детей через интернет. Но связь {city.in} пропадает вместе со светом, а родители говорят, что дети должны видеть друг друга."
+    },
+    {
+     "title": "Ученики {city.in} пишут контрольные при свечах",
+     "text": "Из прифронтового {raion.gen} в министерство пришла необычная посылка: стопка тетрадей с контрольными, закапанных воском. Учительница объяснила в записке, что света {city.in} нет по полдня, а уроки в подвале она отменять не хочет.\n\nОна просит генератор и разрешение пробить второй выход.\n\nЧиновники советуют перевести детей на занятия через интернет. Это безопаснее, но у половины семей нет ни связи, ни компьютера."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Прислать генератор и пробить второй выход",
+     "hint": "",
+     "after": "Через неделю в подвале горел свет, а сапёры вывели второй выход во двор. На следующий день пришли ещё тридцать детей.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -40
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    },
+    {
+     "text": "Закрыть школу и учить через интернет",
+     "hint": "",
+     "after": "Подвал закрыли. На первый урок подключились сорок детей из ста двадцати. Часть семей собрала вещи и уехала.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "school"
+  },
+  {
+   "id": "r_hospital",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Госпиталь {city.in} переполнен",
+     "text": "Госпиталь {city.in} рассчитан на сто двадцать человек, сейчас в нём триста. Раненые лежат в коридорах, хирурги спят по три часа.\n\nНачальник госпиталя просит санитарный поезд, чтобы вывезти тяжёлых {rear.to}. Железная дорога может дать состав, если задержит эшелон с боеприпасами.\n\nЕсть и другой выход: занять под палаты городскую поликлинику. Тогда жители останутся без врачей, пока не станет легче."
+    },
+    {
+     "title": "Хирурги {city.in} работают третьи сутки",
+     "text": "{city.in} за трое суток приняли сто девяносто раненых. Главный хирург прислал короткую записку: бинты есть, крови хватает, нет только мест и людей, которые могут стоять у стола.\n\nСанитарный поезд увёз бы самых тяжёлых {rear.to}, но единственный свободный состав загружен снарядами.\n\nМэр предлагает отдать госпиталю поликлинику. Горожане уже спрашивают, куда им теперь идти со своими болезнями."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Отдать состав под раненых",
+     "hint": "",
+     "after": "Поезд ушёл через шесть часов. Из восьмидесяти тяжёлых довезли семьдесят восемь. Снаряды прибыли на сутки позже.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -70
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 15
+      }
+     ]
+    },
+    {
+     "text": "Занять городскую поликлинику",
+     "hint": "",
+     "after": "К вечеру в поликлинике стояли сто коек. Жителей лечат на дому два старых терапевта, и очередь к ним на неделю.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 10
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "hospital"
+  },
+  {
+   "id": "r_traitor_radio",
+   "radiant": true,
+   "kind": "hybrid",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "{city.in} поймали наводчика",
+     "text": "Контрразведка задержала {city.in} сорокалетнего электрика. В телефоне нашли снимки казарм {unit.gen} и отметки на карте. По двум из них уже был удар.\n\nНа допросе он сказал, что его брат живёт {near.in} и за молчание ему угрожали. Следователь проверил: брат действительно там.\n\nПрокурор готовит дело для суда. Разведка предлагает другое: пусть электрик продолжает писать, но уже под нашу диктовку."
+    },
+    {
+     "title": "Продавщица из {city.gen} передавала противнику адреса",
+     "text": "После третьего точного удара по казармам {unit.gen} контрразведка проверила всех, кто знал о переезде. След привёл в продуктовый магазин {city.in}. Продавщица записывала, сколько хлеба берут военные и на какой улице они живут.\n\nОна призналась сразу. Её сын попал в плен, и ей обещали его вернуть.\n\nПо закону ей грозит до пятнадцати лет. Разведка просит не спешить с судом и использовать её, чтобы сообщать противнику ложные адреса."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Передать дело в суд",
+     "hint": "",
+     "after": "Суд прошёл быстро и открыто. В городе спорили, но удары по казармам прекратились.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Использовать для обмана противника",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "Противник три ночи обстреливал пустой ангар и потратил на него дорогие ракеты. Обман раскрылся не скоро.",
+       "effects": [
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "secrecy",
+         "add": 0.12,
+         "turns": 8
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.35,
+       "text": "Противник почувствовал подвох. Следующий удар пришёлся по настоящей казарме, а источник пропал со связи.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -20
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "secrecy",
+         "add": -0.05,
+         "turns": 6
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": -2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "police_night"
+  },
+  {
+   "id": "r_prisoners",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "WON",
+   "weight": 4,
+   "cooldown": 10,
+   "cooldown_region": 26,
+   "limit": 4,
+   "variants": [
+    {
+     "title": "Пленные {city.in} просят связать их с домом",
+     "text": "После боя {unit} взяла в плен двадцать семь человек. Их держат в спортзале школы {city.in}. Среди них есть раненые, двоих уже прооперировали.\n\nОдин из пленных, сержант, говорит, что дома его считают погибшим, и просит разрешить всем по одному звонку.\n\nЖурналисты хотят снять их на камеру. Разведка предлагает сначала допросить: дня через три то, что они знают, устареет."
+    },
+    {
+     "title": "{unit} взяла пленных в бою",
+     "text": "Командир {officer} докладывает о двадцати семи пленных. Их накормили из общего котла и разместили в пустой школе {city.in}. Самому младшему девятнадцать, самому старшему пятьдесят три.\n\nОни просят дать им позвонить домой. Наши солдаты относятся к этому по-разному: у многих товарищи в плену на той стороне, и о них ничего не известно.\n\nРазведчики торопят с допросом. Правозащитники из союзных стран напоминают, что снимать пленных напоказ запрещено."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Разрешить звонки домой",
+     "hint": "",
+     "after": "Говорили по две минуты. Через несколько дней с той стороны пришёл список наших пленных, которого ждали полгода.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "trust",
+       "ally": "ALL",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Сначала допросить",
+     "hint": "",
+     "after": "К утру разведка знала, где стоят батареи противника и какие роты остались без офицеров.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "intel",
+       "add": 0.12,
+       "turns": 4
+      }
+     ]
+    },
+    {
+     "text": "Показать их журналистам",
+     "hint": "",
+     "after": "Кадры разошлись по всему миру. Дома их смотрели с гордостью, а союзники прислали вежливое, но резкое письмо.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "trust",
+       "ally": "ALL",
+       "add": -3
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "reservists"
+  },
+  {
+   "id": "r_water",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "{city.in} четвёртый день нет воды",
+     "text": "Осколок перебил водовод, и {city.in} пересохли краны. Люди носят воду из пруда и из школьного колодца, где очередь начинается в пять утра.\n\nРемонтники готовы работать, но труба лежит на открытом месте, которое видно с позиций противника. Они просят дымовую завесу и бронемашину.\n\n{officer} может дать прикрытие, хотя тогда {unit} на полдня останется без резерва. Можно возить воду цистернами: это безопаснее и гораздо дороже."
+    },
+    {
+     "title": "Жители {city.gen} носят воду из пруда",
+     "text": "Насосная станция {city.gen} остановилась после обстрела. Врачи предупреждают: ещё неделя, и начнутся кишечные болезни.\n\nБригада водоканала дважды выезжала к месту аварии и дважды возвращалась под огнём. Мастер говорит, что работы там на четыре часа, если никто не будет стрелять.\n\nВоенные предлагают поставить дым и подогнать бронемашину. Мэр просит хотя бы цистерны, пока трубу не починят."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Прикрыть ремонтников дымом",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.75,
+       "text": "Дым держали четыре часа. К вечеру из кранов пошла ржавая вода, к утру чистая.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 5
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -2
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -30
+        }
+       ]
+      },
+      {
+       "chance": 0.25,
+       "text": "Ветер сменился, и дым унесло. Ремонтники успели уйти, но бронемашина сгорела. Воду теперь возят цистернами.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -1
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -80
+        },
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Возить воду цистернами",
+     "hint": "",
+     "after": "Каждое утро на площадь приезжают шесть цистерн. Воды хватает на питьё и суп, на стирку уже нет.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -90
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "winter_city"
+  },
+  {
+   "id": "r_power",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "KEY",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "{city.in} после удара нет света",
+     "text": "Ночью ракеты разрушили главную подстанцию {city.gen}. Остановились насосы и холодильники. Больница работает от дизеля, топлива в нём на двое суток.\n\nНа военном складе есть запасной трансформатор. Его берегли для железной дороги, по которой идут эшелоны {rear.from}.\n\nЕсли отдать его городу, свет появится завтра. Если оставить дороге, городу придётся ждать замены из-за границы две-три недели."
+    },
+    {
+     "title": "После удара по подстанции {city.in} темно",
+     "text": "В три часа ночи {city.in} погас свет: четыре дрона попали в подстанцию. Пожар потушили к рассвету, оборудование сгорело полностью.\n\nПекарни продолжают работать, тесто месят вручную. В высотных домах старики не выходят из квартир, потому что стоят лифты.\n\nЭнергетики просят трансформатор из военного резерва. Железнодорожники напоминают, что резерв предназначен для них: без него следующий удар остановит поезда к фронту."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Отдать трансформатор городу",
+     "hint": "",
+     "after": "На следующий вечер в окнах зажёгся свет. Железнодорожники написали, что запаса у них больше нет.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": -0.05,
+       "turns": 6
+      }
+     ]
+    },
+    {
+     "text": "Сохранить его для железной дороги",
+     "hint": "",
+     "after": "Поезда идут по расписанию. Город живёт при свечах, и к мэрии каждый день приходят люди с вопросом, когда это кончится.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": 0.05,
+       "turns": 6
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "substation"
+  },
+  {
+   "id": "r_exhausted",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "{unit} просит о смене",
+     "text": "{officer} докладывает: {unit} держит участок {city.by} без отдыха пятьдесят два дня. Солдаты засыпают у пулемётов. Вчера часовой не услышал, как к окопу подошла чужая разведка, и всех спас повар, вышедший за водой.\n\nЗамена есть только одна: свежий полк, который готовили для наступления. Если отдать его сюда, наступление придётся отложить.\n\nМожно оставить людей ещё на две недели и прислать им горячую еду, баню и по дню сна в тылу поочерёдно."
+    },
+    {
+     "title": "Солдаты {unit.gen} не спали четверо суток",
+     "text": "Врач, проверивший {unit.acc}, пишет в рапорте: у половины бойцов дрожат руки, многие не сразу отвечают, когда к ним обращаются. Их участок {city.by} обстреливают каждую ночь.\n\n{officer} ничего не требует. Он только просит назвать срок, чтобы сказать его людям.\n\nШтаб может снять {unit.acc} и поставить вместо неё полк из резерва. Но этот резерв берегли для большого наступления."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Сменить бригаду сейчас",
+     "hint": "",
+     "after": "Смена прошла ночью. {unit} уехала {rear.to} и первые сутки просто спала. Подготовка наступления затянется.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": -0.08,
+       "turns": 6
+      }
+     ]
+    },
+    {
+     "text": "Оставить ещё на две недели и прислать баню",
+     "hint": "",
+     "after": "На позиции привезли полевую баню и горячий борщ. {officer} назвал людям дату и повесил календарь в блиндаже.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      },
+      {
+       "do": "event",
+       "id": "r_exhausted_2",
+       "in": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "field_phone"
+  },
+  {
+   "id": "r_exhausted_2",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "chain_only": true,
+   "variants": [
+    {
+     "title": "Две недели для {unit.gen} истекли",
+     "text": "Срок, который назвали солдатам {city.by}, наступил сегодня. На календаре в блиндаже зачёркнут последний день. {officer} докладывает, что все собраны, и спрашивает, когда придут машины.\n\nВ штабе просят подождать ещё десять дней: полк из резерва снова нужен в другом месте.\n\nСолдаты пока не жалуются. Но командиры соседних бригад внимательно следят, сдержат ли слово."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Сдержать слово и сменить бригаду",
+     "hint": "",
+     "after": "Машины пришли в тот же вечер. На весь фронт разошлась короткая фраза {officer.gen} в журнале: «Обещали и сменили».",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 6
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": -0.06,
+       "turns": 4
+      }
+     ]
+    },
+    {
+     "text": "Попросить ещё десять дней",
+     "hint": "",
+     "after": "Календарь сняли со стены. Через неделю {city.by} без разрешения ушли в тыл одиннадцать человек.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -5
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": -15
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "reservists"
+  },
+  {
+   "id": "r_hungry",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 4,
+   "cooldown": 10,
+   "cooldown_region": 26,
+   "limit": 4,
+   "variants": [
+    {
+     "title": "{unit} сидит на сухарях",
+     "text": "Грузовики не доходят до позиций {city.by} уже пятый день. {officer} докладывает, что людям раздали последние сухари, а раненых поят чаем без сахара.\n\nЖители {city.gen} открыли свои погреба и несут солдатам картошку и сало. Интендант просит разрешения официально забрать продукты под расписку.\n\nМожно сбросить припасы с дронов ночью. Довезут они немного, и часть груза пропадёт."
+    },
+    {
+     "title": "Солдаты {city.by} делят одну банку на троих",
+     "text": "Подвоз {city.to} прерван, и солдаты {unit.gen} получают треть обычной нормы. Дежурный записал в журнале: одна банка консервов на троих, хлеба нет второй день.\n\nМестные жители приносят, что могут, хотя и у них запасы на исходе. Интендант предлагает забирать продукты организованно и выдавать расписки.\n\n{officer} просит попробовать дроны: по одному ящику за рейс, всю ночь, пока темно."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "hungry": true
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Забирать продукты под расписку",
+     "hint": "",
+     "after": "Солдаты наелись. В ящике стола у интенданта лежит четыреста расписок, и люди уже спрашивают, когда по ним заплатят.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Возить припасы дронами по ночам",
+     "hint": "",
+     "after": "За ночь сделали девяносто рейсов. Треть ящиков упала в поле, остального хватило на горячий ужин и бинты.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -70
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "empty_shelves"
+  },
+  {
+   "id": "r_frost",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Мороз {city.by} опаснее обстрела",
+     "text": "За ночь температура {city.by} упала до минус двадцати двух. В медпункт {unit.gen} пришли тридцать человек с обмороженными ногами, раненых за то же время было четверо.\n\n{officer} просит разрешить печки в окопах. Дым от них виден издалека, и артиллерия противника быстро пристреляется.\n\nДругой способ: менять людей на постах каждые два часа и греть их в подвалах. Тогда на линии останется вдвое меньше солдат."
+    },
+    {
+     "title": "Земля {city.by} промёрзла на метр",
+     "text": "Лопаты {unit.gen} ломаются о мёрзлую землю, новые окопы вырыть нельзя. В старых стоит лёд. Затворы приходится отогревать за пазухой.\n\nВрачи отправили {rear.to} уже тридцать человек с обморожениями. {officer} спрашивает, можно ли топить печки днём: ночью их пламя видно, днём виден дым.\n\nНачальник медслужбы предлагает дежурить по два часа и держать остальных в тёплых подвалах {city.in}."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "frost",
+      "snow"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Разрешить печки в окопах",
+     "hint": "",
+     "after": "Люди согрелись и высушили обувь. По дыму дважды прилетали мины, шестеро ранены.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": -8
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "text": "Менять посты каждые два часа",
+     "hint": "",
+     "after": "Обморожений почти не стало. Ночью на передовой теперь редкая цепь часовых, и каждый слушает за двоих.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": -0.03,
+       "turns": 6
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "winter_city"
+  },
+  {
+   "id": "r_fire_field",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 30,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Под {city.ins} горит пшеница",
+     "text": "После обстрела загорелись поля вокруг {city.gen}. Огонь идёт полосой в три километра, ветер гонит его к элеватору.\n\nПожарных машин две. Комбайнёры предлагают пропахать защитную полосу тракторами, но часть поля простреливается.\n\n{officer} может дать солдат с лопатами. {unit} и так растянута, и на позициях останутся одни дежурные."
+    },
+    {
+     "title": "Огонь подбирается к элеватору {city.in}",
+     "text": "Дым над {city.ins} виден за двадцать километров. Горит урожай, который не успели убрать из-за обстрелов. На элеваторе лежит зерно всего {raion.gen}.\n\nКрестьяне бьют пламя мокрыми мешками. Они просят солдат на помощь: ещё два часа, и огонь дойдёт до складов.\n\nНачальник штаба против. Он допускает, что поле подожгли нарочно, чтобы люди вышли из окопов."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "month": [
+      7,
+      8
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Послать солдат тушить пожар",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "К ночи огонь остановили в ста метрах от элеватора. Зерно цело. Солдат кормили всем селом.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 90
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.3,
+       "text": "Пока солдаты копали, противник занял передовой окоп. Его отбили к утру с потерями. Зерно спасли.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 60
+        },
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -15
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Справляться силами пожарных",
+     "hint": "",
+     "after": "Элеватор сгорел под утро. {city.in} неделю пахло жжёным хлебом.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -90
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "harvest"
+  },
+  {
+   "id": "r_cut_off",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "CUT_OFF",
+   "weight": 6,
+   "cooldown": 12,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Наши войска {city.in} окружены",
+     "text": "Последняя дорога {city.to} перерезана. {officer} передал по радио, что {unit} заняла круговую оборону, снарядов осталось на несколько дней, а в подвалах вместе с солдатами сидят жители.\n\nОн предлагает прорываться ночью, пока кольцо неплотное. Тогда придётся бросить тяжёлую технику, а многие жители не смогут уйти пешком.\n\nМожно держаться и ждать помощи снаружи. {officer} пишет, что готов, если ему честно скажут, что помощь будет."
+    },
+    {
+     "title": "Гарнизон {city.gen} просит решения",
+     "text": "Связь с гарнизоном держится на одной рации. Из неё известно, что {unit} отбила две атаки, а противник сбрасывает листовки с предложением сдаться.\n\nДорог {city.from} больше нет, остались овраг и лесная полоса, по которым можно выйти ночью без машин. {officer} просит решить до вечера: с каждым часом кольцо крепче.\n\nЕсли держаться, город свяжет крупные силы противника. Но без подвоза он продержится недолго."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Держаться и готовить удар снаружи",
+     "hint": "",
+     "after": "{officer} ответил одним словом: «Принято». Штаб собирает войска, чтобы пробить дорогу. Каждую ночь дроны сбрасывают {city.to} бинты и батареи для рации.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -80
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": 0.1,
+       "turns": 5
+      },
+      {
+       "do": "event",
+       "id": "r_cut_off_2",
+       "in": 3
+      }
+     ]
+    },
+    {
+     "text": "Вывести людей ночью",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "К рассвету к своим вышли почти все. Раненых несли на дверях, снятых с петель. Технику взорвали перед уходом.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": 60
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -60
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -1
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Колонну заметили в овраге. Пробилась половина. Остальные вернулись {city.to} и продолжают бой.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -40
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": -4
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "shells"
+  },
+  {
+   "id": "r_cut_off_2",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "chain_only": true,
+   "variants": [
+    {
+     "title": "{city.in} держатся третью неделю",
+     "text": "Из окружённого города пришло донесение: {unit} отбила одиннадцатую атаку. {officer} сообщает, что здоровых и легко раненных у него осталось меньше половины, но город его.\n\nОн просит передать письма. Солдаты продиктовали их по радио, по одной строчке на человека.\n\nГазеты готовы напечатать эти строчки на первой полосе. Штаб опасается, что по ним противник поймёт, сколько людей осталось в городе."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "owner": "HERE",
+     "is": "THIS"
+    }
+   ],
+   "options": [
+    {
+     "text": "Напечатать письма",
+     "hint": "",
+     "after": "Страна читала их вслух в автобусах и магазинах. Самое короткое: «Мама, я ем». У военкоматов снова стоят очереди.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 7
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 60
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "secrecy",
+       "add": -0.05,
+       "turns": 5
+      }
+     ]
+    },
+    {
+     "text": "Передать письма семьям без огласки",
+     "hint": "",
+     "after": "Каждой семье позвонил дежурный офицер и прочёл её строчку. Многие просили повторить.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "field_phone"
+  },
+  {
+   "id": "r_ring_surrender",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "ENEMY_CUT_OFF",
+   "weight": 6,
+   "cooldown": 12,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Окружённый {near.in} противник предлагает переговоры",
+     "text": "Ночью к позициям {unit.gen} вышел офицер с белым полотенцем. Он сказал, что {near.in} у окружённых кончилась вода, много раненых, а начальство приказывает стоять до конца.\n\nОн предлагает сдать город, если пленным обещают жизнь, врача и скорый обмен. {officer} считает, что это не уловка: пулемёты с той стороны молчат второй день.\n\nНекоторые в штабе требуют ударить немедленно, пока противник слаб."
+    },
+    {
+     "title": "{near.in} окружённые просят условий сдачи",
+     "text": "Радист {unit.gen} принял передачу открытым текстом. Командир окружённых спрашивает, что будет с его людьми, если они сложат оружие. По его словам, приказ отступить они просили четыре раза и четыре раза получали отказ.\n\n{officer} готов вести переговоры сам, у шлагбаума на выезде {near.from}.\n\nАртиллеристы предлагают другое: сутки обстрела, и условия никому не понадобятся."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Предложить достойные условия сдачи",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Утром из города вышла длинная колонна без оружия. Раненых осмотрели в тот же день, пленных готовят к обмену.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": 50
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "trust",
+         "ally": "ALL",
+         "add": 3
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 60
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -3
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Переговоры сорвал приказ сверху: офицера с полотенцем сменили. Но ночью через линию поодиночке перешли шестьдесят человек.",
+       "effects": [
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "intel",
+         "add": 0.1,
+         "turns": 4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Продолжать обстрел",
+     "hint": "",
+     "after": "Город горел сутки. Белых полотенец больше не показывали, и оттуда снова стреляют пулемёты.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -70
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "b_guns",
+       "add": 0.05,
+       "turns": 3
+      },
+      {
+       "do": "trust",
+       "ally": "ALL",
+       "add": -2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "exchange"
+  },
+  {
+   "id": "r_refugees",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "LOST",
+   "weight": 5,
+   "cooldown": 10,
+   "cooldown_region": 26,
+   "limit": 4,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "{city.to} идут беженцы {near.from}",
+     "text": "После отхода войск дорога {near.from} забита машинами, тележками и пешими. За двое суток {city.to} пришли четыре тысячи человек. Ночуют в школе, в церкви и в коридорах мэрии.\n\nМэр просит автобусы, чтобы везти людей дальше, {rear.to}. Военные говорят, что автобусы нужны им для раненых.\n\nМестные жители разобрали по домам больше тысячи человек и просят только дров и муки."
+    },
+    {
+     "title": "{city.in} не хватает кроватей для беженцев",
+     "text": "На двери мэрии {city.in} висят списки: кто пришёл {near.from} и кого ищут родные. За ночь листов стало втрое больше. Люди читают их с фонариками.\n\nСвободных мест в городе нет. Учитель музыки поселил у себя одиннадцать человек, они спят под роялем.\n\nМэр просит автобусы {rear.to}. Соседи предлагают разобрать всех по домам, если государство поможет дровами и мукой."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "near_core": "THIS"
+    }
+   ],
+   "options": [
+    {
+     "text": "Выделить автобусы",
+     "hint": "",
+     "after": "За два дня людей развезли по безопасным городам. Раненых всё это время возили грузовиками.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": -8
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "text": "Прислать дрова и муку",
+     "hint": "",
+     "after": "Беженцев приняли в каждом втором доме. Списки на двери мэрии редеют: родные находят друг друга.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -70
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "lviv_street"
+  },
+  {
+   "id": "r_blame",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "LOST",
+   "weight": 4,
+   "cooldown": 12,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Газеты спрашивают, кто сдал {near.acc}",
+     "text": "Прошла неделя с тех пор, как войска оставили {near.acc}. Газеты напечатали рассказ сержанта: окопы, которые числились готовыми, оказались канавами по колено.\n\nКомандир бригады {officer} не оправдывается. Он прислал три своих рапорта с просьбой о брёвнах и бетоне. На каждом стоит отметка «принято к сведению».\n\nШтаб предлагает снять {officer.acc}, чтобы закрыть тему. Прокурор просит разрешения проверить тех, кто принимал окопы."
+    },
+    {
+     "title": "Семьи солдат хотят знать, почему пришлось оставить {near.acc}",
+     "text": "У здания Генштаба стоят родственники солдат {unit.gen}. Они спрашивают, почему людей оставили {near.in} без укреплений и почему приказ об отходе пришёл так поздно.\n\nВыяснилось, что {officer} трижды просил материалы для окопов. Деньги на них были выделены и потрачены, но брёвен на позициях никто не видел.\n\nМожно быстро назвать виновным командира. Можно начать проверку подрядчиков, и тогда всплывут новые имена."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "near_core": "THIS"
+    }
+   ],
+   "options": [
+    {
+     "text": "Проверить подрядчиков",
+     "hint": "",
+     "after": "Двое подрядчиков арестованы, третий успел уехать. Бетон с их складов в тот же день отправили {city.to}.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "majority",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "fort",
+       "region": "HERE",
+       "add": 1
+      },
+      {
+       "do": "trust",
+       "ally": "SWE",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "text": "Снять командира",
+     "hint": "",
+     "after": "{officer} сдал дела и ушёл из штаба пешком. Солдаты {unit.gen} проводили его до дороги. Рапорты потом всё равно напечатали.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "majority",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "newsstand"
+  },
+  {
+   "id": "r_push_on",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "WON",
+   "weight": 4,
+   "cooldown": 10,
+   "cooldown_region": 26,
+   "limit": 4,
+   "variants": [
+    {
+     "title": "Командир бригады {officer} просит продолжить наступление",
+     "text": "Бой {city.by} выигран. Командир бригады {officer} докладывает, что противник отходит {near.to} в беспорядке и бросает машины. Он просит разрешения идти следом, не дожидаясь артиллерии.\n\nЛюди устали, снарядов на один день, фланги открыты. Но такого случая может больше не быть.\n\nНачальник штаба советует закрепиться: два месяца назад похожая погоня закончилась засадой."
+    },
+    {
+     "title": "После победы {city.by} дорога {near.to} почти пуста",
+     "text": "Разведчики {unit.gen} проехали девять километров по дороге {near.to} и встретили только брошенные грузовики. Местный лесник говорит, что последние колонны прошли ночью и очень торопились.\n\n{officer} собрал тех, кто ещё держится на ногах, и ждёт приказа.\n\nШтаб сомневается: такая тишина бывает и перед ловушкой. Можно остановиться, вырыть окопы и подтянуть снаряды."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Преследовать противника",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Преследовали до темноты. Захватили штабную машину с картами, склад топлива и сорок пленных.",
+       "effects": [
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "intel",
+         "add": 0.12,
+         "turns": 4
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "prep",
+         "add": 0.1,
+         "turns": 3
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 80
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Передовая рота попала под огонь с двух сторон. {officer} сам вывел её обратно. Потери тяжёлые.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -35
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": -3
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Закрепиться на занятых позициях",
+     "hint": "",
+     "after": "К утру вырыли окопы и подвезли снаряды. Противник вернулся через день, но встретил готовую оборону.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "fort",
+       "region": "HERE",
+       "add": 1
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "tank_column"
+  },
+  {
+   "id": "r_trophies",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "WON",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "{city.by} захвачены исправные танки",
+     "text": "На поле {city.by} {unit} нашла пять брошенных танков противника. Три заводятся, у двух перебиты гусеницы. Механики просят неделю и запчасти, чтобы поставить все пять в строй.\n\nСтолица зовёт технику к себе: её хотят выставить на главной площади. Прошлая такая выставка собрала полмиллиона человек.\n\n{officer} шутит, что танк на площади ещё никого не прикрыл огнём."
+    },
+    {
+     "title": "Механики {unit.gen} вернули в строй танк противника",
+     "text": "После боя {city.by} механики {unit.gen} за ночь починили брошенный танк противника. Утром он сам доехал до расположения бригады. Ещё четыре машины стоят в лесополосе и ждут запчастей.\n\n{officer} просит оставить танки бригаде. Своих у неё после боёв почти не осталось.\n\nМинистерство культуры предлагает выставить их в столице и собрать деньги на госпитали."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Отремонтировать и оставить бригаде",
+     "hint": "",
+     "after": "Через неделю все пять машин вышли на позиции с нашими крестами на броне. Противник не сразу понял, чьи они.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -40
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "b_armour",
+       "add": 0.1,
+       "turns": 8
+      }
+     ]
+    },
+    {
+     "text": "Выставить в столице",
+     "hint": "",
+     "after": "На площади побывали четыреста тысяч человек. Дети сидели на броне, взрослые бросали деньги в снарядный ящик.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": 40
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "t72"
+  },
+  {
+   "id": "r_freed_cellar",
+   "radiant": true,
+   "kind": "democracy",
+   "country": "UKR",
+   "pick": "FREED",
+   "weight": 4,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "regions": [
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_donetsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_mariupol",
+    "ukr_luhansk",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_simferopol",
+    "ukr_sevastopol",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "{city.in} нашли подвал, где держали арестованных",
+     "text": "{city.in} следователи открыли подвал бывшего отделения почты. На стенах процарапаны имена и даты, всего больше семидесяти. Двое из этих людей вернулись, судьба остальных неизвестна.\n\nРодственники стоят у входа с фотографиями и просят пустить их, чтобы прочитать имена самим. Следователи опасаются, что пропадут улики.\n\nПрокуратура предлагает закрыть здание на месяц и всё записать. Мэр хочет сразу открыть подвал для жителей."
+    },
+    {
+     "title": "Стена с именами {city.in}",
+     "text": "Когда наши войска вошли {city.to}, водопроводчик спустился в подвал на рыночной площади и увидел стену, исписанную гвоздём. Рядом с именами стоят даты. Последняя запись сделана за два дня до прихода наших войск.\n\nК вечеру у здания собрались сто человек. Каждый ищет одно имя.\n\nСледователи просят никого не пускать, пока не закончат съёмку. Это займёт недели. Военный священник предлагает зачитать список вслух сегодня же."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Закрыть здание и собрать доказательства",
+     "hint": "",
+     "after": "Через месяц у прокуратуры было семьдесят отдельных дел и имена троих начальников этого подвала. Родственникам отдали снимки стены.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "trust",
+       "ally": "SWE",
+       "add": 4
+      },
+      {
+       "do": "trust",
+       "ally": "DEU",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Прочитать имена вслух сегодня",
+     "hint": "",
+     "after": "Читали до темноты. После каждого имени кто-то отвечал из толпы: «Это наш». Суду теперь труднее будет опираться на стену.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "kherson"
+  },
+  {
+   "id": "r_freed_shop",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "FREED",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "regions": [
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "{city.in} снова открылся рынок",
+     "text": "Впервые после освобождения {city.in} торгует рынок. Продают картошку, свечи и сапоги. Беда в том, что у людей на руках рубли, а гривны есть только у солдат.\n\nПенсии здесь давно не платили. Почта готова привезти деньги, но просит охрану: дорога {rear.from} ещё не проверена.\n\nМинистр финансов предлагает обменять жителям рубли. Служба безопасности против: часть этих денег раздавали тем, кто сотрудничал с противником."
+    },
+    {
+     "title": "Пенсионеры {city.gen} ждут первую выплату",
+     "text": "У почты {city.in} с рассвета стоит очередь стариков, хотя сама почта ещё закрыта. Прошёл слух, что сегодня привезут пенсии.\n\nДеньги действительно собраны {rear.in}, но водители отказываются ехать без сопровождения. На рынке тем временем меняют кольца на муку.\n\nМожно послать конвой с пенсиями. Можно быстрее: разрешить обмен рублей прямо на рынке, хотя среди них много тех, что платили за сотрудничество с противником."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Привезти пенсии под охраной",
+     "hint": "",
+     "after": "Конвой пришёл к полудню. Первой деньги получила женщина ста лет и пересчитала их дважды.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -60
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    },
+    {
+     "text": "Разрешить обмен рублей",
+     "hint": "",
+     "after": "Рынок ожил за день. Среди менявших узнали бывшего начальника полиции, и толпа едва не расправилась с ним.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": 30
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "lviv_street"
+  },
+  {
+   "id": "r_fishermen",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "PORT",
+   "weight": 3,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_odesa",
+    "ukr_berdiansk",
+    "ukr_mariupol",
+    "ukr_yevpatoria",
+    "ukr_feodosia",
+    "ukr_kerch",
+    "ukr_sevastopol"
+   ],
+   "variants": [
+    {
+     "title": "Рыбаки {city.gen} просят пустить их в море",
+     "text": "Тридцать лодок третий месяц стоят {city.in} на берегу. Выход в море закрыт из-за мин и из-за того, что рыбачью лодку ночью трудно отличить от чужого катера.\n\nРыбаки предлагают выходить только днём и докладывать обо всём, что заметят. На рынке рыба стоит дороже мяса.\n\nМоряки сомневаются: одна подорвавшаяся лодка, и винить будут их."
+    },
+    {
+     "title": "{city.in} рыбаки вышли в море без разрешения",
+     "text": "Ночью береговая охрана задержала у {city.gen} четыре лодки. В них было двести килограммов бычков и ни одного документа. Старший, дед Панас, сказал, что внуки хотят есть и в военное время.\n\nОн же отметил на карте две мины, о которых моряки не знали.\n\nМожно наказать нарушителей и держать берег закрытым. Можно дать рыбакам дневные часы и попросить сообщать обо всём подозрительном."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Разрешить дневной лов",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.8,
+       "text": "Рыба подешевела вдвое. Рыбаки нашли ещё три мины и заметили чужую подводную лодку раньше радаров.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 50
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 3
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "intel",
+         "add": 0.05,
+         "turns": 6
+        }
+       ]
+      },
+      {
+       "chance": 0.2,
+       "text": "На пятый день лодка подорвалась на мине. Двое погибли. Остальные всё равно просят не закрывать море.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": 30
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 2
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Держать берег закрытым",
+     "hint": "",
+     "after": "На пристани поставили часового. Лодки перевернули днищем вверх, и на них сушат бельё.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "secrecy",
+       "add": 0.04,
+       "turns": 6
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "odesa"
+  },
+  {
+   "id": "r_storm_mines",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "PORT",
+   "weight": 3,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_odesa",
+    "ukr_berdiansk",
+    "ukr_mariupol",
+    "ukr_yevpatoria",
+    "ukr_feodosia",
+    "ukr_kerch",
+    "ukr_sevastopol"
+   ],
+   "variants": [
+    {
+     "title": "Шторм принёс мины к пляжу {city.gen}",
+     "text": "После шторма на берегу у {city.gen} лежат четыре якорные мины. Ещё две качаются в полосе прибоя. Пляж оцепили, жителей крайних улиц вывели из домов.\n\nСапёры могут подорвать всё на месте. Тогда {city.in} не останется целых окон, а по прогнозу впереди неделя дождей.\n\nРазрядить мины вручную тоже можно. Старший группы готов взяться сам и просит отвести остальных за дюны."
+    },
+    {
+     "title": "Порт {city.gen} закрыт из-за сорванных мин",
+     "text": "Ночной шторм сорвал с якорей минное заграждение. Утром рыбак насчитал у {city.gen} шесть чёрных шаров, один из них бился о волнолом. Порт остановлен.\n\nМоряки предлагают расстрелять мины с катера. Волнолом тогда пострадает, и ремонт займёт месяцы.\n\nВодолазы готовы подойти вплотную и снять взрыватели, хотя волна ещё не улеглась."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "storm"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Разрядить мины вручную",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.75,
+       "text": "Работали одиннадцать часов. Последний взрыватель старший группы принёс в кармане и попросил чаю.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        }
+       ]
+      },
+      {
+       "chance": 0.25,
+       "text": "Пятая мина взорвалась. Погибли двое. Город хоронил их всем миром.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 3
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 1
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Уничтожить взрывом",
+     "hint": "",
+     "after": "Взрывы слышали за двадцать километров. Окна забивают досками, порт откроют после ремонта.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -80
+      },
+      {
+       "do": "infra",
+       "region": "HERE",
+       "add": -1
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "naval_mine"
+  },
+  {
+   "id": "r_concrete",
+   "radiant": true,
+   "kind": "democracy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Бетон для окопов {city.by} уходит на дачи",
+     "text": "{officer} приехал принимать укрепления {city.by} и нашёл котлован с водой. По бумагам там стоят двенадцать готовых блиндажей.\n\nВодитель бетономешалки показал, куда возил груз: на стройку большого дома у озера. Хозяин дома отвечает в области за оборонные работы и состоит в правящей партии.\n\nПартия просит не поднимать шума до голосования по бюджету. {unit} тем временем копает землю сама."
+    },
+    {
+     "title": "Двенадцать блиндажей {city.by} существуют только на бумаге",
+     "text": "{unit} должна была занять новую линию обороны {city.by}. Солдаты пришли ночью и простояли до утра в чистом поле: линии нет. Есть смета, акт приёмки и подпись.\n\nЖурналисты нашли этот бетон в фундаменте частного дома у озера. Владелец занимает высокую должность в области.\n\nПрокурор готов прийти к нему завтра. Депутаты правящей партии просят дождаться голосования по бюджету."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Арестовать чиновника сейчас",
+     "hint": "",
+     "after": "Его увели из собственного недостроенного дома. Бетон со двора в тот же день повезли {city.to}. Бюджет приняли с третьего раза.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "majority",
+       "of": "THIS",
+       "add": -5
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "fort",
+       "region": "HERE",
+       "add": 1
+      },
+      {
+       "do": "trust",
+       "ally": "ALL",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Дождаться голосования",
+     "hint": "",
+     "after": "Бюджет прошёл. Чиновник к тому времени успел переписать дом на тёщу. Блиндажи солдаты вырыли сами.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "majority",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "excavator"
+  },
+  {
+   "id": "r_dig",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Жители {city.gen} вышли копать окопы",
+     "text": "У школы {city.in} с утра собрались восемьсот человек с лопатами. Пришли учителя, продавцы, старшеклассники. Они хотят помочь {unit.dat} закончить вторую линию обороны.\n\n{officer} благодарен, но боится: дронам с воздуха всё равно, кто стоит в траншее.\n\nМожно пустить людей на дальний участок, куда артиллерия не достаёт. Можно отправить домой и копать экскаватором, один на всю бригаду."
+    },
+    {
+     "title": "Завод {city.in} остановили на день ради окопов",
+     "text": "Рабочие завода {city.in} проголосовали за то, чтобы один день в неделю копать укрепления. Директор согласен, если государство не оштрафует его за сорванный заказ.\n\n{officer} говорит, что с такой помощью вторая линия {city.by} будет готова за месяц, а без неё через полгода.\n\nОпасность в том, что большую толпу в поле видно издалека."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "clear",
+      "overcast"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Принять помощь на дальнем участке",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.85,
+       "text": "За выходные вырыли четыре километра траншей. {officer} выдал самым усердным значки, вырезанные из гильз.",
+       "effects": [
+        {
+         "do": "fort",
+         "region": "HERE",
+         "add": 1
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.15,
+       "text": "Дрон появился к вечеру. Люди попадали в только что вырытые окопы, и это их спасло. Раненых девять.",
+       "effects": [
+        {
+         "do": "fort",
+         "region": "HERE",
+         "add": 1
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 3
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Отправить людей домой",
+     "hint": "",
+     "after": "Люди разошлись, оставив у школы лопаты для солдат. Экскаватор работает один.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "excavator"
+  },
+  {
+   "id": "r_rumour",
+   "radiant": true,
+   "kind": "hybrid",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 14,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Слух о сдаче {city.gen} вызвал панику",
+     "text": "Утром по телефонам {city.gen} разошлось сообщение: войска уходят, на сборы три часа. Подпись стояла мэрская, номер был чужой.\n\nК полудню на выезде {rear.to} выстроилась очередь в шесть километров. {officer} докладывает, что из-за неё не может пройти колонна со снарядами.\n\nМэр предлагает выйти на площадь и показаться людям. Полиция просит на сутки отключить связь, пока не найдут источник."
+    },
+    {
+     "title": "Поддельный приказ об отходе разошёлся {city.in}",
+     "text": "На дверях магазинов {city.gen} появились листовки с печатью штаба: {unit} якобы оставляет город сегодня ночью. Печать поддельная, но сделана хорошо.\n\nЛюди снимают деньги, на заправках драки. Часть солдат тоже видела листовку и звонит в штаб с вопросом, правда ли это.\n\nМожно открыто объявить, что приказ фальшивый, и показать людям командира. Можно перекрыть выезды и искать тех, кто клеил листовки."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Выйти к людям вместе с командиром",
+     "hint": "",
+     "after": "{officer} приехал на площадь на велосипеде, купил хлеба и поехал обратно. Через час очередь на выезде рассосалась.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "text": "Перекрыть выезды и связь",
+     "hint": "",
+     "after": "Двоих расклейщиков нашли к утру. Сутки без связи люди провели в уверенности, что их бросили.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "secrecy",
+       "add": 0.08,
+       "turns": 6
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "gas_station"
+  },
+  {
+   "id": "r_medic",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Санитарка {unit.gen} вынесла одиннадцать раненых",
+     "text": "Донесение {officer.gen}: во время обстрела {city.by} санитарка Лена Ставицкая за ночь вытащила с нейтральной полосы одиннадцать человек. Двое из них были солдатами противника.\n\nВ роте об этом спорят. Одни говорят, что раненый есть раненый. Другие спрашивают, кого она не успела вынести, пока тащила чужих.\n\n{officer} представил её к награде и просит решить, упоминать ли в приказе всех одиннадцать."
+    },
+    {
+     "title": "Санитарка просит бронемашину вместо ордена",
+     "text": "Лену Ставицкую из {unit.gen} знает весь участок {city.by}. За месяц она вывезла на старом пикапе больше ста раненых, среди них двоих пленных.\n\nКогда {officer} сказал ей об ордене, она попросила вместо него машину с бронёй: пикап больше не заводится.\n\nСвободная бронемашина есть, она возит связистов. В штабе напоминают, что без связи раненых станет больше."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Наградить и дать бронемашину",
+     "hint": "",
+     "after": "На борту она написала белой краской: «Вывожу всех». За неделю машина сделала тридцать рейсов.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 25
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "intel",
+       "add": -0.03,
+       "turns": 4
+      }
+     ]
+    },
+    {
+     "text": "Ограничиться наградой",
+     "hint": "",
+     "after": "Орден вручили в блиндаже. Она поблагодарила, положила его в сумку с бинтами и ушла на дежурство.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "hospital"
+  },
+  {
+   "id": "r_truce_field",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 26,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "{city.by} договорились не стрелять два часа",
+     "text": "На участке {unit.gen} между окопами лежат погибшие с обеих сторон. Вчера по рации отозвался чужой голос и предложил утром не стрелять два часа, чтобы каждый забрал своих.\n\n{officer} просит разрешения согласиться. Он знает поимённо пятерых, кто там лежит.\n\nРазведка предупреждает: в прошлом месяце на другом участке такое перемирие использовали, чтобы сменить уставшую роту на свежую."
+    },
+    {
+     "title": "Матери просят забрать тела {city.by}",
+     "text": "Три женщины приехали {rear.from} к штабу {unit.gen}. Их сыновья погибли две недели назад {city.by}, тела до сих пор лежат в поле.\n\n{officer} сказал им правду: каждый, кто туда пойдёт, будет под огнём. Но у него есть предложение от другой стороны прекратить стрельбу на два часа.\n\nШтаб опасается уловки и не хочет давать противнику время."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Согласиться на два часа тишины",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.8,
+       "text": "Два часа было слышно птиц. Забрали всех, кого нашли. Чужой санитар молча помог поднять носилки.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -5
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.2,
+       "text": "На сорок пятой минуте с той стороны ударил миномёт. Своих забрали, но двоих ранило.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": -1
+        },
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": -4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Отказаться",
+     "hint": "",
+     "after": "Предложение отклонили, тела остались в поле. {officer} сам написал письма семьям погибших и объяснил, почему их не смогли забрать.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "grief",
+       "add": 0.05,
+       "turns": 6
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "fog_soldiers"
+  },
+  {
+   "id": "r_partisans",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 4,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Железнодорожник {near.from} прислал расписание эшелонов",
+     "text": "{unit.dat} передали записку на обрывке обоев. Её автор работает на станции {near.in} и записал, когда приходят эшелоны с топливом. По его словам, в ночь на субботу на путях будут стоять сразу два.\n\nОн предлагает сам открыть кран на цистерне, если ему пришлют зажигательный заряд. Уйти он, скорее всего, не успеет и об этом знает.\n\nМожно ударить по станции ракетами. Тогда рискуют жители домов у вокзала."
+    },
+    {
+     "title": "Подполье {near.in} просит взрывчатку",
+     "text": "Связная пришла {near.from} пешком, через болото. Она передала {officer.dat} план станции, нарисованный на детском рисунке с другой стороны. Крестиком отмечены цистерны.\n\nГруппа {near.in} небольшая: сцепщик, медсестра и двое школьных учителей. Они просят один заряд и обещают сделать всё в субботу ночью.\n\nАртиллеристы готовы обстрелять станцию сами. Но рядом жилые дома, и связная живёт в одном из них."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "near_core": "THIS"
+    }
+   ],
+   "options": [
+    {
+     "text": "Передать заряд подпольщикам",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "В субботу зарево {near.by} видели с наших позиций. Через два дня пришла записка: оба эшелона сгорели, из группы никого не задержали.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "RUS",
+         "add": -250
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "event",
+         "id": "r_partisans_2",
+         "in": 4
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Взрыв был слабым, сгорела одна цистерна. С тех пор {near.from} нет ни одной весточки.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "RUS",
+         "add": -60
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Обстрелять станцию",
+     "hint": "",
+     "after": "Станция горела до утра. Вместе с ней сгорели два жилых дома. Связная домой не вернулась, осталась у нас и ни с кем не разговаривает.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "RUS",
+       "add": -200
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -60
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "rails"
+  },
+  {
+   "id": "r_partisans_2",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "chain_only": true,
+   "variants": [
+    {
+     "title": "Подпольщики {near.from} просят вывезти семьи",
+     "text": "{near.in} начались обыски. Ищут тех, кто поджёг эшелон. Сцепщик передал, что пока подозревают других, но круг сужается, и просит вывезти через болото семь человек: жён, стариков и двоих детей.\n\nСама группа намерена остаться. На станцию скоро придёт новый состав.\n\n{officer} предлагает забрать всех. Разведка хочет, чтобы группа осталась: другого глаза в этом городе у неё нет."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Вывести всех через болото",
+     "hint": "",
+     "after": "Шли ночью по пояс в воде, детей несли на плечах. Все добрались живыми. Своих людей {near.in} у разведки больше нет.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    },
+    {
+     "text": "Вывести семьи, группу оставить",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Семьи в безопасности. Группа осталась на станции и каждую неделю присылает сведения о поездах.",
+       "effects": [
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "intel",
+         "add": 0.15,
+         "turns": 10
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 1
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Семьи дошли. Через десять дней группу взяли на станции. Медсестра успела сжечь списки.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "border_forest"
+  },
+  {
+   "id": "r_bakery",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "regions": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_vyshhorod",
+    "ukr_obukhiv",
+    "ukr_fastiv",
+    "ukr_zhytomyr",
+    "ukr_berdychiv",
+    "ukr_korosten",
+    "ukr_zviahel",
+    "ukr_cherkasy",
+    "ukr_uman",
+    "ukr_zvenyhorodka",
+    "ukr_zolotonosha",
+    "ukr_drohobych",
+    "ukr_zolochiv",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_sheptytskyi",
+    "ukr_yavoriv",
+    "ukr_ivano_frankivsk",
+    "ukr_verkhovyna",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_uzhhorod",
+    "ukr_berehove",
+    "ukr_mukachevo",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_khust",
+    "ukr_ternopil",
+    "ukr_kremenets",
+    "ukr_chortkiv",
+    "ukr_lutsk",
+    "ukr_volodymyr",
+    "ukr_kovel",
+    "ukr_kamin_kashyrskyi",
+    "ukr_rivne",
+    "ukr_dubno",
+    "ukr_varash",
+    "ukr_sarny",
+    "ukr_haisyn",
+    "ukr_zhmerynka",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_khmilnyk",
+    "ukr_khmelnytskyi",
+    "ukr_kamianets_podilskyi",
+    "ukr_shepetivka",
+    "ukr_chernivtsi",
+    "ukr_vyzhnytsia",
+    "ukr_kelmentsi",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_sumy",
+    "ukr_konotop",
+    "ukr_okhtyrka",
+    "ukr_romny",
+    "ukr_shostka",
+    "ukr_bohodukhiv",
+    "ukr_izium",
+    "ukr_berestyn",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_chuhuiv",
+    "ukr_poltava",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_izmail",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_bashtanka",
+    "ukr_voznesensk",
+    "ukr_pervomaisk",
+    "ukr_kropyvnytskyi",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia",
+    "ukr_kherson",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_samar",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_melitopol",
+    "ukr_berdiansk",
+    "ukr_vasylivka",
+    "ukr_polohy",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_volnovakha",
+    "ukr_kalmiuske",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky",
+    "ukr_svatove",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk",
+    "ukr_shchastia",
+    "ukr_kakhovka",
+    "ukr_skadovsk",
+    "ukr_henichesk",
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_yevpatoria",
+    "ukr_kerch",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_feodosia",
+    "ukr_yalta"
+   ],
+   "variants": [
+    {
+     "title": "Пекарь {city.gen} не хочет закрывать пекарню",
+     "text": "Пекарня {city.in} работает под обстрелом. Хозяин, Аркадий Семёнович, печёт четыре тысячи буханок в день: половину для жителей, половину для {unit.gen}.\n\nВчера снаряд разрушил стену цеха. Пекарь завесил дыру брезентом и утром снова открыл дверь. Он просит муку и мешки с песком.\n\nСанитарная служба требует закрыть цех: брезент не стена, и люди работают на линии огня."
+    },
+    {
+     "title": "Хлеб {city.in} пекут по ночам",
+     "text": "Чтобы дым не видели днём, единственная пекарня {city.gen} работает с полуночи до четырёх. Хлеб развозит на тележке сын хозяйки.\n\nПосле вчерашнего попадания печь треснула. Хозяйка просит кирпич, муку и мешки с песком, чтобы загородить окна.\n\nЧиновники предлагают закрыть пекарню и возить хлеб {rear.from}. Он будет приходить на второй день и чёрствым, зато никто не погибнет у печи."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Прислать муку и мешки с песком",
+     "hint": "",
+     "after": "Солдаты за ночь выложили вокруг пекарни стену из мешков. Утром каждому дали по горячей буханке.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Закрыть её и возить хлеб из тыла",
+     "hint": "",
+     "after": "Хлеб привозят через день. Первую неделю люди по привычке приходили к закрытой двери.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -50
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "empty_shelves"
+  },
+  {
+   "id": "r_volunteers_abroad",
+   "radiant": true,
+   "kind": "allies",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 2,
+   "cooldown": 24,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "В {unit.acc} приехали иностранные добровольцы",
+     "text": "{city.to} добрались девятнадцать иностранцев: шведский плотник, двое польских пожарных, британский повар. Воевали из них четверо. Все просят отправить их на передовую к {unit.dat}.\n\n{officer} говорит, что людей не хватает и он возьмёт любого. Но языка они не знают, и в темноте их могут принять за чужих.\n\nПосольства просят держать своих граждан подальше от боёв."
+    },
+    {
+     "title": "Иностранцы {city.in} просятся в бой",
+     "text": "На вокзале {city.gen} патруль задержал группу с рюкзаками и разговорником. Оказалось, это добровольцы из шести стран. Они собрали деньги, купили себе каски и поехали на фронт сами, потому что на письма им не ответили.\n\n{officer} поговорил с каждым. Четверо служили раньше, остальные умеют строить, тушить пожары и готовить.\n\nДипломаты предупреждают: гибель такого добровольца станет новостью на первых полосах у него дома."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Отправить их в бой вместе с бригадой",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "Они быстро выучили двадцать нужных слов. Пожарные вытащили экипаж из горящей машины, и об этом написали в Варшаве.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": 19
+        },
+        {
+         "do": "trust",
+         "ally": "POL",
+         "add": 3
+        },
+        {
+         "do": "trust",
+         "ally": "SWE",
+         "add": 2
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Британский повар погиб в первую неделю. Его мать приехала на похороны и осталась помогать в госпитале.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "manpower",
+         "of": "THIS",
+         "add": 10
+        },
+        {
+         "do": "trust",
+         "ally": "GBR",
+         "add": -2
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 2
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Дать им работу в тылу",
+     "hint": "",
+     "after": "Плотник ставит окна, пожарные учат местных, повар кормит раненых. На передовую они просятся каждый понедельник.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "trust",
+       "ally": "SWE",
+       "add": 2
+      },
+      {
+       "do": "trust",
+       "ally": "GBR",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "reservists"
+  },
+  {
+   "id": "r_inspectors",
+   "radiant": true,
+   "kind": "allies",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 3,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Союзники проверяют склад {city.in}",
+     "text": "{city.to} приехала комиссия союзников. Она сверяет ящики с накладными и дошла до двухсот генераторов. На месте их сто сорок.\n\nНачальник склада объясняет: шестьдесят он отдал больницам и школам без бумаг, потому что была зима. Врачи это подтверждают.\n\nПомощник предлагает оформить всё задним числом. Главный бухгалтер отказывается подписывать и советует рассказать комиссии как было."
+    },
+    {
+     "title": "Комиссия не досчиталась генераторов {city.in}",
+     "text": "Шведский ревизор второй день сидит на складе {city.in} и пересчитывает одно и то же. Не хватает шестидесяти генераторов, присланных в помощь.\n\nСторож показал ему тетрадь: «Школа, два. Роддом, четыре. Пекарня, один». Ни печатей, ни подписей.\n\nМожно признать беспорядок и показать, где генераторы работают. Можно за ночь сделать правильные бумаги, и тогда комиссия уедет завтра."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Рассказать правду и показать генераторы",
+     "hint": "",
+     "after": "Ревизор объехал восемнадцать адресов и в роддоме просидел дольше всего. В отчёте он написал: «Беспорядок. Не воровство».",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "trust",
+       "ally": "SWE",
+       "add": 5
+      },
+      {
+       "do": "trust",
+       "ally": "ALL",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "majority",
+       "of": "THIS",
+       "add": -1
+      }
+     ]
+    },
+    {
+     "text": "Оформить бумаги задним числом",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.5,
+       "text": "Комиссия поставила печать и уехала. Главный бухгалтер уволился без объяснений.",
+       "effects": [
+        {
+         "do": "trust",
+         "ally": "ALL",
+         "add": 1
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -1
+        }
+       ]
+      },
+      {
+       "chance": 0.5,
+       "text": "На накладной стояла дата, когда склад ещё не построили. Помощь приостановили до новой проверки.",
+       "effects": [
+        {
+         "do": "trust",
+         "ally": "ALL",
+         "add": -5
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -60
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "checkpoint"
+  },
+  {
+   "id": "r_instructors",
+   "radiant": true,
+   "kind": "allies",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 2,
+   "cooldown": 24,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Польша предлагает обучать солдат {city.by}",
+     "text": "Варшава готова прислать {city.to} сорок инструкторов и научить роту {unit.gen} работать в тесном контакте с танками. Курс займёт месяц.\n\n{officer} доволен, но просит учесть: рота нужна ему на передовой, и месяц без неё будет трудным.\n\nВ парламенте Польши часть депутатов против отправки военных в чужую страну. Они ждут от Киева ясной просьбы, чтобы было на что сослаться."
+    },
+    {
+     "title": "Союзники открывают учебный лагерь {city.by}",
+     "text": "В лесу {city.by} разметили учебное поле: польские сержанты готовы месяц гонять по нему наших солдат вместе с танками. Первой на учёбу зовут роту {unit.gen}.\n\nКомандир {officer} считает, что обученная рота стоит трёх необученных. Но целый месяц на её месте будет дыра.\n\nМожно отправить роту. Можно попросить инструкторов приехать прямо к передовой, хотя Варшаве это не понравится."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "alive": "POL"
+    }
+   ],
+   "options": [
+    {
+     "text": "Отправить роту на учёбу",
+     "hint": "",
+     "after": "Через месяц рота вернулась другой. Сержанты на прощание подарили ей колокол, в который звонили на обед.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": -0.05,
+       "turns": 10
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "b_squads",
+       "add": -0.04,
+       "turns": 4
+      },
+      {
+       "do": "trust",
+       "ally": "POL",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "text": "Попросить инструкторов приехать на передовую",
+     "hint": "",
+     "after": "Приехали семеро, самых упрямых. Варшава узнала об этом из газет и попросила больше так не делать.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": -0.03,
+       "turns": 8
+      },
+      {
+       "do": "trust",
+       "ally": "POL",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "conscripts"
+  },
+  {
+   "id": "r_tank_shop",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 3,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Автобусный парк {city.in} чинит танки",
+     "text": "{city.in} слесари автобусного парка взялись ремонтировать подбитую технику {unit.gen}. За месяц вернули в строй девять машин.\n\nЧтобы делать больше, им нужны два цеха из трёх. Тогда на линию будет выходить каждый третий автобус, а многие жители ездят на работу только так.\n\n{officer} просит поддержать мастеров: в очереди на ремонт стоят ещё одиннадцать машин."
+    },
+    {
+     "title": "Рабочие {city.gen} просят отдать цех под ремонт танков",
+     "text": "Во дворе автобусного парка {city.in} стоит танк {unit.gen} без гусеницы. Бригадир слесарей говорит, что к пятнице он поедет. Ещё одиннадцать машин ждут очереди в поле под открытым небом.\n\nРабочие просят отдать под ремонт два цеха и давать им паёк, как солдатам.\n\nМэр против: без автобусов люди с окраин будут ходить на работу пешком по два часа."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Отдать под ремонт два цеха",
+     "hint": "",
+     "after": "На линию выходит каждый третий автобус, на остановках толпы. Танки возвращаются на фронт почти каждый день.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "repair",
+       "add": 0.12,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    },
+    {
+     "text": "Оставить один цех и добавить паёк",
+     "hint": "",
+     "after": "Работают в две смены. Автобусы ходят как прежде, и одна машина в три дня возвращается на фронт.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "repair",
+       "add": 0.05,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "t72"
+  },
+  {
+   "id": "r_orphans",
+   "radiant": true,
+   "kind": "democracy",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 2,
+   "cooldown": 26,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Детский дом {city.in} принял детей с фронта",
+     "text": "Ночью {city.to} привезли тридцать одного ребёнка из прифронтового приюта. Кроватей на всех не хватило, младшие спят по двое.\n\nДиректор получила предложение из Германии: семьи готовы взять всех на время войны. Некоторым детям там будет спокойнее.\n\nНо у девятерых есть родственники, которых ещё ищут. Воспитатели боятся, что уехавших потом не соберут."
+    },
+    {
+     "title": "Тридцать один ребёнок ждёт решения {city.in}",
+     "text": "Восьмилетний Ваня приехал {city.to} с табличкой на шее: имя, год рождения и слово «дядя» без адреса. Таких детей в детском доме теперь тридцать один.\n\nНемецкий фонд предлагает семьи, врачей и школу до конца войны. Самолёт готов на выходных.\n\nВоспитатели просят другого: дом побольше и трёх человек, которые будут искать родственников."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "alive": "DEU"
+    }
+   ],
+   "options": [
+    {
+     "text": "Дать дом и искать родственников",
+     "hint": "",
+     "after": "Детям отдали пустой санаторий. За месяц нашли семь семей. Дядя Вани оказался машинистом и приехал прямо на локомотиве.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -40
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    },
+    {
+     "text": "Отправить детей в Германию",
+     "hint": "",
+     "after": "Дети улетели в воскресенье. Через неделю пришли первые письма: они живут в семьях и ходят в школу, но многие просятся домой.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "trust",
+       "ally": "DEU",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "school"
+  },
+  {
+   "id": "r_grandfather",
+   "radiant": true,
+   "kind": "weariness",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 2,
+   "cooldown": 26,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Семидесятилетний пенсионер {city.from} просится на фронт",
+     "text": "В военкомат {city.gen} пришёл Григорий Лукич, семьдесят один год. Он сорок лет был сапёром, потом учил этому других. Его выставляли за дверь трижды, и трижды он возвращался с тем же рюкзаком.\n\n{unit.dat} как раз не хватает сапёров. {officer} готов взять старика инструктором, хотя закон этого не разрешает.\n\nВоенком просит решить вопрос сверху, потому что в четвёртый раз Григорий Лукич обещал прийти со своими учениками."
+    },
+    {
+     "title": "Старый сапёр {city.from} нашёл мину раньше прибора",
+     "text": "На учениях {city.by} пенсионер с тростью остановил группу молодых сапёров и показал на кочку. Под ней лежала забытая учебная мина, которую не заметил прибор.\n\nГригорию Лукичу семьдесят один год. Он просит взять его в {unit.acc}. По возрасту нельзя, но {officer} пишет, что такого учителя у него никогда не было.\n\nВрачи напоминают о сердце. Жена старика тоже пришла в военкомат и сказала, что удержать его не может."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Взять его инструктором",
+     "hint": "",
+     "after": "Ему выдали форму на два размера больше. Молодые сапёры зовут его «Лукич» и не делают шага, пока он не кивнёт.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "losses",
+       "add": -0.03,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      }
+     ]
+    },
+    {
+     "text": "Поблагодарить и отправить домой",
+     "hint": "",
+     "after": "Ему вручили грамоту. Он повесил её в сарае, где по вечерам учит соседских ребят держать щуп.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "conscripts"
+  },
+  {
+   "id": "r_dam",
+   "radiant": true,
+   "kind": "economy",
+   "country": "UKR",
+   "pick": "REAR",
+   "weight": 2,
+   "cooldown": 24,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Вода подходит к плотине у {city.gen}",
+     "text": "После дождей водохранилище у {city.gen} заполнилось до края. Смотритель плотины докладывает: затвор заржавел, и если его не открыть в ближайшие сутки, вода пойдёт поверх.\n\nОткрыть можно только полностью. Тогда затопит луга и дорогу, по которой идут грузы к фронту, зато сам город останется сухим.\n\nИнженеры предлагают укрепить гребень мешками. Для этого нужны тысяча человек и много удачи."
+    },
+    {
+     "title": "Старая плотина у {city.gen} дала течь",
+     "text": "Дежурный услышал шум воды в три часа ночи и увидел струю толщиной с руку. Плотину у {city.gen} не ремонтировали с начала войны, а дожди не прекращаются неделю.\n\nМожно спустить воду. Она уйдёт на луга и размоет военную дорогу.\n\nМожно вывести на плотину всех, кто способен поднять мешок с песком. Инженер говорит, что шансы больше половины, но расписываться под этим не хочет."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "weather": [
+      "rain",
+      "mud"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Спустить воду",
+     "hint": "",
+     "after": "Вода ушла в луга с глухим рёвом. Дорогу закрыло на неделю, в домах сухо.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -60
+      },
+      {
+       "do": "infra",
+       "region": "HERE",
+       "add": -1
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Укреплять плотину мешками с песком",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.65,
+       "text": "Работали всю ночь, передавая мешки по цепи. К утру дождь перестал, и плотина выстояла.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 5
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -20
+        }
+       ]
+      },
+      {
+       "chance": 0.35,
+       "text": "Под утро гребень размыло. Людей успели отозвать, но нижние улицы стоят в воде по окна.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -5
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -90
+        },
+        {
+         "do": "stat",
+         "stat": "weariness",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "delta"
+  },
+  {
+   "id": "r_rail",
+   "radiant": true,
+   "kind": "hybrid",
+   "country": "UKR",
+   "pick": "KEY",
+   "weight": 3,
+   "cooldown": 16,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "У станции {city} взорваны рельсы",
+     "text": "В шесть утра под грузовым составом у станции {city} сработал заряд. Локомотив сошёл с рельсов, машинист жив. Движение к фронту остановлено.\n\nРемонтники обещают открыть путь к вечеру. Обходчик говорит, что нашёл рядом ещё одну свежую яму, пустую: значит, вернутся.\n\nМожно посадить охрану на каждом мосту, но для этого придётся снять людей {unit.gen} с отдыха. Можно устроить засаду у пустой ямы и ждать."
+    },
+    {
+     "title": "Диверсия на железной дороге у {city.gen}",
+     "text": "Три вагона с мукой и два с патронами лежат под откосом у {city.gen}. Следователи нашли провод и детский рюкзак, в котором принесли заряд.\n\nПо словам жителей, накануне там гуляли двое подростков. Полиция подозревает, что их наняли через интернет за небольшие деньги.\n\nЖелезнодорожники просят охрану на мостах. Контрразведка предлагает не поднимать шума и дождаться, пока наниматель объявится снова."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Поставить охрану на мостах",
+     "hint": "",
+     "after": "Поезда пошли по расписанию. Солдаты, которые должны были отсыпаться, дежурят у мостов по двое.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "prep",
+       "add": 0.05,
+       "turns": 6
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -20
+      }
+     ]
+    },
+    {
+     "text": "Устроить засаду",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "На третью ночь взяли двоих подростков и взрослого, который ждал их в машине. У него нашли список ещё одиннадцати мостов.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "secrecy",
+         "add": 0.1,
+         "turns": 8
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "Засада прождала неделю впустую. Взорвали другой мост, в сорока километрах.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -70
+        },
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -2
+        },
+        {
+         "do": "politics",
+         "of": "THIS",
+         "key": "prep",
+         "add": -0.05,
+         "turns": 4
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "rails"
+  },
+  {
+   "id": "r_operator",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "FRONT",
+   "weight": 3,
+   "cooldown": 26,
+   "cooldown_region": 26,
+   "limit": 1,
+   "variants": [
+    {
+     "title": "Бывший крановщик стал лучшим оператором дронов",
+     "text": "В {unit.dat} служит Миша Гай, двадцать три года, до войны крановщик. За месяц его дроны подбили {city.by} девять танков. Он говорит, что разница невелика: и там и тут надо попасть крюком в петлю.\n\nПротивник тоже узнал о нём. Дважды обстреляли блиндаж, из которого он только что ушёл.\n\n{officer} просит решить, что делать дальше. Оставить на передовой, где он нужнее всего, или отправить {rear.to} учить других."
+    },
+    {
+     "title": "За оператором {unit.gen} охотятся",
+     "text": "{city.by} перехватили переговоры противника. В них трижды прозвучало слово «крановщик» и координаты. Речь о Мише Гае, операторе дронов {unit.gen}: до войны он работал на стройке, а теперь на его счету девять танков.\n\n{officer} уже дважды менял ему укрытие. Сам Миша просит только новые очки и чтобы не сообщали матери.\n\nУчебный центр {rear.in} готов принять его хоть завтра."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Оставить на передовой и дать охрану",
+     "hint": "",
+     "after": "Ему выделили двух солдат для охраны и новый блиндаж. За следующую неделю он подбил ещё два танка.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "RUS",
+       "add": -80
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "event",
+       "id": "r_operator_2",
+       "in": 5
+      }
+     ]
+    },
+    {
+     "text": "Отправить учить других",
+     "hint": "",
+     "after": "Он учит новичков {rear.in}. За первый месяц к полётам допустили сорок человек. На участке {city.by} его пока заменить некем.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "works",
+       "add": 0.03,
+       "turns": 8
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "intel",
+       "add": 0.08,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "drone"
+  },
+  {
+   "id": "r_operator_2",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "chain_only": true,
+   "variants": [
+    {
+     "title": "Блиндаж оператора {city.by} накрыло обстрелом",
+     "text": "Сегодня в пять утра блиндаж, где работал Миша Гай, получил прямое попадание. Одного из охранявших его солдат откопали живым. Мишу нашли через два часа: контузия, сломана рука, просит чаю.\n\nВрачи говорят, что рука срастётся за два месяца. {officer} хочет вернуть его потом на передовую.\n\nМать, которой ничего не сообщали, узнала всё от соседа. Она приехала {rear.to} и сидит в коридоре госпиталя."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "После лечения перевести в учебный центр",
+     "hint": "",
+     "after": "Он учит с рукой в гипсе. Мать устроилась туда же в столовую и следит, чтобы он обедал.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "politics",
+       "of": "THIS",
+       "key": "intel",
+       "add": 0.08,
+       "turns": 10
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Дать ему выбрать самому",
+     "hint": "",
+     "after": "Он вернулся на позиции {city.by} через шесть недель, раньше срока. Мать уехала домой и попросила звонить ей каждый вечер.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "RUS",
+       "add": -60
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": 1
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "field_phone"
+  },
+  {
+   "id": "r_refuse_medal",
+   "radiant": true,
+   "kind": "military",
+   "country": "UKR",
+   "pick": "WON",
+   "weight": 3,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Командир бригады {officer} отказался от награды",
+     "text": "За бой {city.by} командира бригады {officer.acc} представили к ордену. Он прислал отказ и список из четырнадцати фамилий: этих людей он просит наградить вместо себя. Девять из них погибли.\n\nВ администрации уже готовят церемонию с телевидением и считают отказ неудобным.\n\nМожно уговорить командира приехать. Можно вручить ордена семьям по его списку, без камер."
+    },
+    {
+     "title": "Командир {unit.gen} просит наградить не его",
+     "text": "В наградной комиссии лежит письмо {city.from}. {officer} благодарит за орден и пишет, что взял бы его, если бы сам сидел за пулемётом у моста. За пулемётом сидел рядовой Кулик, и его больше нет.\n\nК письму приложены четырнадцать имён с короткими пояснениями, кто что сделал.\n\nТелевидение ждёт красивой церемонии с командиром. Комиссия предлагает вручить ордена по списку, но это займёт время и пройдёт незаметно."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "war": [
+      "RUS",
+      "THIS"
+     ]
+    },
+    {
+     "army": true
+    }
+   ],
+   "options": [
+    {
+     "text": "Наградить людей по списку",
+     "hint": "",
+     "after": "К девяти семьям приехали офицеры с орденами. Мать рядового Кулика попросила прочитать письмо командира вслух.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "weariness",
+       "of": "THIS",
+       "add": -3
+      }
+     ]
+    },
+    {
+     "text": "Провести церемонию с командиром",
+     "hint": "",
+     "after": "{officer} приехал, получил орден и прямо перед камерами прочитал четырнадцать имён. Эфир продлили на две минуты.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "reservists"
+  },
+  {
+   "id": "g2_bridge",
+   "radiant": true,
+   "kind": "hybrid",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 3,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Под железнодорожным мостом нашли взрывчатку",
+     "text": "Дорожный рабочий заметил под опорой моста мешок, которого вчера не было. Сапёры вынули из него восемь килограммов взрывчатки и таймер. До взрыва оставалось сорок минут, а по расписанию как раз шёл пассажирский поезд.\n\nПолиция просит закрыть на проверку все мосты страны. Это остановит движение на двое суток.\n\nМинистр транспорта предлагает проверять их ночью, не объявляя причину."
+    },
+    {
+     "title": "Машинист остановил поезд перед заминированным мостом",
+     "text": "Машинист пассажирского поезда увидел на пути человека с фонарём и затормозил. Человек убежал, а под мостом нашли заряд. В поезде ехали триста двадцать человек.\n\nКто был с фонарём, неизвестно: возможно, один из тех, кто этот заряд ставил.\n\nПолиция требует закрыть на двое суток все мосты. Министр боится паники и предлагает проверить их без объявлений."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Закрыть и проверить все мосты",
+     "hint": "",
+     "after": "Двое суток страна ездила в объезд. Нашли ещё два заряда. На третий день машинисты приветствовали сапёров гудками.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -70
+      }
+     ]
+    },
+    {
+     "text": "Проверять ночью и не объявлять",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.7,
+       "text": "Проверка заняла две недели и ничего не нашла. Газеты о ней не узнали.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 1
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -20
+        }
+       ]
+      },
+      {
+       "chance": 0.3,
+       "text": "На шестой день взорвался мост, до которого очередь не дошла. Выяснилось, что власти знали об угрозе.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -7
+        },
+        {
+         "do": "infra",
+         "region": "HERE",
+         "add": -1
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "checkpoint"
+  },
+  {
+   "id": "g2_shelter",
+   "radiant": true,
+   "kind": "military",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 2,
+   "cooldown": 22,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Под школой нашли забытое бомбоубежище",
+     "text": "Рабочие чинили трубу и пробили стену в убежище времён холодной войны. Там стоят койки, лежат противогазы и журнал с последней записью тридцатипятилетней давности.\n\nРодители требуют привести его в порядок. Выяснилось, что таких убежищ в стране почти тысяча, и половину давно сдали под склады и рестораны.\n\nМожно вернуть их все и отремонтировать. Можно начать со школ и больниц."
+    },
+    {
+     "title": "Жители спрашивают, где им прятаться",
+     "text": "Во время учебной тревоги люди пошли по указателям к убежищу и пришли в ночной клуб. Владелец предъявил договор аренды и предложил всем лимонад.\n\nПосле этого в мэрии стали приходить тысячи писем с одним вопросом: куда бежать, если тревога окажется настоящей.\n\nПравительство может вернуть и отремонтировать все убежища. Это дорого. Можно ограничиться школами и больницами."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Вернуть и отремонтировать все",
+     "hint": "",
+     "after": "Рестораны съехали с руганью. Через два месяца на дверях убежищ висели новые таблички, а дети знали дорогу к ним наизусть.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "debt",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 5
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    },
+    {
+     "text": "Начать со школ и больниц",
+     "hint": "",
+     "after": "Работы идут без шума. К концу месяца готова первая сотня убежищ, остальным придётся ждать.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 2
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "metro"
+  },
+  {
+   "id": "g2_hoard",
+   "radiant": true,
+   "kind": "economy",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 3,
+   "cooldown": 18,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Из магазинов исчезли соль и батарейки",
+     "text": "В интернете написали, что границы закроют в понедельник. К вечеру пятницы в магазинах не осталось соли, круп и батареек. На парковке подрались двое из-за последнего мешка риса.\n\nНа складах всего этого хватит на полгода. Торговцы успевают подвозить, но цены уже выросли втрое.\n\nМожно ввести норму на покупателя. Можно открыть склады и показать людям полки до потолка."
+    },
+    {
+     "title": "Очереди за мукой после слуха о закрытии границ",
+     "text": "Пенсионерка вывезла из магазина на детской коляске сорок килограммов муки. Когда репортёр спросил, зачем столько, она ответила, что помнит, как бывает иначе.\n\nСлух о закрытии границ оказался ложным, но полки пусты в шести городах. Перекупщики продают соль с машин.\n\nМинистр торговли предлагает нормы. Его заместитель предлагает другое: пустить телевидение на склады."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Ввести норму на покупателя",
+     "hint": "",
+     "after": "Очереди стали спокойнее, но не короче. Вспомнили слово «талоны», и от этого многим не по себе.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -2
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": 30
+      }
+     ]
+    },
+    {
+     "text": "Показать людям полные склады",
+     "hint": "",
+     "after": "Журналист шёл между мешками восемь минут без остановки. К понедельнику соль вернулась на полки, и покупали её мало.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 3
+      },
+      {
+       "do": "stat",
+       "stat": "supply",
+       "of": "THIS",
+       "add": -30
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "empty_shelves"
+  },
+  {
+   "id": "g2_conscript",
+   "radiant": true,
+   "kind": "military",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 3,
+   "cooldown": 22,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "На учения не явился каждый третий резервист",
+     "text": "Повестки получили девять тысяч резервистов, на сборный пункт пришли шесть. Остальные прислали справки. Один врач выписал за неделю четыреста заключений о плоскостопии.\n\nГенералы требуют наказать уклонившихся: завтра повестки могут понадобиться всерьёз.\n\nМинистр труда советует посмотреть, почему люди не идут. Пособие на время сборов не покрывает и половины зарплаты."
+    },
+    {
+     "title": "Четыреста резервистов заболели в один день",
+     "text": "Начальник сборного пункта разложил справки на полу спортзала, и пол кончился. Каждый третий резервист страны сообщил, что болен.\n\nТе, кто пришёл, рассказывают, что спали в холодных палатках, а дома у них стоит работа. Владелец автомастерской потерял за две недели всех клиентов.\n\nАрмия хочет судить уклонившихся. Профсоюзы предлагают платить резервистам полную зарплату."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Наказать уклонившихся",
+     "hint": "",
+     "after": "Врача лишили лицензии, остальные заплатили штраф. На следующие сборы пришли почти все и почти все молчали.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 60
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": -2
+      }
+     ]
+    },
+    {
+     "text": "Платить резервистам полную зарплату",
+     "hint": "",
+     "after": "Казна вздохнула, зато на сборы стали приходить с друзьями. Палатки тоже заменили.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "manpower",
+       "of": "THIS",
+       "add": 50
+      },
+      {
+       "do": "stat",
+       "stat": "debt",
+       "of": "THIS",
+       "add": 2
+      },
+      {
+       "do": "stat",
+       "stat": "war_support",
+       "of": "THIS",
+       "add": 4
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "conscripts"
+  },
+  {
+   "id": "g2_neighbours",
+   "radiant": true,
+   "kind": "unrest",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 2,
+   "cooldown": 24,
+   "cooldown_region": 26,
+   "limit": 2,
+   "variants": [
+    {
+     "title": "Соседи поссорились из-за приюта для беженцев",
+     "text": "В пустующую гостиницу на окраине должны поселить двести беженцев. Жители улицы разделились: одни повесили на заборы приветственные плакаты, другие перекрыли въезд машинами.\n\nСреди вторых не только злые люди. Они говорят, что на всю окраину один врач и автобус ходит раз в час.\n\nМожно поселить беженцев под охраной полиции. Можно сначала прислать врача и второй автобус, хотя это займёт месяц."
+    },
+    {
+     "title": "Въезд в приют для беженцев перекрыли машинами",
+     "text": "Автобус с семьями из зоны боёв простоял четыре часа перед гостиницей, куда его не пустили местные жители. В автобусе плакали дети. Наконец одна из протестующих принесла им чаю и осталась.\n\nТребования у жителей простые: врач, транспорт, фонари. Обещали им это ещё пять лет назад.\n\nПолиция готова расчистить въезд за десять минут. Мэр просит месяц, чтобы выполнить старые обещания."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Расчистить въезд силами полиции",
+     "hint": "",
+     "after": "Семьи поселили в тот же вечер. По ночам у гостиницы дежурит патруль, и в окна дважды бросали камни.",
+     "ai": 2,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": -3
+      },
+      {
+       "do": "unrest",
+       "region": "HERE",
+       "turns": 2
+      }
+     ]
+    },
+    {
+     "text": "Сначала прислать врача и автобус",
+     "hint": "",
+     "after": "Через месяц гостиница открылась. Врач принимает и старых жителей, и новых, и в очереди они уже ругаются вместе.",
+     "ai": 1,
+     "effects": [
+      {
+       "do": "stat",
+       "stat": "debt",
+       "of": "THIS",
+       "add": 1
+      },
+      {
+       "do": "stat",
+       "stat": "stability",
+       "of": "THIS",
+       "add": 4
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "lviv_street"
+  },
+  {
+   "id": "g2_drone_airport",
+   "radiant": true,
+   "kind": "hybrid",
+   "country": "ANY",
+   "pool": [
+    "AUT",
+    "BEL",
+    "BGR",
+    "HRV",
+    "CZE",
+    "DNK",
+    "EST",
+    "FIN",
+    "FRA",
+    "DEU",
+    "GRC",
+    "HUN",
+    "IRL",
+    "ITA",
+    "LVA",
+    "LTU",
+    "MDA",
+    "NLD",
+    "NOR",
+    "POL",
+    "PRT",
+    "ROU",
+    "SVK",
+    "SVN",
+    "ESP",
+    "SWE",
+    "CHE",
+    "GBR"
+   ],
+   "pick": "ANY_OWN",
+   "weight": 3,
+   "cooldown": 20,
+   "cooldown_region": 26,
+   "limit": 3,
+   "variants": [
+    {
+     "title": "Неизвестный дрон остановил работу аэропорта",
+     "text": "В семь вечера над полосой главного аэропорта завис дрон с выключенными огнями. Сорок рейсов отменены, девять тысяч человек спят на чемоданах.\n\nКто им управляет, неизвестно. Военные могут сбить его, но обломки упадут рядом с топливным складом.\n\nПолиция ищет оператора по радиосигналу. Ей нужно ещё несколько часов, и дрон, по её словам, может провисеть всю ночь."
+    },
+    {
+     "title": "Девять тысяч пассажиров ночуют в аэропорту",
+     "text": "Третью ночь подряд ровно в семь над взлётной полосой появляется дрон, и аэропорт закрывают. Сегодня пассажиры встретили его свистом.\n\nАппарат большой, его не купишь в магазине. Прошлой ночью полиция почти нашла место, откуда им управляют, но он улетел раньше.\n\nВоенные предлагают наконец его сбить. Начальник пожарной охраны напоминает, что под ним стоят цистерны с керосином."
+    }
+   ],
+   "from": "2027-07",
+   "to": "2028-12",
+   "when": [
+    {
+     "peace": [
+      "RUS",
+      "THIS"
+     ]
+    }
+   ],
+   "options": [
+    {
+     "text": "Сбить дрон",
+     "hint": "",
+     "ai": 2,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.75,
+       "text": "Обломки упали на пустую стоянку. Внутри нашли детали с заводским клеймом, спиленным не до конца.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 4
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 3
+        }
+       ]
+      },
+      {
+       "chance": 0.25,
+       "text": "Горящий обломок попал в цистерну. Пожар тушили до утра, терминал закрыт на месяц.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -4
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -90
+        },
+        {
+         "do": "infra",
+         "region": "HERE",
+         "add": -1
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "text": "Искать оператора",
+     "hint": "",
+     "ai": 1,
+     "effects": [],
+     "outcomes": [
+      {
+       "chance": 0.6,
+       "text": "В фургоне у лесной дороги взяли двоих. Они называют себя любителями птиц, но птиц в лесу не назвали ни одной.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": 5
+        },
+        {
+         "do": "stat",
+         "stat": "war_support",
+         "of": "THIS",
+         "add": 2
+        }
+       ]
+      },
+      {
+       "chance": 0.4,
+       "text": "К утру дрон улетел за границу. Аэропорт открылся, а вечером все снова смотрели на небо.",
+       "effects": [
+        {
+         "do": "stat",
+         "stat": "stability",
+         "of": "THIS",
+         "add": -3
+        },
+        {
+         "do": "stat",
+         "stat": "supply",
+         "of": "THIS",
+         "add": -40
+        }
+       ]
+      }
+     ]
+    }
+   ],
+   "facts": [],
+   "style": "country",
+   "image": "airport_cargo"
+  }
+ ]
+}

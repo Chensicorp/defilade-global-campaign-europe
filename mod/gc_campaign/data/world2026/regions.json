@@ -1,0 +1,9758 @@
+{
+ "_note": "World 2026 regions: hand-placed centres, computed adjacency (see tools/world_gen.py).",
+ "regions": {
+  "alb_albania": {
+   "name": "Albania",
+   "country": "ALB",
+   "lonlat": [
+    20.0,
+    41.1
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "grc_epirus",
+    "mkd_macedonia",
+    "mne_montenegro",
+    "xkx_kosovo",
+    "xkx_north"
+   ],
+   "share": 1.0,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "arm_armenia": {
+   "name": "Armenia",
+   "country": "ARM",
+   "lonlat": [
+    44.8,
+    40.3
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aze_azerbaijan",
+    "geo_georgia",
+    "irn_tabriz",
+    "tur_east"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "aut_vienna": {
+   "name": "Vienna",
+   "country": "AUT",
+   "lonlat": [
+    16.2,
+    48.1
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aut_west",
+    "cze_moravia",
+    "cze_prague",
+    "hun_budapest",
+    "svk_slovakia",
+    "svn_slovenia"
+   ],
+   "share": 0.6,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "aut_west": {
+   "name": "Tyrol",
+   "country": "AUT",
+   "lonlat": [
+    12.2,
+    47.3
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aut_vienna",
+    "che_bern",
+    "cze_prague",
+    "deu_munich",
+    "ita_venice",
+    "svn_slovenia"
+   ],
+   "share": 0.4,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "aze_azerbaijan": {
+   "name": "Azerbaijan",
+   "country": "AZE",
+   "lonlat": [
+    48.6,
+    40.4
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "arm_armenia",
+    "geo_georgia",
+    "irn_tabriz",
+    "irn_tehran",
+    "rus_caucasus",
+    "tur_east"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "bel_brussels": {
+   "name": "Belgium",
+   "country": "BEL",
+   "lonlat": [
+    4.6,
+    50.7
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "deu_frankfurt",
+    "deu_ruhr",
+    "fra_alsace",
+    "fra_nord",
+    "lux_luxembourg",
+    "nld_amsterdam"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "bgr_sofia": {
+   "name": "Sofia",
+   "country": "BGR",
+   "lonlat": [
+    23.6,
+    42.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "bgr_varna",
+    "grc_thessaloniki",
+    "mkd_macedonia",
+    "rou_banat",
+    "rou_bucharest",
+    "srb_south"
+   ],
+   "share": 0.6667,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "bgr_varna": {
+   "name": "Varna",
+   "country": "BGR",
+   "lonlat": [
+    27.3,
+    43.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "bgr_sofia",
+    "grc_thessaloniki",
+    "rou_bucharest",
+    "rou_dobruja",
+    "tur_istanbul"
+   ],
+   "share": 0.3333,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "bih_bosnia": {
+   "name": "Bosnia",
+   "country": "BIH",
+   "lonlat": [
+    18.2,
+    43.85
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "bih_srpska",
+    "hrv_dalmatia",
+    "hrv_zagreb",
+    "mne_montenegro",
+    "srb_belgrade",
+    "srb_south"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "bih_srpska": {
+   "name": "Republika Srpska",
+   "country": "BIH",
+   "lonlat": [
+    17.2,
+    44.8
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "bih_bosnia",
+    "hrv_dalmatia",
+    "hrv_zagreb",
+    "srb_belgrade"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "blr_baranovichi": {
+   "name": "Baranovichi",
+   "country": "BLR",
+   "lonlat": [
+    26.0,
+    53.05
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "blr_grodno",
+    "blr_lida",
+    "blr_luninets",
+    "blr_minsk",
+    "blr_pinsk"
+   ],
+   "share": 0.03476,
+   "city": true,
+   "industry": 0.626,
+   "population": 0.626,
+   "vp": 0.156,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.1318,
+   "hub": false
+  },
+  "blr_bobruisk": {
+   "name": "Bobruisk",
+   "country": "BLR",
+   "lonlat": [
+    29.2,
+    53.15
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_minsk",
+    "blr_mogilev",
+    "blr_mozyr",
+    "blr_zhitkovichi",
+    "blr_zhlobin"
+   ],
+   "share": 0.02778,
+   "city": true,
+   "industry": 0.5,
+   "population": 0.5,
+   "vp": 0.125,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.1225,
+   "hub": false
+  },
+  "blr_brest": {
+   "name": "Brest",
+   "country": "BLR",
+   "lonlat": [
+    23.85,
+    52.15
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_kobrin",
+    "pol_lublin",
+    "pol_podlasie",
+    "ukr_kamin_kashyrskyi",
+    "ukr_kovel"
+   ],
+   "share": 0.04213,
+   "city": true,
+   "industry": 0.758,
+   "population": 0.758,
+   "vp": 0.19,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.1417,
+   "hub": true
+  },
+  "blr_gomel": {
+   "name": "Gomel",
+   "country": "BLR",
+   "lonlat": [
+    31.0,
+    52.42
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "blr_krichev",
+    "blr_rechitsa",
+    "blr_zhlobin",
+    "rus_novozybkov",
+    "ukr_chernihiv",
+    "ukr_koriukivka"
+   ],
+   "share": 0.06349,
+   "city": true,
+   "industry": 1.143,
+   "population": 1.143,
+   "vp": 0.286,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.1892,
+   "hub": true
+  },
+  "blr_grodno": {
+   "name": "Grodno",
+   "country": "BLR",
+   "lonlat": [
+    23.95,
+    53.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "blr_baranovichi",
+    "blr_kobrin",
+    "blr_lida",
+    "ltu_lithuania",
+    "pol_podlasie"
+   ],
+   "share": 0.05898,
+   "city": true,
+   "industry": 1.062,
+   "population": 1.062,
+   "vp": 0.265,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.2139,
+   "hub": true
+  },
+  "blr_kobrin": {
+   "name": "Kobrin",
+   "country": "BLR",
+   "lonlat": [
+    24.45,
+    52.4
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_brest",
+    "blr_grodno",
+    "blr_pinsk",
+    "pol_podlasie",
+    "ukr_kamin_kashyrskyi"
+   ],
+   "share": 0.0158,
+   "city": false,
+   "industry": 0.284,
+   "population": 0.284,
+   "vp": 0.071,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.1025,
+   "hub": false
+  },
+  "blr_krichev": {
+   "name": "Krichev",
+   "country": "BLR",
+   "lonlat": [
+    31.7,
+    53.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_gomel",
+    "blr_mogilev",
+    "blr_zhlobin",
+    "rus_klintsy",
+    "rus_novozybkov",
+    "rus_smolensk"
+   ],
+   "share": 0.01488,
+   "city": false,
+   "industry": 0.268,
+   "population": 0.268,
+   "vp": 0.067,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.0929,
+   "hub": false
+  },
+  "blr_lida": {
+   "name": "Lida",
+   "country": "BLR",
+   "lonlat": [
+    25.45,
+    53.85
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_baranovichi",
+    "blr_grodno",
+    "blr_minsk",
+    "blr_vitebsk",
+    "ltu_lithuania"
+   ],
+   "share": 0.03476,
+   "city": false,
+   "industry": 0.626,
+   "population": 0.626,
+   "vp": 0.156,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.2145,
+   "hub": false
+  },
+  "blr_luninets": {
+   "name": "Luninets",
+   "country": "BLR",
+   "lonlat": [
+    27.0,
+    52.25
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_baranovichi",
+    "blr_minsk",
+    "blr_pinsk",
+    "blr_zhitkovichi",
+    "ukr_sarny"
+   ],
+   "share": 0.01159,
+   "city": false,
+   "industry": 0.209,
+   "population": 0.209,
+   "vp": 0.052,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.0842,
+   "hub": false
+  },
+  "blr_minsk": {
+   "name": "Minsk",
+   "country": "BLR",
+   "lonlat": [
+    27.6,
+    53.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "blr_baranovichi",
+    "blr_bobruisk",
+    "blr_lida",
+    "blr_luninets",
+    "blr_mogilev",
+    "blr_vitebsk",
+    "blr_zhitkovichi"
+   ],
+   "share": 0.4444,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "blr_mogilev": {
+   "name": "Mogilev",
+   "country": "BLR",
+   "lonlat": [
+    30.33,
+    53.9
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_bobruisk",
+    "blr_krichev",
+    "blr_minsk",
+    "blr_vitebsk",
+    "blr_zhlobin",
+    "rus_smolensk"
+   ],
+   "share": 0.04762,
+   "city": true,
+   "industry": 0.857,
+   "population": 0.857,
+   "vp": 0.214,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.1952,
+   "hub": true
+  },
+  "blr_mozyr": {
+   "name": "Mozyr",
+   "country": "BLR",
+   "lonlat": [
+    29.25,
+    52.0
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_bobruisk",
+    "blr_rechitsa",
+    "blr_zhlobin",
+    "ukr_korosten",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.02282,
+   "city": false,
+   "industry": 0.411,
+   "population": 0.411,
+   "vp": 0.103,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.1265,
+   "hub": true
+  },
+  "blr_pinsk": {
+   "name": "Pinsk",
+   "country": "BLR",
+   "lonlat": [
+    25.85,
+    52.12
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_baranovichi",
+    "blr_kobrin",
+    "blr_luninets",
+    "ukr_kamin_kashyrskyi",
+    "ukr_varash"
+   ],
+   "share": 0.02422,
+   "city": false,
+   "industry": 0.436,
+   "population": 0.436,
+   "vp": 0.109,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "blr_brest",
+   "size": 0.1114,
+   "hub": true
+  },
+  "blr_rechitsa": {
+   "name": "Rechitsa",
+   "country": "BLR",
+   "lonlat": [
+    30.25,
+    52.2
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_gomel",
+    "blr_mozyr",
+    "blr_zhlobin",
+    "ukr_chernihiv",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.01488,
+   "city": false,
+   "industry": 0.268,
+   "population": 0.268,
+   "vp": 0.067,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.0801,
+   "hub": false
+  },
+  "blr_vitebsk": {
+   "name": "Vitebsk",
+   "country": "BLR",
+   "lonlat": [
+    29.2,
+    55.4
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_lida",
+    "blr_minsk",
+    "blr_mogilev",
+    "ltu_lithuania",
+    "lva_latvia",
+    "rus_pskov",
+    "rus_smolensk"
+   ],
+   "share": 0.1111,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "blr_zhitkovichi": {
+   "name": "Zhitkovichi",
+   "country": "BLR",
+   "lonlat": [
+    27.95,
+    52.15
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_bobruisk",
+    "blr_luninets",
+    "blr_minsk",
+    "ukr_korosten",
+    "ukr_sarny"
+   ],
+   "share": 0.00893,
+   "city": false,
+   "industry": 0.161,
+   "population": 0.161,
+   "vp": 0.04,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.0785,
+   "hub": false
+  },
+  "blr_zhlobin": {
+   "name": "Zhlobin",
+   "country": "BLR",
+   "lonlat": [
+    30.05,
+    52.88
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_bobruisk",
+    "blr_gomel",
+    "blr_krichev",
+    "blr_mogilev",
+    "blr_mozyr",
+    "blr_rechitsa"
+   ],
+   "share": 0.02183,
+   "city": false,
+   "industry": 0.393,
+   "population": 0.393,
+   "vp": 0.098,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "blr_gomel",
+   "size": 0.1151,
+   "hub": false
+  },
+  "che_bern": {
+   "name": "Switzerland",
+   "country": "CHE",
+   "lonlat": [
+    8.0,
+    46.8
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aut_west",
+    "deu_stuttgart",
+    "fra_alsace",
+    "fra_lyon",
+    "ita_milan",
+    "ita_turin",
+    "ita_venice"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "cyp_cyprus": {
+   "name": "Cyprus",
+   "country": "CYP",
+   "lonlat": [
+    33.0,
+    34.85
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "cyp_north",
+    "tur_adana"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "cyp_north": {
+   "name": "Northern Cyprus",
+   "country": "CYP",
+   "lonlat": [
+    33.6,
+    35.25
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "cyp_cyprus"
+   ],
+   "share": 0.5,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "cze_moravia": {
+   "name": "Moravia",
+   "country": "CZE",
+   "lonlat": [
+    17.1,
+    49.4
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "aut_vienna",
+    "cze_prague",
+    "pol_krakow",
+    "pol_silesia",
+    "svk_slovakia"
+   ],
+   "share": 0.4,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "cze_prague": {
+   "name": "Bohemia",
+   "country": "CZE",
+   "lonlat": [
+    14.2,
+    50.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aut_vienna",
+    "aut_west",
+    "cze_moravia",
+    "deu_munich",
+    "deu_saxony",
+    "pol_silesia"
+   ],
+   "share": 0.6,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "deu_berlin": {
+   "name": "Berlin",
+   "country": "DEU",
+   "lonlat": [
+    13.4,
+    52.5
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "deu_hamburg",
+    "deu_hanover",
+    "deu_saxony",
+    "pol_poznan"
+   ],
+   "share": 0.125,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "deu_frankfurt": {
+   "name": "Hesse",
+   "country": "DEU",
+   "lonlat": [
+    8.8,
+    50.1
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bel_brussels",
+    "deu_hanover",
+    "deu_munich",
+    "deu_ruhr",
+    "deu_saxony",
+    "deu_stuttgart",
+    "fra_alsace",
+    "lux_luxembourg"
+   ],
+   "share": 0.1042,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "deu_hamburg": {
+   "name": "Hamburg",
+   "country": "DEU",
+   "lonlat": [
+    10.0,
+    53.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "deu_berlin",
+    "deu_hanover",
+    "dnk_denmark",
+    "nld_amsterdam"
+   ],
+   "share": 0.1042,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "deu_hanover": {
+   "name": "Lower Saxony",
+   "country": "DEU",
+   "lonlat": [
+    9.3,
+    52.3
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "deu_berlin",
+    "deu_frankfurt",
+    "deu_hamburg",
+    "deu_ruhr",
+    "deu_saxony",
+    "nld_amsterdam"
+   ],
+   "share": 0.0833,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "deu_munich": {
+   "name": "Bavaria",
+   "country": "DEU",
+   "lonlat": [
+    11.7,
+    48.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aut_west",
+    "cze_prague",
+    "deu_frankfurt",
+    "deu_saxony",
+    "deu_stuttgart"
+   ],
+   "share": 0.1667,
+   "city": true,
+   "industry": 10,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "deu_ruhr": {
+   "name": "Rhine-Ruhr",
+   "country": "DEU",
+   "lonlat": [
+    7.0,
+    51.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bel_brussels",
+    "deu_frankfurt",
+    "deu_hanover",
+    "nld_amsterdam"
+   ],
+   "share": 0.1875,
+   "city": true,
+   "industry": 11,
+   "population": 9,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "deu_saxony": {
+   "name": "Saxony",
+   "country": "DEU",
+   "lonlat": [
+    13.2,
+    51.1
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "cze_prague",
+    "deu_berlin",
+    "deu_frankfurt",
+    "deu_hanover",
+    "deu_munich",
+    "pol_poznan",
+    "pol_silesia"
+   ],
+   "share": 0.0833,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "deu_stuttgart": {
+   "name": "Baden-Württemberg",
+   "country": "DEU",
+   "lonlat": [
+    9.0,
+    48.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "che_bern",
+    "deu_frankfurt",
+    "deu_munich",
+    "fra_alsace"
+   ],
+   "share": 0.1458,
+   "city": true,
+   "industry": 9,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "dnk_denmark": {
+   "name": "Denmark",
+   "country": "DNK",
+   "lonlat": [
+    9.6,
+    56.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "deu_hamburg",
+    "swe_skane"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "dza_algiers": {
+   "name": "Algiers",
+   "country": "DZA",
+   "lonlat": [
+    3.0,
+    36.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "dza_constantine",
+    "dza_oran",
+    "dza_sahara"
+   ],
+   "share": 0.3636,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "dza_constantine": {
+   "name": "Constantine",
+   "country": "DZA",
+   "lonlat": [
+    6.6,
+    36.0
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "dza_algiers",
+    "dza_sahara",
+    "tun_south",
+    "tun_tunis"
+   ],
+   "share": 0.1818,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "dza_hoggar": {
+   "name": "Hoggar",
+   "country": "DZA",
+   "lonlat": [
+    6.0,
+    24.5
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "dza_sahara",
+    "lby_fezzan",
+    "lby_tripoli"
+   ],
+   "share": 0.0909,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "dza_oran": {
+   "name": "Oran",
+   "country": "DZA",
+   "lonlat": [
+    -0.6,
+    35.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "dza_algiers",
+    "dza_sahara",
+    "mar_east"
+   ],
+   "share": 0.1818,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "dza_sahara": {
+   "name": "Algerian Sahara",
+   "country": "DZA",
+   "lonlat": [
+    3.0,
+    30.5
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "dza_algiers",
+    "dza_constantine",
+    "dza_hoggar",
+    "dza_oran",
+    "lby_tripoli",
+    "mar_east",
+    "mar_marrakesh",
+    "tun_south"
+   ],
+   "share": 0.1818,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "egy_alexandria": {
+   "name": "Alexandria",
+   "country": "EGY",
+   "lonlat": [
+    29.6,
+    31.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "egy_cairo",
+    "egy_west",
+    "lby_benghazi"
+   ],
+   "share": 0.2,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "egy_cairo": {
+   "name": "Cairo",
+   "country": "EGY",
+   "lonlat": [
+    31.2,
+    30.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "egy_alexandria",
+    "egy_sinai",
+    "egy_upper",
+    "egy_west"
+   ],
+   "share": 0.5333,
+   "city": true,
+   "industry": 10,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "egy_sinai": {
+   "name": "Sinai",
+   "country": "EGY",
+   "lonlat": [
+    33.8,
+    29.5
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_cairo",
+    "isr_negev",
+    "pse_gaza"
+   ],
+   "share": 0.0667,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "egy_upper": {
+   "name": "Upper Egypt",
+   "country": "EGY",
+   "lonlat": [
+    32.6,
+    25.8
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_cairo",
+    "egy_west"
+   ],
+   "share": 0.1333,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": "sea"
+  },
+  "egy_west": {
+   "name": "Western Desert",
+   "country": "EGY",
+   "lonlat": [
+    27.0,
+    27.5
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_alexandria",
+    "egy_cairo",
+    "egy_upper",
+    "lby_benghazi",
+    "lby_sirte"
+   ],
+   "share": 0.0667,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "esp_andalusia": {
+   "name": "Andalusia",
+   "country": "ESP",
+   "lonlat": [
+    -4.8,
+    37.4
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "esp_madrid",
+    "esp_valencia",
+    "mar_rabat",
+    "prt_lisbon"
+   ],
+   "share": 0.1667,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "esp_basque": {
+   "name": "Basque Country",
+   "country": "ESP",
+   "lonlat": [
+    -2.6,
+    43.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "esp_catalonia",
+    "esp_galicia",
+    "esp_madrid",
+    "esp_valencia",
+    "fra_bordeaux"
+   ],
+   "share": 0.1333,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "esp_catalonia": {
+   "name": "Catalonia",
+   "country": "ESP",
+   "lonlat": [
+    1.7,
+    41.7
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "esp_basque",
+    "esp_valencia",
+    "fra_bordeaux",
+    "fra_toulouse"
+   ],
+   "share": 0.2333,
+   "city": true,
+   "industry": 9,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "esp_galicia": {
+   "name": "Galicia",
+   "country": "ESP",
+   "lonlat": [
+    -7.9,
+    42.8
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "esp_basque",
+    "esp_madrid",
+    "prt_porto"
+   ],
+   "share": 0.0667,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "esp_madrid": {
+   "name": "Madrid",
+   "country": "ESP",
+   "lonlat": [
+    -3.7,
+    40.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "esp_andalusia",
+    "esp_basque",
+    "esp_galicia",
+    "esp_valencia",
+    "prt_lisbon",
+    "prt_porto"
+   ],
+   "share": 0.2667,
+   "city": true,
+   "industry": 10,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "esp_valencia": {
+   "name": "Valencia",
+   "country": "ESP",
+   "lonlat": [
+    -0.6,
+    39.3
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "esp_andalusia",
+    "esp_basque",
+    "esp_catalonia",
+    "esp_madrid"
+   ],
+   "share": 0.1333,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "est_estonia": {
+   "name": "Estonia",
+   "country": "EST",
+   "lonlat": [
+    25.2,
+    58.8
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "est_narva",
+    "fin_helsinki",
+    "lva_latvia",
+    "rus_pskov"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "est_narva": {
+   "name": "Ida-Viru (Narva)",
+   "country": "EST",
+   "lonlat": [
+    27.5,
+    59.2
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "est_estonia",
+    "rus_petersburg",
+    "rus_pskov"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "fin_central": {
+   "name": "Central Finland",
+   "country": "FIN",
+   "lonlat": [
+    26.5,
+    63.2
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "fin_helsinki",
+    "fin_lapland",
+    "rus_karelia"
+   ],
+   "share": 0.25,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "fin_helsinki": {
+   "name": "Helsinki",
+   "country": "FIN",
+   "lonlat": [
+    25.0,
+    60.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "est_estonia",
+    "fin_central",
+    "rus_karelia",
+    "rus_petersburg",
+    "swe_stockholm"
+   ],
+   "share": 0.625,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "fin_lapland": {
+   "name": "Lapland",
+   "country": "FIN",
+   "lonlat": [
+    26.0,
+    67.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "fin_central",
+    "nor_north",
+    "rus_karelia",
+    "rus_murmansk",
+    "swe_north"
+   ],
+   "share": 0.125,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "fra_alsace": {
+   "name": "Grand Est",
+   "country": "FRA",
+   "lonlat": [
+    6.4,
+    48.3
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "bel_brussels",
+    "che_bern",
+    "deu_frankfurt",
+    "deu_stuttgart",
+    "fra_lyon",
+    "fra_nord",
+    "fra_paris",
+    "lux_luxembourg"
+   ],
+   "share": 0.0976,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "fra_bordeaux": {
+   "name": "Aquitaine",
+   "country": "FRA",
+   "lonlat": [
+    -0.6,
+    44.8
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "esp_basque",
+    "esp_catalonia",
+    "fra_loire",
+    "fra_toulouse"
+   ],
+   "share": 0.0732,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "fra_brittany": {
+   "name": "Brittany",
+   "country": "FRA",
+   "lonlat": [
+    -2.8,
+    48.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "fra_loire",
+    "fra_paris"
+   ],
+   "share": 0.0732,
+   "city": false,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "fra_loire": {
+   "name": "Loire",
+   "country": "FRA",
+   "lonlat": [
+    0.7,
+    47.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "fra_bordeaux",
+    "fra_brittany",
+    "fra_lyon",
+    "fra_paris",
+    "fra_toulouse"
+   ],
+   "share": 0.0732,
+   "city": false,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "fra_lyon": {
+   "name": "Lyon",
+   "country": "FRA",
+   "lonlat": [
+    4.85,
+    45.75
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "che_bern",
+    "fra_alsace",
+    "fra_loire",
+    "fra_marseille",
+    "fra_paris",
+    "fra_toulouse",
+    "ita_turin"
+   ],
+   "share": 0.1463,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "fra_marseille": {
+   "name": "Provence",
+   "country": "FRA",
+   "lonlat": [
+    5.9,
+    43.5
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "fra_lyon",
+    "fra_toulouse",
+    "ita_turin"
+   ],
+   "share": 0.0976,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "fra_nord": {
+   "name": "Hauts-de-France",
+   "country": "FRA",
+   "lonlat": [
+    3.0,
+    50.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bel_brussels",
+    "fra_alsace",
+    "fra_paris",
+    "gbr_london"
+   ],
+   "share": 0.0976,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "fra_paris": {
+   "name": "Paris",
+   "country": "FRA",
+   "lonlat": [
+    2.35,
+    48.85
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "fra_alsace",
+    "fra_brittany",
+    "fra_loire",
+    "fra_lyon",
+    "fra_nord"
+   ],
+   "share": 0.2439,
+   "city": true,
+   "industry": 12,
+   "population": 10,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "fra_toulouse": {
+   "name": "Occitanie",
+   "country": "FRA",
+   "lonlat": [
+    1.8,
+    43.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "esp_catalonia",
+    "fra_bordeaux",
+    "fra_loire",
+    "fra_lyon",
+    "fra_marseille"
+   ],
+   "share": 0.0976,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "gbr_london": {
+   "name": "London",
+   "country": "GBR",
+   "lonlat": [
+    -0.1,
+    51.5
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "fra_nord",
+    "gbr_midlands",
+    "gbr_wales"
+   ],
+   "share": 0.3571,
+   "city": true,
+   "industry": 12,
+   "population": 10,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "gbr_midlands": {
+   "name": "Midlands",
+   "country": "GBR",
+   "lonlat": [
+    -1.8,
+    52.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "gbr_london",
+    "gbr_north",
+    "gbr_wales"
+   ],
+   "share": 0.2143,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "gbr_north": {
+   "name": "Northern England",
+   "country": "GBR",
+   "lonlat": [
+    -1.9,
+    54.3
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "gbr_midlands",
+    "gbr_scotland",
+    "gbr_ulster"
+   ],
+   "share": 0.1786,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "gbr_scotland": {
+   "name": "Scotland",
+   "country": "GBR",
+   "lonlat": [
+    -4.2,
+    56.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "gbr_north",
+    "gbr_ulster",
+    "isl_iceland"
+   ],
+   "share": 0.1429,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "gbr_ulster": {
+   "name": "Northern Ireland",
+   "country": "GBR",
+   "lonlat": [
+    -6.6,
+    54.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "gbr_north",
+    "gbr_scotland",
+    "irl_dublin"
+   ],
+   "share": 0.0357,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "gbr_wales": {
+   "name": "Wales",
+   "country": "GBR",
+   "lonlat": [
+    -3.7,
+    52.2
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "gbr_london",
+    "gbr_midlands",
+    "irl_dublin"
+   ],
+   "share": 0.0714,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "geo_georgia": {
+   "name": "Georgia",
+   "country": "GEO",
+   "lonlat": [
+    44.2,
+    41.9
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "arm_armenia",
+    "aze_azerbaijan",
+    "geo_west",
+    "rus_caucasus",
+    "rus_stavropol",
+    "tur_east"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "geo_west": {
+   "name": "Western Georgia (Abkhazia)",
+   "country": "GEO",
+   "lonlat": [
+    41.4,
+    42.9
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "geo_georgia",
+    "rus_krasnodar",
+    "rus_stavropol",
+    "tur_east"
+   ],
+   "share": 0.5,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "grc_athens": {
+   "name": "Attica",
+   "country": "GRC",
+   "lonlat": [
+    23.4,
+    38.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "grc_crete",
+    "grc_epirus"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "grc_crete": {
+   "name": "Crete",
+   "country": "GRC",
+   "lonlat": [
+    24.9,
+    35.2
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "grc_athens"
+   ],
+   "share": 0.125,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "grc_epirus": {
+   "name": "Epirus",
+   "country": "GRC",
+   "lonlat": [
+    21.0,
+    39.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "alb_albania",
+    "grc_athens",
+    "grc_thessaloniki",
+    "mkd_macedonia"
+   ],
+   "share": 0.125,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "grc_thessaloniki": {
+   "name": "Macedonia (Greece)",
+   "country": "GRC",
+   "lonlat": [
+    22.8,
+    40.7
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "bgr_sofia",
+    "bgr_varna",
+    "grc_epirus",
+    "mkd_macedonia",
+    "tur_istanbul"
+   ],
+   "share": 0.25,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "hrv_dalmatia": {
+   "name": "Dalmatia",
+   "country": "HRV",
+   "lonlat": [
+    16.2,
+    43.7
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "bih_bosnia",
+    "bih_srpska",
+    "hrv_zagreb",
+    "mne_montenegro"
+   ],
+   "share": 0.3333,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "hrv_zagreb": {
+   "name": "Zagreb",
+   "country": "HRV",
+   "lonlat": [
+    16.3,
+    45.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "bih_bosnia",
+    "bih_srpska",
+    "hrv_dalmatia",
+    "hun_budapest",
+    "srb_belgrade",
+    "svn_slovenia"
+   ],
+   "share": 0.6667,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "hun_budapest": {
+   "name": "Budapest",
+   "country": "HUN",
+   "lonlat": [
+    19.0,
+    47.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aut_vienna",
+    "hrv_zagreb",
+    "hun_east",
+    "rou_banat",
+    "srb_belgrade",
+    "svk_slovakia",
+    "svn_slovenia"
+   ],
+   "share": 0.75,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "hun_east": {
+   "name": "Great Plain",
+   "country": "HUN",
+   "lonlat": [
+    21.6,
+    47.3
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "hun_budapest",
+    "rou_banat",
+    "rou_transylvania",
+    "svk_slovakia",
+    "ukr_berehove",
+    "ukr_uzhhorod"
+   ],
+   "share": 0.25,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "irl_dublin": {
+   "name": "Ireland",
+   "country": "IRL",
+   "lonlat": [
+    -7.9,
+    53.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "gbr_ulster",
+    "gbr_wales"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "irn_isfahan": {
+   "name": "Isfahan",
+   "country": "IRN",
+   "lonlat": [
+    51.7,
+    32.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irn_kermanshah",
+    "irn_khuzestan",
+    "irn_mashhad",
+    "irn_mazandaran",
+    "irn_shiraz",
+    "irn_tehran"
+   ],
+   "share": 0.1579,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "irn_kermanshah": {
+   "name": "Kermanshah",
+   "country": "IRN",
+   "lonlat": [
+    46.8,
+    34.4
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "irn_isfahan",
+    "irn_khuzestan",
+    "irn_tabriz",
+    "irn_tehran",
+    "irq_baghdad",
+    "irq_basra",
+    "irq_mosul"
+   ],
+   "share": 0.0526,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "irn_khuzestan": {
+   "name": "Khuzestan",
+   "country": "IRN",
+   "lonlat": [
+    48.9,
+    31.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "irn_isfahan",
+    "irn_kermanshah",
+    "irn_shiraz",
+    "irq_basra"
+   ],
+   "share": 0.1053,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "irn_mashhad": {
+   "name": "Mashhad",
+   "country": "IRN",
+   "lonlat": [
+    59.2,
+    36.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "irn_isfahan",
+    "irn_mazandaran",
+    "irn_shiraz"
+   ],
+   "share": 0.1053,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "irn_mazandaran": {
+   "name": "Mazandaran",
+   "country": "IRN",
+   "lonlat": [
+    52.8,
+    36.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "irn_isfahan",
+    "irn_mashhad",
+    "irn_tehran"
+   ],
+   "share": 0.0526,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "irn_shiraz": {
+   "name": "Fars",
+   "country": "IRN",
+   "lonlat": [
+    53.0,
+    29.4
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "irn_isfahan",
+    "irn_khuzestan",
+    "irn_mashhad"
+   ],
+   "share": 0.1053,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "irn_tabriz": {
+   "name": "Tabriz",
+   "country": "IRN",
+   "lonlat": [
+    46.6,
+    38.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "arm_armenia",
+    "aze_azerbaijan",
+    "irn_kermanshah",
+    "irn_tehran",
+    "irq_mosul",
+    "tur_east"
+   ],
+   "share": 0.1053,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "irn_tehran": {
+   "name": "Tehran",
+   "country": "IRN",
+   "lonlat": [
+    51.4,
+    35.7
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aze_azerbaijan",
+    "irn_isfahan",
+    "irn_kermanshah",
+    "irn_mazandaran",
+    "irn_tabriz"
+   ],
+   "share": 0.3158,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "irq_anbar": {
+   "name": "Anbar",
+   "country": "IRQ",
+   "lonlat": [
+    41.5,
+    33.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_baghdad",
+    "irq_mosul",
+    "jor_jordan",
+    "sau_north",
+    "syr_damascus",
+    "syr_east"
+   ],
+   "share": 0.1111,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "irq_baghdad": {
+   "name": "Baghdad",
+   "country": "IRQ",
+   "lonlat": [
+    44.4,
+    33.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "irn_kermanshah",
+    "irq_anbar",
+    "irq_basra",
+    "irq_mosul",
+    "sau_north"
+   ],
+   "share": 0.4444,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "irq_basra": {
+   "name": "Basra",
+   "country": "IRQ",
+   "lonlat": [
+    47.3,
+    30.7
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "irn_kermanshah",
+    "irn_khuzestan",
+    "irq_baghdad",
+    "kwt_kuwait",
+    "sau_east",
+    "sau_north"
+   ],
+   "share": 0.2222,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "irq_mosul": {
+   "name": "Mosul-Kurdistan",
+   "country": "IRQ",
+   "lonlat": [
+    43.8,
+    36.4
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "irn_kermanshah",
+    "irn_tabriz",
+    "irq_anbar",
+    "irq_baghdad",
+    "syr_east",
+    "tur_east",
+    "tur_southeast"
+   ],
+   "share": 0.2222,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "isl_iceland": {
+   "name": "Iceland",
+   "country": "ISL",
+   "lonlat": [
+    -19.0,
+    64.9
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "gbr_scotland",
+    "nor_bergen"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "isr_center": {
+   "name": "Tel Aviv",
+   "country": "ISR",
+   "lonlat": [
+    34.8,
+    32.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "isr_negev",
+    "isr_north",
+    "pse_westbank"
+   ],
+   "share": 0.625,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "isr_negev": {
+   "name": "Negev",
+   "country": "ISR",
+   "lonlat": [
+    34.9,
+    30.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_sinai",
+    "isr_center",
+    "jor_jordan",
+    "pse_gaza",
+    "pse_westbank"
+   ],
+   "share": 0.125,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "isr_north": {
+   "name": "Northern Israel",
+   "country": "ISR",
+   "lonlat": [
+    35.4,
+    32.9
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "isr_center",
+    "jor_jordan",
+    "lbn_lebanon",
+    "pse_westbank",
+    "syr_damascus"
+   ],
+   "share": 0.25,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "ita_apulia": {
+   "name": "Apulia",
+   "country": "ITA",
+   "lonlat": [
+    16.9,
+    40.9
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ita_calabria",
+    "ita_naples"
+   ],
+   "share": 0.05,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "ita_calabria": {
+   "name": "Calabria",
+   "country": "ITA",
+   "lonlat": [
+    16.3,
+    39.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "ita_apulia",
+    "ita_sicily"
+   ],
+   "share": 0.025,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "ita_florence": {
+   "name": "Tuscany",
+   "country": "ITA",
+   "lonlat": [
+    11.2,
+    43.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ita_milan",
+    "ita_rome",
+    "ita_turin",
+    "ita_venice"
+   ],
+   "share": 0.1,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "ita_milan": {
+   "name": "Lombardy",
+   "country": "ITA",
+   "lonlat": [
+    9.6,
+    45.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "che_bern",
+    "ita_florence",
+    "ita_turin",
+    "ita_venice"
+   ],
+   "share": 0.25,
+   "city": true,
+   "industry": 12,
+   "population": 10,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "ita_naples": {
+   "name": "Campania",
+   "country": "ITA",
+   "lonlat": [
+    14.8,
+    40.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ita_apulia",
+    "ita_rome"
+   ],
+   "share": 0.1,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "ita_rome": {
+   "name": "Rome",
+   "country": "ITA",
+   "lonlat": [
+    12.5,
+    41.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ita_florence",
+    "ita_naples",
+    "ita_sardinia"
+   ],
+   "share": 0.175,
+   "city": true,
+   "industry": 9,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "ita_sardinia": {
+   "name": "Sardinia",
+   "country": "ITA",
+   "lonlat": [
+    9.0,
+    40.0
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ita_rome"
+   ],
+   "share": 0.025,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "ita_sicily": {
+   "name": "Sicily",
+   "country": "ITA",
+   "lonlat": [
+    14.1,
+    37.5
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ita_calabria",
+    "mlt_malta"
+   ],
+   "share": 0.05,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "ita_turin": {
+   "name": "Piedmont",
+   "country": "ITA",
+   "lonlat": [
+    7.6,
+    44.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "che_bern",
+    "fra_lyon",
+    "fra_marseille",
+    "ita_florence",
+    "ita_milan"
+   ],
+   "share": 0.1,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "ita_venice": {
+   "name": "Veneto",
+   "country": "ITA",
+   "lonlat": [
+    12.0,
+    45.7
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "aut_west",
+    "che_bern",
+    "ita_florence",
+    "ita_milan",
+    "svn_slovenia"
+   ],
+   "share": 0.125,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "jor_jordan": {
+   "name": "Jordan",
+   "country": "JOR",
+   "lonlat": [
+    37.0,
+    31.0
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_anbar",
+    "isr_negev",
+    "isr_north",
+    "pse_westbank",
+    "sau_north",
+    "syr_damascus"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "kaz_aktobe": {
+   "name": "Aktobe",
+   "country": "KAZ",
+   "lonlat": [
+    57.5,
+    49.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "kaz_west",
+    "rus_orenburg"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "kaz_west": {
+   "name": "Western Kazakhstan",
+   "country": "KAZ",
+   "lonlat": [
+    51.5,
+    48.0
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "kaz_aktobe",
+    "rus_astrakhan",
+    "rus_orenburg",
+    "rus_saratov",
+    "rus_volgograd"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "kwt_kuwait": {
+   "name": "Kuwait",
+   "country": "KWT",
+   "lonlat": [
+    47.8,
+    29.3
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_basra",
+    "sau_east"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "lbn_lebanon": {
+   "name": "Lebanon",
+   "country": "LBN",
+   "lonlat": [
+    35.7,
+    34.2
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "isr_north",
+    "syr_aleppo",
+    "syr_damascus"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "lby_benghazi": {
+   "name": "Cyrenaica",
+   "country": "LBY",
+   "lonlat": [
+    21.0,
+    31.8
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_alexandria",
+    "egy_west",
+    "lby_sirte"
+   ],
+   "share": 0.2857,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "lby_fezzan": {
+   "name": "Fezzan",
+   "country": "LBY",
+   "lonlat": [
+    14.0,
+    25.8
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "dza_hoggar",
+    "lby_sirte",
+    "lby_tripoli"
+   ],
+   "share": 0.1429,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "lby_sirte": {
+   "name": "Sirte",
+   "country": "LBY",
+   "lonlat": [
+    17.0,
+    29.8
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "egy_west",
+    "lby_benghazi",
+    "lby_fezzan",
+    "lby_tripoli"
+   ],
+   "share": 0.1429,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "lby_tripoli": {
+   "name": "Tripolitania",
+   "country": "LBY",
+   "lonlat": [
+    13.2,
+    32.5
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "dza_hoggar",
+    "dza_sahara",
+    "lby_fezzan",
+    "lby_sirte",
+    "tun_south"
+   ],
+   "share": 0.4286,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "ltu_lithuania": {
+   "name": "Lithuania",
+   "country": "LTU",
+   "lonlat": [
+    24.0,
+    55.3
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_grodno",
+    "blr_lida",
+    "blr_vitebsk",
+    "lva_latvia",
+    "pol_podlasie",
+    "rus_kaliningrad"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "lux_luxembourg": {
+   "name": "Luxembourg",
+   "country": "LUX",
+   "lonlat": [
+    6.1,
+    49.7
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "bel_brussels",
+    "deu_frankfurt",
+    "fra_alsace"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "lva_latvia": {
+   "name": "Latvia",
+   "country": "LVA",
+   "lonlat": [
+    24.6,
+    56.9
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_vitebsk",
+    "est_estonia",
+    "ltu_lithuania",
+    "rus_pskov"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "mar_east": {
+   "name": "Oriental",
+   "country": "MAR",
+   "lonlat": [
+    -2.9,
+    33.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "dza_oran",
+    "dza_sahara",
+    "mar_marrakesh",
+    "mar_rabat"
+   ],
+   "share": 0.1429,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": "sea"
+  },
+  "mar_marrakesh": {
+   "name": "Marrakesh",
+   "country": "MAR",
+   "lonlat": [
+    -8.2,
+    31.4
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "dza_sahara",
+    "mar_east",
+    "mar_rabat"
+   ],
+   "share": 0.2857,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "mar_rabat": {
+   "name": "Rabat-Casablanca",
+   "country": "MAR",
+   "lonlat": [
+    -6.9,
+    33.8
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "esp_andalusia",
+    "mar_east",
+    "mar_marrakesh"
+   ],
+   "share": 0.5714,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "mda_moldova": {
+   "name": "Moldova",
+   "country": "MDA",
+   "lonlat": [
+    28.6,
+    47.0
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "mda_transnistria",
+    "rou_dobruja",
+    "rou_moldavia",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_bolhrad",
+    "ukr_kelmentsi",
+    "ukr_mohyliv_podilskyi",
+    "ukr_rozdilna",
+    "ukr_tulchyn"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "mda_transnistria": {
+   "name": "Transnistria",
+   "country": "MDA",
+   "lonlat": [
+    29.55,
+    47.25
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_moldova",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_tulchyn"
+   ],
+   "share": 0.5,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "mkd_macedonia": {
+   "name": "North Macedonia",
+   "country": "MKD",
+   "lonlat": [
+    21.8,
+    41.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "alb_albania",
+    "bgr_sofia",
+    "grc_epirus",
+    "grc_thessaloniki",
+    "srb_south",
+    "xkx_kosovo"
+   ],
+   "share": 1.0,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "mlt_malta": {
+   "name": "Malta",
+   "country": "MLT",
+   "lonlat": [
+    14.4,
+    35.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ita_sicily"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "mne_montenegro": {
+   "name": "Montenegro",
+   "country": "MNE",
+   "lonlat": [
+    19.2,
+    42.8
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "alb_albania",
+    "bih_bosnia",
+    "hrv_dalmatia",
+    "srb_south",
+    "xkx_north"
+   ],
+   "share": 1.0,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "nld_amsterdam": {
+   "name": "Netherlands",
+   "country": "NLD",
+   "lonlat": [
+    5.3,
+    52.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bel_brussels",
+    "deu_hamburg",
+    "deu_hanover",
+    "deu_ruhr"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "nor_bergen": {
+   "name": "Western Norway",
+   "country": "NOR",
+   "lonlat": [
+    6.2,
+    61.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "isl_iceland",
+    "nor_oslo",
+    "nor_trondheim"
+   ],
+   "share": 0.3,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "nor_north": {
+   "name": "Northern Norway",
+   "country": "NOR",
+   "lonlat": [
+    17.5,
+    69.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "fin_lapland",
+    "nor_trondheim",
+    "rus_murmansk",
+    "swe_central",
+    "swe_north"
+   ],
+   "share": 0.1,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "nor_oslo": {
+   "name": "Oslo",
+   "country": "NOR",
+   "lonlat": [
+    10.6,
+    60.2
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "nor_bergen",
+    "nor_trondheim",
+    "swe_central",
+    "swe_gothenburg"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "nor_trondheim": {
+   "name": "Trøndelag",
+   "country": "NOR",
+   "lonlat": [
+    11.5,
+    64.0
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "nor_bergen",
+    "nor_north",
+    "nor_oslo",
+    "swe_central"
+   ],
+   "share": 0.1,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "pol_krakow": {
+   "name": "Lesser Poland",
+   "country": "POL",
+   "lonlat": [
+    20.4,
+    49.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "cze_moravia",
+    "pol_lublin",
+    "pol_silesia",
+    "pol_warsaw",
+    "svk_slovakia",
+    "ukr_mukachevo",
+    "ukr_sambir",
+    "ukr_sheptytskyi",
+    "ukr_uzhhorod",
+    "ukr_yavoriv"
+   ],
+   "share": 0.1429,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "pol_lublin": {
+   "name": "Lublin",
+   "country": "POL",
+   "lonlat": [
+    22.9,
+    51.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "blr_brest",
+    "pol_krakow",
+    "pol_podlasie",
+    "pol_warsaw",
+    "ukr_kovel",
+    "ukr_sheptytskyi",
+    "ukr_volodymyr"
+   ],
+   "share": 0.0952,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "pol_podlasie": {
+   "name": "Podlasie",
+   "country": "POL",
+   "lonlat": [
+    22.8,
+    53.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_brest",
+    "blr_grodno",
+    "blr_kobrin",
+    "ltu_lithuania",
+    "pol_lublin",
+    "pol_pomerania",
+    "pol_warsaw",
+    "rus_kaliningrad"
+   ],
+   "share": 0.0476,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "pol_pomerania": {
+   "name": "Pomerania",
+   "country": "POL",
+   "lonlat": [
+    18.0,
+    54.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "pol_podlasie",
+    "pol_poznan",
+    "pol_warsaw",
+    "rus_kaliningrad"
+   ],
+   "share": 0.1429,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "pol_poznan": {
+   "name": "Greater Poland",
+   "country": "POL",
+   "lonlat": [
+    16.5,
+    52.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "deu_berlin",
+    "deu_saxony",
+    "pol_pomerania",
+    "pol_silesia",
+    "pol_warsaw"
+   ],
+   "share": 0.1429,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "pol_silesia": {
+   "name": "Silesia",
+   "country": "POL",
+   "lonlat": [
+    17.6,
+    50.8
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "cze_moravia",
+    "cze_prague",
+    "deu_saxony",
+    "pol_krakow",
+    "pol_poznan",
+    "pol_warsaw"
+   ],
+   "share": 0.1905,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "pol_warsaw": {
+   "name": "Masovia",
+   "country": "POL",
+   "lonlat": [
+    21.0,
+    52.2
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "pol_krakow",
+    "pol_lublin",
+    "pol_podlasie",
+    "pol_pomerania",
+    "pol_poznan",
+    "pol_silesia"
+   ],
+   "share": 0.2381,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "prt_lisbon": {
+   "name": "Lisbon",
+   "country": "PRT",
+   "lonlat": [
+    -8.8,
+    38.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "esp_andalusia",
+    "esp_madrid",
+    "prt_porto"
+   ],
+   "share": 0.6,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "prt_porto": {
+   "name": "Porto",
+   "country": "PRT",
+   "lonlat": [
+    -8.2,
+    41.3
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "esp_galicia",
+    "esp_madrid",
+    "prt_lisbon"
+   ],
+   "share": 0.4,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "pse_gaza": {
+   "name": "Gaza",
+   "country": "PSE",
+   "lonlat": [
+    34.1,
+    31.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "egy_sinai",
+    "isr_negev"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "pse_westbank": {
+   "name": "West Bank",
+   "country": "PSE",
+   "lonlat": [
+    35.9,
+    31.9
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "isr_center",
+    "isr_negev",
+    "isr_north",
+    "jor_jordan"
+   ],
+   "share": 0.5,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "rou_banat": {
+   "name": "Banat",
+   "country": "ROU",
+   "lonlat": [
+    21.7,
+    45.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "bgr_sofia",
+    "hun_budapest",
+    "hun_east",
+    "rou_bucharest",
+    "rou_transylvania",
+    "srb_belgrade",
+    "srb_south"
+   ],
+   "share": 0.0909,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "rou_bucharest": {
+   "name": "Bucharest",
+   "country": "ROU",
+   "lonlat": [
+    26.0,
+    44.5
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bgr_sofia",
+    "bgr_varna",
+    "rou_banat",
+    "rou_dobruja",
+    "rou_moldavia",
+    "rou_transylvania"
+   ],
+   "share": 0.3636,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "rou_dobruja": {
+   "name": "Dobruja",
+   "country": "ROU",
+   "lonlat": [
+    28.4,
+    44.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "bgr_varna",
+    "mda_moldova",
+    "rou_bucharest",
+    "rou_moldavia",
+    "ukr_bolhrad",
+    "ukr_izmail"
+   ],
+   "share": 0.0909,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "rou_moldavia": {
+   "name": "Moldavia (Romania)",
+   "country": "ROU",
+   "lonlat": [
+    27.0,
+    47.2
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "mda_moldova",
+    "rou_bucharest",
+    "rou_dobruja",
+    "rou_transylvania",
+    "ukr_chernivtsi",
+    "ukr_kelmentsi",
+    "ukr_vyzhnytsia"
+   ],
+   "share": 0.1818,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "rou_transylvania": {
+   "name": "Transylvania",
+   "country": "ROU",
+   "lonlat": [
+    24.2,
+    46.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "hun_east",
+    "rou_banat",
+    "rou_bucharest",
+    "rou_moldavia",
+    "ukr_berehove",
+    "ukr_khust",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_verkhovyna",
+    "ukr_vyzhnytsia"
+   ],
+   "share": 0.2727,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "rus_alexeyevka": {
+   "name": "Alexeyevka",
+   "country": "RUS",
+   "lonlat": [
+    38.7,
+    50.65
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_ostrogozhsk",
+    "rus_rossosh",
+    "rus_stary_oskol",
+    "rus_valuyki"
+   ],
+   "share": 0.00105,
+   "city": false,
+   "industry": 0.139,
+   "population": 0.111,
+   "vp": 0.028,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0542,
+   "hub": false
+  },
+  "rus_arkhangelsk": {
+   "name": "Arkhangelsk",
+   "country": "RUS",
+   "lonlat": [
+    42.0,
+    63.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_karelia",
+    "rus_kirov",
+    "rus_komi",
+    "rus_vologda"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea"
+  },
+  "rus_astrakhan": {
+   "name": "Astrakhan-Kalmykia",
+   "country": "RUS",
+   "lonlat": [
+    46.5,
+    46.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "kaz_west",
+    "rus_caucasus",
+    "rus_salsk",
+    "rus_stavropol",
+    "rus_volgodonsk",
+    "rus_volgograd"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "rus_belgorod": {
+   "name": "Belgorod",
+   "country": "RUS",
+   "lonlat": [
+    36.5,
+    50.65
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_grayvoron",
+    "rus_oboyan",
+    "rus_shebekino",
+    "rus_stary_oskol",
+    "ukr_kharkiv"
+   ],
+   "share": 0.00675,
+   "city": true,
+   "industry": 0.889,
+   "population": 0.711,
+   "vp": 0.178,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.122,
+   "hub": true
+  },
+  "rus_boguchar": {
+   "name": "Boguchar",
+   "country": "RUS",
+   "lonlat": [
+    40.6,
+    50.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_borisoglebsk",
+    "rus_liski",
+    "rus_millerovo",
+    "rus_rossosh",
+    "rus_volgograd",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00095,
+   "city": false,
+   "industry": 0.125,
+   "population": 0.1,
+   "vp": 0.025,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0699,
+   "hub": false
+  },
+  "rus_borisoglebsk": {
+   "name": "Borisoglebsk",
+   "country": "RUS",
+   "lonlat": [
+    41.8,
+    51.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_boguchar",
+    "rus_liski",
+    "rus_saratov",
+    "rus_tula",
+    "rus_volgograd",
+    "rus_voronezh"
+   ],
+   "share": 0.00243,
+   "city": false,
+   "industry": 0.319,
+   "population": 0.256,
+   "vp": 0.064,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.1023,
+   "hub": false
+  },
+  "rus_bryansk": {
+   "name": "Bryansk",
+   "country": "RUS",
+   "lonlat": [
+    34.37,
+    53.24
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_klintsy",
+    "rus_oryol",
+    "rus_sevsk",
+    "rus_smolensk",
+    "rus_trubchevsk"
+   ],
+   "share": 0.00567,
+   "city": true,
+   "industry": 0.895,
+   "population": 0.895,
+   "vp": 0.224,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.1701,
+   "hub": true
+  },
+  "rus_caucasus": {
+   "name": "North Caucasus",
+   "country": "RUS",
+   "lonlat": [
+    46.2,
+    42.9
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aze_azerbaijan",
+    "geo_georgia",
+    "rus_astrakhan",
+    "rus_stavropol"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_chelyabinsk": {
+   "name": "Chelyabinsk",
+   "country": "RUS",
+   "lonlat": [
+    61.0,
+    54.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_orenburg",
+    "rus_ufa",
+    "rus_yekaterinburg"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_grayvoron": {
+   "name": "Grayvoron",
+   "country": "RUS",
+   "lonlat": [
+    35.65,
+    50.62
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_belgorod",
+    "rus_oboyan",
+    "rus_sudzha",
+    "ukr_bohodukhiv",
+    "ukr_okhtyrka",
+    "ukr_sumy"
+   ],
+   "share": 0.00084,
+   "city": false,
+   "industry": 0.111,
+   "population": 0.089,
+   "vp": 0.022,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0269,
+   "hub": false
+  },
+  "rus_kaliningrad": {
+   "name": "Kaliningrad",
+   "country": "RUS",
+   "lonlat": [
+    21.0,
+    54.7
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ltu_lithuania",
+    "pol_podlasie",
+    "pol_pomerania"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "rus_kamensk": {
+   "name": "Kamensk-Shakhtinsky",
+   "country": "RUS",
+   "lonlat": [
+    40.25,
+    48.3
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_millerovo",
+    "rus_morozovsk",
+    "rus_shakhty",
+    "ukr_dovzhansk",
+    "ukr_luhansk"
+   ],
+   "share": 0.00241,
+   "city": false,
+   "industry": 0.317,
+   "population": 0.254,
+   "vp": 0.063,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.0705,
+   "hub": true
+  },
+  "rus_karelia": {
+   "name": "Karelia",
+   "country": "RUS",
+   "lonlat": [
+    33.0,
+    63.0
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "fin_central",
+    "fin_helsinki",
+    "fin_lapland",
+    "rus_arkhangelsk",
+    "rus_murmansk",
+    "rus_petersburg",
+    "rus_vologda"
+   ],
+   "share": 0.0127,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_kazan": {
+   "name": "Tatarstan",
+   "country": "RUS",
+   "lonlat": [
+    49.5,
+    55.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_kirov",
+    "rus_nizhny",
+    "rus_orenburg",
+    "rus_samara",
+    "rus_ufa"
+   ],
+   "share": 0.038,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "rus_kirov": {
+   "name": "Kirov-Udmurtia",
+   "country": "RUS",
+   "lonlat": [
+    51.5,
+    58.2
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_arkhangelsk",
+    "rus_kazan",
+    "rus_komi",
+    "rus_nizhny",
+    "rus_perm",
+    "rus_ufa",
+    "rus_vologda"
+   ],
+   "share": 0.0127,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_klintsy": {
+   "name": "Klintsy",
+   "country": "RUS",
+   "lonlat": [
+    32.45,
+    52.95
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_krichev",
+    "rus_bryansk",
+    "rus_novozybkov",
+    "rus_smolensk",
+    "rus_starodub",
+    "rus_trubchevsk"
+   ],
+   "share": 0.00115,
+   "city": false,
+   "industry": 0.182,
+   "population": 0.182,
+   "vp": 0.045,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0603,
+   "hub": false
+  },
+  "rus_komi": {
+   "name": "Komi",
+   "country": "RUS",
+   "lonlat": [
+    54.5,
+    63.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_arkhangelsk",
+    "rus_kirov",
+    "rus_perm",
+    "rus_yekaterinburg"
+   ],
+   "share": 0.0127,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "rus_krasnodar": {
+   "name": "Krasnodar",
+   "country": "RUS",
+   "lonlat": [
+    39.3,
+    45.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "geo_west",
+    "rus_rostov",
+    "rus_salsk",
+    "rus_stavropol",
+    "rus_taganrog",
+    "ukr_kerch"
+   ],
+   "share": 0.038,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "rus_kursk": {
+   "name": "Kursk",
+   "country": "RUS",
+   "lonlat": [
+    36.25,
+    51.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_lgov",
+    "rus_livny",
+    "rus_shchigry",
+    "rus_sudzha",
+    "rus_zheleznogorsk"
+   ],
+   "share": 0.00513,
+   "city": true,
+   "industry": 0.811,
+   "population": 0.811,
+   "vp": 0.203,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.1329,
+   "hub": true
+  },
+  "rus_lgov": {
+   "name": "Lgov",
+   "country": "RUS",
+   "lonlat": [
+    35.25,
+    51.68
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kursk",
+    "rus_rylsk",
+    "rus_sudzha",
+    "rus_zheleznogorsk"
+   ],
+   "share": 0.0008,
+   "city": false,
+   "industry": 0.126,
+   "population": 0.126,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0334,
+   "hub": false
+  },
+  "rus_liski": {
+   "name": "Liski",
+   "country": "RUS",
+   "lonlat": [
+    39.95,
+    50.98
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_boguchar",
+    "rus_borisoglebsk",
+    "rus_ostrogozhsk",
+    "rus_rossosh",
+    "rus_voronezh"
+   ],
+   "share": 0.002,
+   "city": false,
+   "industry": 0.264,
+   "population": 0.211,
+   "vp": 0.053,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0854,
+   "hub": true
+  },
+  "rus_livny": {
+   "name": "Livny",
+   "country": "RUS",
+   "lonlat": [
+    37.4,
+    52.5
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kursk",
+    "rus_oryol",
+    "rus_shchigry",
+    "rus_tula",
+    "rus_zheleznogorsk"
+   ],
+   "share": 0.00168,
+   "city": false,
+   "industry": 0.266,
+   "population": 0.266,
+   "vp": 0.066,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0938,
+   "hub": false
+  },
+  "rus_millerovo": {
+   "name": "Millerovo",
+   "country": "RUS",
+   "lonlat": [
+    40.4,
+    49.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_boguchar",
+    "rus_kamensk",
+    "rus_morozovsk",
+    "rus_volgograd",
+    "ukr_shchastia",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00116,
+   "city": false,
+   "industry": 0.152,
+   "population": 0.122,
+   "vp": 0.03,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.0822,
+   "hub": true
+  },
+  "rus_morozovsk": {
+   "name": "Morozovsk",
+   "country": "RUS",
+   "lonlat": [
+    41.83,
+    48.45
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kamensk",
+    "rus_millerovo",
+    "rus_shakhty",
+    "rus_volgodonsk",
+    "rus_volgograd"
+   ],
+   "share": 0.00116,
+   "city": false,
+   "industry": 0.152,
+   "population": 0.122,
+   "vp": 0.03,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.0881,
+   "hub": false
+  },
+  "rus_moscow": {
+   "name": "Moscow",
+   "country": "RUS",
+   "lonlat": [
+    37.6,
+    55.7
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_nizhny",
+    "rus_smolensk",
+    "rus_tula",
+    "rus_tver"
+   ],
+   "share": 0.2532,
+   "city": true,
+   "industry": 22,
+   "population": 18,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "rus_murmansk": {
+   "name": "Murmansk",
+   "country": "RUS",
+   "lonlat": [
+    33.5,
+    68.3
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "fin_lapland",
+    "nor_north",
+    "rus_karelia"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "rus_nizhny": {
+   "name": "Nizhny Novgorod",
+   "country": "RUS",
+   "lonlat": [
+    44.0,
+    56.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_kazan",
+    "rus_kirov",
+    "rus_moscow",
+    "rus_samara",
+    "rus_saratov",
+    "rus_tula",
+    "rus_tver",
+    "rus_vologda"
+   ],
+   "share": 0.038,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "rus_novozybkov": {
+   "name": "Novozybkov",
+   "country": "RUS",
+   "lonlat": [
+    31.8,
+    52.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_gomel",
+    "blr_krichev",
+    "rus_klintsy",
+    "rus_starodub",
+    "ukr_koriukivka"
+   ],
+   "share": 0.0008,
+   "city": false,
+   "industry": 0.126,
+   "population": 0.126,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0372,
+   "hub": false
+  },
+  "rus_oboyan": {
+   "name": "Oboyan",
+   "country": "RUS",
+   "lonlat": [
+    36.3,
+    51.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_belgorod",
+    "rus_grayvoron",
+    "rus_stary_oskol",
+    "rus_sudzha"
+   ],
+   "share": 0.00053,
+   "city": false,
+   "industry": 0.084,
+   "population": 0.084,
+   "vp": 0.021,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0277,
+   "hub": false
+  },
+  "rus_orenburg": {
+   "name": "Orenburg",
+   "country": "RUS",
+   "lonlat": [
+    55.5,
+    51.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "kaz_aktobe",
+    "kaz_west",
+    "rus_chelyabinsk",
+    "rus_kazan",
+    "rus_samara",
+    "rus_ufa"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_oryol": {
+   "name": "Oryol",
+   "country": "RUS",
+   "lonlat": [
+    35.9,
+    52.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_bryansk",
+    "rus_livny",
+    "rus_sevsk",
+    "rus_smolensk",
+    "rus_tula",
+    "rus_zheleznogorsk"
+   ],
+   "share": 0.00443,
+   "city": true,
+   "industry": 0.699,
+   "population": 0.699,
+   "vp": 0.175,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.1645,
+   "hub": true
+  },
+  "rus_ostrogozhsk": {
+   "name": "Ostrogozhsk",
+   "country": "RUS",
+   "lonlat": [
+    39.05,
+    50.9
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_alexeyevka",
+    "rus_liski",
+    "rus_rossosh",
+    "rus_shchigry",
+    "rus_stary_oskol",
+    "rus_voronezh"
+   ],
+   "share": 0.00116,
+   "city": false,
+   "industry": 0.153,
+   "population": 0.122,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0379,
+   "hub": false
+  },
+  "rus_perm": {
+   "name": "Perm",
+   "country": "RUS",
+   "lonlat": [
+    56.2,
+    58.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_kirov",
+    "rus_komi",
+    "rus_ufa",
+    "rus_yekaterinburg"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_petersburg": {
+   "name": "Saint Petersburg",
+   "country": "RUS",
+   "lonlat": [
+    30.3,
+    59.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "est_narva",
+    "fin_helsinki",
+    "rus_karelia",
+    "rus_pskov",
+    "rus_vologda"
+   ],
+   "share": 0.1013,
+   "city": true,
+   "industry": 10,
+   "population": 8,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "rus_pskov": {
+   "name": "Pskov-Novgorod",
+   "country": "RUS",
+   "lonlat": [
+    30.5,
+    57.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_vitebsk",
+    "est_estonia",
+    "est_narva",
+    "lva_latvia",
+    "rus_petersburg",
+    "rus_smolensk",
+    "rus_tver",
+    "rus_vologda"
+   ],
+   "share": 0.0127,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_rossosh": {
+   "name": "Rossosh",
+   "country": "RUS",
+   "lonlat": [
+    39.55,
+    50.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_alexeyevka",
+    "rus_boguchar",
+    "rus_liski",
+    "rus_ostrogozhsk",
+    "rus_valuyki",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00179,
+   "city": false,
+   "industry": 0.236,
+   "population": 0.189,
+   "vp": 0.047,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0625,
+   "hub": false
+  },
+  "rus_rostov": {
+   "name": "Rostov-on-Don",
+   "country": "RUS",
+   "lonlat": [
+    39.7,
+    47.23
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_krasnodar",
+    "rus_salsk",
+    "rus_shakhty"
+   ],
+   "share": 0.01831,
+   "city": true,
+   "industry": 2.411,
+   "population": 1.929,
+   "vp": 0.482,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea",
+   "area": "rus_rostov",
+   "size": 0.2891,
+   "hub": true
+  },
+  "rus_rylsk": {
+   "name": "Rylsk",
+   "country": "RUS",
+   "lonlat": [
+    34.6,
+    51.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_lgov",
+    "rus_sevsk",
+    "rus_sudzha",
+    "rus_zheleznogorsk",
+    "ukr_konotop",
+    "ukr_shostka",
+    "ukr_sumy"
+   ],
+   "share": 0.00062,
+   "city": false,
+   "industry": 0.098,
+   "population": 0.098,
+   "vp": 0.024,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0317,
+   "hub": false
+  },
+  "rus_salsk": {
+   "name": "Salsk",
+   "country": "RUS",
+   "lonlat": [
+    41.5,
+    46.5
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_astrakhan",
+    "rus_krasnodar",
+    "rus_rostov",
+    "rus_shakhty",
+    "rus_stavropol",
+    "rus_volgodonsk"
+   ],
+   "share": 0.00231,
+   "city": false,
+   "industry": 0.305,
+   "population": 0.244,
+   "vp": 0.061,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.1456,
+   "hub": false
+  },
+  "rus_samara": {
+   "name": "Samara",
+   "country": "RUS",
+   "lonlat": [
+    50.2,
+    53.2
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_kazan",
+    "rus_nizhny",
+    "rus_orenburg",
+    "rus_saratov"
+   ],
+   "share": 0.038,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "rus_saratov": {
+   "name": "Saratov-Penza",
+   "country": "RUS",
+   "lonlat": [
+    45.5,
+    52.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "kaz_west",
+    "rus_borisoglebsk",
+    "rus_nizhny",
+    "rus_samara",
+    "rus_tula",
+    "rus_volgograd"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_sevsk": {
+   "name": "Sevsk",
+   "country": "RUS",
+   "lonlat": [
+    34.4,
+    52.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_bryansk",
+    "rus_oryol",
+    "rus_rylsk",
+    "rus_trubchevsk",
+    "rus_zheleznogorsk",
+    "ukr_shostka"
+   ],
+   "share": 0.00053,
+   "city": false,
+   "industry": 0.084,
+   "population": 0.084,
+   "vp": 0.021,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.035,
+   "hub": false
+  },
+  "rus_shakhty": {
+   "name": "Shakhty",
+   "country": "RUS",
+   "lonlat": [
+    40.2,
+    47.72
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_kamensk",
+    "rus_morozovsk",
+    "rus_rostov",
+    "rus_salsk",
+    "rus_taganrog",
+    "rus_volgodonsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky"
+   ],
+   "share": 0.0054,
+   "city": true,
+   "industry": 0.711,
+   "population": 0.569,
+   "vp": 0.142,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.11,
+   "hub": false
+  },
+  "rus_shchigry": {
+   "name": "Shchigry",
+   "country": "RUS",
+   "lonlat": [
+    37.1,
+    51.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kursk",
+    "rus_livny",
+    "rus_ostrogozhsk",
+    "rus_stary_oskol",
+    "rus_tula",
+    "rus_voronezh"
+   ],
+   "share": 0.0008,
+   "city": false,
+   "industry": 0.126,
+   "population": 0.126,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0581,
+   "hub": false
+  },
+  "rus_shebekino": {
+   "name": "Shebekino",
+   "country": "RUS",
+   "lonlat": [
+    37.1,
+    50.45
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_belgorod",
+    "rus_stary_oskol",
+    "rus_valuyki",
+    "ukr_chuhuiv",
+    "ukr_kharkiv",
+    "ukr_kupiansk"
+   ],
+   "share": 0.00127,
+   "city": false,
+   "industry": 0.167,
+   "population": 0.133,
+   "vp": 0.033,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0409,
+   "hub": false
+  },
+  "rus_smolensk": {
+   "name": "Smolensk",
+   "country": "RUS",
+   "lonlat": [
+    32.6,
+    54.7
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_krichev",
+    "blr_mogilev",
+    "blr_vitebsk",
+    "rus_bryansk",
+    "rus_klintsy",
+    "rus_moscow",
+    "rus_oryol",
+    "rus_pskov",
+    "rus_tula",
+    "rus_tver"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_starodub": {
+   "name": "Starodub",
+   "country": "RUS",
+   "lonlat": [
+    32.75,
+    52.5
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_klintsy",
+    "rus_novozybkov",
+    "rus_trubchevsk",
+    "ukr_koriukivka",
+    "ukr_novhorod_siverskyi"
+   ],
+   "share": 0.00071,
+   "city": false,
+   "industry": 0.112,
+   "population": 0.112,
+   "vp": 0.028,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0347,
+   "hub": false
+  },
+  "rus_stary_oskol": {
+   "name": "Stary Oskol",
+   "country": "RUS",
+   "lonlat": [
+    37.7,
+    51.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_alexeyevka",
+    "rus_belgorod",
+    "rus_oboyan",
+    "rus_ostrogozhsk",
+    "rus_shchigry",
+    "rus_shebekino",
+    "rus_valuyki"
+   ],
+   "share": 0.0038,
+   "city": true,
+   "industry": 0.5,
+   "population": 0.4,
+   "vp": 0.1,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0829,
+   "hub": true
+  },
+  "rus_stavropol": {
+   "name": "Stavropol",
+   "country": "RUS",
+   "lonlat": [
+    43.0,
+    44.7
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "geo_georgia",
+    "geo_west",
+    "rus_astrakhan",
+    "rus_caucasus",
+    "rus_krasnodar",
+    "rus_salsk"
+   ],
+   "share": 0.0127,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_sudzha": {
+   "name": "Sudzha",
+   "country": "RUS",
+   "lonlat": [
+    35.3,
+    51.22
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_grayvoron",
+    "rus_kursk",
+    "rus_lgov",
+    "rus_oboyan",
+    "rus_rylsk",
+    "ukr_sumy"
+   ],
+   "share": 0.00053,
+   "city": false,
+   "industry": 0.084,
+   "population": 0.084,
+   "vp": 0.021,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0294,
+   "hub": true
+  },
+  "rus_taganrog": {
+   "name": "Taganrog",
+   "country": "RUS",
+   "lonlat": [
+    38.75,
+    47.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_krasnodar",
+    "rus_shakhty",
+    "ukr_horlivka",
+    "ukr_kalmiuske",
+    "ukr_rovenky"
+   ],
+   "share": 0.00405,
+   "city": true,
+   "industry": 0.533,
+   "population": 0.426,
+   "vp": 0.107,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea",
+   "area": "rus_rostov",
+   "size": 0.0801,
+   "hub": true
+  },
+  "rus_trubchevsk": {
+   "name": "Trubchevsk",
+   "country": "RUS",
+   "lonlat": [
+    33.7,
+    52.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_bryansk",
+    "rus_klintsy",
+    "rus_sevsk",
+    "rus_starodub",
+    "ukr_novhorod_siverskyi",
+    "ukr_shostka"
+   ],
+   "share": 0.0008,
+   "city": false,
+   "industry": 0.126,
+   "population": 0.126,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0484,
+   "hub": false
+  },
+  "rus_tula": {
+   "name": "Tula-Ryazan",
+   "country": "RUS",
+   "lonlat": [
+    39.0,
+    54.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_borisoglebsk",
+    "rus_livny",
+    "rus_moscow",
+    "rus_nizhny",
+    "rus_oryol",
+    "rus_saratov",
+    "rus_shchigry",
+    "rus_smolensk",
+    "rus_voronezh"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_tver": {
+   "name": "Tver-Yaroslavl",
+   "country": "RUS",
+   "lonlat": [
+    37.0,
+    57.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_moscow",
+    "rus_nizhny",
+    "rus_pskov",
+    "rus_smolensk",
+    "rus_vologda"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_ufa": {
+   "name": "Bashkortostan",
+   "country": "RUS",
+   "lonlat": [
+    56.0,
+    54.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "rus_chelyabinsk",
+    "rus_kazan",
+    "rus_kirov",
+    "rus_orenburg",
+    "rus_perm",
+    "rus_yekaterinburg"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_valuyki": {
+   "name": "Valuyki",
+   "country": "RUS",
+   "lonlat": [
+    38.1,
+    50.22
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_alexeyevka",
+    "rus_rossosh",
+    "rus_shebekino",
+    "rus_stary_oskol",
+    "ukr_kupiansk",
+    "ukr_starobilsk",
+    "ukr_svatove"
+   ],
+   "share": 0.00116,
+   "city": false,
+   "industry": 0.153,
+   "population": 0.122,
+   "vp": 0.031,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.0427,
+   "hub": true
+  },
+  "rus_volgodonsk": {
+   "name": "Volgodonsk",
+   "country": "RUS",
+   "lonlat": [
+    42.1,
+    47.5
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_astrakhan",
+    "rus_morozovsk",
+    "rus_salsk",
+    "rus_shakhty",
+    "rus_volgograd"
+   ],
+   "share": 0.00318,
+   "city": false,
+   "industry": 0.419,
+   "population": 0.335,
+   "vp": 0.084,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_rostov",
+   "size": 0.1343,
+   "hub": false
+  },
+  "rus_volgograd": {
+   "name": "Volgograd",
+   "country": "RUS",
+   "lonlat": [
+    44.5,
+    49.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "kaz_west",
+    "rus_astrakhan",
+    "rus_boguchar",
+    "rus_borisoglebsk",
+    "rus_millerovo",
+    "rus_morozovsk",
+    "rus_saratov",
+    "rus_volgodonsk"
+   ],
+   "share": 0.0253,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_vologda": {
+   "name": "Vologda",
+   "country": "RUS",
+   "lonlat": [
+    40.5,
+    59.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_arkhangelsk",
+    "rus_karelia",
+    "rus_kirov",
+    "rus_nizhny",
+    "rus_petersburg",
+    "rus_pskov",
+    "rus_tver"
+   ],
+   "share": 0.0127,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "rus_voronezh": {
+   "name": "Voronezh",
+   "country": "RUS",
+   "lonlat": [
+    39.2,
+    51.67
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_borisoglebsk",
+    "rus_liski",
+    "rus_ostrogozhsk",
+    "rus_shchigry",
+    "rus_tula"
+   ],
+   "share": 0.01477,
+   "city": true,
+   "industry": 1.944,
+   "population": 1.556,
+   "vp": 0.389,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "rus_belgorod",
+   "size": 0.2724,
+   "hub": true
+  },
+  "rus_yekaterinburg": {
+   "name": "Yekaterinburg",
+   "country": "RUS",
+   "lonlat": [
+    60.6,
+    57.3
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_chelyabinsk",
+    "rus_komi",
+    "rus_perm",
+    "rus_ufa"
+   ],
+   "share": 0.0506,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "rus_zheleznogorsk": {
+   "name": "Zheleznogorsk",
+   "country": "RUS",
+   "lonlat": [
+    35.4,
+    52.25
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kursk",
+    "rus_lgov",
+    "rus_livny",
+    "rus_oryol",
+    "rus_rylsk",
+    "rus_sevsk"
+   ],
+   "share": 0.00115,
+   "city": false,
+   "industry": 0.182,
+   "population": 0.182,
+   "vp": 0.045,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "rus_kursk",
+   "size": 0.0426,
+   "hub": false
+  },
+  "sau_east": {
+   "name": "Eastern Province",
+   "country": "SAU",
+   "lonlat": [
+    49.6,
+    26.4
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_basra",
+    "kwt_kuwait",
+    "sau_north",
+    "sau_riyadh"
+   ],
+   "share": 0.3333,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "sau_hejaz": {
+   "name": "Hejaz",
+   "country": "SAU",
+   "lonlat": [
+    39.6,
+    23.2
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "sau_north",
+    "sau_riyadh"
+   ],
+   "share": 0.25,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "sau_north": {
+   "name": "Northern Saudi Arabia",
+   "country": "SAU",
+   "lonlat": [
+    41.0,
+    28.6
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_anbar",
+    "irq_baghdad",
+    "irq_basra",
+    "jor_jordan",
+    "sau_east",
+    "sau_hejaz",
+    "sau_riyadh"
+   ],
+   "share": 0.0833,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "sau_riyadh": {
+   "name": "Riyadh",
+   "country": "SAU",
+   "lonlat": [
+    46.7,
+    24.7
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "sau_east",
+    "sau_hejaz",
+    "sau_north"
+   ],
+   "share": 0.3333,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "srb_belgrade": {
+   "name": "Belgrade",
+   "country": "SRB",
+   "lonlat": [
+    20.4,
+    44.9
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bih_bosnia",
+    "bih_srpska",
+    "hrv_zagreb",
+    "hun_budapest",
+    "rou_banat",
+    "srb_south"
+   ],
+   "share": 0.6667,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "srb_south": {
+   "name": "Southern Serbia",
+   "country": "SRB",
+   "lonlat": [
+    21.6,
+    43.4
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "bgr_sofia",
+    "bih_bosnia",
+    "mkd_macedonia",
+    "mne_montenegro",
+    "rou_banat",
+    "srb_belgrade",
+    "xkx_kosovo",
+    "xkx_north"
+   ],
+   "share": 0.3333,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "svk_slovakia": {
+   "name": "Slovakia",
+   "country": "SVK",
+   "lonlat": [
+    19.6,
+    48.7
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aut_vienna",
+    "cze_moravia",
+    "hun_budapest",
+    "hun_east",
+    "pol_krakow",
+    "ukr_uzhhorod"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "svn_slovenia": {
+   "name": "Slovenia",
+   "country": "SVN",
+   "lonlat": [
+    14.8,
+    46.1
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "aut_vienna",
+    "aut_west",
+    "hrv_zagreb",
+    "hun_budapest",
+    "ita_venice"
+   ],
+   "share": 1.0,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": ""
+  },
+  "swe_central": {
+   "name": "Central Sweden",
+   "country": "SWE",
+   "lonlat": [
+    15.0,
+    62.3
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "nor_north",
+    "nor_oslo",
+    "nor_trondheim",
+    "swe_gothenburg",
+    "swe_north",
+    "swe_stockholm"
+   ],
+   "share": 0.0769,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "swe_gothenburg": {
+   "name": "Gothenburg",
+   "country": "SWE",
+   "lonlat": [
+    12.6,
+    58.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "nor_oslo",
+    "swe_central",
+    "swe_skane",
+    "swe_stockholm"
+   ],
+   "share": 0.2308,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "swe_north": {
+   "name": "Norrland",
+   "country": "SWE",
+   "lonlat": [
+    19.5,
+    66.0
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "fin_lapland",
+    "nor_north",
+    "swe_central"
+   ],
+   "share": 0.0769,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "swe_skane": {
+   "name": "Skåne",
+   "country": "SWE",
+   "lonlat": [
+    13.8,
+    56.0
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "dnk_denmark",
+    "swe_gothenburg",
+    "swe_stockholm"
+   ],
+   "share": 0.1538,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "swe_stockholm": {
+   "name": "Stockholm",
+   "country": "SWE",
+   "lonlat": [
+    17.9,
+    59.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "fin_helsinki",
+    "swe_central",
+    "swe_gothenburg",
+    "swe_skane"
+   ],
+   "share": 0.4615,
+   "city": true,
+   "industry": 8,
+   "population": 7,
+   "vp": 3,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea"
+  },
+  "syr_aleppo": {
+   "name": "Aleppo",
+   "country": "SYR",
+   "lonlat": [
+    37.4,
+    36.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "lbn_lebanon",
+    "syr_damascus",
+    "syr_east",
+    "tur_adana",
+    "tur_southeast"
+   ],
+   "share": 0.4286,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "syr_damascus": {
+   "name": "Damascus",
+   "country": "SYR",
+   "lonlat": [
+    36.7,
+    33.2
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "irq_anbar",
+    "isr_north",
+    "jor_jordan",
+    "lbn_lebanon",
+    "syr_aleppo",
+    "syr_east"
+   ],
+   "share": 0.4286,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "syr_east": {
+   "name": "Deir ez-Zor",
+   "country": "SYR",
+   "lonlat": [
+    40.3,
+    35.0
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "irq_anbar",
+    "irq_mosul",
+    "syr_aleppo",
+    "syr_damascus",
+    "tur_southeast"
+   ],
+   "share": 0.1429,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "tun_south": {
+   "name": "Southern Tunisia",
+   "country": "TUN",
+   "lonlat": [
+    9.4,
+    33.4
+   ],
+   "terrain": "desert",
+   "neighbors": [
+    "dza_constantine",
+    "dza_sahara",
+    "lby_tripoli",
+    "tun_tunis"
+   ],
+   "share": 0.25,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 1,
+   "port": ""
+  },
+  "tun_tunis": {
+   "name": "Tunis",
+   "country": "TUN",
+   "lonlat": [
+    10.1,
+    36.5
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "dza_constantine",
+    "tun_south"
+   ],
+   "share": 0.75,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "tur_adana": {
+   "name": "Adana",
+   "country": "TUR",
+   "lonlat": [
+    35.4,
+    37.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "cyp_cyprus",
+    "syr_aleppo",
+    "tur_ankara",
+    "tur_antalya",
+    "tur_blacksea",
+    "tur_southeast"
+   ],
+   "share": 0.1034,
+   "city": true,
+   "industry": 5,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "tur_ankara": {
+   "name": "Ankara",
+   "country": "TUR",
+   "lonlat": [
+    32.9,
+    39.8
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "tur_adana",
+    "tur_antalya",
+    "tur_blacksea",
+    "tur_istanbul",
+    "tur_izmir"
+   ],
+   "share": 0.1724,
+   "city": true,
+   "industry": 7,
+   "population": 6,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": ""
+  },
+  "tur_antalya": {
+   "name": "Antalya",
+   "country": "TUR",
+   "lonlat": [
+    30.8,
+    37.2
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "tur_adana",
+    "tur_ankara",
+    "tur_izmir"
+   ],
+   "share": 0.069,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "tur_blacksea": {
+   "name": "Black Sea Coast",
+   "country": "TUR",
+   "lonlat": [
+    36.8,
+    40.9
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "tur_adana",
+    "tur_ankara",
+    "tur_east",
+    "tur_southeast"
+   ],
+   "share": 0.069,
+   "city": false,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "tur_east": {
+   "name": "Eastern Anatolia",
+   "country": "TUR",
+   "lonlat": [
+    41.3,
+    39.6
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "arm_armenia",
+    "aze_azerbaijan",
+    "geo_georgia",
+    "geo_west",
+    "irn_tabriz",
+    "irq_mosul",
+    "tur_blacksea",
+    "tur_southeast"
+   ],
+   "share": 0.0345,
+   "city": true,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea"
+  },
+  "tur_istanbul": {
+   "name": "Istanbul",
+   "country": "TUR",
+   "lonlat": [
+    28.8,
+    41.1
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "bgr_varna",
+    "grc_thessaloniki",
+    "tur_ankara",
+    "tur_izmir"
+   ],
+   "share": 0.3448,
+   "city": true,
+   "industry": 12,
+   "population": 10,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "tur_izmir": {
+   "name": "Izmir",
+   "country": "TUR",
+   "lonlat": [
+    27.6,
+    38.5
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "tur_ankara",
+    "tur_antalya",
+    "tur_istanbul"
+   ],
+   "share": 0.1379,
+   "city": true,
+   "industry": 6,
+   "population": 5,
+   "vp": 3,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea"
+  },
+  "tur_southeast": {
+   "name": "Southeastern Anatolia",
+   "country": "TUR",
+   "lonlat": [
+    39.8,
+    37.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "irq_mosul",
+    "syr_aleppo",
+    "syr_east",
+    "tur_adana",
+    "tur_blacksea",
+    "tur_east"
+   ],
+   "share": 0.069,
+   "city": true,
+   "industry": 4,
+   "population": 4,
+   "vp": 1,
+   "fort": 0,
+   "infra": 3,
+   "port": ""
+  },
+  "ukr_alchevsk": {
+   "name": "Alchevsk",
+   "country": "UKR",
+   "lonlat": [
+    38.75,
+    48.45
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_luhansk",
+    "ukr_rovenky",
+    "ukr_sievierodonetsk"
+   ],
+   "share": 0.00797,
+   "city": true,
+   "industry": 0.813,
+   "population": 0.813,
+   "vp": 0.203,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1498,
+   "hub": false
+  },
+  "ukr_bakhchysarai": {
+   "name": "Bakhchysarai",
+   "country": "UKR",
+   "lonlat": [
+    33.9,
+    44.72
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "ukr_sevastopol",
+    "ukr_yalta"
+   ],
+   "share": 0.00153,
+   "city": false,
+   "industry": 0.156,
+   "population": 0.156,
+   "vp": 0.039,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.0461,
+   "hub": false
+  },
+  "ukr_bakhmut": {
+   "name": "Bakhmut",
+   "country": "UKR",
+   "lonlat": [
+    38.05,
+    48.6
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_alchevsk",
+    "ukr_donetsk",
+    "ukr_horlivka",
+    "ukr_kramatorsk",
+    "ukr_pokrovsk",
+    "ukr_sievierodonetsk"
+   ],
+   "share": 0.00395,
+   "city": false,
+   "industry": 0.335,
+   "population": 0.268,
+   "vp": 0.067,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_donetsk",
+   "size": 0.104,
+   "hub": true
+  },
+  "ukr_bashtanka": {
+   "name": "Bashtanka",
+   "country": "UKR",
+   "lonlat": [
+    32.55,
+    47.45
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_beryslav",
+    "ukr_kherson",
+    "ukr_kropyvnytskyi",
+    "ukr_kryvyi_rih",
+    "ukr_oleksandriia",
+    "ukr_voznesensk"
+   ],
+   "share": 0.0021,
+   "city": false,
+   "industry": 0.214,
+   "population": 0.214,
+   "vp": 0.054,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.0889,
+   "hub": false
+  },
+  "ukr_berdiansk": {
+   "name": "Berdiansk",
+   "country": "UKR",
+   "lonlat": [
+    36.6,
+    46.8
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_mariupol",
+    "ukr_melitopol",
+    "ukr_polohy"
+   ],
+   "share": 0.00442,
+   "city": false,
+   "industry": 0.677,
+   "population": 0.677,
+   "vp": 0.226,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea",
+   "area": "ukr_azov",
+   "size": 0.1881,
+   "hub": true
+  },
+  "ukr_berdychiv": {
+   "name": "Berdychiv",
+   "country": "UKR",
+   "lonlat": [
+    28.75,
+    49.82
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bila_tserkva",
+    "ukr_haisyn",
+    "ukr_khmilnyk",
+    "ukr_vinnytsia",
+    "ukr_zhytomyr"
+   ],
+   "share": 0.00353,
+   "city": false,
+   "industry": 0.225,
+   "population": 0.18,
+   "vp": 0.068,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0229,
+   "hub": false
+  },
+  "ukr_berehove": {
+   "name": "Berehove",
+   "country": "UKR",
+   "lonlat": [
+    22.72,
+    48.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "hun_east",
+    "rou_transylvania",
+    "ukr_khust",
+    "ukr_mukachevo",
+    "ukr_uzhhorod"
+   ],
+   "share": 0.00261,
+   "city": false,
+   "industry": 0.2,
+   "population": 0.166,
+   "vp": 0.1,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0284,
+   "hub": false
+  },
+  "ukr_berestyn": {
+   "name": "Berestyn",
+   "country": "UKR",
+   "lonlat": [
+    35.45,
+    49.37
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bohodukhiv",
+    "ukr_kharkiv",
+    "ukr_lozova",
+    "ukr_poltava",
+    "ukr_samar"
+   ],
+   "share": 0.00321,
+   "city": false,
+   "industry": 0.246,
+   "population": 0.205,
+   "vp": 0.123,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.088,
+   "hub": false
+  },
+  "ukr_berezivka": {
+   "name": "Berezivka",
+   "country": "UKR",
+   "lonlat": [
+    30.95,
+    47.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_mykolaiv",
+    "ukr_odesa",
+    "ukr_pervomaisk",
+    "ukr_podilsk",
+    "ukr_rozdilna",
+    "ukr_voznesensk"
+   ],
+   "share": 0.00354,
+   "city": false,
+   "industry": 0.271,
+   "population": 0.225,
+   "vp": 0.135,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_odesa",
+   "size": 0.0834,
+   "hub": false
+  },
+  "ukr_beryslav": {
+   "name": "Beryslav",
+   "country": "UKR",
+   "lonlat": [
+    33.4,
+    47.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_kakhovka",
+    "ukr_kherson",
+    "ukr_kryvyi_rih",
+    "ukr_nikopol",
+    "ukr_vasylivka"
+   ],
+   "share": 0.00142,
+   "city": false,
+   "industry": 0.145,
+   "population": 0.145,
+   "vp": 0.036,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.0668,
+   "hub": false
+  },
+  "ukr_bila_tserkva": {
+   "name": "Bila Tserkva",
+   "country": "UKR",
+   "lonlat": [
+    30.12,
+    49.8
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdychiv",
+    "ukr_fastiv",
+    "ukr_haisyn",
+    "ukr_obukhiv",
+    "ukr_uman",
+    "ukr_zhytomyr",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.0096,
+   "city": true,
+   "industry": 0.612,
+   "population": 0.49,
+   "vp": 0.184,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0658,
+   "hub": true
+  },
+  "ukr_bilhorod_dnistrovskyi": {
+   "name": "Bilhorod-Dnistrovskyi",
+   "country": "UKR",
+   "lonlat": [
+    30.1,
+    46.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_moldova",
+    "mda_transnistria",
+    "ukr_bolhrad",
+    "ukr_odesa"
+   ],
+   "share": 0.00661,
+   "city": false,
+   "industry": 0.506,
+   "population": 0.421,
+   "vp": 0.253,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_odesa",
+   "size": 0.1259,
+   "hub": false
+  },
+  "ukr_bilohirsk": {
+   "name": "Bilohirsk",
+   "country": "UKR",
+   "lonlat": [
+    34.65,
+    45.08
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_dzhankoi",
+    "ukr_feodosia",
+    "ukr_kurman",
+    "ukr_simferopol",
+    "ukr_yalta"
+   ],
+   "share": 0.00161,
+   "city": false,
+   "industry": 0.164,
+   "population": 0.164,
+   "vp": 0.041,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.065,
+   "hub": false
+  },
+  "ukr_bohodukhiv": {
+   "name": "Bohodukhiv",
+   "country": "UKR",
+   "lonlat": [
+    35.5,
+    50.12
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_grayvoron",
+    "ukr_berestyn",
+    "ukr_kharkiv",
+    "ukr_okhtyrka",
+    "ukr_poltava"
+   ],
+   "share": 0.00372,
+   "city": false,
+   "industry": 0.285,
+   "population": 0.237,
+   "vp": 0.142,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.0834,
+   "hub": false
+  },
+  "ukr_bolhrad": {
+   "name": "Bolhrad",
+   "country": "UKR",
+   "lonlat": [
+    28.85,
+    45.85
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_moldova",
+    "rou_dobruja",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_izmail"
+   ],
+   "share": 0.00483,
+   "city": false,
+   "industry": 0.369,
+   "population": 0.308,
+   "vp": 0.185,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_odesa",
+   "size": 0.0898,
+   "hub": false
+  },
+  "ukr_boryspil": {
+   "name": "Boryspil",
+   "country": "UKR",
+   "lonlat": [
+    31.15,
+    50.2
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_brovary",
+    "ukr_kyiv",
+    "ukr_lubny",
+    "ukr_obukhiv",
+    "ukr_pryluky",
+    "ukr_zolotonosha"
+   ],
+   "share": 0.00442,
+   "city": false,
+   "industry": 0.281,
+   "population": 0.225,
+   "vp": 0.084,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0399,
+   "hub": false
+  },
+  "ukr_brovary": {
+   "name": "Brovary",
+   "country": "UKR",
+   "lonlat": [
+    31.15,
+    50.62
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_boryspil",
+    "ukr_kyiv",
+    "ukr_nizhyn",
+    "ukr_pryluky",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.0053,
+   "city": false,
+   "industry": 0.338,
+   "population": 0.27,
+   "vp": 0.101,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.028,
+   "hub": false
+  },
+  "ukr_bucha": {
+   "name": "Bucha",
+   "country": "UKR",
+   "lonlat": [
+    29.85,
+    50.55
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_fastiv",
+    "ukr_korosten",
+    "ukr_kyiv",
+    "ukr_zhytomyr"
+   ],
+   "share": 0.00795,
+   "city": false,
+   "industry": 0.507,
+   "population": 0.405,
+   "vp": 0.152,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0441,
+   "hub": false
+  },
+  "ukr_cherkasy": {
+   "name": "Cherkasy",
+   "country": "UKR",
+   "lonlat": [
+    31.95,
+    49.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_kremenchuk",
+    "ukr_kropyvnytskyi",
+    "ukr_novoukrainka",
+    "ukr_obukhiv",
+    "ukr_oleksandriia",
+    "ukr_zolotonosha",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.01303,
+   "city": true,
+   "industry": 0.83,
+   "population": 0.664,
+   "vp": 0.249,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0938,
+   "hub": true
+  },
+  "ukr_chernihiv": {
+   "name": "Chernihiv",
+   "country": "UKR",
+   "lonlat": [
+    31.28,
+    51.5
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_gomel",
+    "blr_rechitsa",
+    "ukr_koriukivka",
+    "ukr_nizhyn",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.00917,
+   "city": true,
+   "industry": 1.402,
+   "population": 1.402,
+   "vp": 0.467,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_chernihiv",
+   "size": 0.3515,
+   "hub": true
+  },
+  "ukr_chernivtsi": {
+   "name": "Chernivtsi",
+   "country": "UKR",
+   "lonlat": [
+    25.98,
+    48.28
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "rou_moldavia",
+    "ukr_chortkiv",
+    "ukr_kelmentsi",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_vyzhnytsia"
+   ],
+   "share": 0.01042,
+   "city": true,
+   "industry": 0.886,
+   "population": 0.709,
+   "vp": 0.177,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.1271,
+   "hub": true
+  },
+  "ukr_chortkiv": {
+   "name": "Chortkiv",
+   "country": "UKR",
+   "lonlat": [
+    25.8,
+    49.0
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_chernivtsi",
+    "ukr_ivano_frankivsk",
+    "ukr_kamianets_podilskyi",
+    "ukr_kelmentsi",
+    "ukr_khmelnytskyi",
+    "ukr_kolomyia"
+   ],
+   "share": 0.0042,
+   "city": false,
+   "industry": 0.321,
+   "population": 0.268,
+   "vp": 0.161,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0693,
+   "hub": false
+  },
+  "ukr_chuhuiv": {
+   "name": "Chuhuiv",
+   "country": "UKR",
+   "lonlat": [
+    36.9,
+    49.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_shebekino",
+    "ukr_izium",
+    "ukr_kharkiv",
+    "ukr_kupiansk"
+   ],
+   "share": 0.00595,
+   "city": false,
+   "industry": 0.455,
+   "population": 0.38,
+   "vp": 0.228,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.1199,
+   "hub": false
+  },
+  "ukr_dnipro": {
+   "name": "Dnipro",
+   "country": "UKR",
+   "lonlat": [
+    34.9,
+    48.4
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_pavlohrad",
+    "ukr_samar",
+    "ukr_synelnykove",
+    "ukr_zaporizhzhia"
+   ],
+   "share": 0.03631,
+   "city": true,
+   "industry": 2.593,
+   "population": 2.222,
+   "vp": 1.111,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.2392,
+   "hub": true
+  },
+  "ukr_donetsk": {
+   "name": "Donetsk",
+   "country": "UKR",
+   "lonlat": [
+    37.95,
+    48.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bakhmut",
+    "ukr_horlivka",
+    "ukr_kalmiuske",
+    "ukr_pokrovsk",
+    "ukr_volnovakha"
+   ],
+   "share": 0.02834,
+   "city": true,
+   "industry": 2.409,
+   "population": 1.927,
+   "vp": 0.482,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_donetsk",
+   "size": 0.3218,
+   "hub": true
+  },
+  "ukr_dovzhansk": {
+   "name": "Dovzhansk",
+   "country": "UKR",
+   "lonlat": [
+    39.6,
+    48.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_kamensk",
+    "rus_shakhty",
+    "ukr_luhansk",
+    "ukr_rovenky"
+   ],
+   "share": 0.00389,
+   "city": false,
+   "industry": 0.397,
+   "population": 0.397,
+   "vp": 0.099,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.0912,
+   "hub": false
+  },
+  "ukr_drohobych": {
+   "name": "Drohobych",
+   "country": "UKR",
+   "lonlat": [
+    23.5,
+    49.33
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_lviv",
+    "ukr_mukachevo",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_yavoriv"
+   ],
+   "share": 0.00299,
+   "city": false,
+   "industry": 0.229,
+   "population": 0.191,
+   "vp": 0.114,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0411,
+   "hub": false
+  },
+  "ukr_dubno": {
+   "name": "Dubno",
+   "country": "UKR",
+   "lonlat": [
+    25.6,
+    50.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_kremenets",
+    "ukr_lutsk",
+    "ukr_shepetivka",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00305,
+   "city": false,
+   "industry": 0.311,
+   "population": 0.311,
+   "vp": 0.078,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.0828,
+   "hub": false
+  },
+  "ukr_dzhankoi": {
+   "name": "Dzhankoi",
+   "country": "UKR",
+   "lonlat": [
+    34.45,
+    45.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bilohirsk",
+    "ukr_feodosia",
+    "ukr_henichesk",
+    "ukr_krasnoperekopsk",
+    "ukr_kurman"
+   ],
+   "share": 0.00214,
+   "city": false,
+   "industry": 0.219,
+   "population": 0.219,
+   "vp": 0.055,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.0926,
+   "hub": true
+  },
+  "ukr_fastiv": {
+   "name": "Fastiv",
+   "country": "UKR",
+   "lonlat": [
+    29.98,
+    50.12
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bila_tserkva",
+    "ukr_bucha",
+    "ukr_kyiv",
+    "ukr_obukhiv",
+    "ukr_zhytomyr"
+   ],
+   "share": 0.00408,
+   "city": false,
+   "industry": 0.26,
+   "population": 0.208,
+   "vp": 0.078,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0214,
+   "hub": false
+  },
+  "ukr_feodosia": {
+   "name": "Feodosia",
+   "country": "UKR",
+   "lonlat": [
+    35.25,
+    45.12
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_kerch"
+   ],
+   "share": 0.00253,
+   "city": false,
+   "industry": 0.258,
+   "population": 0.258,
+   "vp": 0.064,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea",
+   "area": "ukr_crimea",
+   "size": 0.0942,
+   "hub": false
+  },
+  "ukr_haisyn": {
+   "name": "Haisyn",
+   "country": "UKR",
+   "lonlat": [
+    29.4,
+    48.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdychiv",
+    "ukr_bila_tserkva",
+    "ukr_holovanivsk",
+    "ukr_podilsk",
+    "ukr_tulchyn",
+    "ukr_uman",
+    "ukr_vinnytsia"
+   ],
+   "share": 0.00382,
+   "city": false,
+   "industry": 0.325,
+   "population": 0.26,
+   "vp": 0.065,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0887,
+   "hub": false
+  },
+  "ukr_henichesk": {
+   "name": "Henichesk",
+   "country": "UKR",
+   "lonlat": [
+    34.55,
+    46.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_dzhankoi",
+    "ukr_kakhovka",
+    "ukr_krasnoperekopsk",
+    "ukr_melitopol",
+    "ukr_vasylivka"
+   ],
+   "share": 0.00516,
+   "city": false,
+   "industry": 0.789,
+   "population": 0.789,
+   "vp": 0.263,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kherson_left",
+   "size": 0.2872,
+   "hub": true
+  },
+  "ukr_holovanivsk": {
+   "name": "Holovanivsk",
+   "country": "UKR",
+   "lonlat": [
+    30.55,
+    48.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_haisyn",
+    "ukr_novoukrainka",
+    "ukr_pervomaisk",
+    "ukr_podilsk",
+    "ukr_uman",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.00187,
+   "city": false,
+   "industry": 0.191,
+   "population": 0.191,
+   "vp": 0.048,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.0601,
+   "hub": false
+  },
+  "ukr_horlivka": {
+   "name": "Horlivka",
+   "country": "UKR",
+   "lonlat": [
+    38.3,
+    48.25
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_taganrog",
+    "ukr_alchevsk",
+    "ukr_bakhmut",
+    "ukr_donetsk",
+    "ukr_kalmiuske",
+    "ukr_rovenky"
+   ],
+   "share": 0.01202,
+   "city": true,
+   "industry": 1.021,
+   "population": 0.817,
+   "vp": 0.204,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_donetsk",
+   "size": 0.1987,
+   "hub": true
+  },
+  "ukr_ivano_frankivsk": {
+   "name": "Ivano-Frankivsk",
+   "country": "UKR",
+   "lonlat": [
+    24.71,
+    48.98
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_chortkiv",
+    "ukr_kolomyia",
+    "ukr_lviv",
+    "ukr_nadvirna",
+    "ukr_stryi",
+    "ukr_ternopil",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00713,
+   "city": true,
+   "industry": 0.546,
+   "population": 0.455,
+   "vp": 0.273,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0695,
+   "hub": true
+  },
+  "ukr_izium": {
+   "name": "Izium",
+   "country": "UKR",
+   "lonlat": [
+    37.15,
+    49.2
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_chuhuiv",
+    "ukr_kharkiv",
+    "ukr_kramatorsk",
+    "ukr_kupiansk",
+    "ukr_lozova",
+    "ukr_svatove"
+   ],
+   "share": 0.00521,
+   "city": false,
+   "industry": 0.398,
+   "population": 0.332,
+   "vp": 0.199,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.1113,
+   "hub": true
+  },
+  "ukr_izmail": {
+   "name": "Izmail",
+   "country": "UKR",
+   "lonlat": [
+    29.15,
+    45.42
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "rou_dobruja",
+    "ukr_bolhrad"
+   ],
+   "share": 0.00694,
+   "city": false,
+   "industry": 0.531,
+   "population": 0.442,
+   "vp": 0.265,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea",
+   "area": "ukr_odesa",
+   "size": 0.1006,
+   "hub": true
+  },
+  "ukr_kakhovka": {
+   "name": "Kakhovka",
+   "country": "UKR",
+   "lonlat": [
+    33.65,
+    46.7
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_beryslav",
+    "ukr_henichesk",
+    "ukr_kherson",
+    "ukr_krasnoperekopsk",
+    "ukr_skadovsk",
+    "ukr_vasylivka"
+   ],
+   "share": 0.00908,
+   "city": false,
+   "industry": 1.389,
+   "population": 1.389,
+   "vp": 0.463,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_kherson_left",
+   "size": 0.4664,
+   "hub": true
+  },
+  "ukr_kalmiuske": {
+   "name": "Kalmiuske",
+   "country": "UKR",
+   "lonlat": [
+    38.0,
+    47.55
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_taganrog",
+    "ukr_donetsk",
+    "ukr_horlivka",
+    "ukr_mariupol",
+    "ukr_volnovakha"
+   ],
+   "share": 0.00296,
+   "city": false,
+   "industry": 0.252,
+   "population": 0.201,
+   "vp": 0.05,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_donetsk",
+   "size": 0.0993,
+   "hub": false
+  },
+  "ukr_kalush": {
+   "name": "Kalush",
+   "country": "UKR",
+   "lonlat": [
+    24.2,
+    48.95
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_khust",
+    "ukr_nadvirna",
+    "ukr_stryi"
+   ],
+   "share": 0.00357,
+   "city": false,
+   "industry": 0.273,
+   "population": 0.227,
+   "vp": 0.136,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0461,
+   "hub": false
+  },
+  "ukr_kamianets_podilskyi": {
+   "name": "Kamianets-Podilskyi",
+   "country": "UKR",
+   "lonlat": [
+    26.65,
+    48.75
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_chortkiv",
+    "ukr_kelmentsi",
+    "ukr_khmelnytskyi",
+    "ukr_mohyliv_podilskyi",
+    "ukr_zhmerynka"
+   ],
+   "share": 0.00469,
+   "city": false,
+   "industry": 0.399,
+   "population": 0.319,
+   "vp": 0.08,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0947,
+   "hub": false
+  },
+  "ukr_kamianske": {
+   "name": "Kamianske",
+   "country": "UKR",
+   "lonlat": [
+    34.25,
+    48.55
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_dnipro",
+    "ukr_kremenchuk",
+    "ukr_kryvyi_rih",
+    "ukr_nikopol",
+    "ukr_oleksandriia",
+    "ukr_poltava",
+    "ukr_samar"
+   ],
+   "share": 0.01331,
+   "city": true,
+   "industry": 0.951,
+   "population": 0.815,
+   "vp": 0.407,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.1534,
+   "hub": false
+  },
+  "ukr_kamin_kashyrskyi": {
+   "name": "Kamin-Kashyrskyi",
+   "country": "UKR",
+   "lonlat": [
+    25.15,
+    51.6
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_brest",
+    "blr_kobrin",
+    "blr_pinsk",
+    "ukr_kovel",
+    "ukr_lutsk",
+    "ukr_varash"
+   ],
+   "share": 0.00237,
+   "city": false,
+   "industry": 0.241,
+   "population": 0.241,
+   "vp": 0.06,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.0936,
+   "hub": false
+  },
+  "ukr_kelmentsi": {
+   "name": "Kelmentsi",
+   "country": "UKR",
+   "lonlat": [
+    26.85,
+    48.45
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "mda_moldova",
+    "rou_moldavia",
+    "ukr_chernivtsi",
+    "ukr_chortkiv",
+    "ukr_kamianets_podilskyi",
+    "ukr_mohyliv_podilskyi"
+   ],
+   "share": 0.00239,
+   "city": false,
+   "industry": 0.203,
+   "population": 0.162,
+   "vp": 0.041,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0379,
+   "hub": false
+  },
+  "ukr_kerch": {
+   "name": "Kerch",
+   "country": "UKR",
+   "lonlat": [
+    36.2,
+    45.32
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_krasnodar",
+    "ukr_feodosia"
+   ],
+   "share": 0.00322,
+   "city": false,
+   "industry": 0.328,
+   "population": 0.328,
+   "vp": 0.082,
+   "fort": 0,
+   "infra": 3,
+   "port": "sea",
+   "area": "ukr_crimea",
+   "size": 0.0887,
+   "hub": true
+  },
+  "ukr_kharkiv": {
+   "name": "Kharkiv",
+   "country": "UKR",
+   "lonlat": [
+    36.23,
+    50.0
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_belgorod",
+    "rus_shebekino",
+    "ukr_berestyn",
+    "ukr_bohodukhiv",
+    "ukr_chuhuiv",
+    "ukr_izium",
+    "ukr_lozova"
+   ],
+   "share": 0.05179,
+   "city": true,
+   "industry": 3.962,
+   "population": 3.302,
+   "vp": 1.981,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.4029,
+   "hub": true
+  },
+  "ukr_kherson": {
+   "name": "Kherson",
+   "country": "UKR",
+   "lonlat": [
+    32.45,
+    46.7
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_beryslav",
+    "ukr_kakhovka",
+    "ukr_mykolaiv",
+    "ukr_skadovsk"
+   ],
+   "share": 0.0066,
+   "city": true,
+   "industry": 0.673,
+   "population": 0.673,
+   "vp": 0.168,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea",
+   "area": "ukr_mykolaiv",
+   "size": 0.1099,
+   "hub": true
+  },
+  "ukr_khmelnytskyi": {
+   "name": "Khmelnytskyi",
+   "country": "UKR",
+   "lonlat": [
+    26.98,
+    49.42
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_chortkiv",
+    "ukr_kamianets_podilskyi",
+    "ukr_khmilnyk",
+    "ukr_kremenets",
+    "ukr_shepetivka",
+    "ukr_ternopil",
+    "ukr_zhmerynka"
+   ],
+   "share": 0.01106,
+   "city": true,
+   "industry": 0.94,
+   "population": 0.752,
+   "vp": 0.188,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.1876,
+   "hub": true
+  },
+  "ukr_khmilnyk": {
+   "name": "Khmilnyk",
+   "country": "UKR",
+   "lonlat": [
+    28.2,
+    49.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdychiv",
+    "ukr_khmelnytskyi",
+    "ukr_shepetivka",
+    "ukr_vinnytsia",
+    "ukr_zhmerynka",
+    "ukr_zhytomyr"
+   ],
+   "share": 0.00294,
+   "city": false,
+   "industry": 0.25,
+   "population": 0.2,
+   "vp": 0.05,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0514,
+   "hub": false
+  },
+  "ukr_khust": {
+   "name": "Khust",
+   "country": "UKR",
+   "lonlat": [
+    23.32,
+    48.35
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "rou_transylvania",
+    "ukr_berehove",
+    "ukr_kalush",
+    "ukr_mukachevo",
+    "ukr_stryi",
+    "ukr_tiachiv"
+   ],
+   "share": 0.00344,
+   "city": false,
+   "industry": 0.263,
+   "population": 0.219,
+   "vp": 0.132,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.04,
+   "hub": false
+  },
+  "ukr_kolomyia": {
+   "name": "Kolomyia",
+   "country": "UKR",
+   "lonlat": [
+    25.2,
+    48.6
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_chernivtsi",
+    "ukr_chortkiv",
+    "ukr_ivano_frankivsk",
+    "ukr_kosiv",
+    "ukr_nadvirna"
+   ],
+   "share": 0.00357,
+   "city": false,
+   "industry": 0.273,
+   "population": 0.227,
+   "vp": 0.136,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0418,
+   "hub": false
+  },
+  "ukr_konotop": {
+   "name": "Konotop",
+   "country": "UKR",
+   "lonlat": [
+    33.4,
+    51.24
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_rylsk",
+    "ukr_novhorod_siverskyi",
+    "ukr_pryluky",
+    "ukr_romny",
+    "ukr_shostka"
+   ],
+   "share": 0.0037,
+   "city": false,
+   "industry": 0.566,
+   "population": 0.566,
+   "vp": 0.189,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_sumy",
+   "size": 0.1905,
+   "hub": true
+  },
+  "ukr_koriukivka": {
+   "name": "Koriukivka",
+   "country": "UKR",
+   "lonlat": [
+    32.25,
+    51.78
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_gomel",
+    "rus_novozybkov",
+    "rus_starodub",
+    "ukr_chernihiv",
+    "ukr_nizhyn",
+    "ukr_pryluky"
+   ],
+   "share": 0.00173,
+   "city": false,
+   "industry": 0.265,
+   "population": 0.265,
+   "vp": 0.088,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_chernihiv",
+   "size": 0.1549,
+   "hub": false
+  },
+  "ukr_korosten": {
+   "name": "Korosten",
+   "country": "UKR",
+   "lonlat": [
+    28.75,
+    51.05
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_mozyr",
+    "blr_zhitkovichi",
+    "ukr_bucha",
+    "ukr_sarny",
+    "ukr_vyshhorod",
+    "ukr_zhytomyr",
+    "ukr_zviahel"
+   ],
+   "share": 0.00574,
+   "city": false,
+   "industry": 0.366,
+   "population": 0.293,
+   "vp": 0.11,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.078,
+   "hub": false
+  },
+  "ukr_kosiv": {
+   "name": "Kosiv",
+   "country": "UKR",
+   "lonlat": [
+    25.1,
+    48.3
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "ukr_chernivtsi",
+    "ukr_kolomyia",
+    "ukr_nadvirna",
+    "ukr_verkhovyna",
+    "ukr_vyzhnytsia"
+   ],
+   "share": 0.00111,
+   "city": false,
+   "industry": 0.085,
+   "population": 0.071,
+   "vp": 0.042,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0159,
+   "hub": false
+  },
+  "ukr_kovel": {
+   "name": "Kovel",
+   "country": "UKR",
+   "lonlat": [
+    24.45,
+    51.3
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_brest",
+    "pol_lublin",
+    "ukr_kamin_kashyrskyi",
+    "ukr_lutsk",
+    "ukr_volodymyr"
+   ],
+   "share": 0.00484,
+   "city": false,
+   "industry": 0.494,
+   "population": 0.494,
+   "vp": 0.123,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.1291,
+   "hub": true
+  },
+  "ukr_kramatorsk": {
+   "name": "Kramatorsk",
+   "country": "UKR",
+   "lonlat": [
+    37.45,
+    48.8
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bakhmut",
+    "ukr_izium",
+    "ukr_lozova",
+    "ukr_pokrovsk",
+    "ukr_sievierodonetsk",
+    "ukr_svatove"
+   ],
+   "share": 0.02259,
+   "city": true,
+   "industry": 2.304,
+   "population": 2.304,
+   "vp": 0.576,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_donbas",
+   "size": 0.5427,
+   "hub": true
+  },
+  "ukr_krasnoperekopsk": {
+   "name": "Krasnoperekopsk",
+   "country": "UKR",
+   "lonlat": [
+    33.75,
+    45.9
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "ukr_dzhankoi",
+    "ukr_henichesk",
+    "ukr_kakhovka",
+    "ukr_kurman",
+    "ukr_yevpatoria"
+   ],
+   "share": 0.0013,
+   "city": false,
+   "industry": 0.133,
+   "population": 0.133,
+   "vp": 0.033,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.0721,
+   "hub": false
+  },
+  "ukr_kremenchuk": {
+   "name": "Kremenchuk",
+   "country": "UKR",
+   "lonlat": [
+    33.42,
+    49.15
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_cherkasy",
+    "ukr_kamianske",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_oleksandriia",
+    "ukr_poltava",
+    "ukr_zolotonosha"
+   ],
+   "share": 0.01675,
+   "city": true,
+   "industry": 1.423,
+   "population": 1.139,
+   "vp": 0.285,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_poltava",
+   "size": 0.2679,
+   "hub": true
+  },
+  "ukr_kremenets": {
+   "name": "Kremenets",
+   "country": "UKR",
+   "lonlat": [
+    25.75,
+    49.98
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_dubno",
+    "ukr_khmelnytskyi",
+    "ukr_shepetivka",
+    "ukr_ternopil",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00185,
+   "city": false,
+   "industry": 0.141,
+   "population": 0.118,
+   "vp": 0.071,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0341,
+   "hub": false
+  },
+  "ukr_kropyvnytskyi": {
+   "name": "Kropyvnytskyi",
+   "country": "UKR",
+   "lonlat": [
+    32.27,
+    48.51
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_cherkasy",
+    "ukr_novoukrainka",
+    "ukr_oleksandriia"
+   ],
+   "share": 0.0066,
+   "city": true,
+   "industry": 0.673,
+   "population": 0.673,
+   "vp": 0.168,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.1571,
+   "hub": true
+  },
+  "ukr_kryvyi_rih": {
+   "name": "Kryvyi Rih",
+   "country": "UKR",
+   "lonlat": [
+    33.45,
+    47.95
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_beryslav",
+    "ukr_kamianske",
+    "ukr_nikopol",
+    "ukr_oleksandriia"
+   ],
+   "share": 0.02269,
+   "city": true,
+   "industry": 1.62,
+   "population": 1.389,
+   "vp": 0.694,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.1942,
+   "hub": true
+  },
+  "ukr_kupiansk": {
+   "name": "Kupiansk",
+   "country": "UKR",
+   "lonlat": [
+    37.65,
+    49.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_shebekino",
+    "rus_valuyki",
+    "ukr_chuhuiv",
+    "ukr_izium",
+    "ukr_svatove"
+   ],
+   "share": 0.00393,
+   "city": false,
+   "industry": 0.301,
+   "population": 0.25,
+   "vp": 0.15,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.0832,
+   "hub": true
+  },
+  "ukr_kurman": {
+   "name": "Kurman",
+   "country": "UKR",
+   "lonlat": [
+    34.15,
+    45.42
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bilohirsk",
+    "ukr_dzhankoi",
+    "ukr_krasnoperekopsk",
+    "ukr_simferopol",
+    "ukr_yevpatoria"
+   ],
+   "share": 0.00199,
+   "city": false,
+   "industry": 0.203,
+   "population": 0.203,
+   "vp": 0.051,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.0707,
+   "hub": false
+  },
+  "ukr_kyiv": {
+   "name": "Kyiv",
+   "country": "UKR",
+   "lonlat": [
+    30.52,
+    50.45
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_bucha",
+    "ukr_fastiv",
+    "ukr_obukhiv",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.06513,
+   "city": true,
+   "industry": 4.152,
+   "population": 3.322,
+   "vp": 1.246,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.2329,
+   "hub": true
+  },
+  "ukr_lozova": {
+   "name": "Lozova",
+   "country": "UKR",
+   "lonlat": [
+    36.3,
+    48.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berestyn",
+    "ukr_izium",
+    "ukr_kharkiv",
+    "ukr_kramatorsk",
+    "ukr_pavlohrad",
+    "ukr_pokrovsk",
+    "ukr_samar"
+   ],
+   "share": 0.00461,
+   "city": false,
+   "industry": 0.353,
+   "population": 0.294,
+   "vp": 0.176,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kharkiv",
+   "size": 0.1114,
+   "hub": true
+  },
+  "ukr_lubny": {
+   "name": "Lubny",
+   "country": "UKR",
+   "lonlat": [
+    32.95,
+    50.02
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_boryspil",
+    "ukr_kremenchuk",
+    "ukr_myrhorod",
+    "ukr_pryluky",
+    "ukr_romny",
+    "ukr_zolotonosha"
+   ],
+   "share": 0.00816,
+   "city": false,
+   "industry": 0.693,
+   "population": 0.555,
+   "vp": 0.139,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_poltava",
+   "size": 0.1906,
+   "hub": false
+  },
+  "ukr_luhansk": {
+   "name": "Luhansk",
+   "country": "UKR",
+   "lonlat": [
+    39.3,
+    48.45
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "rus_kamensk",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_rovenky"
+   ],
+   "share": 0.00927,
+   "city": true,
+   "industry": 0.946,
+   "population": 0.946,
+   "vp": 0.236,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1626,
+   "hub": true
+  },
+  "ukr_lutsk": {
+   "name": "Lutsk",
+   "country": "UKR",
+   "lonlat": [
+    25.33,
+    50.76
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_dubno",
+    "ukr_kamin_kashyrskyi",
+    "ukr_kovel",
+    "ukr_rivne",
+    "ukr_sheptytskyi",
+    "ukr_varash",
+    "ukr_volodymyr",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00824,
+   "city": true,
+   "industry": 0.841,
+   "population": 0.841,
+   "vp": 0.21,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.1758,
+   "hub": true
+  },
+  "ukr_lviv": {
+   "name": "Lviv",
+   "country": "UKR",
+   "lonlat": [
+    24.03,
+    49.84
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_drohobych",
+    "ukr_ivano_frankivsk",
+    "ukr_sheptytskyi",
+    "ukr_stryi",
+    "ukr_yavoriv",
+    "ukr_zolochiv"
+   ],
+   "share": 0.01464,
+   "city": true,
+   "industry": 1.12,
+   "population": 0.934,
+   "vp": 0.56,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.1252,
+   "hub": true
+  },
+  "ukr_mariupol": {
+   "name": "Mariupol",
+   "country": "UKR",
+   "lonlat": [
+    37.5,
+    47.15
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_berdiansk",
+    "ukr_kalmiuske",
+    "ukr_polohy"
+   ],
+   "share": 0.00897,
+   "city": true,
+   "industry": 0.762,
+   "population": 0.61,
+   "vp": 0.152,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea",
+   "area": "ukr_donetsk",
+   "size": 0.1606,
+   "hub": true
+  },
+  "ukr_melitopol": {
+   "name": "Melitopol",
+   "country": "UKR",
+   "lonlat": [
+    35.37,
+    46.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdiansk",
+    "ukr_henichesk",
+    "ukr_polohy",
+    "ukr_vasylivka"
+   ],
+   "share": 0.0067,
+   "city": true,
+   "industry": 1.024,
+   "population": 1.024,
+   "vp": 0.341,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_azov",
+   "size": 0.3152,
+   "hub": true
+  },
+  "ukr_mohyliv_podilskyi": {
+   "name": "Mohyliv-Podilskyi",
+   "country": "UKR",
+   "lonlat": [
+    27.85,
+    48.55
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "mda_moldova",
+    "ukr_kamianets_podilskyi",
+    "ukr_kelmentsi",
+    "ukr_tulchyn",
+    "ukr_zhmerynka"
+   ],
+   "share": 0.00231,
+   "city": false,
+   "industry": 0.196,
+   "population": 0.157,
+   "vp": 0.039,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0525,
+   "hub": false
+  },
+  "ukr_mukachevo": {
+   "name": "Mukachevo",
+   "country": "UKR",
+   "lonlat": [
+    22.85,
+    48.55
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "pol_krakow",
+    "ukr_berehove",
+    "ukr_drohobych",
+    "ukr_khust",
+    "ukr_sambir",
+    "ukr_stryi",
+    "ukr_uzhhorod"
+   ],
+   "share": 0.00325,
+   "city": false,
+   "industry": 0.248,
+   "population": 0.207,
+   "vp": 0.124,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0431,
+   "hub": false
+  },
+  "ukr_mykolaiv": {
+   "name": "Mykolaiv",
+   "country": "UKR",
+   "lonlat": [
+    31.95,
+    46.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berezivka",
+    "ukr_kherson",
+    "ukr_odesa",
+    "ukr_voznesensk"
+   ],
+   "share": 0.00997,
+   "city": true,
+   "industry": 1.017,
+   "population": 1.017,
+   "vp": 0.254,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea",
+   "area": "ukr_mykolaiv",
+   "size": 0.1818,
+   "hub": true
+  },
+  "ukr_myrhorod": {
+   "name": "Myrhorod",
+   "country": "UKR",
+   "lonlat": [
+    33.85,
+    50.05
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_okhtyrka",
+    "ukr_romny"
+   ],
+   "share": 0.00859,
+   "city": false,
+   "industry": 0.73,
+   "population": 0.584,
+   "vp": 0.146,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_poltava",
+   "size": 0.1836,
+   "hub": false
+  },
+  "ukr_nadvirna": {
+   "name": "Nadvirna",
+   "country": "UKR",
+   "lonlat": [
+    24.45,
+    48.52
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "ukr_ivano_frankivsk",
+    "ukr_kalush",
+    "ukr_kolomyia",
+    "ukr_kosiv",
+    "ukr_rakhiv",
+    "ukr_tiachiv",
+    "ukr_verkhovyna"
+   ],
+   "share": 0.00166,
+   "city": false,
+   "industry": 0.127,
+   "population": 0.106,
+   "vp": 0.063,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0342,
+   "hub": false
+  },
+  "ukr_nikopol": {
+   "name": "Nikopol",
+   "country": "UKR",
+   "lonlat": [
+    34.35,
+    47.72
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_beryslav",
+    "ukr_dnipro",
+    "ukr_kamianske",
+    "ukr_kryvyi_rih",
+    "ukr_vasylivka",
+    "ukr_zaporizhzhia"
+   ],
+   "share": 0.00847,
+   "city": false,
+   "industry": 0.605,
+   "population": 0.519,
+   "vp": 0.259,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.1193,
+   "hub": true
+  },
+  "ukr_nizhyn": {
+   "name": "Nizhyn",
+   "country": "UKR",
+   "lonlat": [
+    31.9,
+    51.05
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_brovary",
+    "ukr_chernihiv",
+    "ukr_koriukivka",
+    "ukr_pryluky",
+    "ukr_vyshhorod"
+   ],
+   "share": 0.00438,
+   "city": false,
+   "industry": 0.671,
+   "population": 0.671,
+   "vp": 0.224,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_chernihiv",
+   "size": 0.2396,
+   "hub": true
+  },
+  "ukr_novhorod_siverskyi": {
+   "name": "Novhorod-Siverskyi",
+   "country": "UKR",
+   "lonlat": [
+    33.2,
+    51.98
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_starodub",
+    "rus_trubchevsk",
+    "ukr_konotop",
+    "ukr_pryluky",
+    "ukr_shostka"
+   ],
+   "share": 0.00124,
+   "city": false,
+   "industry": 0.189,
+   "population": 0.189,
+   "vp": 0.063,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_chernihiv",
+   "size": 0.0856,
+   "hub": false
+  },
+  "ukr_novoukrainka": {
+   "name": "Novoukrainka",
+   "country": "UKR",
+   "lonlat": [
+    31.45,
+    48.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_cherkasy",
+    "ukr_holovanivsk",
+    "ukr_kropyvnytskyi",
+    "ukr_pervomaisk",
+    "ukr_voznesensk",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.00232,
+   "city": false,
+   "industry": 0.237,
+   "population": 0.237,
+   "vp": 0.059,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.07,
+   "hub": false
+  },
+  "ukr_obukhiv": {
+   "name": "Obukhiv",
+   "country": "UKR",
+   "lonlat": [
+    30.8,
+    49.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bila_tserkva",
+    "ukr_boryspil",
+    "ukr_cherkasy",
+    "ukr_fastiv",
+    "ukr_kyiv",
+    "ukr_zolotonosha",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.00508,
+   "city": false,
+   "industry": 0.324,
+   "population": 0.259,
+   "vp": 0.097,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.041,
+   "hub": false
+  },
+  "ukr_odesa": {
+   "name": "Odesa",
+   "country": "UKR",
+   "lonlat": [
+    30.7,
+    46.52
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_berezivka",
+    "ukr_bilhorod_dnistrovskyi",
+    "ukr_mykolaiv",
+    "ukr_rozdilna"
+   ],
+   "share": 0.04561,
+   "city": true,
+   "industry": 3.489,
+   "population": 2.908,
+   "vp": 1.745,
+   "fort": 0,
+   "infra": 4,
+   "port": "sea",
+   "area": "ukr_odesa",
+   "size": 0.3407,
+   "hub": true
+  },
+  "ukr_okhtyrka": {
+   "name": "Okhtyrka",
+   "country": "UKR",
+   "lonlat": [
+    34.9,
+    50.31
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_grayvoron",
+    "ukr_bohodukhiv",
+    "ukr_myrhorod",
+    "ukr_poltava",
+    "ukr_romny",
+    "ukr_sumy"
+   ],
+   "share": 0.00231,
+   "city": false,
+   "industry": 0.354,
+   "population": 0.354,
+   "vp": 0.118,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_sumy",
+   "size": 0.1549,
+   "hub": false
+  },
+  "ukr_oleksandriia": {
+   "name": "Oleksandriia",
+   "country": "UKR",
+   "lonlat": [
+    33.2,
+    48.65
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_cherkasy",
+    "ukr_kamianske",
+    "ukr_kremenchuk",
+    "ukr_kropyvnytskyi",
+    "ukr_kryvyi_rih"
+   ],
+   "share": 0.00345,
+   "city": false,
+   "industry": 0.352,
+   "population": 0.352,
+   "vp": 0.088,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.1113,
+   "hub": false
+  },
+  "ukr_pavlohrad": {
+   "name": "Pavlohrad",
+   "country": "UKR",
+   "lonlat": [
+    35.95,
+    48.55
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_dnipro",
+    "ukr_lozova",
+    "ukr_pokrovsk",
+    "ukr_samar",
+    "ukr_synelnykove"
+   ],
+   "share": 0.00514,
+   "city": false,
+   "industry": 0.367,
+   "population": 0.315,
+   "vp": 0.157,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.0794,
+   "hub": true
+  },
+  "ukr_pervomaisk": {
+   "name": "Pervomaisk",
+   "country": "UKR",
+   "lonlat": [
+    30.9,
+    48.02
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berezivka",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_podilsk",
+    "ukr_voznesensk"
+   ],
+   "share": 0.00225,
+   "city": false,
+   "industry": 0.229,
+   "population": 0.229,
+   "vp": 0.057,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.0744,
+   "hub": false
+  },
+  "ukr_podilsk": {
+   "name": "Podilsk",
+   "country": "UKR",
+   "lonlat": [
+    29.65,
+    47.85
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_transnistria",
+    "ukr_berezivka",
+    "ukr_haisyn",
+    "ukr_holovanivsk",
+    "ukr_pervomaisk",
+    "ukr_rozdilna",
+    "ukr_tulchyn"
+   ],
+   "share": 0.00744,
+   "city": false,
+   "industry": 0.569,
+   "population": 0.474,
+   "vp": 0.284,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_odesa",
+   "size": 0.1582,
+   "hub": false
+  },
+  "ukr_pokrovsk": {
+   "name": "Pokrovsk",
+   "country": "UKR",
+   "lonlat": [
+    37.1,
+    48.2
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bakhmut",
+    "ukr_donetsk",
+    "ukr_kramatorsk",
+    "ukr_lozova",
+    "ukr_pavlohrad",
+    "ukr_synelnykove",
+    "ukr_volnovakha"
+   ],
+   "share": 0.01662,
+   "city": true,
+   "industry": 1.696,
+   "population": 1.696,
+   "vp": 0.424,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_donbas",
+   "size": 0.4573,
+   "hub": true
+  },
+  "ukr_polohy": {
+   "name": "Polohy",
+   "country": "UKR",
+   "lonlat": [
+    36.25,
+    47.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdiansk",
+    "ukr_mariupol",
+    "ukr_melitopol",
+    "ukr_synelnykove",
+    "ukr_vasylivka",
+    "ukr_volnovakha",
+    "ukr_zaporizhzhia"
+   ],
+   "share": 0.00407,
+   "city": false,
+   "industry": 0.622,
+   "population": 0.622,
+   "vp": 0.207,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_azov",
+   "size": 0.2719,
+   "hub": false
+  },
+  "ukr_poltava": {
+   "name": "Poltava",
+   "country": "UKR",
+   "lonlat": [
+    34.55,
+    49.59
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berestyn",
+    "ukr_bohodukhiv",
+    "ukr_kamianske",
+    "ukr_kremenchuk",
+    "ukr_okhtyrka",
+    "ukr_samar"
+   ],
+   "share": 0.02533,
+   "city": true,
+   "industry": 2.153,
+   "population": 1.723,
+   "vp": 0.431,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_poltava",
+   "size": 0.3579,
+   "hub": true
+  },
+  "ukr_pryluky": {
+   "name": "Pryluky",
+   "country": "UKR",
+   "lonlat": [
+    32.5,
+    50.65
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_boryspil",
+    "ukr_brovary",
+    "ukr_konotop",
+    "ukr_koriukivka",
+    "ukr_lubny",
+    "ukr_nizhyn",
+    "ukr_novhorod_siverskyi",
+    "ukr_romny"
+   ],
+   "share": 0.00309,
+   "city": false,
+   "industry": 0.473,
+   "population": 0.473,
+   "vp": 0.158,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_chernihiv",
+   "size": 0.1684,
+   "hub": false
+  },
+  "ukr_rakhiv": {
+   "name": "Rakhiv",
+   "country": "UKR",
+   "lonlat": [
+    24.25,
+    48.08
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "rou_transylvania",
+    "ukr_nadvirna",
+    "ukr_tiachiv",
+    "ukr_verkhovyna"
+   ],
+   "share": 0.00104,
+   "city": false,
+   "industry": 0.08,
+   "population": 0.067,
+   "vp": 0.04,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0226,
+   "hub": false
+  },
+  "ukr_rivne": {
+   "name": "Rivne",
+   "country": "UKR",
+   "lonlat": [
+    26.4,
+    50.65
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_lutsk",
+    "ukr_sarny",
+    "ukr_shepetivka",
+    "ukr_varash",
+    "ukr_zviahel"
+   ],
+   "share": 0.01129,
+   "city": true,
+   "industry": 1.152,
+   "population": 1.152,
+   "vp": 0.288,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.218,
+   "hub": true
+  },
+  "ukr_romny": {
+   "name": "Romny",
+   "country": "UKR",
+   "lonlat": [
+    33.6,
+    50.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_konotop",
+    "ukr_lubny",
+    "ukr_myrhorod",
+    "ukr_okhtyrka",
+    "ukr_pryluky",
+    "ukr_sumy"
+   ],
+   "share": 0.00194,
+   "city": false,
+   "industry": 0.297,
+   "population": 0.297,
+   "vp": 0.099,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_sumy",
+   "size": 0.1364,
+   "hub": false
+  },
+  "ukr_rovenky": {
+   "name": "Rovenky",
+   "country": "UKR",
+   "lonlat": [
+    39.1,
+    48.1
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_shakhty",
+    "rus_taganrog",
+    "ukr_alchevsk",
+    "ukr_dovzhansk",
+    "ukr_horlivka",
+    "ukr_luhansk"
+   ],
+   "share": 0.00556,
+   "city": false,
+   "industry": 0.567,
+   "population": 0.567,
+   "vp": 0.142,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1023,
+   "hub": false
+  },
+  "ukr_rozdilna": {
+   "name": "Rozdilna",
+   "country": "UKR",
+   "lonlat": [
+    30.0,
+    46.95
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_moldova",
+    "mda_transnistria",
+    "ukr_berezivka",
+    "ukr_odesa",
+    "ukr_podilsk"
+   ],
+   "share": 0.00347,
+   "city": false,
+   "industry": 0.265,
+   "population": 0.221,
+   "vp": 0.133,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_odesa",
+   "size": 0.1014,
+   "hub": false
+  },
+  "ukr_samar": {
+   "name": "Samar",
+   "country": "UKR",
+   "lonlat": [
+    35.1,
+    48.8
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_berestyn",
+    "ukr_dnipro",
+    "ukr_kamianske",
+    "ukr_lozova",
+    "ukr_pavlohrad",
+    "ukr_poltava"
+   ],
+   "share": 0.0059,
+   "city": false,
+   "industry": 0.421,
+   "population": 0.361,
+   "vp": 0.181,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.0966,
+   "hub": false
+  },
+  "ukr_sambir": {
+   "name": "Sambir",
+   "country": "UKR",
+   "lonlat": [
+    23.05,
+    49.42
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "pol_krakow",
+    "ukr_drohobych",
+    "ukr_mukachevo",
+    "ukr_yavoriv"
+   ],
+   "share": 0.0028,
+   "city": false,
+   "industry": 0.214,
+   "population": 0.179,
+   "vp": 0.107,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0441,
+   "hub": false
+  },
+  "ukr_sarny": {
+   "name": "Sarny",
+   "country": "UKR",
+   "lonlat": [
+    26.85,
+    51.38
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_luninets",
+    "blr_zhitkovichi",
+    "ukr_korosten",
+    "ukr_rivne",
+    "ukr_varash",
+    "ukr_zviahel"
+   ],
+   "share": 0.00382,
+   "city": false,
+   "industry": 0.389,
+   "population": 0.389,
+   "vp": 0.097,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.1354,
+   "hub": false
+  },
+  "ukr_sevastopol": {
+   "name": "Sevastopol",
+   "country": "UKR",
+   "lonlat": [
+    33.65,
+    44.57
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_bakhchysarai"
+   ],
+   "share": 0.00797,
+   "city": true,
+   "industry": 0.812,
+   "population": 0.812,
+   "vp": 0.203,
+   "fort": 0,
+   "infra": 5,
+   "port": "sea",
+   "area": "ukr_crimea",
+   "size": 0.1152,
+   "hub": true
+  },
+  "ukr_shchastia": {
+   "name": "Shchastia",
+   "country": "UKR",
+   "lonlat": [
+    39.35,
+    48.9
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_millerovo",
+    "ukr_sievierodonetsk",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00148,
+   "city": false,
+   "industry": 0.151,
+   "population": 0.151,
+   "vp": 0.038,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1147,
+   "hub": false
+  },
+  "ukr_shepetivka": {
+   "name": "Shepetivka",
+   "country": "UKR",
+   "lonlat": [
+    27.0,
+    50.1
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_dubno",
+    "ukr_khmelnytskyi",
+    "ukr_khmilnyk",
+    "ukr_kremenets",
+    "ukr_rivne",
+    "ukr_zhytomyr",
+    "ukr_zviahel"
+   ],
+   "share": 0.00422,
+   "city": false,
+   "industry": 0.358,
+   "population": 0.287,
+   "vp": 0.072,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.079,
+   "hub": false
+  },
+  "ukr_sheptytskyi": {
+   "name": "Sheptytskyi",
+   "country": "UKR",
+   "lonlat": [
+    24.23,
+    50.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "pol_krakow",
+    "pol_lublin",
+    "ukr_lutsk",
+    "ukr_lviv",
+    "ukr_volodymyr",
+    "ukr_yavoriv",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00293,
+   "city": false,
+   "industry": 0.224,
+   "population": 0.187,
+   "vp": 0.112,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0415,
+   "hub": false
+  },
+  "ukr_shostka": {
+   "name": "Shostka",
+   "country": "UKR",
+   "lonlat": [
+    33.8,
+    51.85
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "rus_rylsk",
+    "rus_sevsk",
+    "rus_trubchevsk",
+    "ukr_konotop",
+    "ukr_novhorod_siverskyi"
+   ],
+   "share": 0.00351,
+   "city": false,
+   "industry": 0.538,
+   "population": 0.538,
+   "vp": 0.179,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_sumy",
+   "size": 0.2064,
+   "hub": false
+  },
+  "ukr_sievierodonetsk": {
+   "name": "Sievierodonetsk",
+   "country": "UKR",
+   "lonlat": [
+    38.4,
+    48.93
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_alchevsk",
+    "ukr_bakhmut",
+    "ukr_kramatorsk",
+    "ukr_shchastia",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00723,
+   "city": true,
+   "industry": 0.738,
+   "population": 0.738,
+   "vp": 0.184,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1466,
+   "hub": true
+  },
+  "ukr_simferopol": {
+   "name": "Simferopol",
+   "country": "UKR",
+   "lonlat": [
+    34.1,
+    45.0
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_bilohirsk",
+    "ukr_kurman",
+    "ukr_yalta",
+    "ukr_yevpatoria"
+   ],
+   "share": 0.01042,
+   "city": true,
+   "industry": 1.062,
+   "population": 1.062,
+   "vp": 0.266,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.1833,
+   "hub": true
+  },
+  "ukr_skadovsk": {
+   "name": "Skadovsk",
+   "country": "UKR",
+   "lonlat": [
+    32.75,
+    46.3
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_kakhovka",
+    "ukr_kherson"
+   ],
+   "share": 0.00537,
+   "city": false,
+   "industry": 0.821,
+   "population": 0.821,
+   "vp": 0.274,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_kherson_left",
+   "size": 0.2465,
+   "hub": false
+  },
+  "ukr_starobilsk": {
+   "name": "Starobilsk",
+   "country": "UKR",
+   "lonlat": [
+    39.1,
+    49.4
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_boguchar",
+    "rus_millerovo",
+    "rus_rossosh",
+    "rus_valuyki",
+    "ukr_shchastia",
+    "ukr_sievierodonetsk",
+    "ukr_svatove"
+   ],
+   "share": 0.00232,
+   "city": false,
+   "industry": 0.236,
+   "population": 0.236,
+   "vp": 0.059,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1321,
+   "hub": true
+  },
+  "ukr_stryi": {
+   "name": "Stryi",
+   "country": "UKR",
+   "lonlat": [
+    23.8,
+    49.15
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_drohobych",
+    "ukr_ivano_frankivsk",
+    "ukr_kalush",
+    "ukr_khust",
+    "ukr_lviv",
+    "ukr_mukachevo"
+   ],
+   "share": 0.00414,
+   "city": false,
+   "industry": 0.317,
+   "population": 0.264,
+   "vp": 0.158,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0439,
+   "hub": false
+  },
+  "ukr_sumy": {
+   "name": "Sumy",
+   "country": "UKR",
+   "lonlat": [
+    34.8,
+    50.91
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_grayvoron",
+    "rus_rylsk",
+    "rus_sudzha",
+    "ukr_okhtyrka",
+    "ukr_romny"
+   ],
+   "share": 0.00814,
+   "city": true,
+   "industry": 1.245,
+   "population": 1.245,
+   "vp": 0.415,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_sumy",
+   "size": 0.3119,
+   "hub": true
+  },
+  "ukr_svatove": {
+   "name": "Svatove",
+   "country": "UKR",
+   "lonlat": [
+    38.2,
+    49.45
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "rus_valuyki",
+    "ukr_izium",
+    "ukr_kramatorsk",
+    "ukr_kupiansk",
+    "ukr_starobilsk"
+   ],
+   "share": 0.00148,
+   "city": false,
+   "industry": 0.151,
+   "population": 0.151,
+   "vp": 0.038,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_luhansk",
+   "size": 0.1008,
+   "hub": false
+  },
+  "ukr_synelnykove": {
+   "name": "Synelnykove",
+   "country": "UKR",
+   "lonlat": [
+    35.95,
+    48.15
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_dnipro",
+    "ukr_pavlohrad",
+    "ukr_pokrovsk",
+    "ukr_polohy",
+    "ukr_volnovakha",
+    "ukr_zaporizhzhia"
+   ],
+   "share": 0.0062,
+   "city": false,
+   "industry": 0.443,
+   "population": 0.38,
+   "vp": 0.19,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_dnipro",
+   "size": 0.1179,
+   "hub": false
+  },
+  "ukr_ternopil": {
+   "name": "Ternopil",
+   "country": "UKR",
+   "lonlat": [
+    25.45,
+    49.52
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_ivano_frankivsk",
+    "ukr_khmelnytskyi",
+    "ukr_kremenets",
+    "ukr_zolochiv"
+   ],
+   "share": 0.00719,
+   "city": true,
+   "industry": 0.55,
+   "population": 0.459,
+   "vp": 0.275,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.093,
+   "hub": true
+  },
+  "ukr_tiachiv": {
+   "name": "Tiachiv",
+   "country": "UKR",
+   "lonlat": [
+    23.75,
+    48.2
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "rou_transylvania",
+    "ukr_khust",
+    "ukr_nadvirna",
+    "ukr_rakhiv"
+   ],
+   "share": 0.00236,
+   "city": false,
+   "industry": 0.18,
+   "population": 0.15,
+   "vp": 0.09,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0346,
+   "hub": false
+  },
+  "ukr_tulchyn": {
+   "name": "Tulchyn",
+   "country": "UKR",
+   "lonlat": [
+    28.8,
+    48.6
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "mda_moldova",
+    "mda_transnistria",
+    "ukr_haisyn",
+    "ukr_mohyliv_podilskyi",
+    "ukr_podilsk",
+    "ukr_vinnytsia",
+    "ukr_zhmerynka"
+   ],
+   "share": 0.00247,
+   "city": false,
+   "industry": 0.21,
+   "population": 0.168,
+   "vp": 0.042,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0753,
+   "hub": false
+  },
+  "ukr_uman": {
+   "name": "Uman",
+   "country": "UKR",
+   "lonlat": [
+    30.22,
+    48.8
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bila_tserkva",
+    "ukr_haisyn",
+    "ukr_holovanivsk",
+    "ukr_zvenyhorodka"
+   ],
+   "share": 0.0053,
+   "city": false,
+   "industry": 0.338,
+   "population": 0.27,
+   "vp": 0.101,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.045,
+   "hub": true
+  },
+  "ukr_uzhhorod": {
+   "name": "Uzhhorod",
+   "country": "UKR",
+   "lonlat": [
+    22.35,
+    48.7
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "hun_east",
+    "pol_krakow",
+    "svk_slovakia",
+    "ukr_berehove",
+    "ukr_mukachevo"
+   ],
+   "share": 0.00325,
+   "city": true,
+   "industry": 0.248,
+   "population": 0.207,
+   "vp": 0.124,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0365,
+   "hub": true
+  },
+  "ukr_varash": {
+   "name": "Varash",
+   "country": "UKR",
+   "lonlat": [
+    25.9,
+    51.5
+   ],
+   "terrain": "marsh",
+   "neighbors": [
+    "blr_pinsk",
+    "ukr_kamin_kashyrskyi",
+    "ukr_lutsk",
+    "ukr_rivne",
+    "ukr_sarny"
+   ],
+   "share": 0.00247,
+   "city": false,
+   "industry": 0.252,
+   "population": 0.252,
+   "vp": 0.063,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.0799,
+   "hub": false
+  },
+  "ukr_vasylivka": {
+   "name": "Vasylivka",
+   "country": "UKR",
+   "lonlat": [
+    34.95,
+    47.25
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_beryslav",
+    "ukr_henichesk",
+    "ukr_kakhovka",
+    "ukr_melitopol",
+    "ukr_nikopol",
+    "ukr_polohy",
+    "ukr_zaporizhzhia"
+   ],
+   "share": 0.00442,
+   "city": false,
+   "industry": 0.677,
+   "population": 0.677,
+   "vp": 0.226,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_azov",
+   "size": 0.2249,
+   "hub": false
+  },
+  "ukr_verkhovyna": {
+   "name": "Verkhovyna",
+   "country": "UKR",
+   "lonlat": [
+    24.8,
+    48.03
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "rou_transylvania",
+    "ukr_kosiv",
+    "ukr_nadvirna",
+    "ukr_rakhiv",
+    "ukr_vyzhnytsia"
+   ],
+   "share": 0.00038,
+   "city": false,
+   "industry": 0.029,
+   "population": 0.024,
+   "vp": 0.015,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0141,
+   "hub": false
+  },
+  "ukr_vinnytsia": {
+   "name": "Vinnytsia",
+   "country": "UKR",
+   "lonlat": [
+    28.55,
+    49.23
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_berdychiv",
+    "ukr_haisyn",
+    "ukr_khmilnyk",
+    "ukr_tulchyn",
+    "ukr_zhmerynka"
+   ],
+   "share": 0.01042,
+   "city": true,
+   "industry": 0.886,
+   "population": 0.709,
+   "vp": 0.177,
+   "fort": 0,
+   "infra": 5,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.1243,
+   "hub": true
+  },
+  "ukr_volnovakha": {
+   "name": "Volnovakha",
+   "country": "UKR",
+   "lonlat": [
+    37.15,
+    47.65
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_donetsk",
+    "ukr_kalmiuske",
+    "ukr_pokrovsk",
+    "ukr_polohy",
+    "ukr_synelnykove"
+   ],
+   "share": 0.0026,
+   "city": false,
+   "industry": 0.221,
+   "population": 0.177,
+   "vp": 0.044,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_donetsk",
+   "size": 0.1156,
+   "hub": true
+  },
+  "ukr_volodymyr": {
+   "name": "Volodymyr",
+   "country": "UKR",
+   "lonlat": [
+    24.35,
+    50.82
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "pol_lublin",
+    "ukr_kovel",
+    "ukr_lutsk",
+    "ukr_sheptytskyi"
+   ],
+   "share": 0.00314,
+   "city": false,
+   "industry": 0.32,
+   "population": 0.32,
+   "vp": 0.08,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_volyn",
+   "size": 0.0853,
+   "hub": false
+  },
+  "ukr_voznesensk": {
+   "name": "Voznesensk",
+   "country": "UKR",
+   "lonlat": [
+    31.45,
+    47.55
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bashtanka",
+    "ukr_berezivka",
+    "ukr_mykolaiv",
+    "ukr_novoukrainka",
+    "ukr_pervomaisk"
+   ],
+   "share": 0.00262,
+   "city": false,
+   "industry": 0.268,
+   "population": 0.268,
+   "vp": 0.067,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_mykolaiv",
+   "size": 0.0798,
+   "hub": false
+  },
+  "ukr_vyshhorod": {
+   "name": "Vyshhorod",
+   "country": "UKR",
+   "lonlat": [
+    30.35,
+    51.0
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "blr_mozyr",
+    "blr_rechitsa",
+    "ukr_brovary",
+    "ukr_chernihiv",
+    "ukr_korosten",
+    "ukr_kyiv",
+    "ukr_nizhyn"
+   ],
+   "share": 0.00287,
+   "city": false,
+   "industry": 0.183,
+   "population": 0.146,
+   "vp": 0.055,
+   "fort": 0,
+   "infra": 2,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0423,
+   "hub": false
+  },
+  "ukr_vyzhnytsia": {
+   "name": "Vyzhnytsia",
+   "country": "UKR",
+   "lonlat": [
+    25.2,
+    47.98
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "rou_moldavia",
+    "rou_transylvania",
+    "ukr_chernivtsi",
+    "ukr_kosiv",
+    "ukr_verkhovyna"
+   ],
+   "share": 0.00146,
+   "city": false,
+   "industry": 0.124,
+   "population": 0.1,
+   "vp": 0.025,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0327,
+   "hub": false
+  },
+  "ukr_yalta": {
+   "name": "Yalta",
+   "country": "UKR",
+   "lonlat": [
+    34.25,
+    44.55
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "ukr_bakhchysarai",
+    "ukr_bilohirsk",
+    "ukr_simferopol"
+   ],
+   "share": 0.00299,
+   "city": false,
+   "industry": 0.305,
+   "population": 0.305,
+   "vp": 0.076,
+   "fort": 0,
+   "infra": 1,
+   "port": "",
+   "area": "ukr_crimea",
+   "size": 0.0596,
+   "hub": false
+  },
+  "ukr_yavoriv": {
+   "name": "Yavoriv",
+   "country": "UKR",
+   "lonlat": [
+    23.38,
+    49.94
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "pol_krakow",
+    "ukr_drohobych",
+    "ukr_lviv",
+    "ukr_sambir",
+    "ukr_sheptytskyi"
+   ],
+   "share": 0.00229,
+   "city": false,
+   "industry": 0.175,
+   "population": 0.146,
+   "vp": 0.088,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0374,
+   "hub": false
+  },
+  "ukr_yevpatoria": {
+   "name": "Yevpatoria",
+   "country": "UKR",
+   "lonlat": [
+    33.15,
+    45.35
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_krasnoperekopsk",
+    "ukr_kurman",
+    "ukr_simferopol"
+   ],
+   "share": 0.00352,
+   "city": false,
+   "industry": 0.359,
+   "population": 0.359,
+   "vp": 0.09,
+   "fort": 0,
+   "infra": 2,
+   "port": "sea",
+   "area": "ukr_crimea",
+   "size": 0.1126,
+   "hub": false
+  },
+  "ukr_zaporizhzhia": {
+   "name": "Zaporizhzhia",
+   "country": "UKR",
+   "lonlat": [
+    35.25,
+    47.8
+   ],
+   "terrain": "urban",
+   "neighbors": [
+    "ukr_dnipro",
+    "ukr_nikopol",
+    "ukr_polohy",
+    "ukr_synelnykove",
+    "ukr_vasylivka"
+   ],
+   "share": 0.05882,
+   "city": true,
+   "industry": 5.0,
+   "population": 4.0,
+   "vp": 1.0,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_zaporizhzhia",
+   "size": 1.0,
+   "hub": true
+  },
+  "ukr_zhmerynka": {
+   "name": "Zhmerynka",
+   "country": "UKR",
+   "lonlat": [
+    27.95,
+    49.02
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_kamianets_podilskyi",
+    "ukr_khmelnytskyi",
+    "ukr_khmilnyk",
+    "ukr_mohyliv_podilskyi",
+    "ukr_tulchyn",
+    "ukr_vinnytsia"
+   ],
+   "share": 0.00263,
+   "city": false,
+   "industry": 0.223,
+   "population": 0.179,
+   "vp": 0.045,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_vinnytsia",
+   "size": 0.0489,
+   "hub": false
+  },
+  "ukr_zhytomyr": {
+   "name": "Zhytomyr",
+   "country": "UKR",
+   "lonlat": [
+    28.66,
+    50.25
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_berdychiv",
+    "ukr_bila_tserkva",
+    "ukr_bucha",
+    "ukr_fastiv",
+    "ukr_khmilnyk",
+    "ukr_korosten",
+    "ukr_shepetivka",
+    "ukr_zviahel"
+   ],
+   "share": 0.01369,
+   "city": true,
+   "industry": 0.873,
+   "population": 0.698,
+   "vp": 0.262,
+   "fort": 0,
+   "infra": 4,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.1215,
+   "hub": true
+  },
+  "ukr_zolochiv": {
+   "name": "Zolochiv",
+   "country": "UKR",
+   "lonlat": [
+    24.9,
+    49.88
+   ],
+   "terrain": "hills",
+   "neighbors": [
+    "ukr_dubno",
+    "ukr_ivano_frankivsk",
+    "ukr_kremenets",
+    "ukr_lutsk",
+    "ukr_lviv",
+    "ukr_sheptytskyi",
+    "ukr_ternopil"
+   ],
+   "share": 0.00204,
+   "city": false,
+   "industry": 0.156,
+   "population": 0.13,
+   "vp": 0.078,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_lviv",
+   "size": 0.0438,
+   "hub": false
+  },
+  "ukr_zolotonosha": {
+   "name": "Zolotonosha",
+   "country": "UKR",
+   "lonlat": [
+    32.1,
+    49.75
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_boryspil",
+    "ukr_cherkasy",
+    "ukr_kremenchuk",
+    "ukr_lubny",
+    "ukr_obukhiv"
+   ],
+   "share": 0.00309,
+   "city": false,
+   "industry": 0.197,
+   "population": 0.158,
+   "vp": 0.059,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0261,
+   "hub": false
+  },
+  "ukr_zvenyhorodka": {
+   "name": "Zvenyhorodka",
+   "country": "UKR",
+   "lonlat": [
+    30.95,
+    49.05
+   ],
+   "terrain": "plains",
+   "neighbors": [
+    "ukr_bila_tserkva",
+    "ukr_cherkasy",
+    "ukr_holovanivsk",
+    "ukr_novoukrainka",
+    "ukr_obukhiv",
+    "ukr_uman"
+   ],
+   "share": 0.00431,
+   "city": false,
+   "industry": 0.274,
+   "population": 0.22,
+   "vp": 0.082,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0448,
+   "hub": false
+  },
+  "ukr_zviahel": {
+   "name": "Zviahel",
+   "country": "UKR",
+   "lonlat": [
+    27.65,
+    50.6
+   ],
+   "terrain": "forest",
+   "neighbors": [
+    "ukr_korosten",
+    "ukr_rivne",
+    "ukr_sarny",
+    "ukr_shepetivka",
+    "ukr_zhytomyr"
+   ],
+   "share": 0.00375,
+   "city": false,
+   "industry": 0.239,
+   "population": 0.191,
+   "vp": 0.072,
+   "fort": 0,
+   "infra": 3,
+   "port": "",
+   "area": "ukr_kyiv",
+   "size": 0.0526,
+   "hub": false
+  },
+  "xkx_kosovo": {
+   "name": "Kosovo",
+   "country": "XKX",
+   "lonlat": [
+    21.1,
+    42.5
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "alb_albania",
+    "mkd_macedonia",
+    "srb_south",
+    "xkx_north"
+   ],
+   "share": 0.5,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  },
+  "xkx_north": {
+   "name": "North Kosovo",
+   "country": "XKX",
+   "lonlat": [
+    20.8,
+    42.95
+   ],
+   "terrain": "mountains",
+   "neighbors": [
+    "alb_albania",
+    "mne_montenegro",
+    "srb_south",
+    "xkx_kosovo"
+   ],
+   "share": 0.5,
+   "city": false,
+   "industry": 3,
+   "population": 3,
+   "vp": 1,
+   "fort": 0,
+   "infra": 2,
+   "port": ""
+  }
+ }
+}

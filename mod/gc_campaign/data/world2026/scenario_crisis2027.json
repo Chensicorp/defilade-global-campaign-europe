@@ -1,0 +1,9 @@
+{
+ "_note": "The campaign: Europe in crisis from July 2027. Built on scenario.json (the world of 2026 as the base); the opening situation, events and movements are in crisis2027/.",
+ "base": "scenario.json",
+ "name": "Europe in crisis, 2027",
+ "start_year": 2027,
+ "start_month": 7,
+ "start_turn": 1,
+ "events_dir": "crisis2027"
+}

@@ -1,0 +1,720 @@
+{
+ "_note": "Strategic map of Europe: 37 regions, symmetric adjacency (land and short sea crossings). Eastern regions are larger (size 2) and carry more industry and population. lonlat = rough centre (degrees) for drawing the map.",
+ "regions": {
+  "iberia": {
+   "name": "Iberia",
+   "terrain": "hills",
+   "neighbors": [
+    "france_s"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    -4,
+    40
+   ]
+  },
+  "france_s": {
+   "name": "Southern France",
+   "terrain": "hills",
+   "neighbors": [
+    "iberia",
+    "france_n",
+    "alps"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    2,
+    44.5
+   ]
+  },
+  "france_n": {
+   "name": "Northern France",
+   "terrain": "plains",
+   "neighbors": [
+    "france_s",
+    "benelux",
+    "rhineland",
+    "britain"
+   ],
+   "industry": 7,
+   "population": 6,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    2,
+    48.5
+   ]
+  },
+  "britain": {
+   "name": "Britain",
+   "terrain": "plains",
+   "neighbors": [
+    "france_n",
+    "benelux"
+   ],
+   "industry": 7,
+   "population": 6,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    -2,
+    53
+   ]
+  },
+  "benelux": {
+   "name": "Low Countries",
+   "terrain": "urban",
+   "neighbors": [
+    "france_n",
+    "rhineland",
+    "germany_n",
+    "britain"
+   ],
+   "industry": 9,
+   "population": 8,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    5,
+    51.5
+   ]
+  },
+  "rhineland": {
+   "name": "Rhineland",
+   "terrain": "urban",
+   "neighbors": [
+    "france_n",
+    "benelux",
+    "germany_n",
+    "bavaria",
+    "alps"
+   ],
+   "industry": 9,
+   "population": 8,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    7.5,
+    50
+   ]
+  },
+  "alps": {
+   "name": "Alpine Passes",
+   "terrain": "mountains",
+   "neighbors": [
+    "france_s",
+    "rhineland",
+    "bavaria",
+    "italy_n",
+    "austria"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    8,
+    46.5
+   ]
+  },
+  "italy_n": {
+   "name": "Northern Italy",
+   "terrain": "plains",
+   "neighbors": [
+    "alps",
+    "italy_s",
+    "austria",
+    "balkans_w"
+   ],
+   "industry": 7,
+   "population": 6,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    10.5,
+    45
+   ]
+  },
+  "italy_s": {
+   "name": "Southern Italy",
+   "terrain": "hills",
+   "neighbors": [
+    "italy_n"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    15,
+    41
+   ]
+  },
+  "germany_n": {
+   "name": "Northern Germany",
+   "terrain": "plains",
+   "neighbors": [
+    "benelux",
+    "rhineland",
+    "bavaria",
+    "saxony",
+    "denmark",
+    "pomerania"
+   ],
+   "industry": 4,
+   "population": 4,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    10,
+    53
+   ]
+  },
+  "denmark": {
+   "name": "Denmark",
+   "terrain": "plains",
+   "neighbors": [
+    "germany_n",
+    "scandinavia"
+   ],
+   "industry": 4,
+   "population": 4,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    9.5,
+    56
+   ]
+  },
+  "scandinavia": {
+   "name": "Scandinavia",
+   "terrain": "forest",
+   "neighbors": [
+    "denmark",
+    "finland"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    15,
+    60
+   ]
+  },
+  "bavaria": {
+   "name": "Bavaria",
+   "terrain": "hills",
+   "neighbors": [
+    "rhineland",
+    "alps",
+    "germany_n",
+    "saxony",
+    "austria",
+    "bohemia"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    11.5,
+    48.5
+   ]
+  },
+  "saxony": {
+   "name": "Saxony",
+   "terrain": "urban",
+   "neighbors": [
+    "germany_n",
+    "bavaria",
+    "bohemia",
+    "silesia",
+    "pomerania"
+   ],
+   "industry": 9,
+   "population": 8,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    13,
+    51
+   ]
+  },
+  "austria": {
+   "name": "Austria",
+   "terrain": "mountains",
+   "neighbors": [
+    "alps",
+    "bavaria",
+    "bohemia",
+    "italy_n",
+    "hungary",
+    "balkans_w",
+    "slovakia"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    14.5,
+    47.3
+   ]
+  },
+  "bohemia": {
+   "name": "Bohemia",
+   "terrain": "hills",
+   "neighbors": [
+    "bavaria",
+    "saxony",
+    "silesia",
+    "austria",
+    "slovakia"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    15,
+    49.8
+   ]
+  },
+  "pomerania": {
+   "name": "Pomerania",
+   "terrain": "plains",
+   "neighbors": [
+    "germany_n",
+    "saxony",
+    "silesia",
+    "poland_n"
+   ],
+   "industry": 4,
+   "population": 4,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    15,
+    53.8
+   ]
+  },
+  "silesia": {
+   "name": "Silesia",
+   "terrain": "urban",
+   "neighbors": [
+    "saxony",
+    "bohemia",
+    "pomerania",
+    "poland_n",
+    "poland_s",
+    "slovakia"
+   ],
+   "industry": 9,
+   "population": 8,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    17.5,
+    51
+   ]
+  },
+  "poland_n": {
+   "name": "Northern Poland",
+   "terrain": "plains",
+   "neighbors": [
+    "pomerania",
+    "silesia",
+    "poland_s",
+    "baltics",
+    "belarus"
+   ],
+   "industry": 4,
+   "population": 4,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    20,
+    53
+   ]
+  },
+  "poland_s": {
+   "name": "Southern Poland",
+   "terrain": "plains",
+   "neighbors": [
+    "silesia",
+    "poland_n",
+    "slovakia",
+    "ukraine_w",
+    "belarus"
+   ],
+   "industry": 7,
+   "population": 6,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    21,
+    50.3
+   ]
+  },
+  "slovakia": {
+   "name": "Carpathian Gate",
+   "terrain": "mountains",
+   "neighbors": [
+    "bohemia",
+    "silesia",
+    "poland_s",
+    "hungary",
+    "ukraine_w",
+    "austria"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    19.5,
+    48.7
+   ]
+  },
+  "hungary": {
+   "name": "Hungarian Plain",
+   "terrain": "plains",
+   "neighbors": [
+    "austria",
+    "slovakia",
+    "ukraine_w",
+    "romania",
+    "balkans_w"
+   ],
+   "industry": 7,
+   "population": 6,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "lonlat": [
+    19.5,
+    46.8
+   ]
+  },
+  "balkans_w": {
+   "name": "Western Balkans",
+   "terrain": "mountains",
+   "neighbors": [
+    "italy_n",
+    "austria",
+    "hungary",
+    "balkans_e"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    18,
+    44
+   ]
+  },
+  "balkans_e": {
+   "name": "Eastern Balkans",
+   "terrain": "hills",
+   "neighbors": [
+    "balkans_w",
+    "romania",
+    "greece"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    24,
+    42.7
+   ]
+  },
+  "greece": {
+   "name": "Greece",
+   "terrain": "mountains",
+   "neighbors": [
+    "balkans_e"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    22,
+    39.5
+   ]
+  },
+  "romania": {
+   "name": "Romania",
+   "terrain": "hills",
+   "neighbors": [
+    "hungary",
+    "ukraine_w",
+    "ukraine_s",
+    "balkans_e"
+   ],
+   "industry": 3,
+   "population": 3,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    25,
+    45.8
+   ]
+  },
+  "baltics": {
+   "name": "Baltic Coast",
+   "terrain": "forest",
+   "neighbors": [
+    "poland_n",
+    "belarus",
+    "russia_nw"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    24,
+    56
+   ]
+  },
+  "finland": {
+   "name": "Finland",
+   "terrain": "forest",
+   "neighbors": [
+    "scandinavia",
+    "russia_nw"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    26,
+    62.5
+   ]
+  },
+  "belarus": {
+   "name": "Belarus",
+   "terrain": "marsh",
+   "neighbors": [
+    "poland_n",
+    "poland_s",
+    "baltics",
+    "ukraine_w",
+    "ukraine_c",
+    "russia_w",
+    "russia_nw"
+   ],
+   "industry": 4,
+   "population": 5,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    28,
+    53.5
+   ]
+  },
+  "ukraine_w": {
+   "name": "Western Ukraine",
+   "terrain": "forest",
+   "neighbors": [
+    "poland_s",
+    "slovakia",
+    "hungary",
+    "romania",
+    "belarus",
+    "ukraine_c",
+    "ukraine_s"
+   ],
+   "industry": 2,
+   "population": 2,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "lonlat": [
+    25,
+    49.5
+   ]
+  },
+  "ukraine_c": {
+   "name": "Central Ukraine",
+   "terrain": "plains",
+   "neighbors": [
+    "ukraine_w",
+    "belarus",
+    "russia_w",
+    "ukraine_e",
+    "ukraine_s"
+   ],
+   "industry": 8,
+   "population": 8,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    31,
+    49.5
+   ]
+  },
+  "ukraine_s": {
+   "name": "Black Sea Coast",
+   "terrain": "plains",
+   "neighbors": [
+    "ukraine_w",
+    "romania",
+    "ukraine_c",
+    "ukraine_e"
+   ],
+   "industry": 7,
+   "population": 7,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    32,
+    46.8
+   ]
+  },
+  "ukraine_e": {
+   "name": "Eastern Ukraine",
+   "terrain": "urban",
+   "neighbors": [
+    "ukraine_c",
+    "ukraine_s",
+    "russia_s"
+   ],
+   "industry": 13,
+   "population": 12,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "size": 2,
+   "lonlat": [
+    37,
+    48.5
+   ]
+  },
+  "russia_nw": {
+   "name": "Northwest Russia",
+   "terrain": "forest",
+   "neighbors": [
+    "finland",
+    "baltics",
+    "belarus",
+    "russia_w",
+    "moscow"
+   ],
+   "industry": 6,
+   "population": 6,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    32,
+    58.5
+   ]
+  },
+  "russia_w": {
+   "name": "Western Russia",
+   "terrain": "plains",
+   "neighbors": [
+    "belarus",
+    "russia_nw",
+    "ukraine_c",
+    "moscow",
+    "russia_s"
+   ],
+   "industry": 9,
+   "population": 9,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    34,
+    54
+   ]
+  },
+  "russia_s": {
+   "name": "Southern Russia",
+   "terrain": "plains",
+   "neighbors": [
+    "ukraine_e",
+    "russia_w",
+    "moscow"
+   ],
+   "industry": 9,
+   "population": 9,
+   "city": false,
+   "fort": 0,
+   "vp": 1,
+   "size": 2,
+   "lonlat": [
+    41,
+    48
+   ]
+  },
+  "moscow": {
+   "name": "Moscow Region",
+   "terrain": "urban",
+   "neighbors": [
+    "russia_nw",
+    "russia_w",
+    "russia_s"
+   ],
+   "industry": 13,
+   "population": 12,
+   "city": true,
+   "fort": 0,
+   "vp": 3,
+   "size": 2,
+   "lonlat": [
+    37.6,
+    55.7
+   ]
+  }
+ }
+}

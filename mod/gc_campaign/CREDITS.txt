@@ -1,0 +1,2818 @@
+Global Campaign: Europe 1.0.0 - credits and licences
+
+The licences below cover the photos only. CC BY-SA photos stay under the same CC BY-SA licence if you
+share them further, including changed copies. All photos were resized; event photos were also cropped
+to 16:9 (see 'changes'). A photo credit does not mean that its author or the people shown endorse this mod.
+The photos are real, the campaign events are fiction.
+
+INVENTED PEOPLE
+Portraits of invented people only. Generated for this mod with Google Gemini (image model) from written descriptions, then cut from sheets.
+No real person was used as a reference. Any likeness is accidental. Real public figures keep their own photographs, listed below.
+
+MAP
+Borders, coasts, roads, railways, ports and terrain: Natural Earth 1:10m, public domain, https://www.naturalearthdata.com
+
+EVENT PHOTOS (181)
+
+images/winter_city.jpg
+  shows: tram stop in Karlsruhe on a winter night
+  title: Karlsruhe EttlingerStrasse Haltestelle Winter Nacht 01.JPG
+  author: Dirk.heldmaier
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Karlsruhe_EttlingerStrasse_Haltestelle_Winter_Nacht_01.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/freight_train.jpg
+  shows: goods train, Ruisbroek, Belgium
+  title: Ruisbroek loc 6282 (50960029491).jpg
+  author: Rob Dammers
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Ruisbroek_loc_6282_(50960029491).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tank_column.jpg
+  shows: tank and vehicle column of the National Guard of Ukraine in a field, February 2020
+  title: Техніка та озброєння IMG 9511 (49719343976).jpg
+  author: Нацгвардія України
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%A2%D0%B5%D1%85%D0%BD%D1%96%D0%BA%D0%B0_%D1%82%D0%B0_%D0%BE%D0%B7%D0%B1%D1%80%D0%BE%D1%94%D0%BD%D0%BD%D1%8F_IMG_9511_%2849719343976%29.jpg
+  changes: cropped, resized, common tone
+
+images/conference_empty.jpg
+  shows: the grand salon of the Bernerhof, Bern, 2008
+  title: Bernerhof Large Salon.jpg
+  author: Sandstein
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Bernerhof_Large_Salon.jpg
+  changes: cropped, resized, common tone
+
+images/bundestag.jpg
+  shows: the Reichstag building, Berlin
+  title: Reichstagsgebäude von Westen.jpg
+  author: Jörg Braukmann
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Reichstagsgebäude_von_Westen.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/border_closed.jpg
+  shows: border post in the Kaliningrad region, RIA archive
+  title: RIAN archive 1052485 Work of border guards on Russian-Lithuanian border in Ribachy village, Kaliningrad region.jpg
+  author: РИА Новости / Игорь Зарембо
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:RIAN_archive_1052485_Work_of_border_guards_on_Russian-Lithuanian_border_in_Ribachy_village,_Kaliningrad_region.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/airport_cargo.jpg
+  shows: Leipzig/Halle Airport on an ordinary day
+  title: 20090419415DR Leipzig-Halle Airport.jpg
+  author: Jörg Blobelt
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:20090419415DR_Leipzig-Halle_Airport.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/substation.jpg
+  shows: power line near Gross-Rohrheim, Germany, 2013
+  title: Freileitung-Ried-1.jpg
+  author: Kreuzschnabel
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Freileitung-Ried-1.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/delta.jpg
+  shows: the Danube Delta, Romania
+  title: RO TL Delta Dunării.JPG
+  author: Nicu Farcaș
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:RO_TL_Delta_Dunării.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/constanta_port.jpg
+  shows: port and shipyard of Constanța
+  title: Constanta shipyard.JPG
+  author: Acaro
+  licence: CC BY 2.5
+  licence text: https://creativecommons.org/licenses/by/2.5
+  source: https://commons.wikimedia.org/wiki/File:Constanta_shipyard.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/border_forest.jpg
+  shows: Belarusian border patrol near the Polish border, RIA archive
+  title: RIAN archive 1047080 Work of "Kamenyuki" frontier post on Belarus border with Poland.jpg
+  author: РИА Новости / Егор Еремов
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:RIAN_archive_1047080_Work_of_"Kamenyuki"_frontier_post_on_Belarus_border_with_Poland.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/bank_queue.jpg
+  shows: queue outside a Northern Rock branch, Birmingham, 2007
+  title: Birmingham Northern Rock bank run 2007.jpg
+  author: Lee Jordan
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Birmingham_Northern_Rock_bank_run_2007.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/rome.jpg
+  shows: the Quirinal Palace, Rome
+  title: Quirinale palazzo e obelisco con dioscuri Roma.jpg
+  author: Wolfgang Moroder
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Quirinale_palazzo_e_obelisco_con_dioscuri_Roma.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/thessaloniki.jpg
+  shows: the port of Thessaloniki in the evening
+  title: Thessaloniki Sunset view of the port 1.jpg
+  author: Ymblanter
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Thessaloniki_Sunset_view_of_the_port_1.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/strike.jpg
+  shows: RMT union picket at Carlisle station, March 2018
+  title: RMT picket line - Carlisle station - March 2018 (1) - geograph.org.uk - 5718048.jpg
+  author: The Carlisle Kid
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:RMT_picket_line_-_Carlisle_station_-_March_2018_(1)_-_geograph.org.uk_-_5718048.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/grain_ship.jpg
+  shows: bulk carrier at sea
+  title: Sabrina I cropped.jpg
+  author: Nsandel
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:Sabrina_I_cropped.jpg
+  source: https://commons.wikimedia.org/wiki/File:Sabrina_I_cropped.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/bazaar_gold.jpg
+  shows: the Grand Bazaar, Istanbul
+  title: Grand Bazaar, Istanbul 2.jpg
+  author: Slyronit
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Grand_Bazaar,_Istanbul_2.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/belgrade.jpg
+  shows: Belgrade on the eve of the protest of 15 March 2025
+  title: Belgrade 2025-03-14 The eve of the 15.03. protest - 05.jpg
+  author: Emilija Knezevic
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Belgrade_2025-03-14_The_eve_of_the_15.03._protest_-_05.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/kremlin.jpg
+  shows: Red Square, Moscow
+  title: Kremlin and Red Square.1.jpg
+  author: Mos.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Kremlin_and_Red_Square.1.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/budapest.jpg
+  shows: the Hungarian Parliament, Budapest
+  title: Hungarian Parliament Building 2023-9.jpg
+  author: Pierre Blaché
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Hungarian_Parliament_Building_2023-9.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tehran.jpg
+  shows: Tehran, Milad Tower and Mount Damavand
+  title: برج میلاد و کوه دماوند از آزادراه تهران کرج - panoramio.jpg
+  author: سید محمود جوادی
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:برج_میلاد_و_کوه_دماوند_از_آزادراه_تهران_کرج_-_panoramio.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/kyiv.jpg
+  shows: Maidan Nezalezhnosti, Kyiv
+  title: Maidan Nezalezhnosti view.jpg
+  author: Juan Antonio Segal
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Maidan_Nezalezhnosti_view.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/barcelona.jpg
+  shows: demonstration in Barcelona, 11 September 2012
+  title: La Unión i el Fènix P1160234.JPG
+  author: Pere prlpz
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:La_Unión_i_el_Fènix_P1160234.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/bilbao.jpg
+  shows: Bilbao
+  title: Cityscape - Bilbao, Spain - panoramio (1).jpg
+  author: Tommie Hansen
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Cityscape_-_Bilbao,_Spain_-_panoramio_(1).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/edinburgh.jpg
+  shows: the Scottish Parliament building, Edinburgh
+  title: Scottish Parliament Building - aerial - 2025-04-18.jpg
+  author: 瑞丽江的河水
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Scottish_Parliament_Building_-_aerial_-_2025-04-18.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/belfast.jpg
+  shows: the "peace wall" on Bombay Street, Belfast
+  title: Belfast peaceline Bombay Street.jpg
+  author: Supermac1961
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Belfast_peaceline_Bombay_Street.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/corsica.jpg
+  shows: the port of Bastia, Corsica
+  title: Port of Bastia, Corsica, France (52723300062).jpg
+  author: dronepicr
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Port_of_Bastia,_Corsica,_France_(52723300062).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/milan.jpg
+  shows: Bergamo, the upper town
+  title: The Upper City of Bergamo. View from Via al Castello. Italy.jpg
+  author: Ввласенко
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:The_Upper_City_of_Bergamo._View_from_Via_al_Castello._Italy.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/brcko.jpg
+  shows: pedestrian street in Brčko
+  title: Brčansko šetalište.jpg
+  author: Vladanovski
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Brčansko_šetalište.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/drina.jpg
+  shows: the bridge over the Drina in Višegrad
+  title: Visegrad Drina Bridge 1.jpg
+  author: Julian Nyča
+  licence: CC BY-SA 3.0
+  licence text: http://creativecommons.org/licenses/by-sa/3.0/
+  source: https://commons.wikimedia.org/wiki/File:Visegrad_Drina_Bridge_1.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/mitrovica.jpg
+  shows: the bridge over the Ibar, Mitrovica
+  title: Ibar Bridge in Mitrovica, Kosovo 00 59 11 140000.jpeg
+  author: GentiBehramaj
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ibar_Bridge_in_Mitrovica,_Kosovo_00_59_11_140000.jpeg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/ammo_boxes.jpg
+  shows: crates of artillery rounds, Iraq, 2003
+  title: A captured Fedayeen weapons cache containing crated heavy artillery rounds, just outside of Jaman Al Juburi, Iraq during Operation IRAQI FREEDOM - DPLA - b614980c0116e30ae3c6514b24d72c2e
+  author: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:A_captured_Fedayeen_weapons_cache_containing_crated_heavy_artillery_rounds%2C_just_outside_of_Jaman_Al_Juburi%2C_Iraq_during_Operation_IRAQI_FREEDOM_-_DPLA_-_b614980c0116e30ae3c6514b24d72c2e.jpeg
+  changes: cropped, resized, common tone
+
+images/tiraspol.jpg
+  shows: government building, Tiraspol
+  title: Верховный совет и правительство ПМР.jpg
+  author: Донор
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Верховный_совет_и_правительство_ПМР.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/enguri.jpg
+  shows: the bridge over the Enguri
+  title: Enguri bridge near Zugdidi.jpg
+  author: Jelger Groeneveld
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Enguri_bridge_near_Zugdidi.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/anatolia.jpg
+  shows: Mardin, Turkey
+  title: Mardin, Mardin Merkez-Mardin, Turkey - panoramio (1).jpg
+  author: Ben Bender
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Mardin,_Mardin_Merkez-Mardin,_Turkey_-_panoramio_(1).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/aegean.jpg
+  shows: the Imia islets, Aegean Sea
+  title: Kardak.jpg
+  author: Koray
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Kardak.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/nicosia.jpg
+  shows: view of fenced-off Varosha, Cyprus
+  title: FamagustaDistrict 01-2017 img04 Paralimni view of Varosha.jpg
+  author: A.Savin
+  licence: FAL
+  licence text: http://artlibre.org/licence/lal/en
+  source: https://commons.wikimedia.org/wiki/File:FamagustaDistrict_01-2017_img04_Paralimni_view_of_Varosha.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/syunik.jpg
+  shows: Meghri, Armenia
+  title: Meghri.jpg
+  author: unbdaveable
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Meghri.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/kazan.jpg
+  shows: the Kazan Kremlin
+  title: Казанский кремль. Панорама с колеса обозрения.jpg
+  author: Fendes
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Казанский_кремль._Панорама_с_колеса_обозрения.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/aleppo.jpg
+  shows: the Citadel of Aleppo
+  title: Citadel of Aleppo.jpg
+  author: Memorino
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Citadel_of_Aleppo.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/jordan.jpg
+  shows: the desert of Wadi Rum, Jordan
+  title: Wadi Rum in December.jpg
+  author: Raya Sharbain
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Wadi_Rum_in_December.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/vienna_opera.jpg
+  shows: the Vienna State Opera
+  title: Staatsoper Wien DSC 5273w.jpg
+  author: Peter Haas
+  licence: CC BY-SA 3.0 at
+  licence text: https://creativecommons.org/licenses/by-sa/3.0/at/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Staatsoper_Wien_DSC_5273w.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/gas_flare.jpg
+  shows: oil refinery flare, Germany
+  title: Hemmingsedt raffinerie turm ganz nah.jpg
+  author: Dirk Ingo Franke
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Hemmingsedt_raffinerie_turm_ganz_nah.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/suez.jpg
+  shows: the container ship Ever Given in the Suez Canal, March 2021, satellite image
+  title: Container Ship 'Ever Given' stuck in the Suez Canal, Egypt - March 24th, 2021 cropped.jpg
+  author: Copernicus Sentinel-2, обработка: Pierre Markuse
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Container_Ship_'Ever_Given'_stuck_in_the_Suez_Canal,_Egypt_-_March_24th,_2021_cropped.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/caucasus_train.jpg
+  shows: ED9M commuter train on the Mineralnye Vody–Kislovodsk line
+  title: ЭД9М-0157, Подкумок - Белый Уголь.jpg
+  author: Neu-Zwei
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%AD%D0%949%D0%9C-0157%2C_%D0%9F%D0%BE%D0%B4%D0%BA%D1%83%D0%BC%D0%BE%D0%BA_-_%D0%91%D0%B5%D0%BB%D1%8B%D0%B9_%D0%A3%D0%B3%D0%BE%D0%BB%D1%8C.jpg
+  changes: cropped, resized, common tone
+
+images/barricade.jpg
+  shows: riots in Dublin, 25 February 2006
+  title: Dublin Riots 25-02-06.jpg
+  author: Hibernian / Duk
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:Dublin_Riots_25-02-06.jpg
+  source: https://commons.wikimedia.org/wiki/File:Dublin_Riots_25-02-06.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/calais.jpg
+  shows: migrant camp in Calais, January 2016
+  title: Overview of Calais Jungle.jpg
+  author: malachybrowne
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Overview_of_Calais_Jungle.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/marseille.jpg
+  shows: the Old Port, Marseille
+  title: Marseille Old Port.jpg
+  author: Ingo Mehling
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Marseille_Old_Port.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/sicily.jpg
+  shows: Palermo
+  title: Palermo02 flickr.jpg
+  author: Xerones
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Palermo02_flickr.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tunis.jpg
+  shows: demonstration in the city of Tunis, January 2011
+  title: Caravane de la libération 5.jpg
+  author: M.Rais
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Caravane_de_la_libération_5.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/hungary_village.jpg
+  shows: the village of Hollókő, Hungary
+  title: Hollókő Ófalu Fő utca (részlet) 002.jpg
+  author: Krzyżówki
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Hollókő_Ófalu_Fő_utca_(részlet)_002.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/odesa.jpg
+  shows: the sea terminal and hotel, Odesa
+  title: Hotel Odessa.jpg
+  author: Sekator85
+  licence: CC BY-SA 3.0
+  licence text: http://creativecommons.org/licenses/by-sa/3.0/
+  source: https://commons.wikimedia.org/wiki/File:Hotel_Odessa.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/navy.jpg
+  shows: the landing ship Kaliningrad in Cartagena, 2004
+  title: Kaliningrad2004Cartagena.jpg
+  author: José María Casanova Colorado
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Kaliningrad2004Cartagena.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/crimea.jpg
+  shows: the coast of Tarkhankut, Crimea
+  title: Tarkhankut, Crimea, Coastline at sunset.jpg
+  author: © Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Tarkhankut,_Crimea,_Coastline_at_sunset.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/conscripts.jpg
+  shows: send-off of men called up in the mobilisation, Sevastopol, 2022
+  title: Проводы призванных в рамках мобилизации на площади Нахимова, 2022, 14.jpg
+  author: Пресс-служба главы Республики Крым
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Проводы_призванных_в_рамках_мобилизации_на_площади_Нахимова,_2022,_14.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/lebanon_border.jpg
+  shows: UN barrels on the Blue Line, Lebanon
+  title: UNIFIL Blue Barrels.jpg
+  author: United Nations Interm Force In Lebanon
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:UNIFIL_Blue_Barrels.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/gotland.jpg
+  shows: the fishing huts of Helgumannen, Fårö
+  title: Helgumannen (2) hq.JPG
+  author: Schorle
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Helgumannen_(2)_hq.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/narvik.jpg
+  shows: ore train by Lake Torneträsk, Sweden
+  title: IORE beim Torneträsk.jpg
+  author: David Gubler (Kabelleger)
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:IORE_beim_Torneträsk.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/hospital.jpg
+  shows: operating theatre
+  title: Operating theatre.jpg
+  author: Piotr Bodzek, MD
+  licence: CC BY-SA 3.0
+  licence text: http://creativecommons.org/licenses/by-sa/3.0/
+  source: https://commons.wikimedia.org/wiki/File:Operating_theatre.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/sea_rescue.jpg
+  shows: people being rescued by the Irish ship LÉ Eithne, Mediterranean, 2015
+  title: LE Eithne Operation Triton.jpg
+  author: Irish Defence Forces
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:LE_Eithne_Operation_Triton.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tv_studio.jpg
+  shows: television studio, Israel
+  title: אולפן כאן חדשות, חדשות הערב I.jpg
+  author: שי אפשטיין (Shai Epstein) / Israeli Public Broadcasting Corporation
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:אולפן_כאן_חדשות,_חדשות_הערב_I.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/naval_mine.jpg
+  shows: minelayer, Kiel
+  title: 13-08-21-marinestützpunktkommando-kiel-104.jpg
+  author: Ralf Roletschek
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:13-08-21-marinestützpunktkommando-kiel-104.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/harvest.jpg
+  shows: combine harvesting wheat
+  title: Claas Lexion 770.jpg
+  author: FrankBothe
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Claas_Lexion_770.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/interfaith.jpg
+  shows: Sarajevo
+  title: Sarajevo City Panorama.JPG
+  author: Julian Nyča
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Sarajevo_City_Panorama.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/lviv.jpg
+  shows: Lviv railway station
+  title: 46-101-0376 Lviv SAM 7016.jpg
+  author: Haidamac
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:46-101-0376_Lviv_SAM_7016.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/warsaw.jpg
+  shows: the Presidential Palace, Warsaw
+  title: Warsaw Presidential Palace (22248p).jpg
+  author: Rhododendrites
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Warsaw_Presidential_Palace_(22248p).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/empty_shelves.jpg
+  shows: empty supermarket shelves, Australia, 2020
+  title: Dried pasta shelves empty in an Australian supermarket.jpg
+  author: Christopher Corneschi
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Dried_pasta_shelves_empty_in_an_Australian_supermarket.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/checkpoint.jpg
+  shows: concrete barrier on a road
+  title: BarreiraNewJersey.JPG
+  author: CorreiaPM
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:BarreiraNewJersey.JPG
+  source: https://commons.wikimedia.org/wiki/File:BarreiraNewJersey.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/fog_soldiers.jpg
+  shows: Ukrainian marines on exercise, 2021
+  title: Birds of a Feather (6722148).jpg
+  author: Lance Cpl. Jacqueline Parsons
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:Birds_of_a_Feather_%286722148%29.jpg
+  changes: cropped, resized, common tone
+
+images/field_phone.jpg
+  shows: rotary dial telephone, 2009
+  title: The telephone (7174957733)
+  author: Peretz Partensky from San Francisco, USA
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:The_telephone_%287174957733%29.jpg
+  changes: cropped, resized, common tone
+
+images/blackout.jpg
+  shows: Vigo without power, Spain, 28 April 2025
+  title: El centro urbano de Vigo a oscuras- Rosalía de Castro sin alumbrado público.jpg
+  author: Seoane Prado
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:El_centro_urbano_de_Vigo_a_oscuras-_Rosalía_de_Castro_sin_alumbrado_público.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/gas_station.jpg
+  shows: the Dampier to Bunbury gas pipeline, Australia
+  title: MainLineValve7.jpg
+  author: Glen Dillon
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:MainLineValve7.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/narva.jpg
+  shows: the fortresses of Narva and Ivangorod
+  title: Ivangorod Fortress opposite the Narva Hermann Castle 2.jpg
+  author: Canes
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Ivangorod_Fortress_opposite_the_Narva_Hermann_Castle_2.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tanker.jpg
+  shows: the tanker Pandion by the refinery in Naantali, Finland
+  title: Pandion, Neste Oilin edustalla, Naantali, 2.1 (2).jpg
+  author: Markus Rantala (Makele-90)
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Pandion,_Neste_Oilin_edustalla,_Naantali,_2.1_(2).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/svalbard.jpg
+  shows: satellite communications antenna, Ny-Ålesund, Svalbard
+  title: Ny-Alesund (js) 5.jpg
+  author: Jerzy Strzelecki
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Ny-Alesund_(js)_5.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/gas_platform.jpg
+  shows: the Troll A platform, Norway
+  title: Troll A, Nordsjøen (28530306416).jpg
+  author: Norsk olje og gass
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Troll_A,_Nordsjøen_(28530306416).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/brussels.jpg
+  shows: the Royal Palace, Brussels
+  title: Palacio Real, Bruselas, Bélgica, 2021-12-15, DD 55.jpg
+  author: Diego Delso
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Palacio_Real,_Bruselas,_Bélgica,_2021-12-15,_DD_55.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tbilisi.jpg
+  shows: protest outside the parliament of Georgia, 6 December 2024
+  title: Georgian Parliament Fireworks.jpg
+  author: Kanal13
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Georgian_Parliament_Fireworks.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/rails.jpg
+  shows: railway tracks
+  title: Curving Railroad Tracks PLC-RR-3.jpg
+  author: Shadowmeld Photography
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Curving_Railroad_Tracks_PLC-RR-3.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/police_night.jpg
+  shows: police lights reflected in a street at night, 2017
+  title: Police cars.jpg
+  author: Robertgombos
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Police_cars.jpg
+  changes: cropped, resized, common tone
+
+images/broken_glass.jpg
+  shows: burned-out shop in Tottenham, London, 2011
+  title: Carpetright store after Tottenham riots.jpg
+  author: Alan Stanton
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Carpetright_store_after_Tottenham_riots.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/torch.jpg
+  shows: burning torch
+  title: Pochodnia.jpg
+  author: Sumek101 (image), Andrew Dunn (source photo)
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Pochodnia.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/libya_road.jpg
+  shows: pickup with a machine gun, army of Niger
+  title: Niger, Mélèk (N'Gourti)(10) (cropped).jpg
+  author: NigerTZai
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Niger,_Mélèk_(N'Gourti)(10)_(cropped).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/ruble.jpg
+  shows: the Ministry of Finance building, Moscow
+  title: Moscow Ilyinka9str1 I13.jpg
+  author: Ludvig14
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Moscow_Ilyinka9str1_I13.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/ufa.jpg
+  shows: monument to Salawat Yulayev, Ufa
+  title: Salavat Yulaev Panorama.jpg
+  author: Gummy-beer
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Salavat_Yulaev_Panorama.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/mosul.jpg
+  shows: the damaged al-Nuri Mosque, Mosul, 2020
+  title: Great Mosque of al-Nuri (Mosul), 2020.jpg
+  author: Ennolenze
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Great_Mosque_of_al-Nuri_(Mosul),_2020.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/sahara_wall.jpg
+  shows: Smara, Western Sahara
+  title: Smara,rooftopE.jpg
+  author: Bertramz
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Smara,rooftopE.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/shells.jpg
+  shows: Krab self-propelled howitzer of the Ukrainian army
+  title: UA AHS Krab 05.jpg
+  author: АрміяInform
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:UA_AHS_Krab_05.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/ledra.jpg
+  shows: the Ledra Palace Hotel in the buffer zone, Nicosia
+  title: Ledra Palace - façade.JPG
+  author: Alice Humphreys (Transatracurium)
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Ledra_Palace_-_façade.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/landing.jpg
+  shows: landing ship and hovercraft at sea, May 2013
+  title: Assault Craft Approaching (8870462466).jpg
+  author: Marines
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:Assault_Craft_Approaching_%288870462466%29.jpg
+  changes: cropped, resized, common tone
+
+images/eagle.jpg
+  shows: wires against the clouds, 2017
+  title: Lines (36164829914).jpg
+  author: XoMEoX
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Lines_%2836164829914%29.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/school_bus.jpg
+  shows: the S6 expressway near Gdańsk at night, 2012
+  title: Obwodnica Trojmiasta noc.jpg
+  author: Andrzej O
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Obwodnica_Trojmiasta_noc.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/exchange.jpg
+  shows: the floor of the Frankfurt Stock Exchange, 2015
+  title: Frankfurt Stock Exchange (Ank Kumar) 03.jpg
+  author: Ank Kumar
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Frankfurt_Stock_Exchange_(Ank_Kumar)_03.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/t72.jpg
+  shows: T-72A tank at Patriot Park, 2015
+  title: ParkPatriot2015part2-19.jpg
+  author: Vitaly V. Kuzmin
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:ParkPatriot2015part2-19.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/farmers.jpg
+  shows: farmers' protest in Warsaw, 27 February 2024
+  title: 27-02-2024 Warszawa protest rolników, 2.jpg
+  author: Cybularny
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:27-02-2024_Warszawa_protest_rolników,_2.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/drone.jpg
+  shows: Bayraktar TB2 drone, 2019
+  title: Bayraktar TB2.jpg
+  author: Army.com.ua
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Bayraktar_TB2.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/lviv_street.jpg
+  shows: street in Lviv, January 2014
+  title: Cables Lviv.jpg
+  author: Juanedc
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Cables_Lviv.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/reservists.jpg
+  shows: reservists' training in the Chernihiv region, 2016
+  title: На Чернігівщині завершилися навчальні збори резервістів (29160546633).jpg
+  author: Ministry of Defense of Ukraine
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:На_Чернігівщині_завершилися_навчальні_збори_резервістів_(29160546633).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/kharkiv.jpg
+  shows: the Dormition Cathedral, Kharkiv, January 2021
+  title: Успенський собор взимку, аерофото.jpg
+  author: Ekaterina Polischuk
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Успенський_собор_взимку,_аерофото.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/school.jpg
+  shows: empty classroom, De La Salle University, 2011
+  title: Andrew Classroom De La Salle University.jpeg
+  author: Malate269
+  licence: Attribution
+  licence text: https://commons.wikimedia.org/wiki/File:Andrew_Classroom_De_La_Salle_University.jpeg
+  source: https://commons.wikimedia.org/wiki/File:Andrew_Classroom_De_La_Salle_University.jpeg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/newsstand.jpg
+  shows: Soyuzpechat newspaper kiosk, Kharkiv, 2011
+  title: Soiuzpechat Kharkov.JPG
+  author: Victor Vizu
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Soiuzpechat_Kharkov.JPG
+  changes: cropped, resized, common tone
+
+images/metro.jpg
+  shows: Derzhprom metro station, Kharkiv
+  title: Posadochnaua platforma metro Gosprom.jpg
+  author: Канопус Киля.
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:Posadochnaua_platforma_metro_Gosprom.jpg
+  source: https://commons.wikimedia.org/wiki/File:Posadochnaua_platforma_metro_Gosprom.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/sheet_music.jpg
+  shows: sheet music on a stand, London, 2010
+  title: Sheet music on stand - Regent St Festival 2010 (photo by Garry Knight).jpg
+  author: Garry Knight from London, England
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Sheet_music_on_stand_-_Regent_St_Festival_2010_(photo_by_Garry_Knight).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/lviv_protest.jpg
+  shows: protest against Law No. 12414, Lviv, 23 July 2025
+  title: Lviv protest against law № 12414, 23 July 2025 – "Afraid of NABU?" sign.jpg
+  author: Nykyforiv
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Lviv_protest_against_law_№_12414,_23_July_2025_–_"Afraid_of_NABU?"_sign.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/maidan_crowd.jpg
+  shows: Euromaidan, Kyiv, 1 December 2013
+  title: Euromaidan Kyiv 1-12-13 by Gnatoush 005.jpg
+  author: Nessa Gnatoush
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Euromaidan_Kyiv_1-12-13_by_Gnatoush_005.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/cassette.jpg
+  shows: AIWA AD-6550 cassette deck
+  title: AIWA AD-6550.jpg
+  author: JonnyBrazil
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:AIWA_AD-6550.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/kherson.jpg
+  shows: Kherson, August 2019
+  title: Херсон, 2019, 03.jpg
+  author: Mitte27
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Херсон,_2019,_03.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/excavator.jpg
+  shows: mini excavator by a concrete wall, 2013
+  title: Caterpillar 301.5 (2013).jpg
+  author: Well-Informed Optimist
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Caterpillar_301.5_%282013%29.jpg
+  changes: cropped, resized, common tone
+
+images/ballot.jpg
+  shows: ballot box in the French presidential election, 6 May 2007
+  title: Election MG 3455.JPG
+  author: Rama
+  licence: CC BY-SA 2.0 fr
+  licence text: https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Election_MG_3455.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/polling_room.jpg
+  shows: polling station in a school, Prague
+  title: Election room at ZŠ Ohradní in Michle, Prague.jpg
+  author: Jiří Sedláček
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Election_room_at_ZŠ_Ohradní_in_Michle,_Prague.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/stadium.jpg
+  shows: Arena Lviv stadium, December 2011
+  title: Arena Lviv 5.jpg
+  author: On tour
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Arena_Lviv_5.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/rada.jpg
+  shows: the chamber of the Verkhovna Rada, Kyiv, 22 May 2022
+  title: Зустріч Президента України з Президентом Республіки Польща в Києві 20.jpg
+  author: President.gov.ua
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Зустріч_Президента_України_з_Президентом_Республіки_Польща_в_Києві_20.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/paris.jpg
+  shows: Place de la République, Paris
+  title: Paris, Place de la République, Monument à la République.jpg
+  author: Dr. Thomas Liptak
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Paris,_Place_de_la_République,_Monument_à_la_République.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/soldiers_back.jpg
+  shows: Russian serviceman at a parade rehearsal, Rostov-on-Don, 2014
+  title: Rostov-on-Don 2014 Victory Day Parade Rehearsal, Soldier, Russia
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Rostov-on-Don_2014_Victory_Day_Parade_Rehearsal%2C_Soldier%2C_Russia.jpg
+  changes: cropped, resized, common tone
+
+images/trench.jpg
+  shows: Reconstructed fortifications in a forest
+  title: Реконструированные укрепления - panoramio
+  author: alinco_fan
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%A0%D0%B5%D0%BA%D0%BE%D0%BD%D1%81%D1%82%D1%80%D1%83%D0%B8%D1%80%D0%BE%D0%B2%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5_%D1%83%D0%BA%D1%80%D0%B5%D0%BF%D0%BB%D0%B5%D0%BD%D0%B8%D1%8F_-_panoramio.jpg
+  changes: cropped, resized, common tone
+
+images/tanks_ru.jpg
+  shows: Russian tanks at the Tsentr-2019 exercise
+  title: Center2019Exercise-12
+  author: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Center2019Exercise-12.jpg
+  changes: cropped, resized, common tone
+
+images/barracks.jpg
+  shows: Bunk beds in a municipal night shelter, Porto Alegre, Brazil, 2018
+  title: IBPA 14744 - Prefeitura orienta população sobre cuidados com o frio - 2018-08-10 - Joel Vargas-PMPA
+  author: Joel Vargas / PMPA
+  licence: Attribution
+  licence text: https://commons.wikimedia.org/wiki/File:IBPA_14744_-_Prefeitura_orienta_popula%C3%A7%C3%A3o_sobre_cuidados_com_o_frio_-_2018-08-10_-_Joel_Vargas-PMPA.jpg
+  source: https://commons.wikimedia.org/wiki/File:IBPA_14744_-_Prefeitura_orienta_popula%C3%A7%C3%A3o_sobre_cuidados_com_o_frio_-_2018-08-10_-_Joel_Vargas-PMPA.jpg
+  changes: cropped, resized, common tone
+
+images/corridor.jpg
+  shows: Corridor of an office building, 2005
+  title: Hallway lines 3
+  author: Andrew Ratto from Berkeley, USA
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Hallway_lines_3.jpg
+  changes: cropped, resized, common tone
+
+images/office_desk.jpg
+  shows: Office in a former Soviet bunker, Līgatne, Latvia
+  title: Secret Soviet Bunker Office, Ligatne, Latvia
+  author: Ken Eckert
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Secret_Soviet_Bunker_Office%2C_Ligatne%2C_Latvia.jpg
+  changes: cropped, resized, common tone
+
+images/folders.jpg
+  shows: Archive shelves with files, Switzerland, 2014
+  title: Archivage SIAr-831 2014 Etat nominatif de la population 02
+  author: Service intercommunal d'archivage
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Archivage_SIAr-831_2014_Etat_nominatif_de_la_population_02.jpg
+  changes: cropped, resized, common tone
+
+images/desk_phone.jpg
+  shows: Rotary dial telephone, 2009
+  title: The telephone (7174957733)
+  author: Peretz Partensky from San Francisco, USA
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:The_telephone_%287174957733%29.jpg
+  changes: cropped, resized, common tone
+
+images/station_ru.jpg
+  shows: Train at a platform of Kazansky station, Moscow
+  title: Moscow, Post of Russia building near Kazansky Rail Terminal (1)
+  author: Gennady Grachev from Moscow, Russia
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Moscow%2C_Post_of_Russia_building_near_Kazansky_Rail_Terminal_%281%29.jpg
+  changes: cropped, resized, common tone
+
+images/freight_ru.jpg
+  shows: 3ES6 electric locomotive with a goods train, Perm region, 2022
+  title: 3ES6-1238 with freight train
+  author: Артём Кузнецов
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:3ES6-1238_with_freight_train.jpg
+  changes: cropped, resized, common tone
+
+images/panel_houses.jpg
+  shows: Blocks of flats, Apatity, 2022
+  title: Apatity buildings 2022-05 01
+  author: Svetlov Artem
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Apatity_buildings_2022-05_01.jpg
+  changes: cropped, resized, common tone
+
+images/hospital_corridor.jpg
+  shows: Corridor of City Hospital No. 5, Minsk, 2019
+  title: 5th city hospital (Minsk, Belarus) p03
+  author: Homoatrox
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:5th_city_hospital_%28Minsk%2C_Belarus%29_p03.jpg
+  changes: cropped, resized, common tone
+
+images/post_letters.jpg
+  shows: Bundle of letters in a postman's hands, Germany, 2019
+  title: 2019-10-12 11-01-19 kW-S7m ret
+  author: KlausMiniwolf
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:2019-10-12_11-01-19_kW-S7m_ret.jpg
+  changes: cropped, resized, common tone
+
+images/cash.jpg
+  shows: Russian roubles, 2015
+  title: Russian rubles
+  author: Petar Milošević
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:Russian_rubles.jpg
+  changes: cropped, resized, common tone
+
+images/village_ru.jpg
+  shows: The main street of the village of Migna, Krasnoyarsk region, 2008
+  title: Центральная улица Мигны
+  author: FenderPodsinee
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D0%BD%D1%82%D1%80%D0%B0%D0%BB%D1%8C%D0%BD%D0%B0%D1%8F_%D1%83%D0%BB%D0%B8%D1%86%D0%B0_%D0%9C%D0%B8%D0%B3%D0%BD%D1%8B.jpg
+  changes: cropped, resized, common tone
+
+images/artillery_ru.jpg
+  shows: 2S19M1 Msta-S self-propelled howitzers on exercise, 2019
+  title: ArtilleryExercise2019-01
+  author: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:ArtilleryExercise2019-01.jpg
+  changes: cropped, resized, common tone
+
+images/prison_wall.jpg
+  shows: Penal Colony No. 18, Ardatov, Nizhny Novgorod region, 2020
+  title: Ардатов. ИК-18 (2)
+  author: Leokand
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:%D0%90%D1%80%D0%B4%D0%B0%D1%82%D0%BE%D0%B2._%D0%98%D0%9A-18_%282%29.jpg
+  changes: cropped, resized, common tone
+
+images/dugout.jpg
+  shows: Reconstructed dugout in a military museum, Suomenlinna, Finland
+  title: Finnish trench
+  author: WanderingTrad
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Finnish_trench.jpg
+  changes: cropped, resized, common tone
+
+images/safe.jpg
+  shows: Door of a home safe with a combination lock, 2015
+  title: Australian Made CMI H2D Home Safe
+  author: Binarysequence
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Australian_Made_CMI_H2D_Home_Safe.JPG
+  changes: cropped, resized, common tone
+
+images/meeting_table.jpg
+  shows: Meeting room in the Stasi Museum, Berlin, 2012
+  title: 2012-06-Stasimuseum Berlin Tagungsraum 01 anagoria
+  author: Anagoria
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:2012-06-Stasimuseum_Berlin_Tagungsraum_01_anagoria.JPG
+  changes: cropped, resized, common tone
+
+images/map_table.jpg
+  shows: Soviet topographic maps
+  title: Carte-secretno
+  author: Thephotodoc
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Carte-secretno.jpg
+  changes: cropped, resized, common tone
+
+images/medals.jpg
+  shows: Soviet medals on a tunic, museum exhibit
+  title: Soviet medals on the military uniform of Ahmadiyya Jabrayilov 4
+  author: Interfase
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Soviet_medals_on_the_military_uniform_of_Ahmadiyya_Jabrayilov_4.JPG
+  changes: cropped, resized, common tone
+
+images/red_square_night.jpg
+  shows: Red Square and the Kremlin wall on a winter evening, Moscow, 2017
+  title: Mausolée de Lénine, tour Senatskaïa et tour Spasskaïa
+  author: Gzen92
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mausol%C3%A9e_de_L%C3%A9nine%2C_tour_Senatska%C3%AFa_et_tour_Spasska%C3%AFa.jpg
+  changes: cropped, resized, common tone
+
+images/courtroom.jpg
+  shows: The small courtroom of the cantonal court, Bern, Switzerland, 2008
+  title: Berne Supreme Court courtroom
+  author: Sandstein
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:Berne_Supreme_Court_courtroom.jpg
+  changes: cropped, resized, common tone
+
+images/shell_crates.jpg
+  shows: Crates of artillery rounds, Iraq, 2003
+  title: A captured Fedayeen weapons cache containing crated heavy artillery rounds, just outside of Jaman Al Juburi, Iraq during Operation IRAQI FREEDOM - DPLA - b614980c0116e30ae3c6514b24d72c2e
+  author: Department of Defense. American Forces Information Service. Defense Visual Information Center. 1994
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:A_captured_Fedayeen_weapons_cache_containing_crated_heavy_artillery_rounds%2C_just_outside_of_Jaman_Al_Juburi%2C_Iraq_during_Operation_IRAQI_FREEDOM_-_DPLA_-_b614980c0116e30ae3c6514b24d72c2e.jpeg
+  changes: cropped, resized, common tone
+
+images/quadcopter.jpg
+  shows: Quadcopter in flight, seen from below, 2017
+  title: Blades (Unsplash)
+  author: Kaleb Kendall kalebart
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Blades_%28Unsplash%29.jpg
+  changes: cropped, resized, common tone
+
+images/army_boots.jpg
+  shows: Worn army boots, Singapore, 2015
+  title: SAF Goretex Boots
+  author: Ongtianhua
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:SAF_Goretex_Boots.jpg
+  changes: cropped, resized, common tone
+
+images/army_kitchen.jpg
+  shows: Field kitchen in a courtyard, Kronstadt, 2011
+  title: A field kitchen in Kronstadt
+  author: Андрей Романенко
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:A_field_kitchen_in_Kronstadt.jpg
+  changes: cropped, resized, common tone
+
+images/army_truck.jpg
+  shows: Ural-4320 at the Army-2016 equipment show
+  title: Army2016demo-119
+  author: Vitaly V. Kuzmin
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Army2016demo-119.jpg
+  changes: cropped, resized, common tone
+
+images/airfield_ru.jpg
+  shows: Su-25 and a towing vehicle at Lipetsk air base, 2012
+  title: Lipetsk Air Base (434-15)
+  author: Vitaly V. Kuzmin
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Lipetsk_Air_Base_%28434-15%29.jpg
+  changes: cropped, resized, common tone
+
+images/warehouse.jpg
+  shows: Food warehouse
+  title: Food Warehouse
+  author: Joe Goldberg from Seattle, WA, USA
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Food_Warehouse.jpg
+  changes: cropped, resized, common tone
+
+images/fuel_depot.jpg
+  shows: Train of railway tank wagons at a station, 2008
+  title: Waiting for the train
+  author: Jason Rogers
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Waiting_for_the_train.jpg
+  changes: cropped, resized, common tone
+
+images/mud_road.jpg
+  shows: Waterlogged road in a village, 2014
+  title: Обыкновенная грязь и лужи в далекой деревне
+  author: Андрюша Романов
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D1%8B%D0%BA%D0%BD%D0%BE%D0%B2%D0%B5%D0%BD%D0%BD%D0%B0%D1%8F_%D0%B3%D1%80%D1%8F%D0%B7%D1%8C_%D0%B8_%D0%BB%D1%83%D0%B6%D0%B8_%D0%B2_%D0%B4%D0%B0%D0%BB%D0%B5%D0%BA%D0%BE%D0%B9_%D0%B4%D0%B5%D1%80%D0%B5%D0%B2%D0%BD%D0%B5.jpg
+  changes: cropped, resized, common tone
+
+images/winter_road.jpg
+  shows: Cleared road between walls of snow, 2015
+  title: Road after work of screw rotor snowplow based on URAL
+  author: Игоревич
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Road_after_work_of_screw_rotor_snowplow_based_on_URAL.JPG
+  changes: cropped, resized, common tone
+
+images/bridge_ru.jpg
+  shows: Bridge over the Angara, Irkutsk
+  title: Angara bridge in Irkutsk
+  author: Brücke-Osteuropa
+  licence: Public domain
+  licence text: https://en.wikipedia.org/wiki/Public_domain
+  source: https://commons.wikimedia.org/wiki/File:Angara_bridge_in_Irkutsk.jpg
+  changes: cropped, resized, common tone
+
+images/factory.jpg
+  shows: Workshop of the Almaz plant, Moscow, 2019
+  title: NPO Almaz (2019-03-04) 10
+  author: Mos.ru / Denis Grishkin
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:NPO_Almaz_%282019-03-04%29_10.jpg
+  changes: cropped, resized, common tone
+
+images/building_site.jpg
+  shows: Construction at Gorki Gorod, Krasnaya Polyana, 2013
+  title: Construction of a hotel complex
+  author: Ivanaivanova
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Construction_of_a_hotel_complex.JPG
+  changes: cropped, resized, common tone
+
+images/town_winter.jpg
+  shows: Russian town in winter, 2014
+  title: Russian winter 2014-02-05 21-33
+  author: User:SergeyRivlin
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Russian_winter_2014-02-05_21-33.jpg
+  changes: cropped, resized, common tone
+
+images/kitchen.jpg
+  shows: Shared kitchen in a hostel, Pereslavl-Zalessky, 2006
+  title: Pn-dormitory-room-2006-4435
+  author: «Переславская неделя» / Ю. Н. Частов / Wikimedia Commons / CC-BY-SA 3.0
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Pn-dormitory-room-2006-4435.jpg
+  changes: cropped, resized, common tone
+
+images/school_ru.jpg
+  shows: Chemistry classroom at School No. 12, Chelyabinsk, 2018
+  title: Chemistry classroom (Chelyabinsk, school 12)
+  author: IEPCBM
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Chemistry_classroom_%28Chelyabinsk%2C_school_12%29.jpg
+  changes: cropped, resized, common tone
+
+images/queue.jpg
+  shows: Queue at a milk tanker, Kstovo, 2012
+  title: Kstovo - milk truck - DSCF6996
+  author: User:Vmenkov
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Kstovo_-_milk_truck_-_DSCF6996.JPG
+  changes: cropped, resized, common tone
+
+images/market_ru.jpg
+  shows: Bolshiye Isady market, Astrakhan, 2017
+  title: Bolshie Isady Market
+  author: Dor Shabashewitz
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Bolshie_Isady_Market.jpg
+  changes: cropped, resized, common tone
+
+images/church_ru.jpg
+  shows: Church of the Feodorovskaya Icon of the Mother of God, Yaroslavl, 2024
+  title: Церковь Феодоровской иконы Божией Матери в Ярославле
+  author: Тянтов Иван
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%A6%D0%B5%D1%80%D0%BA%D0%BE%D0%B2%D1%8C_%D0%A4%D0%B5%D0%BE%D0%B4%D0%BE%D1%80%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9_%D0%B8%D0%BA%D0%BE%D0%BD%D1%8B_%D0%91%D0%BE%D0%B6%D0%B8%D0%B5%D0%B9_%D0%9C%D0%B0%D1%82%D0%B5%D1%80%D0%B8_%D0%B2_%D0%AF%D1%80%D0%BE%D1%81%D0%BB%D0%B0%D0%B2%D0%BB%D0%B5.jpg
+  changes: cropped, resized, common tone
+
+images/theatre_ru.jpg
+  shows: The auditorium of the Bolshoi Theatre, Moscow, 2019
+  title: Bolshoi Theatre of Russia (32516365737)
+  author: Andrey Filippov 安德烈 from Moscow, Russia
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Bolshoi_Theatre_of_Russia_%2832516365737%29.jpg
+  changes: cropped, resized, common tone
+
+images/cemetery.jpg
+  shows: Old town cemetery, 2015
+  title: Могила Ефросиньи Керсновской
+  author: DimaSklyarenko
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D0%B3%D0%B8%D0%BB%D0%B0_%D0%95%D1%84%D1%80%D0%BE%D1%81%D0%B8%D0%BD%D1%8C%D0%B8_%D0%9A%D0%B5%D1%80%D1%81%D0%BD%D0%BE%D0%B2%D1%81%D0%BA%D0%BE%D0%B9.jpg
+  changes: cropped, resized, common tone
+
+images/newspapers.jpg
+  shows: Factory newspapers in Russian, Tallinn, 2002–2004
+  title: Tallinna Masinatehase ajalehed
+  author: Liilia Moroz
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Tallinna_Masinatehase_ajalehed.jpg
+  changes: cropped, resized, common tone
+
+images/river_ice.jpg
+  shows: Ice on the Don, Rostov-on-Don, 2012
+  title: Don River in ice, Rostov-on-Don, Winter in Russia
+  author: Vyacheslav Argenberg
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Don_River_in_ice%2C_Rostov-on-Don%2C_Winter_in_Russia.jpg
+  changes: cropped, resized, common tone
+
+images/spring_flood.jpg
+  shows: Flooded dachas, Tambov, 2023
+  title: Friendship Park in Tambov - 001
+  author: Alexander Novikov
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Friendship_Park_in_Tambov_-_001.jpg
+  changes: cropped, resized, common tone
+
+images/forest_fire.jpg
+  shows: Forest fire, Uttarkashi, India, 2016
+  title: Forest fire in uttarkhashi JEG8058
+  author: PJeganathan
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Forest_fire_in_uttarkhashi_JEG8058.jpg
+  changes: cropped, resized, common tone
+
+images/snowstorm.jpg
+  shows: The Rossiya train at Mogocha station in hard frost, 2008
+  title: Train stop
+  author: http://www.m-hesse.com/
+  licence: CC BY-SA 3.0 de
+  licence text: https://creativecommons.org/licenses/by-sa/3.0/de/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Train_stop.JPG
+  changes: cropped, resized, common tone
+
+images/wheat_field.jpg
+  shows: Wheat field
+  title: Пшеничное поле - panoramio (2)
+  author: Anton Gorbachov
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9F%D1%88%D0%B5%D0%BD%D0%B8%D1%87%D0%BD%D0%BE%D0%B5_%D0%BF%D0%BE%D0%BB%D0%B5_-_panoramio_%282%29.jpg
+  changes: cropped, resized, common tone
+
+images/dacha.jpg
+  shows: Vegetable plot and sheds at a dacha, 2017
+  title: 20171108 154546 Season relax
+  author: sovraskin
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:20171108_154546_Season_relax.jpg
+  changes: cropped, resized, common tone
+
+images/bank_vault.jpg
+  shows: Vault with safe deposit boxes, Germany, 2016
+  title: Tresorraum Deutschland 2
+  author: GeoTrinity
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Tresorraum_Deutschland_2.jpg
+  changes: cropped, resized, common tone
+
+images/yacht.jpg
+  shows: Motor yacht, Maldives, 2010
+  title: Arumaazu (5092280315)
+  author: ╚ DD╔ from Male, Maldives
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Arumaazu_%285092280315%29.jpg
+  changes: cropped, resized, common tone
+
+images/villa.jpg
+  shows: Villa on the coast, Théoule-sur-Mer, France, 2020
+  title: Villa Le Trident
+  author: Plumbago Capensis
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Villa_Le_Trident.jpg
+  changes: cropped, resized, common tone
+
+images/banya.jpg
+  shows: Russian bathhouse, Kostroma region, 2018
+  title: Banya-Oblast de Kostroma (3)
+  author: Ji-Elle
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Banya-Oblast_de_Kostroma_%283%29.jpg
+  changes: cropped, resized, common tone
+
+images/hunting_lodge.jpg
+  shows: House by a forest near Malye Korely, Arkhangelsk region, 2013
+  title: Day2-korely-yellow-house
+  author: Freetrack Expedition 2013
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Day2-korely-yellow-house.jpg
+  changes: cropped, resized, common tone
+
+images/wrist_watch.jpg
+  shows: Wristwatch on a leather strap, 2026
+  title: Angled view of a fashion wristwatch with purple dial and leather strap 01
+  author: A S M Jobaer
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Angled_view_of_a_fashion_wristwatch_with_purple_dial_and_leather_strap_01.jpg
+  changes: cropped, resized, common tone
+
+images/restaurant.jpg
+  shows: Restaurant of the Onego Palace hotel, Petrozavodsk, 2010
+  title: Intourist Onego Palace Hotel Panoramniy (restaurant of europian cuisine) eleventh floor Lake Onega view
+  author: ООО «Онега Палас»
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Intourist_Onego_Palace_Hotel_Panoramniy_%28restaurant_of_europian_cuisine%29_eleventh_floor_Lake_Onega_view.jpg
+  changes: cropped, resized, common tone
+
+images/auction.jpg
+  shows: Antiques shop, Ani'am, 2017
+  title: PikiWiki Israel 75471 aniam artistsamp village
+  author: אריאל מנור (Ariel Manor) / Pikiwiki Israel
+  licence: CC BY 2.5
+  licence text: https://creativecommons.org/licenses/by/2.5
+  source: https://commons.wikimedia.org/wiki/File:PikiWiki_Israel_75471_aniam_artistsamp_village.jpg
+  changes: cropped, resized, common tone
+
+images/radio.jpg
+  shows: Short-wave radio receiver, 2022
+  title: Communication multi-bands receiver JRC NRD-525
+  author: Fil22plm
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Communication_multi-bands_receiver_JRC_NRD-525.jpg
+  changes: cropped, resized, common tone
+
+images/servers.jpg
+  shows: CERN computing centre, 2019
+  title: CERN Computer Center 07
+  author: SimonWaldherr
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:CERN_Computer_Center_07.jpg
+  changes: cropped, resized, common tone
+
+images/embassy_table.jpg
+  shows: State room of the Bernerhof, Bern, Switzerland, 2008
+  title: Bernerhof Chandelier Hall
+  author: Sandstein
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Bernerhof_Chandelier_Hall.jpg
+  changes: cropped, resized, common tone
+
+images/airport_night.jpg
+  shows: Aircraft at Sheremetyevo Airport, Moscow, 2025
+  title: 20251008 Aircraft at Sheremetyevo international airport (42992)
+  author: Sergey A.
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:20251008_Aircraft_at_Sheremetyevo_international_airport_%2842992%29.jpg
+  changes: cropped, resized, common tone
+
+images/sea_port.jpg
+  shows: Bulk carrier at a berth, Novorossiysk, 2005
+  title: Cigdem S - IMO 7621126 - Port of Novorossiysk, Russia 25-Jul-2005
+  author: Mike1979 Russia
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Cigdem_S_-_IMO_7621126_-_Port_of_Novorossiysk%2C_Russia_25-Jul-2005.jpg
+  changes: cropped, resized, common tone
+
+images/border_post.jpg
+  shows: Nekhoteyevka customs post, Belgorod region, 2010
+  title: Nehoteevka
+  author: Дар Ветер
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Nehoteevka.JPG
+  changes: cropped, resized, common tone
+
+images/night_city.jpg
+  shows: Bridge over the Zolotoy Rog Bay, Vladivostok, 2013
+  title: Золотой мост.
+  author: Serg Vishnevskiy
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%97%D0%BE%D0%BB%D0%BE%D1%82%D0%BE%D0%B9_%D0%BC%D0%BE%D1%81%D1%82..jpg
+  changes: cropped, resized, common tone
+
+images/tv_studio_ru.jpg
+  shows: Studio of the GTRK Tula television channel, 2023
+  title: Opening of new studio of GTRK Tula 01
+  author: Tularegion.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Opening_of_new_studio_of_GTRK_Tula_01.jpg
+  changes: cropped, resized, common tone
+
+PORTRAITS (142)
+
+photos/bajram_begaj.jpg
+  title: Prime Minister Keir Starmer meets Albania President Bajram Begaj (54521430145) (cropped).jpg
+  author: Number 10
+  licence: OGL 3
+  licence text: http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3
+  source: https://commons.wikimedia.org/wiki/File:Prime_Minister_Keir_Starmer_meets_Albania_President_Bajram_Begaj_(54521430145)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/edi_rama.jpg
+  title: Edi Rama 2026 (cropped).jpg
+  author: © European Union 2026
+  attribution: © European Union, 1998 – 2026
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Edi_Rama_2026_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/alexander_van_der_bellen.jpg
+  title: Alexander Van der Bellen (13-07-2021) (cropped).jpg
+  author: Christophe Licoppe / European Commission
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Alexander_Van_der_Bellen_(13-07-2021)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/christian_stocker.jpg
+  title: Christian Stocker in March 2025.jpg
+  author: Bundesministerium für europäische und internationale Angelegenheiten
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Christian_Stocker_in_March_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/philippe.jpg
+  title: Visit of King Philippe I of Belgium to Ghent European Youth Capital on 25 April 2024 - EU2024BE 240425 Visit of His Majesty the King to Ghent European Youth Capital Ghent JNZT 0038 (53678212165).jpg
+  author: Belgian Presidency of the Council of the EU 2024 from Belgium
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Visit_of_King_Philippe_I_of_Belgium_to_Ghent_European_Youth_Capital_on_25_April_2024_-_EU2024BE_240425_Visit_of_His_Majesty_the_King_to_Ghent_European_Youth_Capital_Ghent_JNZT_0038_(53678212165).jpg
+  changes: reduced, saved as JPEG
+
+photos/bart_de_wever.jpg
+  title: Belgian Prime Minister Bart De Wever (head + shoulders).jpg
+  author: Dati Bendo
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Belgian_Prime_Minister_Bart_De_Wever_(head_%2B_shoulders).jpg
+  changes: reduced, saved as JPEG
+
+photos/iliana_iotova.jpg
+  title: President Iliana Iotova (close crop).jpg
+  author: Author not stated
+  attribution: President.bg
+  licence: CC BY 2.5 bg
+  licence text: https://creativecommons.org/licenses/by/2.5/bg/deed.en
+  source: https://commons.wikimedia.org/wiki/File:President_Iliana_Iotova_(close_crop).jpg
+  changes: reduced, saved as JPEG
+
+photos/rumen_radev.jpg
+  title: Official Portrait of Rumen Radev v2 (2026).jpg
+  author: Author not stated
+  attribution: Government.bg
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Official_Portrait_of_Rumen_Radev_v2_(2026).jpg
+  changes: reduced, saved as JPEG
+
+photos/zeljka_cvijanovic.jpg
+  title: Željka Cvijanović (2026-11-25) (cropped).jpg
+  author: © European Union 2026
+  attribution: © European Union, 1998 – 2026
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:%C5%BDeljka_Cvijanovi%C4%87_(2026-11-25)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/borjana_kristo.jpg
+  title: Borjana Krišto (2025-06-11).jpg
+  author: Lukasz Kobus - European Commission
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Borjana_Kri%C5%A1to_(2025-06-11).jpg
+  changes: reduced, saved as JPEG
+
+photos/alexander_lukashenko.jpg
+  title: Александр Лукашенко (13-04-2023) (cropped).jpg
+  author: Пресс-служба Раиса Республики Татарстан
+  attribution: Tatarstan.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%90%D0%BB%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D1%80_%D0%9B%D1%83%D0%BA%D0%B0%D1%88%D0%B5%D0%BD%D0%BA%D0%BE_(13-04-2023)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/guy_parmelin.jpg
+  title: Guy Parmelin (2026) (cropped).jpg
+  author: Schweizerische Bundeskanzlei
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Guy_Parmelin_(2026)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/nikos_christodoulides.jpg
+  title: President Christodoulides (cropped).jpg
+  author: European Parliament
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:President_Christodoulides_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/petr_pavel.jpg
+  title: Petr Pavel.jpg
+  author: Jana Jabůrková, Jiří Turek (J3T)
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Petr_Pavel.jpg
+  changes: reduced, saved as JPEG
+
+photos/andrej_babis.jpg
+  title: Andrej Babiš 2025 (cropped).jpg
+  author: Vox España
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Andrej_Babi%C5%A1_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/frank_walter_steinmeier.jpg
+  title: Frank-Walter Steinmeier in 2025 (cropped).jpg
+  author: Press Service of the President of the Republic of Azerbaijan
+  attribution: President.az
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Frank-Walter_Steinmeier_in_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/friedrich_merz.jpg
+  title: 2025-02-23 Bundestagswahl – Wahlabend CDU by Sandro Halank–070.jpg
+  author: Sandro Halank, Wikimedia Commons
+  attribution: Sandro Halank, Wikimedia Commons, CC BY-SA 4.0
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:2025-02-23_Bundestagswahl_%E2%80%93_Wahlabend_CDU_by_Sandro_Halank%E2%80%93070.jpg
+  changes: reduced, saved as JPEG
+
+photos/frederik_x.jpg
+  title: Frederik X in Helsinki, 2025.jpg
+  author: FinnishGovernment
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Frederik_X_in_Helsinki,_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/mette_frederiksen.jpg
+  title: Mette Frederiksen by Christian Ursilva (2026).jpg
+  author: Christian Ursilva
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mette_Frederiksen_by_Christian_Ursilva_(2026).jpg
+  changes: reduced, saved as JPEG
+
+photos/felipe_vi.jpg
+  title: King Felipe VI Argentina v Spain 19 July 2026-308.jpg
+  author: Bryan Berlin
+  attribution: Bryan Berlin
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:King_Felipe_VI_Argentina_v_Spain_19_July_2026-308.jpg
+  changes: reduced, saved as JPEG
+
+photos/pedro_sanchez.jpg
+  title: Peramato entrega a Sánchez la memoria de la Fiscalía de 2025 (cropped).jpg
+  author: Pool Moncloa/Fernando Calvo
+  attribution: Ministry of the Presidency. Government of Spain
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Peramato_entrega_a_S%C3%A1nchez_la_memoria_de_la_Fiscal%C3%ADa_de_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/ulle_madise.jpg
+  title: Visit of Ülle Madise to Latvia, 13 October 2026 - 03 (cropped).jpg
+  author: Saeima
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Visit_of_%C3%9Clle_Madise_to_Latvia,_13_October_2026_-_03_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/kristen_michal.jpg
+  title: Kristen Michal in 2024 (cropped).jpg
+  author: FinnishGovernment
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Kristen_Michal_in_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/alexander_stubb.jpg
+  title: Alexander Stubb in 2024 (cropped).jpg
+  author: Kynnap
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Alexander_Stubb_in_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/petteri_orpo.jpg
+  title: Petteri-Orpo-01 (cropped).jpg
+  author: Lauri Heikkinen, valtioneuvoston kanslia
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Petteri-Orpo-01_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/emmanuel_macron.jpg
+  title: Emmanuel Macron 2025 (cropped).jpg
+  author: Nebojša Tejić
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Emmanuel_Macron_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/sebastien_lecornu.jpg
+  title: Sébastien Lecornu 2024 (2x3 crop).jpg
+  author: U.S. Secretary of Defense
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Lecornu_2024_(2x3_crop).jpg
+  changes: reduced, saved as JPEG
+
+photos/charles_iii.jpg
+  title: King Charles III (July 2023).jpg
+  author: White House
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:King_Charles_III_(July_2023).jpg
+  changes: reduced, saved as JPEG
+
+photos/andy_burnham.jpg
+  title: Prime Minister Andy Burnham portrait (cropped).jpg
+  author: Prime Minister's Office
+  attribution: Alecsandra Dragoi / No 10 Downing Street
+  licence: OGL 3
+  licence text: http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3
+  source: https://commons.wikimedia.org/wiki/File:Prime_Minister_Andy_Burnham_portrait_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/konstantinos_tasoulas.jpg
+  title: Konstantinos Tasoulas in 2025.jpg
+  author: Kyriakos Samartzidis
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Konstantinos_Tasoulas_in_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/kyriakos_mitsotakis.jpg
+  title: Kyriakos Mitsotakis 2026.jpg
+  author: Yorgos Karahalis
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Kyriakos_Mitsotakis_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/zoran_milanovic.jpg
+  title: Zoran Milanović (2021).jpg
+  author: Presidenza della Repubblica
+  attribution: Quirinale.it
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Zoran_Milanovi%C4%87_(2021).jpg
+  changes: reduced, saved as JPEG
+
+photos/andrej_plenkovic.jpg
+  title: Andrej Plenković.jpg
+  author: © European Union 2024 - Source : European Commission
+  attribution: © European Union, 1998 – 2026
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Andrej_Plenkovi%C4%87.jpg
+  changes: reduced, saved as JPEG
+
+photos/andras_baka.jpg
+  title: András Baka (cropped).png
+  author: scienche (https://www.youtube.com/@tudomam)
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Andr%C3%A1s_Baka_(cropped).png
+  changes: reduced, saved as JPEG
+
+photos/peter_magyar.jpg
+  title: Péter Magyar MEP (2024).jpg
+  author: © European Union 2024 - Source : EP
+  attribution: © European Union 2024
+  licence: European Parliament
+  licence text: https://www.europarl.europa.eu/legal-notice/
+  source: https://commons.wikimedia.org/wiki/File:P%C3%A9ter_Magyar_MEP_(2024).jpg
+  changes: reduced, saved as JPEG
+
+photos/catherine_connolly.jpg
+  title: Inauguration of Catherine Connolly, 11 November 2025 15 (cropped).jpg
+  author: Office of the President of Ireland
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Inauguration_of_Catherine_Connolly,_11_November_2025_15_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/micheal_martin.jpg
+  title: 2026 Micheál Martin - (cropped).jpg
+  author: The White House
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:2026_Miche%C3%A1l_Martin_-_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/halla_tomasdottir.jpg
+  title: Halla Tómasdóttir at Arctic Circle 2024 cropped.jpg
+  author: Published by the conference account on Flickr, photographer not named.
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Halla_T%C3%B3masd%C3%B3ttir_at_Arctic_Circle_2024_cropped.jpg
+  changes: reduced, saved as JPEG
+
+photos/kristrun_frostadottir.jpg
+  title: NYCW 2026 - Kristrún Frostadóttir 09 (cropped).jpg
+  author: Xuthoria
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:NYCW_2026_-_Kristr%C3%BAn_Frostad%C3%B3ttir_09_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/sergio_mattarella.jpg
+  title: Sergio Mattarella Presidente della Repubblica Italiana.jpg
+  author: Official Photo
+  attribution: Quirinale.it
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Sergio_Mattarella_Presidente_della_Repubblica_Italiana.jpg
+  changes: reduced, saved as JPEG
+
+photos/giorgia_meloni.jpg
+  title: Giorgia Meloni Official 2024 (cropped).jpg
+  author: Governo Italiano
+  attribution: governo.it
+  licence: CC BY 3.0 it
+  licence text: https://creativecommons.org/licenses/by/3.0/it/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Giorgia_Meloni_Official_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/gitanas_nauseda.jpg
+  title: Gitanas Nausėda and Ursula von der Leyen (close crop).jpg
+  author: Dati Bendo / European Commission
+  attribution: © European Union, 2025
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Gitanas_Naus%C4%97da_and_Ursula_von_der_Leyen_(close_crop).jpg
+  changes: reduced, saved as JPEG
+
+photos/mindaugas_sinkevicius.jpg
+  title: Mindaugas Sinkevičius in August 2026.jpg
+  author: Saeima
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mindaugas_Sinkevi%C4%8Dius_in_August_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/guillaume_v.jpg
+  title: Andrius Kubilius and Grand Duke Guillaume V (3x4 cropped).jpg
+  author: Mathieu Cugnot
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Andrius_Kubilius_and_Grand_Duke_Guillaume_V_(3x4_cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/luc_frieden.jpg
+  title: Luc Frieden EP 2025 (cropped).jpg
+  author: European Parliament
+  attribution: © European Union
+  licence: European Parliament
+  licence text: https://www.europarl.europa.eu/legal-notice/
+  source: https://commons.wikimedia.org/wiki/File:Luc_Frieden_EP_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/edgars_rinkevics.jpg
+  title: Edgars Rinkēvičs in 2026.jpg
+  author: Stenbocki maja
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Edgars_Rink%C4%93vi%C4%8Ds_in_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/andris_kulbergs.jpg
+  title: Andris Kulbergs 2023 (cropped).jpg
+  author: Saeima
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Andris_Kulbergs_2023_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/maia_sandu.jpg
+  title: Maia Sandu, September 2025.jpg
+  author: European Parliament
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Maia_Sandu,_September_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/vasile_tofan.jpg
+  title: Vasile Tofan official portrait (cropped).jpg
+  author: Government of Moldova
+  attribution: Gov.md
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Vasile_Tofan_official_portrait_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/gordana_siljanovska_davkova.jpg
+  title: Gordana Siljanovska-Davkova in 2025 (cropped).jpg
+  author: Press Service of the President of the Republic of Azerbaijan
+  attribution: President.az
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Gordana_Siljanovska-Davkova_in_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/hristijan_mickoski.jpg
+  title: Hristijan Mickoski official portrait 2024 (cropped).jpg
+  author: Government of North Macedonia
+  attribution: Vlada.mk
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Hristijan_Mickoski_official_portrait_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/myriam_spiteri_debono.jpg
+  title: Myriam Spiteri Debono on April 20, 2024 (cropped).jpg
+  author: © European Union 2024 - Source : EP
+  attribution: © European Union
+  licence: European Parliament
+  licence text: https://www.europarl.europa.eu/legal-notice/
+  source: https://commons.wikimedia.org/wiki/File:Myriam_Spiteri_Debono_on_April_20,_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/robert_abela.jpg
+  title: Robert Abela, 2025.06.26 (03) (cropped).jpg
+  author: European Union
+  attribution: © European Union, 1998 – 2026
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Robert_Abela,_2025.06.26_(03)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/jakov_milatovic.jpg
+  title: Jakov Milatović in 2024 MGR2967 ((cropped).jpg
+  author: Bundesministerium für europäische und internationale Angelegenheiten
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Jakov_Milatovi%C4%87_in_2024_MGR2967_((cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/milojko_spajic.jpg
+  title: Milojko Spajić at EU-Montenegro Intergovernmental Conference European Council on 26 June 2024 (cropped).jpg
+  author: belgium24.eu
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Milojko_Spaji%C4%87_at_EU-Montenegro_Intergovernmental_Conference_European_Council_on_26_June_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/willem_alexander.jpg
+  title: Koning Willem-Alexander (2026).jpg
+  author: Sander Perquin
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Koning_Willem-Alexander_(2026).jpg
+  changes: reduced, saved as JPEG
+
+photos/rob_jetten.jpg
+  title: Rob Jetten, March 2026 - 02.jpg
+  author: Alexis Haulot / EP
+  attribution: © European Union
+  licence: European Parliament
+  licence text: https://www.europarl.europa.eu/legal-notice/
+  source: https://commons.wikimedia.org/wiki/File:Rob_Jetten,_March_2026_-_02.jpg
+  changes: reduced, saved as JPEG
+
+photos/haakon_viii.jpg
+  title: King Haakon VIII arrives Stortinget 03 (1x3 cropped).jpg
+  author: Birgit Fostervold
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:King_Haakon_VIII_arrives_Stortinget_03_(1x3_cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/jonas_gahr_store.jpg
+  title: Jonas Gahr Støre under åpningen av det nye regjeringskvartalet 130426 (cropped).jpg
+  author: Torbjørn Kjosvold/SMK
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Jonas_Gahr_St%C3%B8re_under_%C3%A5pningen_av_det_nye_regjeringskvartalet_130426_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/karol_nawrocki.jpg
+  title: Karol Nawrocki i Roberta Metsola (2026) (cropped2).jpg
+  author: Daina LE LARDIC
+  attribution: © European Union
+  licence: European Parliament
+  licence text: https://www.europarl.europa.eu/legal-notice/
+  source: https://commons.wikimedia.org/wiki/File:Karol_Nawrocki_i_Roberta_Metsola_(2026)_(cropped2).jpg
+  changes: reduced, saved as JPEG
+
+photos/donald_tusk.jpg
+  title: Premier Donald Tusk KPRM.jpg
+  author: The Chancellery of the Prime Minister of the Republic of Poland
+  attribution: Gov.pl
+  licence: CC BY 3.0 pl
+  licence text: https://creativecommons.org/licenses/by/3.0/pl/deed.en
+  source: https://commons.wikimedia.org/wiki/File:Premier_Donald_Tusk_KPRM.jpg
+  changes: reduced, saved as JPEG
+
+photos/antonio_jose_seguro.jpg
+  title: António José Seguro 2026-04-21.png
+  author: Lula Oficial
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ant%C3%B3nio_Jos%C3%A9_Seguro_2026-04-21.png
+  changes: reduced, saved as JPEG
+
+photos/luis_montenegro.jpg
+  title: Luis Montenegro at EPP Summit, 21 March, Brussels.jpg
+  author: European People's Party
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Luis_Montenegro_at_EPP_Summit,_21_March,_Brussels.jpg
+  changes: reduced, saved as JPEG
+
+photos/nicusor_dan.jpg
+  title: Nicusor Dan in 2026.jpg
+  author: U.S. Embassy Romania
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Nicusor_Dan_in_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/luca_niculescu.jpg
+  title: First press conference of PM Luca Niculescu (cropped).jpg
+  author: gov.ro (Romanian Government)
+  attribution: Government of Romania
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:First_press_conference_of_PM_Luca_Niculescu_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/vladimir_putin.jpg
+  title: Vladimir Putin 2 September 2026.jpg
+  author: kremlin.ru
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Vladimir_Putin_2_September_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/mikhail_mishustin.jpg
+  title: Mikhail Mishustin (2026-02-25).jpg
+  author: duma.gov.ru
+  attribution: Duma.gov.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mikhail_Mishustin_(2026-02-25).jpg
+  changes: reduced, saved as JPEG
+
+photos/aleksandar_cupic.jpg
+  title: Aleksandar Čupić (2026-12).jpg
+  author: U.S. Embassy in Serbia
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Aleksandar_%C4%8Cupi%C4%87_(2026-12).jpg
+  changes: reduced, saved as JPEG
+
+photos/duro_macut.jpg
+  title: Đuro Macut in 2025 (cropped).jpg
+  author: Vlada APV
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:%C4%90uro_Macut_in_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/peter_pellegrini.jpg
+  title: Peter Pellegrini, 2024 (cropped).jpg
+  author: Xavier Lejeune
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Peter_Pellegrini,_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/robert_fico.jpg
+  title: Robert Fico (54359433078) (cropped).jpg
+  author: Gage Skidmore from Surprise, AZ, United States of America
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Robert_Fico_(54359433078)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/natasa_pirc_musar.jpg
+  title: Nataša Pirc Musar 2026.jpg
+  author: Borut Živulovič
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Nata%C5%A1a_Pirc_Musar_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/janez_jansa.jpg
+  title: Janez Janša official portrait 2026 (cropped 3).jpg
+  author: Vlada Republike Slovenije
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Janez_Jan%C5%A1a_official_portrait_2026_(cropped_3).jpg
+  changes: reduced, saved as JPEG
+
+photos/carl_xvi_gustaf.jpg
+  title: 06.11.2025 – Recepção Oficial dos Chefes de Delegação da Cúpula do Clima (54906269035) (Carlos XVI Gustavo).jpg
+  author: Lula Oficial
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:06.11.2025_%E2%80%93_Recep%C3%A7%C3%A3o_Oficial_dos_Chefes_de_Delega%C3%A7%C3%A3o_da_C%C3%BApula_do_Clima_(54906269035)_(Carlos_XVI_Gustavo).jpg
+  changes: reduced, saved as JPEG
+
+photos/ulf_kristersson.jpg
+  title: Ulf Kristersson on 29 June 2023.jpg
+  author: European Commission (Christophe Licoppe)
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ulf_Kristersson_on_29_June_2023.jpg
+  changes: reduced, saved as JPEG
+
+photos/volodymyr_zelenskyy.jpg
+  title: New Year's Eve from President of Ukraine Volodymyr Zelensky (31-12-2025) (cropped).jpg
+  author: Press Service of the President of Ukraine
+  attribution: President.gov.ua
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:New_Year%27s_Eve_from_President_of_Ukraine_Volodymyr_Zelensky_(31-12-2025)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/serhii_koretskyi.jpg
+  title: Корецький Сергій.webp
+  author: НАК «Нафтогаз України»
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9A%D0%BE%D1%80%D0%B5%D1%86%D1%8C%D0%BA%D0%B8%D0%B9_%D0%A1%D0%B5%D1%80%D0%B3%D1%96%D0%B9.webp
+  changes: reduced, saved as JPEG
+
+photos/justina_shiroka_pula.jpg
+  title: Justina Pula Shiroka Portrait.jpg
+  author: Arben Llapashtica
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Justina_Pula_Shiroka_Portrait.jpg
+  changes: reduced, saved as JPEG
+
+photos/albin_kurti.jpg
+  title: Albin Kurti 2026 (cropped).jpg
+  author: © European Union 2026
+  attribution: © European Union, 1998 – 2026
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Albin_Kurti_2026_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/vahagn_khachaturyan.jpg
+  title: President of the Republic of Armenia Vahagn Khachaturyan 2 (alt-crop).jpg
+  author: Пресс-служба Президента Армении
+  attribution: President.am
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:President_of_the_Republic_of_Armenia_Vahagn_Khachaturyan_2_(alt-crop).jpg
+  changes: reduced, saved as JPEG
+
+photos/nikol_pashinyan.jpg
+  title: Nikol Pashinyan 2026-04-01.png
+  author: kremlin.ru
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Nikol_Pashinyan_2026-04-01.png
+  changes: reduced, saved as JPEG
+
+photos/ilham_aliyev.jpg
+  title: Ilham Aliyev, December 2025 (cropped).jpg
+  author: Press Service of the President of the Republic of Azerbaijan
+  attribution: President.az
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ilham_Aliyev,_December_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/ali_asadov.jpg
+  title: Ali Asadov at the 2026 Moscow CIS meeting (cropped).jpg
+  author: Қазақстан премьер-министрі
+  attribution: Primeminister.kz
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ali_Asadov_at_the_2026_Moscow_CIS_meeting_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/mikheil_kavelashvili.jpg
+  title: Mikheil Kavelashvili - President of Georgia.jpg
+  author: Giorgi Abdaladze
+  attribution: President.ge
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mikheil_Kavelashvili_-_President_of_Georgia.jpg
+  changes: reduced, saved as JPEG
+
+photos/irakli_kobakhidze.jpg
+  title: Irakli Kobakhidze, Georgian Prime Minister, at the European Commission.jpg
+  author: Jennifer Jacquemart / European Union
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Irakli_Kobakhidze,_Georgian_Prime_Minister,_at_the_European_Commission.jpg
+  changes: reduced, saved as JPEG
+
+photos/recep_tayyip_erdogan.jpg
+  title: 10.11.2026 - Reunião Bilateral com o Presidente da Turquia - 55645239849 (Recep Tayyip Erdoğan).jpg
+  author: Lula Oficial
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:10.11.2026_-_Reuni%C3%A3o_Bilateral_com_o_Presidente_da_Turquia_-_55645239849_(Recep_Tayyip_Erdo%C4%9Fan).jpg
+  changes: reduced, saved as JPEG
+
+photos/isaac_herzog.jpg
+  title: Isaac Herzog, July 2021 (D1233-049).JPG
+  author: Avi Ohayon
+  attribution: Avi Ohayon / Government Press Office of Israel
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Isaac_Herzog,_July_2021_(D1233-049).JPG
+  changes: reduced, saved as JPEG
+
+photos/gadi_eisenkot.jpg
+  title: Gadi Eisenkot 2 (cropped2).jpg
+  author: יהב טרודלר (Yahav Trudler - Yahav Studio‬‏)
+  attribution: יהב טרודלר (Yahav Studio‬‏)
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Gadi_Eisenkot_2_(cropped2).jpg
+  changes: reduced, saved as JPEG
+
+photos/mahmoud_abbas.jpg
+  title: Mahmoud Abbas 2026-01-22.jpg
+  author: kremlin.ru
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mahmoud_Abbas_2026-01-22.jpg
+  changes: reduced, saved as JPEG
+
+photos/joseph_aoun.jpg
+  title: Nikos Christodoulides meets with Joseph Aoun (cropped).jpg
+  author: Stavros Ioannides
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Nikos_Christodoulides_meets_with_Joseph_Aoun_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/nawaf_salam.jpg
+  title: Nawaf Salam.jpg
+  author: ALGÉRIE PRESSE SERVICE
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Nawaf_Salam.jpg
+  changes: reduced, saved as JPEG
+
+photos/ahmed_al_sharaa.jpg
+  title: Ahmed al-Sharaa, President of Syria, in March 2026.jpg
+  author: Original photo by Foreign, Commonwealth & Development Office, used under CC BY 4.0. Cropped by HurricaneEdgar.
+  attribution: Minister Falconer meets Syrian President by Foreign, Commonwealth & Development Office, CC BY 4.0
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Ahmed_al-Sharaa,_President_of_Syria,_in_March_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/abdullah_ii.jpg
+  title: Abdullah II portrait crop 3 at 10 Downing Street June 2025.jpg
+  author: Number 10
+  licence: OGL 3
+  licence text: http://www.nationalarchives.gov.uk/doc/open-government-licence/version/3
+  source: https://commons.wikimedia.org/wiki/File:Abdullah_II_portrait_crop_3_at_10_Downing_Street_June_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/jafar_hassan.jpg
+  title: HE Jafar Hassan (cropped).jpg
+  author: رئاسة الوزراء
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:HE_Jafar_Hassan_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/abdel_fattah_el_sisi.jpg
+  title: AbdelFattah Elsisi (cropped).jpg
+  author: Ministry of Communications and Information Technology in Egypt
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:AbdelFattah_Elsisi_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/mostafa_madbouly.jpg
+  title: Mostafa Madbouly (cropped).jpg
+  author: Office of the Prime Minister of Egypt
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Mostafa_Madbouly_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/mohamed_al_menfi.jpg
+  title: Mohamed al-Menfi Moscow 2026.jpg
+  author: Russian Presidential Executive Office
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mohamed_al-Menfi_Moscow_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/abdul_hamid_dbeibeh.jpg
+  title: Visit of Abdul Hamid Dbeibah, Prime Minister of the Government of National Unity of Libya, to the European Commission 04 (cropped).jpg
+  author: © European Union, 2024
+  attribution: © European Union, 2026
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Visit_of_Abdul_Hamid_Dbeibah,_Prime_Minister_of_the_Government_of_National_Unity_of_Libya,_to_the_European_Commission_04_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/kais_saied.jpg
+  title: Kais Saied 2023.jpg
+  author: Quirinale
+  attribution: Quirinale.it
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Kais_Saied_2023.jpg
+  changes: reduced, saved as JPEG
+
+photos/abdelmadjid_tebboune.jpg
+  title: Abdelmadjid Tebboune (2023) (cropped).jpg
+  author: State Duma of the Russian Federation
+  attribution: Duma.gov.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Abdelmadjid_Tebboune_(2023)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/sifi_ghrieb.jpg
+  title: Sifi Ghrieb Moscow 2026.jpg
+  author: Russian Presidential Executive Office
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Sifi_Ghrieb_Moscow_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/mohammed_vi.jpg
+  title: King Mohammed VI (cropped).jpg
+  author: UN Climate Change
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:King_Mohammed_VI_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/fatima_ezzahra_el_mansouri.jpg
+  title: Fatima Ezzahra El Mansouri Moscow 2026.jpg
+  author: Author: Maxim Blinov/RIA Novosti
+  attribution: RIA Novosti archive, image # / CC-BY-SA 3.0
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Fatima_Ezzahra_El_Mansouri_Moscow_2026.jpg
+  changes: reduced, saved as JPEG
+
+photos/mykhailo_drapatyi.jpg
+  title: MichaelDrapatyiGeneral-Major (cropped).webp
+  author: Міністерство оборони України
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:MichaelDrapatyiGeneral-Major_(cropped).webp
+  changes: reduced, saved as JPEG
+
+photos/ihor_skybiuk.jpg
+  title: Ihor Skybiuk.webp
+  author: Armed Forces of Ukraine
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Ihor_Skybiuk.webp
+  changes: reduced, saved as JPEG
+
+photos/oleh_apostol.jpg
+  title: Oleh-apostol-zsu.jpg
+  author: Author not stated
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Oleh-apostol-zsu.jpg
+  changes: reduced, saved as JPEG
+
+photos/andriy_biletsky.jpg
+  title: Andrii Biletskyi (cropped).jpg
+  author: Jbuket
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Andrii_Biletskyi_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/valery_gerasimov.jpg
+  title: НГШ ВС РФ В.В. Герасимов.jpg
+  author: Vadim Savitsky
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9D%D0%93%D0%A8_%D0%92%D0%A1_%D0%A0%D0%A4_%D0%92.%D0%92._%D0%93%D0%B5%D1%80%D0%B0%D1%81%D0%B8%D0%BC%D0%BE%D0%B2.jpg
+  changes: reduced, saved as JPEG
+
+photos/andrey_mordvichev.jpg
+  title: Мордвичев Андрей 2025.jpg
+  author: Министерство обороны Российской Федерации
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:%D0%9C%D0%BE%D1%80%D0%B4%D0%B2%D0%B8%D1%87%D0%B5%D0%B2_%D0%90%D0%BD%D0%B4%D1%80%D0%B5%D0%B9_2025.jpg
+  changes: reduced, saved as JPEG
+
+photos/yevgeny_nikiforov.jpg
+  title: Evgeniy Nikiforov (2018).jpg
+  author: Минобороны России
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Evgeniy_Nikiforov_(2018).jpg
+  changes: reduced, saved as JPEG
+
+photos/sergey_kuzovlev.jpg
+  title: Sergey Kuzovlev.jpg
+  author: Министерство обороны Российской Федерации
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Sergey_Kuzovlev.jpg
+  changes: reduced, saved as JPEG
+
+photos/sergey_medvedev.jpg
+  title: Sergey Viktorovich Medvedev (2025-11-20) (cropped).jpg
+  author: Author not stated
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Sergey_Viktorovich_Medvedev_(2025-11-20)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/andrey_ivanayev.jpg
+  title: Andrey Ivanayev (2025-12-09).jpg
+  author: Alexei Nikolsky
+  attribution: Kremlin.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Andrey_Ivanayev_(2025-12-09).jpg
+  changes: reduced, saved as JPEG
+
+photos/pyotr_bolgarev.jpg
+  title: Petr Nikolayevich Bolgarev 2020-09-14.jpg
+  author: Mil.ru
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Petr_Nikolayevich_Bolgarev_2020-09-14.jpg
+  changes: reduced, saved as JPEG
+
+photos/mikhail_teplinsky.jpg
+  title: Mikhail Teplinskiy 2022.jpg
+  author: Департамент информации и массовых коммуникаций Министерства обороны Российской Федерации
+  attribution: Mil.ru
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:Mikhail_Teplinskiy_2022.jpg
+  changes: reduced, saved as JPEG
+
+photos/eyal_zamir.jpg
+  title: Eyal Zamir-RAV ALUF.jpg
+  author: IDF Spokesperson's Unit photographer
+  attribution: IDF Spokesperson's Unit
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Eyal_Zamir-RAV_ALUF.jpg
+  changes: reduced, saved as JPEG
+
+photos/ahmed_fathy_khalifa.jpg
+  title: 240825-D-ON707-2240 (53946825999) (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:240825-D-ON707-2240_(53946825999)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/said_chengriha.jpg
+  title: Saïd Chengriha (50406101782) (cropped).jpg
+  author: U.S. Secretary of Defense
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Sa%C3%AFd_Chengriha_(50406101782)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/saddam_haftar.jpg
+  title: 2026 Saddam Haftar (cropped).jpg
+  author: U.S. Department of State
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:2026_Saddam_Haftar_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/arben_kingji.jpg
+  title: Arben Kingji (2024) (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Arben_Kingji_(2024)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/frederik_vansina.jpg
+  title: F16 Quick Reaction Force Benelux (cropped).jpg
+  author: Ministerie van Defensie
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:F16_Quick_Reaction_Force_Benelux_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/emil_eftimov.jpg
+  title: Admiral Emil Eftimov, Bulgaria Chief of the Defense, at the Pentagon on January 11, 2024 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Admiral_Emil_Eftimov,_Bulgaria_Chief_of_the_Defense,_at_the_Pentagon_on_January_11,_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/tihomir_kundid.jpg
+  title: The NATO Chief of Defence of Croatia Lieutenant General Tihomir Kundid at the 191st Military Committee in Chiefs of Defence Session (cropped).jpg
+  author: NATO/ IMS
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:The_NATO_Chief_of_Defence_of_Croatia_Lieutenant_General_Tihomir_Kundid_at_the_191st_Military_Committee_in_Chiefs_of_Defence_Session_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/miroslav_hlavac.jpg
+  title: Miroslav Hlaváč 17 06 2026.jpg
+  author: Romanvysansky
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Miroslav_Hlav%C3%A1%C4%8D_17_06_2026.jpg
+  changes: cropped, reduced, saved as JPEG
+
+photos/michael_hyldgaard.jpg
+  title: Michael Hyldgaard (DVIDS 8646868) (cropped).jpg
+  author: Benjamin Applebaum
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Michael_Hyldgaard_(DVIDS_8646868)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/andrus_merilo.jpg
+  title: Marines with MRC Demonstrate Capabilities to Distinguished Visitors (8508040) (cropped).jpg
+  author: U.S. Marine Corps photo by Lance Cpl. Francis Hrosar
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Marines_with_MRC_Demonstrate_Capabilities_to_Distinguished_Visitors_(8508040)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/janne_jaakkola.jpg
+  title: General Janne Jaakkola, Finland Chief of Defense, 2025 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:General_Janne_Jaakkola,_Finland_Chief_of_Defense,_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/fabien_mandon.jpg
+  title: Chef d'état-major des armées Fabien André Hervé Mandon.jpg
+  author: État-Major des Armées – Cabinet Communication
+  licence: Licence Ouverte
+  licence text: https://www.etalab.gouv.fr/licence-ouverte-open-licence
+  source: https://commons.wikimedia.org/wiki/File:Chef_d%27%C3%A9tat-major_des_arm%C3%A9es_Fabien_Andr%C3%A9_Herv%C3%A9_Mandon.jpg
+  changes: reduced, saved as JPEG
+
+photos/carsten_breuer.jpg
+  title: Carsten Breuer 2025 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Carsten_Breuer_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/dimitrios_choupis.jpg
+  title: Chief of the Hellenic National Defense General Staff General Dimitrios Choupis at Naval Support Activity Souda Bay in Crete, Greece on June 29, 2025 - 2 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:Chief_of_the_Hellenic_National_Defense_General_Staff_General_Dimitrios_Choupis_at_Naval_Support_Activity_Souda_Bay_in_Crete,_Greece_on_June_29,_2025_-_2_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/sandor_zsolt.jpg
+  title: Sándor Zsolt (cropped).jpg
+  author: U.S. Army National Guard photo by Pfc. Jacob Hester-Heard
+  licence: Public domain
+  source: https://commons.wikimedia.org/wiki/File:S%C3%A1ndor_Zsolt_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/luciano_portolano.jpg
+  title: Generale CA Luciano Portolano mr.jpg
+  author: Pinco Pall
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Generale_CA_Luciano_Portolano_mr.jpg
+  changes: reduced, saved as JPEG
+
+photos/kaspars_pudans.jpg
+  title: Kaspars Pudāns 2024 (cropped).jpg
+  author: Saeima
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Kaspars_Pud%C4%81ns_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/raimundas_vaiksnoras.jpg
+  title: Chief of Defense of the Lithuanian Armed Forces General Raimundas Vaikšnoras at the Pentagon, USA on May 5, 2025 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Chief_of_Defense_of_the_Lithuanian_Armed_Forces_General_Raimundas_Vaik%C5%A1noras_at_the_Pentagon,_USA_on_May_5,_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/onno_eichelsheim.jpg
+  title: General Ono Eichelsheim, Netherlands Chief of Defence, at the Pentagon, USA on August 29, 2024 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:General_Ono_Eichelsheim,_Netherlands_Chief_of_Defence,_at_the_Pentagon,_USA_on_August_29,_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/eirik_kristoffersen.jpg
+  title: General Eirik Kristoffersen, Chief of Defense of the Armed Forces of Norway, at the Pentagon on 8 April 2024 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:General_Eirik_Kristoffersen,_Chief_of_Defense_of_the_Armed_Forces_of_Norway,_at_the_Pentagon_on_8_April_2024_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/wieslaw_kukula.jpg
+  title: Lieutenant General Wiesław Kukuła (Wieslaw Kukula), Chief of the General Staff of the Polish Armed Forces at the Pentagon, USA on November 2, 2023 (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Lieutenant_General_Wies%C5%82aw_Kuku%C5%82a_(Wieslaw_Kukula),_Chief_of_the_General_Staff_of_the_Polish_Armed_Forces_at_the_Pentagon,_USA_on_November_2,_2023_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/gheorghita_vlad.jpg
+  title: Gheorghiță Vlad (Gheorghita Vlad) (2024) (cropped).jpg
+  author: Chairman of the Joint Chiefs of Staff from Washington D.C, United States
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Gheorghi%C8%9B%C4%83_Vlad_(Gheorghita_Vlad)_(2024)_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/bostjan_mocnik.jpg
+  title: Boštjan Močnik 2025 (cropped).png
+  author: MORS
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Bo%C5%A1tjan_Mo%C4%8Dnik_2025_(cropped).png
+  changes: reduced, saved as JPEG
+
+photos/teodoro_esteban_lopez_calderon.jpg
+  title: Teodoro Esteban López Calderón 2025 (cropped).jpg
+  author: Pool Moncloa/Borja Puig de la Bellacasa
+  attribution: Ministry of the Presidency. Government of Spain
+  licence: Attribution
+  source: https://commons.wikimedia.org/wiki/File:Teodoro_Esteban_L%C3%B3pez_Calder%C3%B3n_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/michael_claesson.jpg
+  title: General Michael Claesson in 2025 (cropped).jpg
+  author: Chief, National Guard Bureau
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:General_Michael_Claesson_in_2025_(cropped).jpg
+  changes: reduced, saved as JPEG
+
+photos/selcuk_bayraktaroglu.jpg
+  title: Selçuk Bayraktaroğlu 3 Haziran 2021.jpg
+  author: REAL TV
+  attribution: REAL TV
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Sel%C3%A7uk_Bayraktaro%C4%9Flu_3_Haziran_2021.jpg
+  changes: reduced, saved as JPEG
