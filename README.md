@@ -65,8 +65,8 @@ Please don't add files from Defilade or DefiladeSE.
 
 ## Licence
 
-**Code and texts:** the licence is being decided. Until a `LICENSE` file appears here, you may read the source and propose changes,
-but please ask before you publish your own version.
+**Code and texts** are under the [Mozilla Public License 2.0](LICENSE). You may change the mod and publish your own version.
+Files from here that you change stay under the same licence, with their source open. Files you add can have a licence of your own.
 
 **Photos and map data** are not covered by that. Each photo keeps its own free licence (CC BY, CC BY-SA, public domain and others).
 Authors, licences and sources are listed in [CREDITS.txt](mod/gc_campaign/CREDITS.txt). Map data: [Natural Earth](https://www.naturalearthdata.com), public domain.
