@@ -7,7 +7,7 @@ const Staff := preload("../core/gc_staff_words.gd")
 const Politics := preload("../core/gc_politics.gd")
 
 static func pick(ru: String, en: String) -> String:
-	return ru if Tx.lang == "ru" else en
+	return Tx.pick(ru, en)
 
 static func _of(x: float, steps: Array) -> String:
 	for s in steps:
@@ -183,7 +183,8 @@ static func fx(key: String, add: float) -> String:
 	if not FX.has(key):
 		return Politics.fx_text(key, add)
 	var f: Array = FX[key]
-	return str(f[(1 if add > 0.0 else 0) + (0 if Tx.lang == "ru" else 2)])
+	var more := 1 if add > 0.0 else 0
+	return pick(f[more], f[more + 2])
 
 ## stat: [much less, less, more, much more] and the size from which it is much.
 const STATS := {
@@ -200,7 +201,7 @@ static func stat(name: String, add: float) -> String:
 		return ""
 	var s: Array = STATS[name]
 	var i := (3 if add >= float(s[0]) else 2) if add > 0.0 else (0 if -add >= float(s[0]) else 1)
-	return str(s[1 + i + (0 if Tx.lang == "ru" else 4)])
+	return pick(s[1 + i], s[5 + i])
 
 static func _one(ev, ef: Dictionary, this: String, here: String) -> String:
 	var w = ev.w
@@ -286,7 +287,8 @@ static func incident(e: Dictionary) -> String:
 		"dug": ["укрепления противника ослабнут", "противник усилит укрепления", "the enemy's defences will weaken", "the enemy will strengthen his defences"], "enemy_loss": ["противник избежит потерь", "противник понесёт потери", "the enemy will avoid losses", "the enemy will suffer losses"]}
 	for k in e:
 		if OTHER.has(k):
-			out.append(OTHER[k][(1 if float(e[k]) > 0.0 else 0) + (0 if Tx.lang == "ru" else 2)])
+			var more := 1 if float(e[k]) > 0.0 else 0
+			out.append(pick(OTHER[k][more], OTHER[k][more + 2]))
 	var t := sentence(out)
 	if e.has("chance"):
 		t += (" " if t != "" else "") + pick("Оценка штаба: %s.", "The staff's estimate: %s.") % up(odds(float(e["chance"])))

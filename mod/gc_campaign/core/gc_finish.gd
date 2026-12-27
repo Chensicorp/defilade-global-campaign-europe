@@ -8,6 +8,8 @@ const HULLS := [5, 6, 14]       # tanks, ifv, apc
 const HULL_WORTH := 5           # a machine with its crew fights like a squad
 const SURE := 3.0               # seconds the field has to stay empty
 const SHAKEN := 15.0            # ... and a handful has to stand against many
+const SIEGE := 120.0            # ... and a last machine with a man or two against a whole assault
+const CROWD := 8                # so many times as many as they are
 const HANDS_UP := 9.0           # time to see them surrender
 const MANY := 3                 # times as many as they are
 
@@ -83,9 +85,18 @@ static func judge(memory: Dictionary, mission: Dictionary, units: Array, t: floa
 		if t - float(memory.get_or_add("shaken", t)) >= SHAKEN:
 			memory["hands_up"] = t
 			out["hands_up"] = true
+	elif theirs <= few(int(memory["most"])) + HULL_WORTH and ours >= CROWD * theirs:
+		# Donetsk: 85 of ours stood fourteen minutes in front of one tank and one man in a trench, and lost by the clock.
+		memory.erase("empty")
+		memory.erase("shaken")
+		if t - float(memory.get_or_add("besieged", t)) >= SIEGE:
+			memory["hands_up"] = t
+			out["hands_up"] = true
+		return out
 	else:
 		memory.erase("empty")
 		memory.erase("shaken")
+	memory.erase("besieged")
 	# Our own handful in an attack: the officers call it off. The player may go on, and whoever defends holds to the last.
 	var attack: bool = mission.get("objectives", []).any(func(o): return o["do"] == "TAKE")
 	if officers and attack and help.is_empty() and ours > 0 and ours <= few(int(memory["our_most"])) and theirs >= MANY * ours:

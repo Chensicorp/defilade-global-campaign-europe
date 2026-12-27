@@ -195,7 +195,7 @@ func _is_tactical(b: Dictionary) -> bool:
 		return false
 	if not every_skirmish and not sim.showdown.worth_fighting(b, player):
 		return false     # a skirmish: the commanders on the spot settle it
-	if not every_skirmish and not b.get("local", false) and not b["region"] in _main_battles():
+	if not every_skirmish and not b.get("local", false) and not b.has("guard") and not b["region"] in _main_battles():
 		return false     # the front is long: the player leads the battles that decide the week
 	bridge.battle_order(b, player)
 	sim.showdown.dress(b, player)
@@ -262,6 +262,7 @@ func auto_resolve_pending() -> void:
 func _close_battle(b: Dictionary) -> void:
 	## A battle has its result. The last one ends the turn; a sortie was fought between turns and does not.
 	world.pending_battles.erase(b)
+	sim.disband_guard(b)
 	if world.pending_battles.is_empty() and not b.has("sortie"):
 		sim.finish_turn()
 		sim.outcome.check(player)

@@ -470,7 +470,7 @@ func _watch_battle() -> void:
 		if not _battle.get("lines", false):
 			_battle["lines"] = load(MOD_DIR + "ui/gc_rear.gd").mend_lines(_api.get_game(), MOD_DIR)
 		if not _battle.get("mine", false):
-			for s in load(MOD_DIR + "core/gc_lead.gd").due(_battle["plan"], float(raw["t"]), func(g): return ws[1].call("alive", g), _foot_away(ws[0])):
+			for s in load(MOD_DIR + "core/gc_lead.gd").due(_battle["plan"], float(raw["t"]), func(g): return 0 if g == "GUARDS" and _battle.has("camp_down") else ws[1].call("alive", g), _foot_away(ws[0])):      # a wounded guard is no reason to stay
 				ws[1].call("give", s["group"], s["order"])
 		_officers_work(raw)
 		# Everybody who ever stood on the field: the waves come one after another, a count of one moment would miss the dead of the first.
@@ -555,6 +555,10 @@ func _tell_the_end(f: Dictionary) -> void:
 	elif f.has("coming"):
 		text = tx.t("The enemy is close." if f["first"] else "The enemy has a reserve and will counterattack.") if int(f["coming"]) < 0 \
 			else tx.t("The enemy arrives in %s." if f["first"] else "Enemy reinforcements arrive in %s.") % ("%d:%02d" % [int(f["coming"]) / 60, int(f["coming"]) % 60])
+	if _battle["order"].get("type") == "raid" and int(_standing[1]) == 0 and int(_standing[0]) > 0 and int(_battle.get("men_start", {}).get("RED", 0)) > 0:
+		_battle["camp_down"] = true
+	if _battle.has("camp_down") and f["end"] == "":
+		text = tx.t("The camp is destroyed. Bring the men back to HOME.") + ("  " + text if text != "" else "")
 	_news.text = text
 	_news.visible = text != ""
 
@@ -757,7 +761,7 @@ func _give_up() -> void:
 		_battle.erase("asked")
 		_quit.text = tx.t("End the battle"))
 
-const CARD_FIRST := 8000        # milliseconds: long enough to read two lines
+const CARD_FIRST := 14000       # milliseconds: long enough to read two lines after DefiladeSE takes its own line away (5.5 s over the title)
 const CARD_AGAIN := 15000
 
 func _task_card() -> void:
@@ -769,7 +773,7 @@ func _task_card() -> void:
 			_battle["card_until"] = Time.get_ticks_msec() + CARD_FIRST
 			_task.text = tx.t("Tasks")
 			_task.visible = true
-			if tx.lang == "ru":
+			if tx.lang != "en":
 				_battle["card"] = load(MOD_DIR + "ui/gc_task_card.gd").lay(n, str(_battle["order"].get("title", "")), _battle["tasks"])
 			return
 	_api.log_warn("gc_campaign: Defilade's task card is not there")

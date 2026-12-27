@@ -298,9 +298,9 @@ func test_the_words_about_both_sides_are_honest() -> void:
 	check(absf(float(b["edge"]) - ops._defence(t, "RUS") / w.army_power(w.armies[mine[0]])) < 0.001, "measured as the odds measure it")
 	eq(b["why"], "guard" if c.sim.guard_at(t) >= w.hostile_power_in(t, "RUS") * c.sim.cover_at(t) else "ground")
 	var was: String = Tx.lang
-	for l in ["ru", "en"]:
+	for l in Tx.LANGS:
 		Tx.lang = l
 		var s: String = Say.balance(b)
 		check("400" in s and "1500" in s, s)
-		check((("Но " if l == "ru" else "But ") in s), "and why it is hard all the same: " + s)
+		check(({"ru": "Но ", "en": "But ", "es": "Pero "}[l] in s), "and why it is hard all the same: " + s)
 	Tx.lang = was

@@ -49,12 +49,12 @@ func _front_page() -> void:
 	_plate.custom_minimum_size.x = minf(1040.0, size.x - 40.0)
 	var head := _h(box, 8)
 	_text(head, Say.pick("Европа, июль 2027", "Europe, July 2027"), 28, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	for l in [["ru", "Русский"], ["en", "English"]]:
-		var b := _button(head, l[1], func():
-			language.emit(l[0])
+	for l in Tx.LANGS:
+		var b := _button(head, Tx.LANGS[l], func():
+			language.emit(l)
 			_build())
 		b.toggle_mode = true
-		b.set_pressed_no_signal(Tx.lang == l[0])
+		b.set_pressed_no_signal(Tx.lang == l)
 	if running:
 		_button(head, "✕", _close)
 	_text(box, Say.pick("Идёт шестой год войны. Главный союзник Украины прекратил помощь, старые договоры в Европе больше не действуют, и соседние страны готовятся к худшему. Вы управляете страной и её армиями на карте Европы, а важнейшими боями командуете сами на поле боя Defilade.",

@@ -273,7 +273,7 @@ func _player() -> String:
 func fire(e: Dictionary, who: String, region: String) -> void:
 	if str(e.get("country", "")) != "ANY" and not e.get("radiant", false):
 		w.events_done[e["id"]] = w.turn
-	w.note("event", "%s: %s" % [w._fname(who) if who != "" else ("Мир" if Tx.lang == "ru" else "World"), str(card(str(e["id"])).get("title", e["id"]))],
+	w.note("event", "%s: %s" % [w._fname(who) if who != "" else Tx.pick("Мир", "World"), str(card(str(e["id"])).get("title", e["id"]))],
 		{"event": e["id"], "faction": who, "region": region})
 	if who != "" and w.factions.has(who) and not w.factions[who].get("ai", true):
 		w.player_events.append({"id": e["id"], "turn": w.turn, "country": who, "region": region})
@@ -337,7 +337,7 @@ func choose(id: String, option: int, who = null, region = null) -> String:
 	told["text"] = text
 	sim.giant.answered(id, o)
 	sim.roads_changed()
-	w.note("decision", "%s: %s%s" % [w._fname(c) if c != "" else ("Мир" if Tx.lang == "ru" else "World"), Lang.of(o.get("text", "")), (" — " + text) if text != "" else ""],
+	w.note("decision", "%s: %s%s" % [w._fname(c) if c != "" else Tx.pick("Мир", "World"), Lang.of(o.get("text", "")), (" — " + text) if text != "" else ""],
 		{"event": id, "option": option, "faction": c})
 	return text
 

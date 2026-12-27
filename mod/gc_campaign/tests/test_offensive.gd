@@ -41,6 +41,22 @@ func test_the_staff_counts_the_reserves_and_speaks_one_scale() -> void:
 	var p: Array = c.sim.showdown.powers(b)
 	check(absf(ops._odds(p[0], t, "UKR", 0.0) - c.sim.showdown.odds(b, "UKR")) < 0.02, "the plan and the card before the battle say the same")
 
+func test_the_staff_proposes_what_can_succeed() -> void:
+	for who in ["UKR", "RUS"]:
+		var c = _new(who)
+		var ops = c.sim.offensives
+		var p: Dictionary = ops.proposal(who)
+		check(not p.is_empty(), who + ": there is a proposal in the first week")
+		check(p["odds"] >= 0.6, "%s: with a real chance (%.2f)" % [who, p["odds"]])
+		check(p["target"] in ops.targets(who), "an enemy district next to ours")
+		var cap: String = c.world.factions[who]["capital"]
+		check(p["armies"].all(func(a): return c.world.armies[a]["region"] != cap), "the garrison of the capital stays")
+		check(ops._left_empty(who, p["target"], p["armies"]) <= 2, who + ": the front is not stripped for it")
+		var same: Dictionary = ops.proposal(who, ops.targets(who)[0])
+		eq(same["target"], ops.targets(who)[0], "a target of the player's is respected")
+		var ordered: Dictionary = ops.plan(p.merged({"kind": "offensive"}))
+		check(ordered["ok"], "and it can be approved as it is: " + ordered["text"])
+
 func test_reconnaissance_uncovers_step_by_step() -> void:
 	var c = _new("UKR")
 	var ops = c.sim.offensives
@@ -338,3 +354,27 @@ func test_a_lost_staging_area_is_still_named_in_the_report() -> void:
 	c.sim.offensives._prep_turn(op)
 	check(not c.sim.offensives.ops_of("UKR").has(op), "there is nowhere left to attack from")
 	eq(op["staging"], at)
+
+func test_the_archive_keeps_the_players_operations() -> void:
+	## Twenty operations for all countries together: in a long war the others' pushed the player's out.
+	var c = _new()
+	var ops = c.sim.offensives
+	var first := _plan(c, "UKR")
+	ops.cancel(first["id"])
+	for i in 30:
+		ops.cancel(_plan(c, "RUS")["id"])
+	check(c.world.offensives_done.any(func(d): return d["id"] == first["id"]), "ours is still there")
+	eq(c.world.offensives_done.size(), ops.KEEP_DONE + 1, "theirs are not kept for ever")
+
+func test_an_assault_that_can_reach_nobody_frees_its_armies() -> void:
+	var c = _new()
+	var ops = c.sim.offensives
+	var op := _plan(c, "UKR")
+	ops.launch(op["id"])
+	for id in op["armies"]:
+		c.world.armies[id]["region"] = c.world.factions["UKR"]["capital"]
+	for n in c.world.regions[op["target"]]["neighbors"]:
+		if c.world.regions[n]["owner"] == "UKR":
+			c.world.set_owner(n, "RUS")
+	ops.end_turn()
+	check(ops.find(op["id"]).is_empty(), "called off")

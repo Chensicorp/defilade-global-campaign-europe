@@ -313,3 +313,21 @@ func test_a_village_does_not_stop_the_talks() -> void:
 		back[town] = 50.0 - float(S.s()["talks"])
 	eq(back[false], 0.0)
 	check(float(back[true]) > 0.0, "a town does")
+
+func test_a_rising_far_from_the_front_does_not_stop_the_talks() -> void:
+	## The Volga rose and was taken back: not a word about it at the talks, though the regions there are large.
+	var c = _new("hydra")
+	var S = c.sim.staff
+	var w = c.world
+	var rebels: Array = w.factions.keys().filter(func(f): return str(w.factions[f].get("movement", "")) != "" and f != "RUS")
+	check(not rebels.is_empty(), "there is a movement")
+	var far: Array = w.regions_of("RUS").filter(func(id): return w.hub(id) and not w.regions[id]["neighbors"].any(func(n): return w.regions[n]["owner"] == "UKR"))
+	S.s()["talks"] = 50.0
+	S.s()["land"] = w.regions_of("RUS")
+	for who in [rebels[0], "RUS"]:
+		w.set_owner(far[0], who)
+		S._land_week()
+		eq(float(S.s()["talks"]), 50.0, "owner " + who)
+	w.set_owner(far[0], "UKR")
+	S._land_week()
+	check(float(S.s()["talks"]) < 50.0, "the enemy army there is another matter")

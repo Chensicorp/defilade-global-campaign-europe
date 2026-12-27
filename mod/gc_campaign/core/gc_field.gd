@@ -50,7 +50,9 @@ func _seed(op_id: String, tag: String) -> void:
 	rng.seed = hash("%d|%d|%s|%s" % [w.seed, w.turn, op_id, tag])
 
 static func say(v) -> String:
-	## A text of the incident file: {"en": .., "ru": ..}.
+	## A text of the incident file: {"en": .., "ru": ..}. The Spanish one is in lang/es, by the Russian.
+	if Tx.lang == "es" and v is Dictionary:
+		return Lang.told(str(v.get("ru", "")), "operation_incidents")
 	return str(v.get(Tx.lang, v.get("en", ""))) if v is Dictionary else str(v)
 
 # ------------------------------------------------------------------ chronicle

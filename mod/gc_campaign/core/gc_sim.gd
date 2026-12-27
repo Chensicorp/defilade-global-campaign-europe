@@ -159,6 +159,7 @@ func run_turn(orders: Array) -> Dictionary:
 			resolve_auto(b)
 			apply_battle(b)
 		report["battles"].append(b)
+	report["battles"].append_array(guard_battles())
 	if w.pending_battles.is_empty() and tactical.is_valid():
 		var b := local_attack()
 		if not b.is_empty() and tactical.call(b):
@@ -168,6 +169,62 @@ func run_turn(orders: Array) -> Dictionary:
 	if w.pending_battles.is_empty():
 		report["captured"] = finish_turn()
 	return report
+
+const GUARD_WEEK := 2             # with so many battles waiting the home guard of other districts is left to the commanders
+const GUARD_MIX := {"rifles": 0.6, "mg": 0.15, "at": 0.15, "mortar": 0.1}     # what a home guard is made of, shares of its power
+
+const GUARD_MEN := 1.6            # many men, little training: more of them than soldiers of the same power
+
+func guard_battles() -> Array:
+	## The player's armies have come to a district that no enemy army holds, only its home guard. Late in a war most districts are like that:
+	## settled on the map alone, they left the player without a battle for months. For the battle the home guard is an army of its own (raise_guard).
+	var out := []
+	if not tactical.is_valid():
+		return out
+	var ids := []
+	for id in w.regions:
+		var f := _storms(id)
+		if f != "":
+			ids.append([0 if offensives.op_on(f, id).is_empty() else 1, w.power_in(id, f), id])
+	ids.sort_custom(func(x, y): return [x[0], x[1], x[2]] > [y[0], y[1], y[2]])
+	for x in ids:
+		if w.pending_battles.size() >= GUARD_WEEK:
+			break
+		var guard := raise_guard(x[2])
+		var b := make_battle(x[2])
+		b["guard"] = guard
+		var p := side_power(b["defenders"]) * defence_factor(b)
+		b["def_mult"] = float(b.get("def_mult", 1.0)) * guard_at(x[2]) / maxf(0.1, p)      # as strong as the staff's estimate says
+		if tactical.call(b):
+			b["status"] = "pending"
+			w.pending_battles.append(b)
+			out.append(b)
+		else:
+			disband_guard(b)           # nothing to decide there: capture() settles it
+	return out
+
+func _storms(id: String) -> String:
+	## The player's country when its armies stand before the home guard of this district and have not beaten it yet.
+	var r: Dictionary = w.regions[id]
+	for a in w.armies_in(id):
+		var f: String = a["faction"]
+		if f != "" and not w.factions[f].get("ai", true) and r["owner"] != "" and w.at_war(f, r["owner"]) and w.hostile_power_in(id, f) <= 0.0:
+			return f if str(r.get("siege", "")) != f and str(r.get("guard_beaten", "")) != f else ""
+	return ""
+
+func raise_guard(id: String) -> String:
+	## The home guard as an army on foot, for one battle; disband_guard() takes it off the map.
+	var units := {}
+	var p := GUARD_MEN * militia_power(id) / cover_at(id)
+	for k in GUARD_MIX:
+		units[k] = maxi(1, roundi(p * float(GUARD_MIX[k]) / float(w.units[k]["power"])))
+	var guard: String = w.add_army(w.regions[id]["owner"], id, units)
+	w.armies[guard]["guard"] = true
+	return guard
+
+func disband_guard(b: Dictionary) -> void:
+	if b.has("guard"):
+		w.armies.erase(b["guard"])
 
 const LOCAL := 0.95               # how often a week without a battle brings a local attack on the player's line
 const LOCAL_ORG := 0.4            # an army more worn out than this stays in its trenches
@@ -185,6 +242,7 @@ func local_attack() -> Dictionary:
 		return {}
 	var last: String = str(w.factions[f].get("local", ""))
 	var pool := []
+	var near := {}            # district -> the enemy armies next door
 	var ids: Array = w.armies.keys()
 	ids.sort()
 	for id in ids:
@@ -194,20 +252,38 @@ func local_attack() -> Dictionary:
 		for n in w.regions[a["region"]]["neighbors"]:
 			if n == last or w.regions[n]["owner"] != f or w.armies_in(n, f).is_empty() or w.hostile_power_in(n, f) > 0.0:
 				continue
-			var b := _local(a, n, f)
-			var k: float = showdown.ratio(b, f)
-			if showdown.worth_fighting(b, f) and k < LOCAL_RATIO and k > 1.0 / LOCAL_RATIO:
+			near.get_or_add(n, []).append(id)
+			var b := _local([id], n, f)
+			if _even(b, f):
 				pool.append(b)
+	# Brigades worn thin by a long war come together, and against a strong garrison they try the sector of one army.
+	for n in near if pool.is_empty() else {}:
+		near[n].sort_custom(func(x, y): return w.army_power(w.armies[x]) > w.army_power(w.armies[y]))
+		for few in [false, true]:
+			for i in range(1, near[n].size() + 1):
+				var b := _local(near[n].slice(0, i), n, f, few)
+				if _even(b, f):
+					pool.append(b)
+					break
 	if pool.is_empty():
 		return {}
 	var b: Dictionary = pool[w.rng.randi() % pool.size()]
 	w.factions[f]["local"] = b["region"]
 	return b
 
-func _local(a: Dictionary, region: String, f: String) -> Dictionary:
+func _even(b: Dictionary, f: String) -> bool:
+	var k: float = showdown.ratio(b, f)
+	return showdown.worth_fighting(b, f) and k < LOCAL_RATIO and k > 1.0 / LOCAL_RATIO
+
+func _local(who: Array, region: String, f: String, few := false) -> Dictionary:
+	## few: only the weakest army of the garrison holds the sector they have chosen.
 	var r: Dictionary = w.regions[region]
-	var b := {"region": region, "turn": w.turn, "attacker": a["faction"], "defender": f, "attackers": [a["id"]],
-		"defenders": w.armies_in(region, f).map(func(x): return x["id"]), "status": "new", "local": true, "terrain": r["terrain"], "season": w.season(),
+	var ours: Array = w.armies_in(region, f)
+	if few:
+		ours.sort_custom(func(x, y): return w.army_power(x) < w.army_power(y))
+		ours = ours.slice(0, 1)
+	var b := {"region": region, "turn": w.turn, "attacker": w.armies[who[0]]["faction"], "defender": f, "attackers": who,
+		"defenders": ours.map(func(x): return x["id"]), "status": "new", "local": true, "terrain": r["terrain"], "season": w.season(),
 		"dug": dug(region), "fort": fort(region), "loss_mult": 0.5, "def_loss": 0.5}
 	b["weather"] = weather.at(region)
 	b["factor"] = offensives._weather_factor(b["attackers"], b["weather"])
@@ -654,14 +730,21 @@ func resolve_auto(b: Dictionary) -> void:
 func apply_battle(b: Dictionary) -> void:
 	## Apply loss shares (from auto-resolve or a tactical BattleResult) and retreat the loser.
 	offensives.on_battle(b)
+	var guard: Array = [b["guard"]] if b.has("guard") else []
+	var men: int = machines.people(guard)
 	for side in ["attacker", "defender"]:
 		# Infantry waves (gc_offensive): the vehicles stay behind.
 		machines.battle(b, side, clampf(float(b[side + "_loss"]) * Politics.mult(w.factions.get(b[side], {}), "losses", 0.5), 0.0, 1.0),
 			side == "defender" or not b.get("waves", false))
 		_shaken(b[side + "s"], float(b[side + "_loss"]))
+	if not guard.is_empty():            # the fallen of the home guard never came out of the reserve
+		machines.enter(b["defender"], "men_gift", men - machines.people(guard))
 	var loser_ids: Array = b["defenders"] if b["winner"] == b["attacker"] else b["attackers"]
+	_last_stand(b)
 	for id in loser_ids:
-		if w.armies.has(id) and b.get("local", false):
+		if w.armies.has(id) and w.armies[id].has("guard"):
+			w.regions[b["region"]]["guard_beaten"] = b["attacker"]
+		elif w.armies.has(id) and b.get("local", false):
 			w.armies[id]["org"] = maxf(0.05, float(w.armies[id]["org"]) - LOCAL_SHAKEN)
 		elif w.armies.has(id):
 			_retreat(w.armies[id], b["region"])
@@ -699,7 +782,7 @@ func _apply_loss(ids: Array, share: float) -> void:
 func _shaken(ids: Array, share: float) -> void:
 	## Order after losses; an army that has lost too many ceases to exist.
 	for id in ids:
-		if not w.armies.has(id):
+		if not w.armies.has(id) or w.armies[id].has("guard"):
 			continue
 		var a: Dictionary = w.armies[id]
 		a["org"] = maxf(0.0, float(a["org"]) - 0.5 * clampf(share * Politics.mult(w.factions.get(a["faction"], {}), "losses", 0.5), 0.0, 1.0) - 0.1)
@@ -713,6 +796,17 @@ func dissolve(a: Dictionary, surrendered := false) -> void:
 	machines.broken_army(a, surrendered)
 	w.armies.erase(a["id"])
 
+const LAST_STANDS := 3                 # battles a movement can lose to the player in its last stronghold before it lays down its arms
+
+func _last_stand(b: Dictionary) -> void:
+	## Counts the battles a movement has lost to the player's armies in one district. Without it the band in its last
+	## stronghold was beaten every week for years and never left (reported on 1.0.0, Germany and the Iron Watch).
+	var r: Dictionary = w.regions[b["region"]]
+	if b["winner"] != b["attacker"]:
+		r.erase("stands")
+	elif not b.get("local", false) and b["attackers"].any(func(id): return w.armies.has(id) and not w.factions.get(w.armies[id]["faction"], {}).get("ai", true)):
+		r["stands"] = int(r.get("stands", 0)) + 1
+
 func _retreat(a: Dictionary, region: String) -> void:
 	## Back to where it came from if that is friendly, else any adjacent own region, else it surrenders.
 	var options := []
@@ -722,7 +816,8 @@ func _retreat(a: Dictionary, region: String) -> void:
 	for n in w.regions[region]["neighbors"]:
 		if w.regions[n]["owner"] == a["faction"] and not (n in options) and w.hostile_power_in(n, a["faction"]) == 0.0:
 			options.append(n)
-	if options.is_empty() and str(w.factions.get(a["faction"], {}).get("movement", "")) != "" and w.regions[region]["owner"] == a["faction"]:
+	if options.is_empty() and str(w.factions.get(a["faction"], {}).get("movement", "")) != "" and w.regions[region]["owner"] == a["faction"] \
+			and int(w.regions[region].get("stands", 0)) < LAST_STANDS:
 		# A movement in its own last stronghold does not give up after one lost battle (FORMAT.md, rule 2).
 		a["org"] = maxf(0.0, float(a["org"]) - 0.2)
 		return
@@ -796,6 +891,10 @@ func capture() -> Array:
 		var present := {}
 		for a in w.armies_in(id):
 			present[a["faction"]] = true
+		if r.has("guard_beaten") and not present.has(r["guard_beaten"]):
+			r.erase("guard_beaten")            # they have left: the home guard comes back
+		if r.has("stands") and not present.keys().any(func(pf): return w.at_war(pf, r["owner"])):
+			r.erase("stands")
 		# The owner or its allies still standing there keep it; otherwise the strongest enemy present takes it.
 		var keep := false
 		var f := ""
@@ -820,9 +919,11 @@ func capture() -> Array:
 				var guard := militia_power(id) if str(r.get("stormed", "")) != f else 0.0     # taken by storm in Defilade
 				var att: float = w.power_in(id, f)
 				if guard > 0.0:
+					var beaten: bool = str(r.get("guard_beaten", "")) == f       # in a battle: what is left is the siege
 					var share := clampf(LOSS_RATE * guard / maxf(att, 0.001), 0.0, 1.0)
-					_apply_loss(w.armies_in(id, f).map(func(a): return a["id"]), share * 0.5)
-					if att < guard * GUARD_EDGE:
+					if not beaten:
+						_apply_loss(w.armies_in(id, f).map(func(a): return a["id"]), share * 0.5)
+					if att < guard * GUARD_EDGE and not beaten:
 						w.note("repelled", Tx.t("%s home guard holds %s") % [w._fname(r["owner"]), r["name"]], {"region": id})
 						for a in w.armies_in(id, f):
 							_retreat(a, id)
@@ -840,6 +941,8 @@ func capture() -> Array:
 							continue
 				r.erase("siege")
 				r.erase("stormed")
+				r.erase("guard_beaten")
+				r.erase("stands")
 				hand_over(id, f)
 				out.append(id)
 	for a in w.armies.values():

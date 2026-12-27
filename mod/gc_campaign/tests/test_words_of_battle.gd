@@ -36,6 +36,7 @@ func test_a_battle_speaks_one_language() -> void:
 	var was: String = Tx.lang
 	var latin := RegEx.create_from_string("[A-Za-z]")
 	var cyrillic := RegEx.create_from_string("[А-Яа-яЁё]")
+	var english := RegEx.create_from_string("(?i)\\b(the|and|with|from|they|of|enemy|is|are)\\b(?![áéíóúñ])")
 	var seen := {}
 	for o in _orders():
 		Tx.lang = "ru"
@@ -51,6 +52,17 @@ func test_a_battle_speaks_one_language() -> void:
 		for s in _spoken(Mission.from_order(o.duplicate(true))):
 			if cyrillic.search(s) != null:
 				check(false, "Russian in an English battle: %s" % s)
+		Tx.lang = "es"
+		Tx.unknown = {}
+		var es: Dictionary = Mission.from_order(o.duplicate(true))
+		for s in _spoken(es):
+			if cyrillic.search(s) != null or english.search(s) != null:
+				check(false, "another language in a Spanish battle: %s" % s)
+		for t in Words.tasks(es):
+			if t["text"] == "" or english.search(t["text"]) != null:
+				check(false, "task without Spanish words: %s" % [t])
+		check(Tx.unknown.is_empty(), "no Spanish: %s" % [Tx.unknown.keys()])
+		Tx.unknown = null
 	Tx.lang = "ru"
 	check(seen.size() >= 25, "most of the texts were tried: %d" % seen.size())
 	eq(Words.say("Counterattack! They come from the south."), "Контратака! Они идут с юга.")

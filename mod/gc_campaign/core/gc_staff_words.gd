@@ -5,9 +5,11 @@ extends RefCounted
 const Tx := preload("gc_text.gd")
 
 static func pick(ru: String, en: String) -> String:
-	return ru if Tx.lang == "ru" else en
+	return Tx.pick(ru, en)
 
 static func weeks(n: int) -> String:
+	if Tx.lang == "es":
+		return "%d semana%s" % [n, "" if n == 1 else "s"]
 	if Tx.lang != "ru":
 		return "%d week%s" % [n, "" if n == 1 else "s"]
 	var m := n % 100
@@ -100,7 +102,7 @@ static func time(weeks: int) -> String:
 	if weeks == 1:
 		return pick("осталась неделя", "a week is left")
 	if weeks <= 4:
-		return pick("осталось недель: %d" % weeks, "%d weeks are left" % weeks)
+		return pick("осталось недель: %d", "%d weeks are left") % weeks
 	if weeks <= 8:
 		return pick("около двух месяцев", "about two months")
 	if weeks <= 30:
@@ -143,6 +145,5 @@ static func harm(key: String, add: float) -> String:
 	if not d.has(key):
 		return ""
 	var bad: bool = add < 0.0 if key in LESS_IS_WORSE else add > 0.0
-	if not bad:
-		return d[key][2]
-	return d[key][1 if absf(add) >= 0.15 else 0]
+	var said: String = d[key][2 if not bad else (1 if absf(add) >= 0.15 else 0)]
+	return Tx.es(said) if Tx.lang == "es" else said

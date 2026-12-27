@@ -177,7 +177,7 @@ func _edges() -> void:
 			if i % 4 == 1:
 				_shut(screen._event_dlg)                     # the button of the language lies under the window
 				await _cards("before the switch")
-				lang = "en" if lang == "ru" else "ru"
+				lang = Tx.next_lang()
 				screen.set_lang(lang)
 				await _wait(1)
 				_look("map in the other language")

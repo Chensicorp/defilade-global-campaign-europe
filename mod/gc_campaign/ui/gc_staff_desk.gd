@@ -9,7 +9,8 @@ extends "gc_offensive_menu.gd"
 const Words := preload("../core/gc_staff_words.gd")
 const Card := preload("gc_event_card.gd")
 const Politics := preload("../core/gc_politics.gd")
-const PURPLE := Color(0.38, 0.16, 0.42)
+static var PURPLE: Color:
+	get: return Color(0.78, 0.58, 0.84) if Look.night else Color(0.38, 0.16, 0.42)
 
 signal desk_wanted(page: String)
 
@@ -904,7 +905,7 @@ static func line(campaign_) -> String:
 	var S = campaign_.sim.staff
 	var st: Dictionary = S.s()
 	if S.over():
-		return "[b][color=#572b12]%s[/color][/b]\n" % (Tx.t("The campaign is over: %s") % Tx.t(ENDS[st["ending"]][0]))
+		return "[b][color=%s]%s[/color][/b]\n" % [Look.hex("HEAD", "#572b12"), Tx.t("The campaign is over: %s") % Tx.t(ENDS[st["ending"]][0])]
 	var left: int = campaign_.sim.outcome.weeks_left(S.F)
 	var a: String
 	var b: String
@@ -918,11 +919,11 @@ static func line(campaign_) -> String:
 	else:
 		a = Words.pick("Армия %s", "The army %s") % Words.army(float(st["army"])) + time
 	if S.in_power():
-		return "[b][color=#572b12]%s[/color][/b]\n" % a
+		return "[b][color=%s]%s[/color][/b]\n" % [Look.hex("HEAD", "#572b12"), a]
 	b = Words.pick("Президент %s. О ваших доходах ему известно: %s", "The president %s. He knows about your income: %s") % [Words.trust(float(st["trust"])), Words.knows(float(st["knows"]))] if S.hydra() else Words.pick("Президент %s и %s", "The president %s and %s") % [Words.trust(float(st["trust"])), Words.suspicion(float(st["knows"]))]
 	if not st["order"].is_empty():
 		b += "\n%s (%s)" % [S.order_text(), Tx.one(Tx.t("%d weeks") % S.order_left())]
-	return "[b][color=#572b12]%s[/color][/b]\n[color=%s]%s[/color]\n" % [a, "#a01c14" if float(st["knows"]) > 70.0 or float(st["trust"]) < 20.0 else "#332c24", b]
+	return "[b][color=%s]%s[/color][/b]\n[color=%s]%s[/color]\n" % [Look.hex("HEAD", "#572b12"), a, Look.hex("RED", "#a01c14") if float(st["knows"]) > 70.0 or float(st["trust"]) < 20.0 else Look.hex("INK", "#332c24"), b]
 
 # ------------------------------------------------------------------ drawing
 
@@ -973,7 +974,7 @@ class TwoMaps extends Control:
 		clip_contents = true
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.74, 0.80, 0.80))
+		draw_rect(Rect2(Vector2.ZERO, size), Look.WATER)
 		var st: Dictionary = staff.s()
 		var box := Rect2()
 		var first := true
@@ -999,7 +1000,7 @@ class TwoMaps extends Control:
 				continue
 			var lie: bool = not staff.lie_at(id).is_empty()
 			var ours: bool = world.regions[id]["owner"] == F or (lie and not real)
-			var col := Color(0.80, 0.45, 0.36) if ours else (Color(0.55, 0.66, 0.78) if world.at_war(F, world.regions[id]["owner"]) else Color(0.87, 0.82, 0.69))
+			var col := Color(0.80, 0.45, 0.36).darkened(0.45 if Look.night else 0.0) if ours else (Color(0.55, 0.66, 0.78).darkened(0.55 if Look.night else 0.0) if world.at_war(F, world.regions[id]["owner"]) else Look.CHART)
 			draw_mesh(geo["meshes"][id], null, Transform2D(Vector2(SQUASH * k, 0), Vector2(0, -k), size * 0.5 + Vector2(-at.x, at.y) * k), col)
 			for poly in polys[id]:
 				var pts := PackedVector2Array()
@@ -1022,5 +1023,5 @@ class TwoMaps extends Control:
 		var q := size * 0.5 + Vector2(float(p[0]) * SQUASH - at.x, at.y - float(p[1])) * k
 		var s := "%s %s" % [mark, world.regions[id]["name"]]
 		var w := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x
-		draw_string_outline(f, q + Vector2(-w * 0.5, 4), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0.97, 0.93, 0.84, 0.9))
+		draw_string_outline(f, q + Vector2(-w * 0.5, 4), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(Look.HALO, 0.9))
 		draw_string(f, q + Vector2(-w * 0.5, 4), s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, col)

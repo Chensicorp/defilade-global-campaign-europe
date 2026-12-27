@@ -107,7 +107,7 @@ const OWNERS := [
 	# [what is written or defined, the files that may, how many times]
 	["\\[\"owner\"\\] = ", {"gc_world.gd": 2}],                              # set_owner and the start of the campaign
 	["\\bwars\\.(append|erase)\\(", {"gc_world.gd": 4}],                      # open_war, make_peace, the start
-	["\\barmies\\.erase\\(", {"gc_sim.gd": 2}],                              # dissolve and merge
+	["\\barmies\\.erase\\(", {"gc_sim.gd": 3}],                              # dissolve, merge, disband_guard
 	["\\[\"people\"\\] [-+]?= ", {"gc_machines.gd": 2, "gc_world.gd": 1}],    # set_men; whole numbers after loading
 	["\\[\"(taken_t|taken_from)\"\\] = ", {"gc_world.gd": 2}],
 	["const MONTHS\\b", {"gc_lang.gd": 1}],

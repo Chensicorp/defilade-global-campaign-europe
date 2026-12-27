@@ -34,11 +34,11 @@ func test_every_template_reads_well_everywhere() -> void:
 			for i in range(0, places.size(), 7):
 				for v in e["variants"].size():
 					R._book()["cast"][id] = {"country": f, "here": places[i], "near": places[(i + 3) % places.size()], "rear": places[(i + 5) % places.size()], "officer": i % 5, "unit": i % 5, "variant": v}
-					for lang in ["ru", "en"]:
+					for lang in Tx.LANGS:
 						Tx.lang = lang
 						var shown: Dictionary = c.sim.events.card(id)
 						for t in [shown["title"], shown["text"]] + _texts(shown["options"]):
-							if "{" in t or "}" in t or "  " in t:
+							if "{" in t or "}" in t or "  " in t or (lang == "es" and (" de el " in t or " a el " in t or t == shown["title"] and t.left(1) != t.left(1).to_upper())):
 								check(false, "%s at %s: %s" % [id, places[i], t.left(120)])
 	Tx.lang = was
 

@@ -45,7 +45,7 @@ const TASKS := {"TAKE": "Взять: %p.", "HOLD": "Удержать: %p. Вре
 	"REACH": "Вывести в тыл людей: %n.", "RAID": "Уничтожить лагерь и вернуться к точке сбора.", "STOP THE CONVOY": "Не выпустить колонну."}
 
 static func mission(m: Dictionary) -> Dictionary:
-	if Tx.lang != "ru":
+	if Tx.lang == "en":
 		return m
 	for t in m.get("triggers", []):
 		for x in t["then"]:
@@ -58,29 +58,30 @@ static func mission(m: Dictionary) -> Dictionary:
 
 static func say(text: String) -> String:
 	const LATE := " They do not know we are here."
+	var es: bool = Tx.lang == "es"
 	if text.ends_with(LATE):
-		return say(text.trim_suffix(LATE)) + str(RU[LATE])
+		return say(text.trim_suffix(LATE)) + (Tx.es(LATE) if es else str(RU[LATE]))
 	var key := text
 	var flank := ""
 	for f in FLANKS:
 		if key.contains(f):
 			key = key.replace(f, "the east")
-			flank = FLANKS[f]
+			flank = f
 	var numbers := []
 	for x in RegEx.create_from_string("\\d+").search_all(key):
 		numbers.append(int(x.get_string()))
 	key = RegEx.create_from_string("\\d+").sub(key, "%d", true)
 	if not RU.has(key):
 		return text
-	var out: String = RU[key]
+	var out: String = Tx.es(key) if es else str(RU[key])
 	if flank != "":
-		out = out.replace("с востока", "с " + flank)
+		out = out.replace(Tx.es("the east"), Tx.es(flank)) if es else out.replace("с востока", "с " + FLANKS[flank])
 	return out % numbers if not numbers.is_empty() else out
 
 static func place(name: String) -> String:
-	return str(PLACES.get(name, name)) if Tx.lang == "ru" else name
+	return Tx.pick(str(PLACES[name]), name) if PLACES.has(name) else name
 
 static func tasks(m: Dictionary) -> Array:
 	## [{name, text}] for the card, in the order of the mission.
-	return m.get("objectives", []).map(func(o): return {"name": str(o["name"]), "text": str(TASKS.get(str(o["do"]), "")).replace("%p", place(str(o.get("place", "")))).replace(
+	return m.get("objectives", []).map(func(o): return {"name": str(o["name"]), "text": (Tx.es("task:" + str(o["do"])) if Tx.lang == "es" else str(TASKS.get(str(o["do"]), ""))).replace("%p", place(str(o.get("place", "")))).replace(
 		"%t", str(o.get("for", ""))).replace("%n", str(o.get("count", "")))})

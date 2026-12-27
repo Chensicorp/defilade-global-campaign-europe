@@ -3,16 +3,62 @@ extends RefCounted
 ## Everything is drawn here in code; the only pictures are the portraits (data/world2026/portraits, photos).
 ## Colours are inks: they are made to be read on SHEET and FOLDER, never on black.
 
-const HEAD := Color(0.34, 0.17, 0.07)        # titles, the chosen thing
-const INK := Color(0.12, 0.11, 0.10)
-const FAINT := Color(0.35, 0.30, 0.23)
-const GREEN := Color(0.12, 0.35, 0.14)
-const RED := Color(0.66, 0.10, 0.07)
-const PEN := Color(0.10, 0.24, 0.50)
-const FOLDER := Color(0.79, 0.69, 0.51)
-const SHEET := Color(0.945, 0.91, 0.82)
-const EDGE := Color(0.56, 0.46, 0.31)
-const CORK := Color(0.63, 0.47, 0.31)
+const DAY := {
+	"HEAD": Color(0.34, 0.17, 0.07), "INK": Color(0.12, 0.11, 0.10), "FAINT": Color(0.35, 0.30, 0.23), "GREEN": Color(0.12, 0.35, 0.14),
+	"RED": Color(0.66, 0.10, 0.07), "PEN": Color(0.10, 0.24, 0.50), "FOLDER": Color(0.79, 0.69, 0.51), "SHEET": Color(0.945, 0.91, 0.82),
+	"EDGE": Color(0.56, 0.46, 0.31), "CORK": Color(0.63, 0.47, 0.31),
+	"BUTTON": Color(0.975, 0.95, 0.88), "BUTTON_EDGE": Color(0.60, 0.50, 0.35), "HOVER": Color(1.0, 0.965, 0.80), "ON": Color(0.36, 0.20, 0.10),
+	"OFF": Color(0.86, 0.80, 0.68, 0.55), "OFF_INK": Color(0.38, 0.33, 0.26, 0.75), "FIELD": Color(0.985, 0.97, 0.91), "PICK": Color(0.93, 0.82, 0.55),
+	"GROOVE": Color(0.72, 0.63, 0.47), "HALO": Color(0.97, 0.93, 0.84), "CHART": Color(0.90, 0.85, 0.72), "WATER": Color(0.74, 0.80, 0.80)}
+## The same desk by night: dark paper, light ink. The player chooses it with a button (gc_screen.toggle_night).
+const NIGHT := {
+	"HEAD": Color(0.93, 0.74, 0.45), "INK": Color(0.89, 0.86, 0.79), "FAINT": Color(0.69, 0.64, 0.55), "GREEN": Color(0.53, 0.80, 0.48),
+	"RED": Color(0.96, 0.49, 0.41), "PEN": Color(0.56, 0.74, 0.97), "FOLDER": Color(0.115, 0.105, 0.095), "SHEET": Color(0.165, 0.155, 0.14),
+	"EDGE": Color(0.40, 0.34, 0.25), "CORK": Color(0.21, 0.155, 0.105),
+	"BUTTON": Color(0.215, 0.20, 0.18), "BUTTON_EDGE": Color(0.42, 0.36, 0.27), "HOVER": Color(0.31, 0.27, 0.20), "ON": Color(0.52, 0.32, 0.15),
+	"OFF": Color(0.15, 0.14, 0.13, 0.55), "OFF_INK": Color(0.58, 0.54, 0.47, 0.75), "FIELD": Color(0.10, 0.095, 0.09), "PICK": Color(0.36, 0.29, 0.17),
+	"GROOVE": Color(0.30, 0.26, 0.20), "HALO": Color(0.09, 0.085, 0.08), "CHART": Color(0.17, 0.16, 0.14), "WATER": Color(0.10, 0.13, 0.15)}
+
+static var night := false
+
+static var HEAD: Color:
+	get: return ink("HEAD")
+static var INK: Color:
+	get: return ink("INK")
+static var FAINT: Color:
+	get: return ink("FAINT")
+static var GREEN: Color:
+	get: return ink("GREEN")
+static var RED: Color:
+	get: return ink("RED")
+static var PEN: Color:
+	get: return ink("PEN")
+static var FOLDER: Color:
+	get: return ink("FOLDER")
+static var SHEET: Color:
+	get: return ink("SHEET")
+static var EDGE: Color:
+	get: return ink("EDGE")
+static var CORK: Color:
+	get: return ink("CORK")
+static var HALO: Color:
+	get: return ink("HALO")
+static var CHART: Color:
+	get: return ink("CHART")
+static var WATER: Color:
+	get: return ink("WATER")
+
+static func ink(what: String) -> Color:
+	return (NIGHT if night else DAY)[what]
+
+static func hex(what: String, day: String) -> String:
+	## The colour of a word in a RichTextLabel.
+	return "#" + ink(what).to_html(false) if night else day
+
+static func set_night(on: bool) -> void:
+	if on != night:
+		night = on
+		_tex.clear()                  # the paper is drawn anew in its other colour
 
 static var _tex := {}
 static var _fonts := {}
@@ -49,7 +95,7 @@ static func grain(kind: String) -> Texture2D:
 	var im := Image.create(N, N, false, Image.FORMAT_RGB8)
 	for y in N:
 		for x in N:
-			var d := (blot.get_pixel(x, y).r - 0.5) * 2.0 * soft + rng.randf_range(-hard, hard)
+			var d := ((blot.get_pixel(x, y).r - 0.5) * 2.0 * soft + rng.randf_range(-hard, hard)) * (0.3 if night else 1.0)
 			im.set_pixel(x, y, Color(base.r + d, base.g + d, base.b + d * 0.9))
 	for i in {"cork": 60, "folder": 0, "sheet": 0}[kind]:         # fibres
 		var x0 := rng.randi() % N
@@ -111,41 +157,41 @@ static func theme() -> Theme:
 	var t := Theme.new()
 	t.default_font = font()
 	t.default_font_size = 14
-	var plain := Color(0.975, 0.95, 0.88)
+	var plain := ink("BUTTON")
 	for cls in ["Button", "OptionButton"]:
-		t.set_stylebox("normal", cls, box(plain, Color(0.60, 0.50, 0.35)))
-		t.set_stylebox("hover", cls, box(Color(1.0, 0.965, 0.80), HEAD))
-		var on := box(Color(0.36, 0.20, 0.10), Color(0.22, 0.11, 0.05))
+		t.set_stylebox("normal", cls, box(plain, ink("BUTTON_EDGE")))
+		t.set_stylebox("hover", cls, box(ink("HOVER"), HEAD))
+		var on := box(ink("ON"), Color(0.22, 0.11, 0.05))
 		t.set_stylebox("pressed", cls, on)
 		t.set_stylebox("hover_pressed", cls, on)
-		t.set_stylebox("disabled", cls, box(Color(0.86, 0.80, 0.68, 0.55), Color(0.62, 0.54, 0.40, 0.5)))
+		t.set_stylebox("disabled", cls, box(ink("OFF"), Color(ink("BUTTON_EDGE"), 0.5)))
 		t.set_stylebox("focus", cls, box(Color(0, 0, 0, 0), Color(RED, 0.5)))
 		t.set_color("font_color", cls, INK)
 		t.set_color("font_hover_color", cls, INK)
 		t.set_color("font_focus_color", cls, INK)
 		t.set_color("font_pressed_color", cls, Color(0.99, 0.94, 0.80))
 		t.set_color("font_hover_pressed_color", cls, Color(1, 0.97, 0.86))
-		t.set_color("font_disabled_color", cls, Color(0.38, 0.33, 0.26, 0.75))
+		t.set_color("font_disabled_color", cls, ink("OFF_INK"))
 	t.set_stylebox("pressed", "OptionButton", box(plain, HEAD))
 	t.set_color("font_pressed_color", "OptionButton", INK)
 	for sb in ["normal", "hover", "pressed", "hover_pressed", "disabled", "focus"]:
-		t.set_stylebox(sb, "CheckBox", box(Color(1.0, 0.965, 0.80, 0.55) if sb.begins_with("hover") else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 3, 4))
+		t.set_stylebox(sb, "CheckBox", box(Color(ink("HOVER"), 0.55) if sb.begins_with("hover") else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 3, 4))
 	for st in ["font_color", "font_hover_color", "font_focus_color", "font_pressed_color", "font_hover_pressed_color"]:
 		t.set_color(st, "CheckBox", INK)
 	t.set_color("font_disabled_color", "CheckBox", FAINT)
 	t.set_color("font_color", "Label", INK)
 	t.set_color("default_color", "RichTextLabel", INK)
 	t.set_font("bold_font", "RichTextLabel", font("head"))
-	t.set_stylebox("normal", "LineEdit", box(Color(0.985, 0.97, 0.91), EDGE))
+	t.set_stylebox("normal", "LineEdit", box(ink("FIELD"), EDGE))
 	t.set_stylebox("focus", "LineEdit", box(Color(0, 0, 0, 0), RED))
 	t.set_color("font_color", "LineEdit", PEN)
 	t.set_color("caret_color", "LineEdit", INK)
-	t.set_stylebox("slider", "HSlider", box(Color(0.72, 0.63, 0.47), EDGE, 3, 0))
+	t.set_stylebox("slider", "HSlider", box(ink("GROOVE"), EDGE, 3, 0))
 	t.set_stylebox("grabber_area", "HSlider", box(HEAD, HEAD, 3, 0))
 	t.set_stylebox("grabber_area_highlight", "HSlider", box(RED, RED, 3, 0))
 	var pop := paper("sheet", HEAD, 8)
 	t.set_stylebox("panel", "PopupMenu", pop)
-	t.set_stylebox("hover", "PopupMenu", box(Color(0.93, 0.82, 0.55), EDGE, 2, 4))
+	t.set_stylebox("hover", "PopupMenu", box(ink("PICK"), EDGE, 2, 4))
 	t.set_color("font_color", "PopupMenu", INK)
 	t.set_color("font_hover_color", "PopupMenu", INK)
 	t.set_stylebox("panel", "TooltipPanel", paper("sheet", HEAD, 9))
@@ -162,7 +208,7 @@ static func theme() -> Theme:
 	for on in [false, true]:
 		var im := Image.create(16, 16, false, Image.FORMAT_RGBA8)
 		im.fill(INK)
-		im.fill_rect(Rect2i(1, 1, 14, 14), Color(0.985, 0.97, 0.91))
+		im.fill_rect(Rect2i(1, 1, 14, 14), ink("FIELD"))
 		if on:
 			for i in 9:
 				for w in 2:
@@ -277,6 +323,7 @@ class Bundles extends Control:
 			draw_rect(Rect2(p + Vector2(6.5, 0), Vector2(4, 9)), Color(0.88, 0.83, 0.68))
 
 class Gauge extends Control:
+	const Look := preload("gc_style.gd")
 	## A line on a form filled in with ink: how much of it there is, and what that means in words.
 	var label := ""
 	var value := ""
@@ -292,5 +339,5 @@ class Gauge extends Control:
 			draw_line(Vector2(i * 5.0, size.y - 1), Vector2(i * 5.0 + 4.0, size.y - 6), Color(1, 0.97, 0.88, 0.25), 1.0)
 		var fs := 14
 		var vw := f.get_string_size(value, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
-		draw_string(f, Vector2(1, size.y - 11), label, HORIZONTAL_ALIGNMENT_LEFT, maxf(20.0, size.x - vw - 10.0), fs, Color(0.35, 0.30, 0.23))
-		draw_string(f, Vector2(0, size.y - 11), value, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 1, fs, col.darkened(0.25))
+		draw_string(f, Vector2(1, size.y - 11), label, HORIZONTAL_ALIGNMENT_LEFT, maxf(20.0, size.x - vw - 10.0), fs, Look.FAINT)
+		draw_string(f, Vector2(0, size.y - 11), value, HORIZONTAL_ALIGNMENT_RIGHT, size.x - 1, fs, col if Look.night else col.darkened(0.25))

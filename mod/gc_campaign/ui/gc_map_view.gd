@@ -13,6 +13,7 @@ signal region_ordered(id: String)
 const Tx := preload("../core/gc_text.gd")
 const Say := preload("gc_say.gd")
 const LON_SQUASH := 0.66         # cos(~49°): equirectangular map with true proportions mid-Europe
+const MAX_ZOOM := 24.0           # a single district fills the map
 const CELL_REACH := 4.0          # cell radius in degrees around a centre (keeps coasts round)
 const NEUTRAL := Color(0.42, 0.42, 0.38)
 const SEA := Color(0.07, 0.10, 0.14)
@@ -771,7 +772,7 @@ func _stripes(cell: PackedVector2Array, col: Color) -> void:
 		x += step
 
 func _roads_button() -> Rect2:
-	return Rect2(Vector2(210, size.y - 30), Vector2(84, 22))
+	return Rect2(Vector2(210, size.y - 30), Vector2(100, 22))
 
 func _fill_button() -> Rect2:
 	return Rect2(Vector2(100, size.y - 30), Vector2(104, 22))
@@ -1041,7 +1042,7 @@ func _gui_input(e: InputEvent) -> void:
 			queue_redraw()
 	elif e is InputEventMouseButton and (e.button_index == MOUSE_BUTTON_WHEEL_UP or e.button_index == MOUSE_BUTTON_WHEEL_DOWN) and e.pressed:
 		var before := _px_to_ll(e.position)
-		zoom = clampf(zoom * (1.2 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2), 1.0, 8.0)
+		zoom = clampf(zoom * (1.2 if e.button_index == MOUSE_BUTTON_WHEEL_UP else 1.0 / 1.2), 1.0, MAX_ZOOM)
 		var after := _px_to_ll(e.position)
 		center = _centre() + (before - after)
 		queue_redraw()

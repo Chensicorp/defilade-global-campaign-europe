@@ -8,6 +8,9 @@ const CLOSE := 190.0            # metres: half of the foot has come level with t
 const TOGETHER_AT := 170.0      # ... or so late, if the foot is pinned down on the way
 const FIRE_AFTER := 5.0
 const FEW := 4                  # so many defenders left: somebody has to go and get them, or the place is never taken
+const HUNT_NEXT := 40.0         # seconds before the next group joins the search
+const HUNT_AGAIN := 90.0
+const HOME_AGAIN := 25.0
 const RAID_AFTER := 45.0        # the mortar first: a rush without fire loses everybody
 const HOME_AFTER := 285.0       # their reserve sets out after 5:00
 
@@ -23,10 +26,9 @@ static func plan(mission: Dictionary) -> Array:
 			out.append({"group": g["name"], "at": RAID_AFTER if mortar else 0.0, "order": g["auto"].duplicate()})
 			# Two guards in a hole kept a raid open for nine minutes: the last ones have to be found.
 			out.append({"group": g["name"], "few": "GUARDS", "until": HOME_AFTER, "order": {"do": "PURSUE", "target": "GUARDS"}})
-			out.append({"group": g["name"], "at": HOME_AFTER, "or_dead": "GUARDS", "order": {"do": "WITHDRAW", "place": "HOME"}})
-			# Donetsk: two squads went home, the others lay down in front of the reserve and shot back until the time was up.
-			for i in range(1, 11):
-				out.append({"group": g["name"], "at": HOME_AFTER + 30.0 * i, "order": {"do": "WITHDRAW", "place": "HOME"}})
+			# Donetsk: two squads went home, the others lay down in front of the reserve and shot back until the time was up. Sudzha: told once,
+			# they stayed four minutes in the empty camp. So the word is repeated, from the moment the camp is empty.
+			out.append({"group": g["name"], "at": HOME_AFTER, "or_dead": "GUARDS", "again": HOME_AGAIN, "order": {"do": "WITHDRAW", "place": "HOME"}})
 			return out
 	for g in mission.get("groups", []):
 		if g["side"] != "PLAYER" or g.get("auto", {}).get("do", "") != "ATTACK":
@@ -45,8 +47,13 @@ static func plan(mission: Dictionary) -> Array:
 	if out.all(func(s): return s["at"] > 0.0):
 		for s in out:
 			s["at"] = 0.0          # nobody to wait for
-	for s in out.filter(func(x): return x["order"]["do"] == "ATTACK").slice(0, 1):
-		out.append({"group": s["group"], "few": "ENEMY HOLDING FORCE", "order": {"do": "PURSUE", "target": "ENEMY HOLDING FORCE"}})
+	var hunters := []
+	for s in out.filter(func(x): return x["order"]["do"] == "ATTACK"):
+		if not s["group"] in hunters:
+			hunters.append(s["group"])
+	for i in hunters.size():
+		# One group told once lay down in front of the last tank until its cartridges were gone (Donetsk): the others follow, and the word is repeated.
+		out.append({"group": hunters[i], "few": "ENEMY HOLDING FORCE", "wait": HUNT_NEXT * i, "again": HUNT_AGAIN, "order": {"do": "PURSUE", "target": "ENEMY HOLDING FORCE"}})
 	for g in mission.get("groups", []):
 		if goal != "" and g["name"] == "OUR GUNS":
 			out.append({"group": g["name"], "at": FIRE_AFTER, "order": {"do": "FIRE MISSION", "place": goal}})
@@ -100,7 +107,13 @@ static func due(steps: Array, t: float, alive: Callable, foot := INF) -> Array:
 			time = true
 		if s.has("few"):
 			time = int(alive.call(s["few"])) in range(1, FEW + 1) and t < float(s.get("until", INF))       # nobody hunts the last guards when the word to go home is out
-		if time and not s.get("given", false) and int(alive.call(s["group"])) > 0:
+			if not time:
+				s.erase("since")
+			else:
+				time = t - float(s.get_or_add("since", t)) >= float(s.get("wait", 0.0))
+		var told: bool = s.get("given", false) and not (s.has("again") and t - float(s.get("told", t)) >= float(s["again"]))
+		if time and not told and int(alive.call(s["group"])) > 0:
 			s["given"] = true
+			s["told"] = t
 			out.append(s)
 	return out

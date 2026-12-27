@@ -59,9 +59,25 @@ func test_the_level_is_saved_and_an_old_save_is_an_officer() -> void:
 	eq(D.of(w), D.NORMAL)
 	eq(D.income(w, "RUS"), 1.0)
 
+func test_a_beginner_is_not_run_over_by_tanks() -> void:
+	var most := {}
+	for l in ["recruit", "officer"]:
+		var c = _new("UKR", l)
+		var w = c.world
+		var ours: Dictionary = w.armies_of("UKR")[0]
+		var theirs: Dictionary = w.armies_of("RUS")[0]
+		ours["units"] = {"rifles": 20, "mg": 4}
+		theirs["units"] = {"rifles": 20, "tank": 12, "ifv": 6}
+		var b := {"region": ours["region"], "attacker": "RUS", "defender": "UKR", "attackers": [theirs["id"]], "defenders": [ours["id"]], "factor": 1.0, "turn": 1}
+		var f: Dictionary = c.bridge.battle_order(b, "UKR")["force"]
+		most[l] = int(f["enemy"].get("tank", 0)) + int(f["enemy"].get("ifv", 0))
+		eq(int(theirs["units"]["tank"]), 12, "the rest stay in their army")
+	eq(most["recruit"], 2)
+	check(most["officer"] > 4, str(most))
+
 func test_names_in_both_languages() -> void:
 	var lang: String = D.Words.Tx.lang
-	for l in ["ru", "en"]:
+	for l in D.Words.Tx.LANGS:
 		D.Words.Tx.lang = l
 		eq(D.LEVELS.map(D.name_of).filter(func(x): return x != "").size(), 3)
 		check(D.about("recruit") != D.about("officer") and D.about("officer") != D.about("general"))

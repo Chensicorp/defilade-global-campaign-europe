@@ -26,11 +26,16 @@ const Guide := preload("gc_guide.gd")
 const ArmyBar := preload("gc_army_bar.gd")
 const CommandDesk := preload("gc_command_desk.gd")
 ## Inks of the side panel (bbcode).
-const RED := "#a01c14"
-const GREEN := "#1f5a24"
-const BROWN := "#572b12"
-const GREY := "#5c4f3d"
-const PEN := "#1a3d80"
+static var RED: String:
+	get: return Look.hex("RED", "#a01c14")
+static var GREEN: String:
+	get: return Look.hex("GREEN", "#1f5a24")
+static var BROWN: String:
+	get: return Look.hex("HEAD", "#572b12")
+static var GREY: String:
+	get: return Look.hex("FAINT", "#5c4f3d")
+static var PEN: String:
+	get: return Look.hex("PEN", "#1a3d80")
 
 var campaign = null                  # core/gc_campaign.gd
 var data_dir := ""                   # for NEW CAMPAIGN
@@ -60,6 +65,8 @@ var _guide = null                    # the notes of the first weeks (gc_guide.gd
 var can_film := false                # the map runs inside Defilade: the clips of the strikes can be filmed
 var start_due := false               # nobody has chosen a campaign yet: the first screen opens before anything else
 var _buttons := {}
+var _folder: Panel = null
+var _side: Control = null
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -74,6 +81,7 @@ func _ready() -> void:
 		set_anchors_preset(Control.PRESET_TOP_LEFT)
 		_fit()
 		get_viewport().size_changed.connect(_fit)
+	Look.set_night(bool(Tx.kept("night", false)))
 	var bg := ColorRect.new()
 	bg.color = Color(0.05, 0.06, 0.07)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -118,14 +126,14 @@ func _ready() -> void:
 		refresh())
 	add_child(_guide)
 	var folder := Panel.new()            # the player's notebook beside the map
-	folder.theme = Look.theme()
-	folder.add_theme_stylebox_override("panel", Look.paper("folder", Look.EDGE, 0, 10))
+	_folder = folder
 	folder.anchor_left = 1.0
 	folder.anchor_right = 1.0
 	folder.anchor_bottom = 1.0
 	folder.offset_left = -360
 	add_child(folder)
 	var side := VBoxContainer.new()
+	_side = side
 	side.anchor_left = 1.0
 	side.anchor_right = 1.0
 	side.anchor_bottom = 1.0
@@ -146,7 +154,6 @@ func _ready() -> void:
 	_title.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_title.add_theme_font_override("font", Look.font("head"))
 	_title.add_theme_font_size_override("font_size", 17)
-	_title.add_theme_color_override("font_color", Look.HEAD)
 	top.add_child(_title)
 	_info = RichTextLabel.new()
 	_info.bbcode_enabled = true
@@ -154,7 +161,6 @@ func _ready() -> void:
 	_info.scroll_following = false
 	_info.add_theme_font_size_override("normal_font_size", 14)
 	_info.add_theme_font_size_override("bold_font_size", 14)
-	_info.add_theme_stylebox_override("normal", Look.paper("sheet", Look.EDGE, 10, 3))
 	side.add_child(_info)
 	# Turn controls full width, everything else in two compact columns.
 	for spec in [["fight", "FIGHT THE BATTLE", func(): open_battle()],
@@ -173,10 +179,12 @@ func _ready() -> void:
 			["recruit", "RECRUIT IN SELECTED", recruit], ["build", "BUILD ROADS", build_selected],
 			["aid", "AID", cycle_aid], ["clear", "CLEAR ORDERS", clear_orders],
 			["new", "NEW CAMPAIGN", choose_country], ["credits", "CREDITS", show_credits],
+			["night", "DARK THEME", toggle_night],
 			["lang", "English", toggle_lang], ["news", "NEWS", cycle_news],
 			["close", "BACK TO DEFILADE", func(): close_requested.emit()]]:
 		_add_button(grid, spec)
-	_buttons["lang"].text = "English" if Tx.lang == "ru" else "Русский"
+	_buttons["lang"].text = Tx.LANGS[Tx.next_lang()]
+	_dress()
 	refresh()
 
 func _add_button(parent: Control, spec: Array) -> void:
@@ -191,16 +199,34 @@ func _add_button(parent: Control, spec: Array) -> void:
 	parent.add_child(b)
 	_buttons[spec[0]] = b
 
+func toggle_night() -> void:
+	## Dark paper and light ink for every window, or back; the choice is kept.
+	Look.set_night(not Look.night)
+	Tx.keep("night", Look.night)
+	_dress()
+	refresh()
+
+func _dress() -> void:
+	## The clothes of the parts that stay on the screen; windows dress themselves when they open.
+	_folder.add_theme_stylebox_override("panel", Look.paper("folder", Look.EDGE, 0, 10))
+	_side.theme = Look.theme()
+	_title.add_theme_color_override("font_color", Look.HEAD)
+	_info.add_theme_stylebox_override("normal", Look.paper("sheet", Look.EDGE, 10, 3))
+	_bar.dress()
+	_guide.dress()
+	_buttons["night"].set_meta("key", "LIGHT THEME" if Look.night else "DARK THEME")
+	_buttons["night"].text = Tx.t(str(_buttons["night"].get_meta("key")))
+
 func toggle_lang() -> void:
-	set_lang("en" if Tx.lang == "ru" else "ru")
+	set_lang(Tx.next_lang())
 
 func set_lang(to: String) -> void:
-	## Russian <-> English: labels, the log from now on, region and country names.
+	## Another language: labels, the log from now on, region and country names.
 	Tx.lang = to
 	Tx.keep("lang", to)
 	for k in _buttons:
 		_buttons[k].text = Tx.t(str(_buttons[k].get_meta("key")))
-	_buttons["lang"].text = "English" if Tx.lang == "ru" else "Русский"
+	_buttons["lang"].text = Tx.LANGS[Tx.next_lang()]
 	if campaign != null:
 		campaign.relabel()
 	_map.queue_redraw()
@@ -528,7 +554,7 @@ func refresh() -> void:
 	var s: Dictionary = campaign.summary()
 	var w = campaign.world
 	var t := _aim_line()
-	var season := "%s, %s %d" % [Say.pick("Неделя %d", "Week %d") % int(s["turn"]), _month(int(s["month"])), int(s.get("year", 2026))]
+	var season: String = ("%s, %s de %d" if Tx.lang == "es" else "%s, %s %d") % [Say.pick("Неделя %d", "Week %d") % int(s["turn"]), _month(int(s["month"])), int(s.get("year", 2026))]
 	if not w.flags.is_empty() and not campaign.sim.staff.on(player):
 		# The latest world news first (flags keep the order they were raised in), the rest counted.
 		var fl: Array = w.flags.keys().filter(func(x): return Tx.flag(str(x)) != "")      # what has no words (mem_*, the memory of the stories) is not for the player
@@ -638,7 +664,7 @@ func _level() -> String:
 
 func _month(m: int) -> String:
 	var name := Lang.month(m)
-	return name.to_lower() if Tx.lang == "ru" else name
+	return name.to_lower() if Tx.lang != "en" else name
 
 func _refresh_guide(sel: String) -> void:
 	## The note of the first weeks and the red frame around the button it speaks of.
@@ -757,7 +783,7 @@ func _refresh_buttons(sel: String) -> void:
 		var ch: Dictionary = campaign.sim.strikes.charges(player)
 		_buttons["strike"].text = Say.pick("Удары: %d", "Strikes: %d") % (int(ch["mid"]) + int(ch["deep"]))
 		_buttons["strike"].tooltip_text = Tx.t("Middle and deep strikes ready; select an enemy region or pick from the best targets")
-	_buttons["offensive"].visible = player != "" and campaign.world.factions.has(player) and campaign.sim.nation.active(player) and not campaign.world.enemies_of(player).is_empty()
+	_buttons["offensive"].visible = player != "" and campaign.world.factions.has(player) and campaign.sim.nation.active(player)       # at peace too: the window says why nothing can be prepared
 	_buttons["offensive"].disabled = waiting
 	if _buttons["offensive"].visible:
 		_buttons["offensive"].text = Tx.t("OPERATIONS HEADQUARTERS") if campaign.sim.offensives.prepared_of(player).is_empty() else Say.pick("Операции: %d", "Operations: %d") % campaign.sim.offensives.prepared_of(player).size()
@@ -845,7 +871,7 @@ func _country_card(f: String, short: bool) -> String:
 		var parts := [Tx.t("%.0f infantry") % float(L.get("infantry", 0.0))]
 		for k in ["tank", "ifv", "artillery"]:
 			if float(L.get(k, 0)) >= 1.0:
-				parts.append(Say.pick("%s %d" % [Tx.t(k), int(L[k])], "%d %s" % [int(L[k]), Tx.t(k)]))
+				parts.append("%s %d" % [Tx.t(k), int(L[k])] if Tx.lang == "ru" else "%d %s" % [int(L[k]), Tx.t(k)])
 		t += Tx.t("    losses so far: %s") % ", ".join(parts) + "\n"
 	var foes: Array = w.enemies_of(f)
 	if not foes.is_empty():

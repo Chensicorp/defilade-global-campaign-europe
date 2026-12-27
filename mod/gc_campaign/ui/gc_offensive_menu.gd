@@ -17,15 +17,24 @@ const Look := preload("gc_style.gd")
 const Say := preload("gc_say.gd")
 const Lang := preload("../core/gc_lang.gd")
 const Faces := preload("gc_faces.gd")
-const GOLD := Look.HEAD
-const PALE := Look.INK
-const DIM := Look.FAINT
-const GOOD := Look.GREEN
-const BAD := Look.RED
-const BLUE := Look.PEN
-const PLATE := Look.FOLDER
-const CARD := Look.SHEET
-const EDGE := Look.EDGE
+static var GOLD: Color:
+	get: return Look.HEAD
+static var PALE: Color:
+	get: return Look.INK
+static var DIM: Color:
+	get: return Look.FAINT
+static var GOOD: Color:
+	get: return Look.GREEN
+static var BAD: Color:
+	get: return Look.RED
+static var BLUE: Color:
+	get: return Look.PEN
+static var PLATE: Color:
+	get: return Look.FOLDER
+static var CARD: Color:
+	get: return Look.SHEET
+static var EDGE: Color:
+	get: return Look.EDGE
 
 var campaign = null
 var player := ""
@@ -84,11 +93,15 @@ func open(start := "", target := "") -> void:
 	resized.connect(_build)
 	_build()
 
-func _begin(target := "") -> void:
+func _begin(target := "", staff := false) -> void:
+	## staff: the target (when none is named), the troops and the plan are the staff's own proposal.
 	var ts: Array = _o().targets(player)
 	if ts.is_empty():
 		pick = {}
 		return
+	var draft := {}
+	if staff or (not (target in ts) and troops.is_empty()):
+		draft = _o().proposal(player, target if target in ts else "")
 	if not (target in ts):
 		target = ts[0]
 		for t in ts:                 # somewhere the troops in hand can get to
@@ -102,7 +115,12 @@ func _begin(target := "") -> void:
 	var wanted := near.filter(func(x): return x[0] in troops).map(func(x): return x[0])
 	if not wanted.is_empty():
 		armies = wanted
-	pick = {"kind": "offensive", "faction": player, "target": target, "armies": armies, "plan": str(pick.get("plan", "breakthrough")), "turns": 3,
+	var plan := str(pick.get("plan", "breakthrough"))
+	if not draft.is_empty():
+		target = draft["target"]
+		armies = draft["armies"]
+		plan = draft["plan"]
+	pick = {"kind": "offensive", "faction": player, "target": target, "armies": armies, "plan": plan, "turns": 3,
 		"name": _o().NAMES[randi() % _o().NAMES.size()], "commander": "", "camouflage": false, "decoy": "", "auto": true}
 
 func _build() -> void:
@@ -166,14 +184,61 @@ func _list() -> VBoxContainer:
 
 # ------------------------------------------------------------------ our operations
 
+func _peace() -> String:
+	## Why no operation can be prepared at all, "" when there is a war on.
+	var w = campaign.world
+	if not w.enemies_of(player).is_empty():
+		return ""
+	var t: String = Say.pick("Страна ни с кем не воюет. Операции готовят только против государства, с которым идёт война.", "The country is at war with nobody. Operations can only be prepared against a state we are at war with.")
+	var truce: Dictionary = w.factions[player].get("truce", {})
+	for e in truce:
+		var left: int = int(truce[e]) - w.turn
+		if left > 0 and w.factions.has(e) and w.factions[e]["alive"]:
+			t += "\n" + Say.pick("Перемирие, страна: %s. До его окончания %s.", "Armistice with %s. It runs for another %s.") % [_country(e), Say.weeks(left)]
+	return t
+
+func _no_target() -> String:
+	## Why there is nothing to pick at the planning desk, and what can be done about it.
+	if _peace() != "":
+		return _peace()
+	var w = campaign.world
+	var lines := []
+	var busy: Array = _o().prepared_of(player).map(func(op): return _name(op["target"]))
+	if not busy.is_empty():
+		lines.append(Say.pick("Против вражеских районов у наших границ операции уже идут: %s. Они в разделе «Наши операции».", "Operations against the enemy districts on our borders are already under way: %s. See “Our operations”.") % ", ".join(busy))
+	else:
+		lines.append(Tx.t("There is no enemy land next to ours."))
+		var far: Array = w.enemies_of(player).filter(func(e): return not w.regions_of(e).is_empty()).map(func(e): return _country(e))
+		if not far.is_empty():
+			lines.append(Say.pick("Мы воюем, но общей границы нет: %s. Операцию можно начать, когда противник займёт соседний район. До этого можно предложить ему мир: выберите его район на карте и откройте окно дипломатии.",
+				"We are at war but share no border with: %s. An operation can start once the enemy holds a district next to ours. Until then you can offer peace: select one of his districts on the map and open the diplomacy window.") % ", ".join(far))
+	for id in w.regions:                 # our own land in the hands of somebody we are not at war with
+		var o: String = w.regions[id]["owner"]
+		if w.regions[id].get("core", "") != player or o == player or o == "" or w.at_war(player, o) or w.allied(player, o):
+			continue
+		var left: int = int(w.factions[player].get("truce", {}).get(o, 0)) - w.turn
+		if left > 0:
+			lines.append(Say.pick("Наш район %s держит %s. С ним перемирие, до его окончания %s.", "Our district %s is held by %s. An armistice is in force for another %s.") % [_name(id), _country(o), Say.weeks(left)])
+		else:
+			lines.append(Say.pick("Наш район %s держит %s. Чтобы вернуть его, выберите район на карте и объявите войну в окне дипломатии.", "Our district %s is held by %s. To take it back, select it on the map and declare war in the diplomacy window.") % [_name(id), _country(o)])
+	return "\n\n".join(lines)
+
 func _ours() -> void:
 	var ops = _o()
-	var list := _list()
 	var mine: Array = ops.prepared_of(player)
-	if mine.is_empty():
+	var index: Control = _flow(_body) if mine.size() > 1 else null      # one card fills the window: without the names on top the others seem gone
+	var list := _list()
+	if mine.is_empty() and _peace() != "":
+		_text(list, _peace(), 15, PALE)
+	elif mine.is_empty():
 		_text(list, Tx.t("No operation is under way. Draw one up at the planning desk: pick a target, gather armies, set the date."), 15, PALE)
 	for op in mine:
-		var row := _h(_v(_panel(list, CARD, EDGE, 12), 6), 14)
+		var card := _panel(list, CARD, EDGE, 12)
+		if index != null:
+			_button(index, "«%s» · %s" % [Tx.t(op["name"]), _name(op["target"])], func():
+				var sc: ScrollContainer = list.get_parent()
+				sc.scroll_vertical = int(card.position.y))
+		var row := _h(_v(card, 6), 14)
 		_sketch(row, op["target"], op["staging"], op["depot"], op["armies"], Vector2(290, 230), str(op["decoy"]))
 		var v := _v(row, 6)
 		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -237,7 +302,8 @@ func _planning() -> void:
 	if pick.is_empty() or not (pick["target"] in ops.targets(player)):
 		_begin(str(pick.get("target", "")))
 	if pick.is_empty():
-		_text(_body, Tx.t("There is no enemy land next to ours."), 15, PALE)
+		var why := _text(_body, _no_target(), 15, PALE)
+		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
 	pick["armies"] = pick["armies"].filter(func(a): return w.armies.has(a))
 	if w.armies_of(player).any(func(a): return campaign.sim.nation.general_of(a) == null):
@@ -257,6 +323,13 @@ func _planning() -> void:
 		_begin(ts[i])
 		_build())
 	left.add_child(ob)
+	var ask := _h(left, 6)
+	for x in [["", Say.pick("Цель, которую советует штаб", "The target the staff advises")], [str(pick["target"]), Say.pick("План и войска подберёт штаб", "Let the staff pick plan and troops")]]:
+		var sb := _button(ask, x[1], func():
+			_begin(x[0], true)
+			_build())
+		sb.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sb.add_theme_font_size_override("font_size", 13)
 	var est: Dictionary = ops.preview(pick)
 	_sketch(left, pick["target"], est["staging"], est["depot"], pick["armies"], Vector2(440, 230), str(pick["decoy"]))
 	left.get_child(-1).size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -308,7 +381,7 @@ func _planning() -> void:
 		var g = campaign.sim.nation.general_of(a)
 		var busy: String = campaign.sim.command.duty(a)["text"] if not campaign.sim.command.idle(a) else ""
 		cb.text = "%s, %s: %s%s" % [campaign.sim.command.title(a), _name(a["region"]), Say.order(float(a["org"])),
-			"" if x[1] == 0 else Say.pick(" · недель пути: %d" % x[1], " · %s away" % Say.weeks(x[1]))]
+			"" if x[1] == 0 else Say.pick(" · в пути: %s", " · %s away") % Say.weeks(x[1])]
 		cb.clip_text = true
 		cb.add_theme_font_size_override("font_size", 13)
 		cb.tooltip_text = ("%s\n" % _gname(g) if g != null else "") + ("%s\n" % busy if busy != "" else "") + ", ".join(a["units"].keys().map(func(u): return "%d %s" % [int(a["units"][u]), Tx.t(u)]))
@@ -342,6 +415,8 @@ func _planning() -> void:
 		pick["commander"] = gens[0]["id"] if not gens.is_empty() else ""
 	if gens.size() > 1:
 		var go := OptionButton.new()
+		go.fit_to_longest_item = false
+		go.clip_text = true          # a long name with its praise does not push the window off the screen
 		for g in gens:
 			go.add_item("%s, %s" % [_gname(g), Say.skill(int(g["level"]))])
 			if g["id"] == pick["commander"]:
@@ -650,7 +725,8 @@ func open_debrief(d: Dictionary) -> void:
 		else:
 			_again(func(): _outcome(Tx.t("Operation “%s”") % Tx.t(d["name"]), str(r["text"])))
 	for t in fi.next_targets(d).slice(0, 3):
-		_wide(box, Tx.t("Continue the offensive: %s (two weeks, half the preparation done)") % _name(t), end.call("exploit", t), GOOD)
+		var chance: float = _o().preview({"faction": player, "target": t, "armies": fi.survivors(d), "plan": "breakthrough", "turns": 2, "commander": d.get("commander", "")})["odds"]
+		_wide(box, Tx.t("Continue the offensive: %s (two weeks, half the preparation done)") % _name(t) + Say.pick(". Шанс прорыва: ", ". Chance to break in: ") + Say.odds(chance), end.call("exploit", t), GOOD if chance >= 0.5 else PALE)
 	if won or w.regions.get(d["staging"], {}).get("owner", "") == player:
 		_wide(box, Tx.t("Dig in on the ground we hold") if won else Tx.t("Strengthen the trenches in %s") % _name(d["staging"]), end.call("fortify"))
 	if not fi.survivors(d).is_empty():
@@ -870,11 +946,14 @@ func _reserves(box: Control, op: Dictionary, f: Callable) -> void:
 	_text(row, Tx.t("Commit reserves:"), 13, GOLD).autowrap_mode = TextServer.AUTOWRAP_OFF
 	for x in free.slice(0, 4):
 		var a: Dictionary = campaign.world.armies[x[0]]
-		_button(row, "%s, %s%s" % [_f()._army_name(x[0]), Say.order(float(a["org"])), "" if x[1] == 0 else Say.pick(" · недель пути: %d" % x[1], " · %s away" % Say.weeks(x[1]))],
+		_button(row, "%s, %s%s" % [_f()._army_name(x[0]), Say.order(float(a["org"])), "" if x[1] == 0 else Say.pick(" · в пути: %s", " · %s away") % Say.weeks(x[1])],
 			func(): f.call(_f().reinforce(op["id"], x[0])))
 
 func _siege(box: Control, op: Dictionary) -> void:
 	var r: Dictionary = campaign.world.regions[op["target"]]
+	var force: Array = _o()._troops(op)
+	if not force.is_empty() and op["stage"] == "assault" and force.all(func(a): return a["region"] != op["target"] and float(a["org"]) < campaign.sim.MIN_ATTACK_ORG):
+		_text(box, Say.pick("Войска слишком измотаны и не пойдут в атаку, пока не отдохнут. Проверьте их снабжение.", "The troops are too exhausted to attack until they have rested. Check their supply."), 14, BAD)
 	if str(r.get("siege", "")) == player:
 		_text(box, Tx.one(Tx.t("Our troops are in %s. The last pockets hold for about %d more weeks; a barrage saves one.") % [_name(op["target"]), int(r.get("siege_left", 0)) + 1]), 14, GOOD)
 
@@ -1046,7 +1125,7 @@ class Sketch extends Control:
 		return _px(Vector2(float(p[0]), float(p[1])))
 
 	func _draw() -> void:
-		draw_rect(Rect2(Vector2.ZERO, size), Color(0.74, 0.80, 0.80))
+		draw_rect(Rect2(Vector2.ZERO, size), Look.WATER)
 		var key := [target, staging] + ([depot] if depot != "" else []) + ([decoy] if decoy != "" else [])
 		for a in armies:
 			if world.armies.has(a):
@@ -1067,7 +1146,7 @@ class Sketch extends Control:
 		for id in polys:
 			if not world.regions.has(id) or not geo["boxes"][id].intersects(view):
 				continue
-			var col := Color(str(world.factions.get(world.regions[id]["owner"], {}).get("color", "#9b9b8b"))).lerp(Color(0.90, 0.85, 0.72), 0.62)
+			var col := Color(str(world.factions.get(world.regions[id]["owner"], {}).get("color", "#9b9b8b"))).lerp(Look.CHART, 0.62)
 			if id == target and not unknown:
 				col = col.lightened(0.22)
 			var zero := _px(Vector2.ZERO)
@@ -1094,7 +1173,7 @@ class Sketch extends Control:
 				var line := PackedVector2Array()
 				for i in 13:
 					line.append(_c(target) + dir * (20.0 + lv * 6.0) + side * (i - 6) * 5.0 + dir * (3.0 if i % 2 == 0 else 0.0))
-				draw_polyline(line, Color(0.1, 0.08, 0.05), 1.8, true)
+				draw_polyline(line, Look.INK, 1.8, true)
 		if decoy != "":
 			_dash(_c(staging), _c(decoy), Color(0.50, 0.32, 0.10))
 		var from := {}
@@ -1117,7 +1196,7 @@ class Sketch extends Control:
 		var below: bool = _c(staging).y >= _c(target).y
 		_name(f, staging, 24 if below else -14)
 		if unknown:
-			draw_string_outline(f, _c(staging) + Vector2(20, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 5, Color(0.97, 0.93, 0.84))
+			draw_string_outline(f, _c(staging) + Vector2(20, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, 5, Look.HALO)
 			draw_string(f, _c(staging) + Vector2(20, 6), "?", HORIZONTAL_ALIGNMENT_LEFT, -1, 30, Color(0.72, 0.12, 0.08))
 		else:
 			_name(f, target, -14 if below else 24)
@@ -1129,7 +1208,7 @@ class Sketch extends Control:
 		var p := _c(id) + Vector2(-wd * 0.5, dy)
 		p.x = clampf(p.x, 4.0, maxf(4.0, size.x - wd - 4.0))
 		p.y = clampf(p.y, 14.0, size.y - 6.0)
-		draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(0.97, 0.93, 0.84, 0.9))
+		draw_string_outline(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, 4, Color(Look.HALO, 0.9))
 		draw_string(f, p, s, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Look.INK)
 
 	func _arrow(a: Vector2, b: Vector2, col: Color, w: float) -> void:

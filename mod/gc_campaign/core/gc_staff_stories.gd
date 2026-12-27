@@ -329,32 +329,17 @@ func node(id: String, at: String) -> Dictionary:
 # ------------------------------------------------------------------ a page
 
 func ago(weeks: int) -> String:
-	if Words.Tx.lang == "en":
-		return _ago_en(weeks)
 	if weeks <= 1:
-		return "Неделю назад"
+		return Words.pick("Неделю назад", "A week ago")
 	if weeks <= 3:
-		return ["Две недели назад", "Три недели назад"][weeks - 2]
+		return Words.pick("Две недели назад", "Two weeks ago") if weeks == 2 else Words.pick("Три недели назад", "Three weeks ago")
 	if weeks <= 5:
-		return "Месяц назад"
+		return Words.pick("Месяц назад", "A month ago")
 	if weeks <= 7:
-		return "Полтора месяца назад"
+		return Words.pick("Полтора месяца назад", "Six weeks ago")
 	if weeks <= 10:
-		return "Два месяца назад"
-	return "Этой зимой" if staff.w.season() == "winter" and weeks < 14 else "Давно, несколько месяцев назад,"
-
-func _ago_en(weeks: int) -> String:
-	if weeks <= 1:
-		return "A week ago"
-	if weeks <= 3:
-		return ["Two weeks ago", "Three weeks ago"][weeks - 2]
-	if weeks <= 5:
-		return "A month ago"
-	if weeks <= 7:
-		return "Six weeks ago"
-	if weeks <= 10:
-		return "Two months ago"
-	return "This winter" if staff.w.season() == "winter" and weeks < 14 else "A long time ago, months back,"
+		return Words.pick("Два месяца назад", "Two months ago")
+	return Words.pick("Этой зимой", "This winter") if staff.w.season() == "winter" and weeks < 14 else Words.pick("Давно, несколько месяцев назад,", "A long time ago, months back,")
 
 func _file(id: String) -> String:
 	return "staff_events" if book.get(id, {}).has("short") else "staff_stories"

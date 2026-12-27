@@ -20,7 +20,7 @@ var ev = null                     # gc_events
 var words := {"places": {}, "officers": {}, "units": {}}
 var needs := {}                   # event -> names its texts use
 var _pattern := RegEx.create_from_string("\\{(\\w+)(?:\\.(\\w+))?\\}")
-var _start := RegEx.create_from_string("(^|\\n|[.!?…][»”\"]?\\s+|:\\s+(?=[«“\"]))[«“\"—\\s]*$")
+var _start := RegEx.create_from_string("(^|\\n|[.!?…][»”\"]?\\s+|:\\s+(?=[«“\"]))[«“\"—¿¡\\s]*$")
 
 func _init(world, simulation, events) -> void:
 	w = world
@@ -329,4 +329,6 @@ func _word(name: String, form: String, c: Dictionary) -> String:
 		"officer", "unit":
 			var all: Array = words[name + "s"].get(c["country"], [])
 			forms = all[int(c[name])] if int(c[name]) >= 0 and int(c[name]) < all.size() else {}
+	if Tx.lang == "es":
+		return Lang.form(str(forms.get("en", {}).get("nom", "")), form)
 	return str(forms.get("ru" if Tx.lang == "ru" else "en", {}).get("nom" if form == "" else form, ""))

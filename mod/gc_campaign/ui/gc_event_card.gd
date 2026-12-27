@@ -109,7 +109,7 @@ func open_news(events, id: String, world, turn: int) -> void:
 	event_id = id
 	news = true
 	var e: Dictionary = ev.card(id)
-	var ink := Color(0.12, 0.10, 0.08)
+	var ink: Color = Look.INK
 	var card := _panel("sheet")
 	var paper := Label.new()
 	paper.text = str(e.get("paper", Tx.t("THE CONTINENTAL HERALD"))).to_upper()

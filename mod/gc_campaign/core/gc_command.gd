@@ -37,9 +37,13 @@ func number(a: Dictionary) -> int:
 	return int(a["no"])
 
 func title(a: Dictionary) -> String:
+	if a.has("guard"):
+		return Words.pick("ополчение", "home guard")
 	var n := number(a)
 	if Words.Tx.lang == "ru":
 		return "%d-я армия" % n
+	if Words.Tx.lang == "es":
+		return "%d.º Ejército" % n
 	return "%d%s Army" % [n, "th" if n % 100 in [11, 12, 13] else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")]
 
 func title_of(id: String) -> String:

@@ -61,7 +61,8 @@ const WAVE_FEED := 0.12           # strength pressed into the waves every week, 
 const WAVE_MIN_ORG := 0.25
 const PATIENCE := 2               # turns the player's staff waits for an answer
 const ASSAULT_TURNS := 10
-const KEEP_DONE := 20
+const KEEP_DONE := 20             # finished operations of the other countries in the archive ...
+const KEEP_OURS := 100            # ... and of the player: theirs must not push his out
 const DEFAULT := {"ratio": 1.3, "aggression": 0.6, "turns": 3, "max_ops": 1, "pause": 3, "need": 65.0, "persist": 0.35, "meat": 0.0,
 	"waves": 0.0, "tries": 2, "intel": 1.0, "secrecy": 1.0, "focus": 0.75, "plans": {"breakthrough": 3, "fires": 2, "infiltration": 2}}
 
@@ -457,6 +458,62 @@ func prep_speed(op: Dictionary) -> float:
 	return k * sim.weather.effect(op["staging"], "prep") * (0.4 if int(op["jam"]) > 0 else 1.0) * sim.logistics.work_pace(op) \
 		* Politics.mult(w.factions[op["faction"]], "prep")
 
+func proposal(f: String, target := "") -> Dictionary:
+	## The staff's own draft of an operation: the plan and the troops with which it believes in success most, for this target or,
+	## without one, for the best target of all. Few armies are better than many: the rest hold the front, and the capital keeps its own.
+	## {target, armies, plan, turns, odds}, or empty when there is nobody to send.
+	var ts := [target]
+	if target == "":       # a quick look at all of them, a careful one at the few that promise most
+		var rough := []
+		for t in targets(f):
+			var some := _at_hand(f, t).slice(0, 3)
+			if not some.is_empty():
+				rough.append([t, float(preview({"faction": f, "target": t, "armies": some, "plan": "infiltration", "turns": 3})["odds"]) * (1.0 + _worth(f, t))])
+		rough.sort_custom(func(a, b): return a[1] > b[1])
+		ts = rough.slice(0, 5).map(func(x): return x[0])
+	var best := {}
+	var top := -INF
+	for t in ts:
+		var near := _at_hand(f, t)
+		var hulls := 0
+		for n in range(1, near.size() + 1):
+			var u: Dictionary = w.armies[near[n - 1]]["units"]
+			hulls += int(u.get("tank", 0)) + int(u.get("ifv", 0))
+			var open := _left_empty(f, t, near.slice(0, n))
+			for k in ["breakthrough", "fires", "infiltration"]:
+				var o := {"faction": f, "target": t, "armies": near.slice(0, n), "plan": k, "turns": 3}
+				if float(w.factions[f]["stock"]["supply"]) < stores_for(o["armies"], k):
+					continue
+				var odds := float(preview(o)["odds"])
+				# An attack without armour usually fails on the field, whatever the paper says.
+				var score := minf(odds, 0.85) * (1.0 + _worth(f, t)) - 0.05 * n - 0.15 * open - (0.12 if hulls < 6 else 0.0)
+				if score > top:
+					top = score
+					best = o.merged({"odds": odds})
+	return best
+
+func _at_hand(f: String, target: String) -> Array:
+	## Up to five free armies within two weeks' march, those first whom nobody will miss; the garrison of the capital only when
+	## there is nobody else.
+	var cap := str(w.factions[f].get("capital", ""))
+	var all: Array = free_armies(f, target, 2).map(func(x): return x[0])
+	var out := all.filter(func(a): return w.armies[a]["region"] != cap and _left_empty(f, target, [a]) == 0)
+	out += all.filter(func(a): return w.armies[a]["region"] != cap and not a in out)
+	return (out if not out.is_empty() else all).slice(0, 5)
+
+func _left_empty(f: String, target: String, armies: Array) -> int:
+	## Districts next to enemy troops where nobody stays when these armies go to the staging area.
+	var near := stagings(f, target)
+	var from := {}
+	for a in armies:
+		from[w.armies[a]["region"]] = int(from.get(w.armies[a]["region"], 0)) + 1
+	return from.keys().filter(func(at): return not at in near and w.armies_in(at, f).size() <= from[at] \
+		and w.regions[at]["neighbors"].any(func(n): return w.at_war(f, w.regions[n]["owner"]) and w.hostile_power_in(n, f) > 0.0)).size()
+
+func _worth(f: String, target: String) -> float:
+	## Our own land first, then the towns.
+	return (0.35 if str(w.regions[target].get("core", "")) == f else 0.0) + (0.1 if w.hub(target) else 0.0)
+
 func preview(o: Dictionary) -> Dictionary:
 	## The staff's estimate for the planning window: readiness on the day, odds, losses, risk of discovery.
 	var f: String = o["faction"]
@@ -655,8 +712,10 @@ func _close(op: Dictionary, result: String, text: String) -> void:
 		"staging": op["staging"], "depot": op["depot"], "ready0": op.get("ready0", 0.0), "seen0": op.get("seen0", 0.0), "damage": op["damage"],
 		"debrief": "open" if _is_player(op["faction"]) else "", "own_loss": op["own_loss"], "enemy_loss": op["enemy_loss"],
 		"known": op["intel"].keys().filter(func(e): return seen_by(op, e) >= SEEN or op["stage"] == "assault")})
-	if w.offensives_done.size() > KEEP_DONE:
-		w.offensives_done.pop_front()
+	var ours := _is_player(op["faction"])
+	var same: Array = w.offensives_done.filter(func(d): return _is_player(d["faction"]) == ours)
+	if same.size() > (KEEP_OURS if ours else KEEP_DONE):
+		w.offensives_done.erase(same[0])
 
 func _note(op: Dictionary, text: String, open := false) -> void:
 	## open: everyone sees it; otherwise only the country itself and the enemies who have noticed (field "known").
@@ -970,10 +1029,24 @@ func end_turn() -> void:
 			_close(op, "failed", Tx.t("Operation “%s” is over: its troops are gone") % Tx.t(op["name"]))
 			continue
 		op["enemy"] = target["owner"]
+		if _is_player(f) and not _road(op):
+			cancel(op["id"], Tx.t("the staging area is lost"))
+			continue
 		if op["stage"] == "assault":
 			_assault_turn(op)
 		else:
 			_prep_turn(op)
+
+func _road(op: Dictionary) -> bool:
+	## An assault whose staging area has fallen gathers in another one. Without any it would keep its armies for weeks and never attack.
+	if op["stage"] != "assault" or op["plan"] == HASTY or _troops(op).any(func(a): return a["region"] == op["target"]):
+		return true
+	if w.regions[op["staging"]]["owner"] != op["faction"] or not _borders(op["staging"], op["target"]):
+		var place := _staging(op["faction"], op["target"], op["armies"])
+		if place == "":
+			return false
+		op["staging"] = place
+	return true
 
 func _prep_turn(op: Dictionary) -> void:
 	var f: String = op["faction"]

@@ -60,6 +60,10 @@ func test_the_armour_covers_the_foot_and_they_go_in_together() -> void:
 	eq(did.call(Lead.due(steps, 90.0, here, 130.0)), {"OUR ARMOUR": "ATTACK"}, "the men are level with the armour: in together")
 	eq(did.call(Lead.due(steps, 130.0, func(_g): return 5, 100.0)), {"OUR SECOND ECHELON": "ATTACK", "OUR SECOND ARMOUR": "ATTACK"}, "each order is given once")
 	check(did.call(Lead.due(steps, 200.0, func(g): return 2 if g == "ENEMY HOLDING FORCE" else 5)).values().has("PURSUE"), "the last two defenders do not hold the town for ever")
+	var last := func(g): return 2 if g == "ENEMY HOLDING FORCE" else 5
+	check(did.call(Lead.due(steps, 245.0, last)).size() == 1, "after a while the next group joins")
+	check(Lead.due(steps, 250.0, last).is_empty(), "not every second")
+	check(did.call(Lead.due(steps, 295.0, last)).size() >= 2, "and the word is repeated")
 	steps = Lead.plan(m)
 	Lead.due(steps, 20.0, here, 340.0)
 	eq(did.call(Lead.due(steps, 211.0, here, 250.0)), {"OUR ARMOUR": "ATTACK"}, "the men are pinned down: the armour comes to them")
@@ -158,6 +162,18 @@ func test_a_handful_surrenders() -> void:
 		for t in [200.0, 230.0]:
 			check(not F.judge(mem, m, [_u(0, 0, 9), _u(1, 0, 5)], t, alive, true)["hands_up"], type + ": we are few as well, they fight")
 			check(not F.judge(mem, m, [_u(0, 0, 30), _u(1, 0, 1), _u(1, 5, 3, 1)], t, alive, true)["hands_up"], type + ": a tank does not raise its hands")
+
+func test_one_tank_does_not_hold_a_town_against_eighty_men() -> void:
+	var F = load("res://core/gc_finish.gd")
+	var m: Dictionary = Mission.from_order({"name": "h", "type": "take", "player": ["rifles"], "enemy": ["rifles", "tanks"]})
+	for x in [[85, true], [30, false]]:
+		var mem := {}
+		var alive := func(_g): return 5
+		F.judge(mem, m, [_u(0, 0, 85), _u(1, 0, 17)], 100.0, alive, true)
+		var left := [_u(0, 0, x[0]), _u(1, 0, 1), _u(1, 5, 1, 1)]
+		check(not F.judge(mem, m, left, 300.0, alive, true)["hands_up"], "not at once")
+		check(not F.judge(mem, m, left, 400.0, alive, true)["hands_up"], "the men have two minutes to burn it themselves")
+		eq(F.judge(mem, m, left, 421.0, alive, true)["hands_up"], x[1], "%d men" % x[0])
 
 func test_the_officers_call_off_a_lost_attack() -> void:
 	var F = load("res://core/gc_finish.gd")

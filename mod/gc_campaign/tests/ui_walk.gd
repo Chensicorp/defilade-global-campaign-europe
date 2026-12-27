@@ -2,8 +2,8 @@ extends SceneTree
 ## The first hour of a new player, walked by a machine through the real windows: the first screen, the story, the aim,
 ## the notes of the chief of staff, a plan, then weeks of turns with every card answered.
 ##   godot --headless --path mod/gc_campaign --script res://tests/ui_walk.gd -- PLAYER LANG WxH WEEKS
-## Fails when a window does not fit the screen, a label is cut off, the walk gets stuck or an English screen has a Russian text on it.
-## tools/run_core_tests.py runs it for both campaigns and both languages.
+## Fails when a window does not fit the screen, a label is cut off, the walk gets stuck or an English or a Spanish screen has a text in another language on it.
+## tools/run_core_tests.py runs it for both campaigns and every language.
 
 const Campaign := preload("res://core/gc_campaign.gd")
 const Tx := preload("res://core/gc_text.gd")
@@ -28,6 +28,7 @@ func _init() -> void:
 	Tx.cfg = "user://ui_walk_%s_%s.cfg" % [who, lang]          # never the player's own settings
 	DirAccess.remove_absolute(Tx.cfg)
 	Tx.lang = lang
+	Tx.unknown = {}
 	_window = SubViewport.new()           # a headless root window has no size of its own
 	_window.size = Vector2i(int(wh[0]), int(wh[1]))
 	root.add_child(_window)
@@ -83,13 +84,16 @@ func _walk() -> void:
 			break
 		_look("map")
 	DirAccess.remove_absolute(Tx.cfg)
+	if lang == "es":
+		for k in Tx.unknown:
+			_note("no Spanish: " + k)
 	for k in bad:
 		print("FAIL ui_walk %s %s: %s" % [who, lang, k])
-	if lang == "en" and not russian.is_empty():
-		print("FAIL ui_walk %s en: %d Russian texts on English screens, first of them:" % [who, russian.size()])
+	if lang != "ru" and not russian.is_empty():
+		print("FAIL ui_walk %s %s: %d Russian texts on the screens, first of them:" % [who, lang, russian.size()])
 		for k in russian.keys().slice(0, 12):
 			print("    %s: %s" % [russian[k], k.left(110)])
-	if bad.is_empty() and (lang != "en" or russian.is_empty()):
+	if bad.is_empty() and (lang == "ru" or russian.is_empty()):
 		print("ok   ui_walk %s %s: %d windows, %d weeks" % [who, lang, seen.size(), screen.campaign.world.turn - 1])
 	quit(0 if bad.is_empty() and russian.is_empty() else 1)
 
@@ -213,7 +217,7 @@ func _look(where: String) -> void:
 		var s: String = x.get_parsed_text() if x is RichTextLabel else x.text
 		if s == "":
 			continue
-		if lang == "en" and s != "Русский" and _cyr.search(s.get_slice("Photo: ", 0)) != null:          # a photographer keeps his name
+		if lang != "ru" and s != "Русский" and _cyr.search(s.get_slice({"ru": "Фото: ", "en": "Photo: ", "es": "Foto: "}[lang], 0)) != null:          # a photographer keeps his name
 			russian[_cyr.sub(s, "$0").left(140).replace("\n", " ")] = where
 		if x is Button and x.clip_text and not (x is OptionButton):
 			var f: Font = x.get_theme_font("font")

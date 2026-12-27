@@ -76,7 +76,8 @@ func stakes(b: Dictionary, f: String) -> Array:
 			Tx.t("A victory breaks a trench line and shortens the siege"),
 			Tx.t("A defeat throws our troops back")]
 	if b.get("local", false):
-		return [Words.pick("Противник атакует силами одной бригады, чтобы захватить передовые траншеи", "The enemy attacks with one brigade to seize the forward trenches"),
+		return [Words.pick("Противник атакует силами одной бригады, чтобы захватить передовые траншеи", "The enemy attacks with one brigade to seize the forward trenches") if b["attackers"].size() == 1 else
+				Words.pick("Несколько потрёпанных бригад противника вместе атакуют передовые траншеи", "Several worn-out enemy brigades attack the forward trenches together"),
 			Words.pick("При поражении мы потеряем линию траншей, но район останется у нас: %s", "A defeat costs us a trench line, but the district stays ours: %s") % name]
 	return [Tx.t("A decisive victory wrecks the enemy's offensive for weeks"), Tx.t("A victory holds the line"),
 		Tx.t("A defeat gives up the field at %s") % name]
@@ -169,7 +170,9 @@ func field_lines(b: Dictionary, f: String) -> Array:
 		else ["They come from the north", "They come from the east", "They come from the south", "They come from the west"][int(b.get("order", {}).get("side", 0))])])
 	if att:
 		out.append([-1, Tx.t("They are dug in, trench lines: %d") % lines] if lines > 0 else [1, Tx.t("They have no trenches")] if old == 0 else [-1, Tx.t("They sit in the trench of an earlier battle")])
-		if b.has("op") and State.thin(float(b.get("factor", 1.0))) <= 0.6:
+		if b.has("guard"):
+			out.append([1, Words.pick("Армии здесь нет, район обороняет ополчение без бронетехники", "No army stands here: the district is defended by a home guard without armour")])
+		elif b.has("op") and State.thin(float(b.get("factor", 1.0))) <= 0.6:
 			out.append([1, Tx.t("We strike where they are few")])
 		if bool(b.get("waves", false)):
 			out.push_front([-1, Tx.t("Frontal infantry assault: our tanks and vehicles stay behind")])

@@ -193,7 +193,7 @@ func test_all_of_them_surrender() -> void:
 
 func test_nobody_came_back() -> void:
 	const Words := preload("res://core/gc_staff_words.gd")
-	for lang in ["en", "ru"]:
+	for lang in ["en", "ru", "es"]:
 		Words.Tx.lang = lang
 		for alive in [0, 12]:
 			for local in [true, false]:
@@ -206,7 +206,7 @@ func test_nobody_came_back() -> void:
 				c.sim.showdown.judge(b, "WEST")
 				c.sim.showdown.after(b)
 				var news := "; ".join(c.sim.showdown.last["news"])
-				var none := "никто не вернулся" in news or "obody came back" in news
+				var none := "никто не вернулся" in news or "obody came back" in news or "adie volvió" in news
 				eq(none, alive == 0, "%s, %d back, local %s: %s" % [lang, alive, local, news])
 				if alive == 0:
 					check(not "вторую линию" in news and not "second line" in news and not "got away" in news and not "Уцелевшие" in news, news)
@@ -649,3 +649,74 @@ func test_a_quiet_week_brings_a_local_attack() -> void:
 	c.world.factions["UKR"]["sortie_t"] = c.world.turn
 	for i in 20:
 		check(c.sim.local_attack().is_empty(), "the week of a raid is taken")
+
+func _empty_district():
+	## An operation of Ukraine goes into a district that only the home guard holds.
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, "UKR")
+	c.tactical_battles = true
+	var ops = c.sim.offensives
+	var t := ""
+	for x in ops.targets("UKR"):
+		if ops.free_armies("UKR", x).filter(func(y): return y[1] == 0).size() >= 2:
+			t = x
+			break
+	var r: Dictionary = c.world.regions[t]
+	r["dug_t"] = c.sim.DUG_EVERY
+	var ids: Array = ops.free_armies("UKR", t).slice(0, 2).map(func(x): return x[0])
+	ops.plan({"faction": "UKR", "target": t, "armies": ids, "plan": "fires", "turns": 1})
+	ops.launch(ops.ops_of("UKR")[0]["id"])
+	for a in c.world.armies_in(t):
+		c.world.armies.erase(a["id"])
+	for id in ids:
+		c.world.armies[id]["region"] = t
+		c.world.armies[id]["from"] = ops.stagings("UKR", t)[0]
+	return [c, t, ids]
+
+func test_the_home_guard_is_met_in_a_battle() -> void:
+	var x: Array = _empty_district()
+	var c = x[0]
+	var t: String = x[1]
+	eq(c.sim.guard_battles().size(), 1, "the player leads it")
+	c._sync_phase()
+	var b: Dictionary = c.world.pending_battles[0]
+	eq([b["attacker"], b["defender"], b["order"]["type"]], ["UKR", "RUS", "take"])
+	check(b["order"]["enemy"].size() > 2 and not "tanks" in b["order"]["enemy"], "men on foot: %s" % [b["order"]["enemy"]])
+	check(absf(float(c.sim.showdown.powers(b)[1]) - c.sim.guard_at(t)) < 0.5, "as strong as the staff's estimate says")
+	var p := "user://gc_guard_test.json"
+	c.world.save_json(p)
+	var d = Campaign.new()
+	check(d.load_game(p, "auto", "res://data"), "saved in the middle of it")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	d.tactical_battles = true
+	eq(d.phase, d.Phase.BATTLES)
+	for k in [c, d]:
+		var guard: String = k.world.pending_battles[0]["guard"]
+		check(k.submit_result(t, _result(true, 25, 20)), "fought")
+		check(not k.world.armies.has(guard), "the home guard has gone home")
+		check(k.world.regions[t]["owner"] == "UKR" or str(k.world.regions[t].get("siege", "")) == "UKR", "the winners stay in the district")
+		check(k.world.armies.values().all(func(a): return not a.has("guard")), "nobody is left of it on the map")
+
+func test_a_lost_battle_against_the_home_guard_throws_us_back() -> void:
+	var x: Array = _empty_district()
+	var c = x[0]
+	c.sim.guard_battles()
+	c._sync_phase()
+	c.submit_result(x[1], _result(false, 10, 35))
+	eq(c.world.regions[x[1]]["owner"], "RUS")
+	check(x[2].all(func(id): return not c.world.armies.has(id) or c.world.armies[id]["region"] != x[1]), "out of the district")
+	check(c.world.armies.values().all(func(a): return not a.has("guard")), "the home guard is no army")
+
+func test_worn_out_brigades_attack_together() -> void:
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, "UKR")
+	c.tactical_battles = true
+	for a in c.world.armies_of("RUS"):
+		a["org"] = 0.45
+		a["sup"] = 0.3
+		for k in a["units"]:
+			a["units"][k] = ceili(a["units"][k] * 0.4)
+	var n := 0
+	for i in 20:
+		n += int(not c.sim.local_attack().is_empty())
+	check(n > 10, "a weak enemy does not leave the front dead: %d" % n)

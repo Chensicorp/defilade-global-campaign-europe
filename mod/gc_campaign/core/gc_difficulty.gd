@@ -4,6 +4,7 @@ extends RefCounted
 ##   foe       the same for the states at war with the player                                      gc_nation.income
 ##   strain    how fast the country tires (gc_home.tire), how fast the Kremlin and the officers lose patience (gc_staff._add)
 ##   field     share of the enemy's men and machines that comes to a battle fought by hand
+##   armour    how many tanks and carriers more than we can send the enemy may bring to such a battle
 ##   crack     how readily Russia breaks under the blows of a player's Ukraine (gc_giant.pressure)
 ## "officer" is the campaign as it is measured and written; everything there is 1. A save without a level is played as an officer.
 ## The start screen sets `chosen` before gc_campaign.new_game(); the world keeps the level and saves it.
@@ -12,9 +13,9 @@ const Words := preload("gc_staff_words.gd")
 const LEVELS := ["recruit", "officer", "general"]
 const NORMAL := "officer"
 const RULES := {
-	"recruit": {"own": 1.15, "foe": 0.8, "strain": 0.75, "field": 0.8, "crack": 1.12},
-	"officer": {"own": 1.0, "foe": 1.0, "strain": 1.0, "field": 1.0, "crack": 1.0},
-	"general": {"own": 1.0, "foe": 1.2, "strain": 1.15, "field": 1.0, "crack": 0.88}}
+	"recruit": {"own": 1.15, "foe": 0.8, "strain": 0.75, "field": 0.8, "armour": 2, "crack": 1.12},
+	"officer": {"own": 1.0, "foe": 1.0, "strain": 1.0, "field": 1.0, "armour": 99, "crack": 1.0},
+	"general": {"own": 1.0, "foe": 1.2, "strain": 1.15, "field": 1.0, "armour": 99, "crack": 0.88}}
 
 static var chosen := NORMAL          # for the next new campaign
 
@@ -51,6 +52,9 @@ static func strain(w, f: String) -> float:
 
 static func crack(w) -> float:
 	return RULES[of(w)]["crack"]
+
+static func armour_over(w) -> int:
+	return RULES[of(w)]["armour"]
 
 static func foe_on_field(w) -> float:
 	return RULES[of(w)]["field"]

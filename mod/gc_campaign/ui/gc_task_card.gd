@@ -1,7 +1,8 @@
 extends Control
-## The task card of a battle in Russian. Defilade writes the sentences of its own card (mission/mission_card.gd) only in English,
+## The task card of a battle in Russian or Spanish. Defilade writes the sentences of its own card (mission/mission_card.gd) only in English,
 ## so ours lies on top of it as its child: it comes and goes with the game's card and has its place, size and paper.
 
+const Tx := preload("../core/gc_text.gd")
 const PAPER := Color(0.906, 0.878, 0.835)
 const INK := Color(0.13, 0.12, 0.11)
 const HAND := "res://Assets/UI/fonts/Caveat.ttf"
@@ -24,7 +25,7 @@ func _ready() -> void:
 	mouse_filter = MOUSE_FILTER_IGNORE
 	_head = ThemeDB.fallback_font
 	_hand = load(HAND) if ResourceLoader.exists(HAND) else null
-	if _hand == null or not _hand.has_char("Ж".unicode_at(0)):
+	if _hand == null or not _hand.has_char(("ñ" if Tx.lang == "es" else "Ж").unicode_at(0)):
 		_hand = _head
 
 func show_states(objectives: Array) -> void:

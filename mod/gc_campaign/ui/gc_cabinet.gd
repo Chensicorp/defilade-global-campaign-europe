@@ -162,7 +162,7 @@ func _film(seasons: int) -> void:
 func open_film() -> void:
 	var list := _sheet(Say.pick("Съёмка ударов", "Filming the strikes"))
 	_text(list, Say.pick("Ракеты, бомбы и дроны можно увидеть в деле: после удара на карте пойдёт короткий ролик.", "Missiles, bombs and drones can be seen at work: a short clip follows a strike on the map."), 16, PALE)
-	_text(list, Say.pick("Ролики снимаются один раз, на вашем компьютере: Defilade разыграет удары на полигоне. На одно время года уходит около пяти минут. Съёмку можно прервать клавишей Esc и продолжить позже в окне «Дальние удары».", "The clips are filmed once, on your computer: Defilade stages the strikes on a training ground. One season takes about five minutes. Esc stops the filming, and it can be continued later from the window \"Long-range strikes\"."), 15, PALE)
+	_text(list, Say.pick("Ролики снимаются один раз, на вашем компьютере: Defilade разыграет удары на полигоне. На одно время года уходит около пяти минут и сто мегабайт на диске. Съёмку можно прервать клавишей Esc и продолжить позже в окне «Дальние удары».", "The clips are filmed once, on your computer: Defilade stages the strikes on a training ground. One season takes about five minutes and a hundred megabytes on the disk. Esc stops the filming, and it can be continued later from the window \"Long-range strikes\"."), 15, PALE)
 	_text(list, Say.pick("Без роликов удары действуют так же.", "The strikes work just the same without the clips."), 14, DIM)
 	var h := _h(list, 10)
 	_button(h, Say.pick("Снять лето", "Film the summer") if campaign.world.season() != "winter" else Say.pick("Снять зиму", "Film the winter"), _film.bind(1))

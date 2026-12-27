@@ -171,3 +171,27 @@ func test_generic_event_picks_a_country() -> void:
 		ev._generic(ev.events["t_any"])
 		seen[0] += int(w.event_last.get("t_any|FRA") != before)
 	eq(seen[0], 1, "once to the player")
+
+func test_a_beaten_movement_lays_down_its_arms_to_the_player() -> void:
+	## Reported on 1.0.0: Germany beat the Iron Watch in Berlin every week for years and never got the city.
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, "DEU")
+	var w = c.world
+	for r in w.regions_of("patrols") if w.factions.has("patrols") else []:
+		w.set_owner(r, "DEU")
+	for a in w.armies_of("patrols") if w.factions.has("patrols") else []:
+		w.armies.erase(a["id"])
+	check(c.sim.events.rise("patrols", "deu_berlin", {"rifles": 30, "mg": 9, "at": 9}), "they rise in Berlin")
+	var ours: String = w.add_army("DEU", "deu_berlin", {"rifles": 60, "tank": 40, "ifv": 40, "artillery": 20})
+	var band: String = w.armies_of("patrols")[0]["id"]
+	for i in 3:
+		check(w.armies.has(band), "still there after %d lost battles" % i)
+		c.sim.apply_battle({"region": "deu_berlin", "attacker": "DEU", "defender": "patrols", "attackers": [ours], "defenders": [band],
+			"winner": "DEU", "attacker_loss": 0.01, "defender_loss": 0.1, "season": "summer", "terrain": "urban"})
+	check(not w.armies.has(band), "the third lost battle ends it")
+	for i in 12:
+		if w.regions["deu_berlin"]["owner"] == "DEU":
+			break
+		c.sim.capture()
+	eq(w.regions["deu_berlin"]["owner"], "DEU", "and the city is ours")
+	check(not w.regions["deu_berlin"].has("stands"), "the count is gone with them")

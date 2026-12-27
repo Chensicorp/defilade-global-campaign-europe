@@ -23,8 +23,7 @@ var room := 900.0                    # how wide it may be
 var _key := ""
 
 func _init() -> void:
-	theme = Look.theme()
-	add_theme_stylebox_override("panel", Look.paper("folder", Look.EDGE, 8, 8))
+	dress()
 	visible = false
 
 static func machines_text(a: Dictionary) -> String:
@@ -165,3 +164,7 @@ func _card(p: Control, a: Dictionary, on: bool) -> void:
 		card.tooltip_text = "%s\n%s" % [Lang.person(g), Say.up(Say.general(g))]
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+
+func dress() -> void:
+	theme = Look.theme()
+	add_theme_stylebox_override("panel", Look.paper("folder", Look.EDGE, 8, 8))

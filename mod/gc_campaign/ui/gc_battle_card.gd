@@ -33,8 +33,8 @@ func open_battle(b: Dictionary, waiting: int) -> void:
 	var a := _v(cols, 2)
 	a.custom_minimum_size.x = 392
 	_text(a, Tx.t("What waits on the field"), 14, GOLD)
-	for x in sd.field_lines(b, player):
-		_text(a, ("+  " if x[0] > 0 else ("−  " if x[0] < 0 else "·  ")) + str(x[1]), 13, GOOD if x[0] > 0 else (BAD if x[0] < 0 else DIM))
+	for x in sd.field_lines(b, player):          # some of the lines are kept with the battle, in the language it began in
+		_text(a, ("+  " if x[0] > 0 else ("−  " if x[0] < 0 else "·  ")) + Retell.say(str(x[1]), campaign.world), 13, GOOD if x[0] > 0 else (BAD if x[0] < 0 else DIM))
 	var s := _v(cols, 2)
 	s.custom_minimum_size.x = 376
 	_text(s, Tx.t("What is at stake"), 14, GOLD)
@@ -162,7 +162,7 @@ func _pick(box: Control, b: Dictionary, v: Dictionary) -> void:
 			continue
 		var cell := _h(grid, 4)
 		var name := _text(cell, Say.up(Tx.t(k)), 13, PALE)
-		name.custom_minimum_size.x = 84
+		name.custom_minimum_size.x = 92          # "Ametralladoras"
 		name.clip_text = true
 		name.tooltip_text = Tx.t(k)
 		_button(cell, "−", change.bind(k, -1)).custom_minimum_size.x = 26
@@ -260,7 +260,7 @@ func open_story(entries: Array) -> void:
 	for e in entries:
 		var ym: PackedStringArray = str(e.get("month", "")).split("-")
 		var when := Lang.date({"month": int(ym[1]), "year": int(ym[0])}) if ym.size() == 2 else str(e.get("month", ""))
-		_text(list, "%s · %s" % [when, str(e.get("title", ""))], 15, GOLD)
+		_text(list, "%s · %s" % [Say.up(when), str(e.get("title", ""))], 15, GOLD)
 		_text(list, str(e.get("text", "")), 14, PALE)
 	_wide(_foot, Tx.t("Next: the aim of the campaign"), _close, GOLD).alignment = HORIZONTAL_ALIGNMENT_CENTER
 

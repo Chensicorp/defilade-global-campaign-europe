@@ -26,6 +26,7 @@ var rng := RandomNumberGenerator.new()
 var _save := ""
 var _window: SubViewport = null
 var _cyr := RegEx.create_from_string("[А-Яа-яЁё]{3,}")
+var _eng := RegEx.create_from_string("(?i)(?<![\\wáéíóúñ])(the|and|with|from|was|were|weeks?|your?|of|is)(?![\\wáéíóúñ])")
 var _lat := RegEx.create_from_string("\\b[A-Za-z]{4,}\\b")
 var _code := RegEx.create_from_string("%[sd.+]|<null>|\\bnull\\b|\\bnan\\b|\\binf\\b|\\{[a-z_]*\\}|\\b[a-z]+_[a-z_0-9]+\\b|\\[/?(color|b)\\b|\\bNil\\b")
 var _where := ""
@@ -49,6 +50,8 @@ func _init() -> void:
 	Tx.cfg = "user://qa_%s.cfg" % "_".join(a).replace("/", "-")
 	DirAccess.remove_absolute(Tx.cfg)
 	Tx.lang = lang
+	if lang == "es":
+		Tx.unknown = {}
 	_window = SubViewport.new()
 	_window.size = Vector2i(int(wh[0]), int(wh[1]))
 	root.add_child(_window)
@@ -364,14 +367,21 @@ func _look(where: String) -> void:
 func _words(where: String, s: String) -> void:
 	if s == "" or s.begins_with("http") or where.contains("credits"):
 		return
-	s = s.get_slice("Photo: ", 0).get_slice("Фото: ", 0)          # a photographer keeps his name
+	s = s.get_slice("Photo: ", 0).get_slice("Фото: ", 0).get_slice("Foto: ", 0)          # a photographer keeps his name
 	var hit := _code.search(s)
 	if hit != null and not "http" in s:
 		_note("%s: code in the text «%s» … %s" % [where, hit.get_string(), s.substr(maxi(0, hit.get_start() - 50), 110).replace("\n", " ")])
-	if lang == "en":
+	if lang != "ru":
 		var m := _cyr.search(s)
 		if m != null and s != "Русский":
 			_note("%s: Russian text … %s" % [where, s.substr(maxi(0, m.get_start() - 40), 110).replace("\n", " ")])
+		if lang == "es":
+			m = _eng.search(s)
+			if m != null:
+				_note("%s: English text … %s" % [where, s.substr(maxi(0, m.get_start() - 40), 110).replace("\n", " ")])
+			for k in Tx.unknown.keys().filter(func(k): return not k in Tx.LANGS.values()):
+				_note("no Spanish: " + k)
+			Tx.unknown = {}
 	else:
 		for m in _lat.search_all(s):
 			if not m.get_string() in ["English", "Defilade", "Leopard", "Bradley", "Grad", "HIMARS", "Patriot", "Shahed", "Telegram", "Starlink", "ATACMS", "Storm", "Shadow", "Taurus", "Shift", "AIWA", "Ever", "Given", "Northern", "Rock", "Eithne", "Troll"]:

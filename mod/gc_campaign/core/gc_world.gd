@@ -3,6 +3,7 @@ extends RefCounted
 ## Everything lives in plain Dictionaries so the whole state saves to JSON as is.
 
 const Tx := preload("gc_text.gd")
+const Lang := preload("gc_lang.gd")
 const Machines := preload("gc_machines.gd")
 const SAVE_VERSION := 2         # 2: the war zone in districts (docs/design/16-districts.md)
 const Saves := preload("gc_saves.gd")
@@ -574,14 +575,14 @@ func from_dict(d: Dictionary) -> void:
 	difficulty = str(d.get("difficulty", "officer"))
 
 func apply_lang(lang: String) -> void:
-	## Region and country names in the interface language: name_en is kept, name_ru used when there is one.
+	## Region and country names in the interface language: name_en is kept, name_ru used when there is one, the Spanish is found by the English.
 	for group in [regions, factions]:
 		for id in group:
 			var d: Dictionary = group[id]
 			if not d.has("name_en"):
 				d["name_en"] = str(d.get("name", id))
 			var ru := str(d.get("name_ru", "")) if d.get("name_ru") != null else ""
-			d["name"] = ru if lang == "ru" and ru != "" else str(d["name_en"])
+			d["name"] = ru if lang == "ru" and ru != "" else (Lang.side(str(d["name_en"]), ru) if lang == "es" else str(d["name_en"]))
 
 func date_key() -> String:
 	## "2027-03": the month events use for their windows.

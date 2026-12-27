@@ -1,20 +1,38 @@
 extends RefCounted
-## Interface language. Keys are the English texts; RU holds the Russian ones. The core writes its log
-## through t(), the screen draws every label through it. lang: "en" (default) or "ru".
+## Interface language. Keys are the English texts; RU holds the Russian ones, gc_text_es.gd the Spanish ones. The core writes its log
+## through t(), the screen draws every label through it. lang: "en" (default), "ru" or "es".
 
 const War := preload("gc_text_war.gd")   # weather and operations
 const Supply := preload("gc_text_supply.gd")
 const Politics := preload("gc_text_politics.gd")
 const Home := preload("gc_text_home.gd")
 const Staff := preload("gc_text_staff.gd")
+const Es := preload("gc_text_es.gd")
+const LANGS := {"en": "English", "es": "Español", "ru": "Русский"}      # in the order of the button
 static var lang := "en"
+static var unknown = null        # tests put a Dictionary here: English texts of the code that have no Spanish
 
 static var cfg := "user://gc_campaign_ui.cfg"
 
 static func start_lang() -> void:
-	## The language the player chose; English until they choose. The button "Русский" switches and keeps the choice.
+	## The language the player chose; English until they choose. The button with the name of a language switches and keeps the choice.
 	var said := str(kept("lang", "en"))
-	lang = said if said in ["ru", "en"] else "en"
+	lang = said if LANGS.has(said) else "en"
+
+static func next_lang() -> String:
+	## The one the button of the map offers.
+	var all_ := LANGS.keys()
+	return all_[(all_.find(lang) + 1) % all_.size()]
+
+static func es(en: String) -> String:
+	## The Spanish of a text of the code, by its English.
+	if unknown is Dictionary and not Es.ES.has(en) and not en in LANGS.values():
+		unknown[en] = true
+	return str(Es.ES.get(en, en))
+
+static func pick(ru: String, en: String) -> String:
+	## A phrase that stands in the code in Russian and English side by side.
+	return ru if lang == "ru" else (es(en) if lang == "es" else en)
 
 static func kept(key: String, otherwise):
 	var cf := ConfigFile.new()
@@ -39,11 +57,17 @@ static func t(s: String) -> String:
 		if EN.has(s):
 			return EN[s]
 		return s.trim_prefix("stat:").replace("_", " ") if s.begins_with("stat:") else s
+	if lang == "es":
+		return es(s)
 	return str(RU.get(s, War.RU.get(s, Supply.RU.get(s, Politics.RU.get(s, Home.RU.get(s, Staff.RU.get(s, s)))))))
 
 static var _single := RegEx.create_from_string("\\b1 (more )?(week|turn|day|month)s\\b")
 
+static var _uno := RegEx.create_from_string("\\b1 (semana|turno|día|mes)(?:e?s)( más)?\\b")
+
 static func one(s: String) -> String:
+	if lang == "es":
+		return _uno.sub(s, "1 $1$2", true)
 	## "in 1 weeks" -> "in 1 week". The Russian phrases put the number last or shorten the word ("недель: 1", "1 нед.").
 	return _single.sub(s, "1 $1$2", true) if lang == "en" else s
 
@@ -51,7 +75,9 @@ static func flag(id: String) -> String:
 	## A world flag as a phrase ("us_out_of_nato" -> "главный союзник вышел из НАТО").
 	if lang == "ru" and FLAGS.has(id):
 		return str(FLAGS[id])
-	return str(FLAGS_EN.get(id, "")) if lang == "en" else ""
+	if lang == "ru" or not FLAGS_EN.has(id):
+		return ""
+	return es(FLAGS_EN[id]) if lang == "es" else str(FLAGS_EN[id])
 
 ## The main ally is never named: its flags keep their old ids and get neutral texts.
 const FLAGS_EN := {"us_emergency": "state of emergency in the main ally's country", "us_out_of_nato": "the main ally has left NATO", "us_out_of_war": "the main ally has left the war",
@@ -332,6 +358,7 @@ const RU := {
 	"The enemy is close.": "Противник на подходе.",
 	"The enemy arrives in %s.": "Противник подойдёт через %s.",
 	"The enemy has a reserve and will counterattack.": "У противника есть резерв, он пойдёт в контратаку.",
+	"The camp is destroyed. Bring the men back to HOME.": "Лагерь уничтожен. Отведите людей на точку сбора.",
 	"Enemy reinforcements arrive in %s.": "Подкрепление противника подойдёт через %s.",
 	"The officers are in command. Take over": "Командуют офицеры. Взять команду",
 	"You are in command. Hand over to the officers": "Командуете вы. Передать офицерам",
@@ -345,6 +372,7 @@ const RU := {
 	"MEN AND MACHINES": "ЛЮДИ И ТЕХНИКА",
 	"CLEAR ORDERS": "СБРОСИТЬ ПРИКАЗЫ",
 	"CREDITS": "ИСТОЧНИКИ",
+	"DARK THEME": "ТЁМНАЯ ТЕМА", "LIGHT THEME": "СВЕТЛАЯ ТЕМА",
 	"NEW CAMPAIGN": "НОВАЯ КАМПАНИЯ",
 	"BACK TO DEFILADE": "ЗАКРЫТЬ КАРТУ",
 	"BUILD ROADS": "СТРОИТЬ ДОРОГИ",

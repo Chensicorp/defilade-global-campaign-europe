@@ -18,8 +18,6 @@ var _words: Label = null
 var _next: Button = null
 
 func _init() -> void:
-	theme = Look.theme()
-	add_theme_stylebox_override("panel", Look.paper("sheet", Look.EDGE, 12, 8))
 	visible = false
 
 func build(picture: Texture2D) -> void:
@@ -37,7 +35,7 @@ func build(picture: Texture2D) -> void:
 	_words = Label.new()
 	_words.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_words.add_theme_font_size_override("font_size", 15)
-	_words.add_theme_color_override("font_color", Look.INK)
+	dress()
 	_words.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(_words)
 	var h := HBoxContainer.new()
@@ -56,7 +54,7 @@ static func notes(c, who: String) -> Array:
 	var war: bool = not c.sim.offensives.targets(who).is_empty()
 	var out := [["look", Say.pick("Армии отмечены на карте квадратами. Щёлкните свою армию, затем правой кнопкой район, куда ей идти: на карте появятся путь и срок. Внизу можно разделить армию, объединить её с другой или передать фронту.", "Armies are marked on the map by squares. Click an army of yours, then right-click the district it should go to: the map will show the road and the time. At the bottom you can divide the army, join it with another or give it to a front."), ""]]
 	if war:
-		out.append(["plan", Say.pick("Наступление нужно готовить несколько недель. Откройте штаб операций, выберите цель и войска, затем утвердите план.", "An offensive takes several weeks to prepare. Open the operations headquarters, choose the target and the troops, then approve the plan."), "offensive"])
+		out.append(["plan", Say.pick("Наступление нужно готовить несколько недель. Откройте штаб операций: там уже лежит план, который советует штаб. Его можно утвердить сразу или выбрать другую цель и другие войска.", "An offensive takes several weeks to prepare. Open the operations headquarters: the staff's own plan is already on the table. You can approve it at once or choose another target and other troops."), "offensive"])
 	else:
 		out.append(["focus", Say.pick("Сейчас страна ни с кем не воюет. Это время можно использовать для подготовки: выберите государственную программу, например строительство заводов или дорог.", "The country is not at war at present. Use this time to prepare: choose a state programme, such as building factories or roads."), "focus"])
 	out.append(["turn", Say.pick("Один ход длится неделю. Отдайте приказы и нажмите «Конец хода», чтобы войска и правительство их выполнили.", "One turn lasts a week. Give your orders and press “End turn” so that the troops and the government carry them out."), "turn"])
@@ -118,3 +116,9 @@ func _done() -> void:
 func _mark(n: int) -> void:
 	campaign.world.factions[player]["guide"] = n
 	moved.emit()
+
+func dress() -> void:
+	theme = Look.theme()
+	add_theme_stylebox_override("panel", Look.paper("sheet", Look.EDGE, 12, 8))
+	if _words != null:
+		_words.add_theme_color_override("font_color", Look.INK)

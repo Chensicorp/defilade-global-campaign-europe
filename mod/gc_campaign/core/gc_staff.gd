@@ -160,7 +160,7 @@ func name_of(p: Dictionary) -> String:
 	return _named(p)
 
 func post_of(p: Dictionary) -> String:
-	return str(p.get("post_ru", "")) if Tx.lang == "ru" else str(p.get("post", ""))
+	return str(p.get("post_ru", "")) if Tx.lang == "ru" else Lang.name(str(p.get("post", "")))
 
 func person(id: String) -> Dictionary:
 	for p in s().get("people", []):
@@ -219,7 +219,7 @@ func _ready_to_act() -> bool:
 
 static func money(x: float) -> String:
 	var out: String = Tx.t("$%.2f bn") % (x / 1000.0) if absf(x) >= 1000.0 else Tx.t("$%d m") % int(round(x))
-	return out.replace(".", ",").replace("-", "−") if Tx.lang == "ru" else out
+	return out.replace(".", ",").replace("-", "−") if Tx.lang != "en" else out
 
 # ------------------------------------------------------------------ the hydra: money up, damage down
 
@@ -1326,7 +1326,11 @@ func _land_week() -> void:
 	var now: Array = w.regions_of(F)
 	var lost: Array = st["land"].filter(func(id): return not id in now)
 	var got: Array = now.filter(func(id): return not id in st["land"])
-	var moved: Array = lost + got      # a village changing hands does not break the silence of the front, a town does
+	# A rising on the Volga is not the front: the other side at the talks looks at the line between the two armies.
+	var risen: Array = st.get("risen", []).filter(func(id): return not id in now) + lost.filter(func(id): return str(w.factions.get(w.regions[id]["owner"], {}).get("movement", "")) != "")
+	var back: Array = st.get("risen", [])
+	st["risen"] = risen
+	var moved: Array = (lost + got).filter(func(id): return not id in risen and not id in back)      # a village changing hands does not break the silence of the front, a town does
 	st["quiet"] = 0 if moved.any(func(id): return w.hub(id)) or w.land_in(moved) >= 0.2 else int(st["quiet"]) + 1
 	st["land"] = now
 	if in_power():

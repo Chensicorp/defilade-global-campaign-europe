@@ -55,9 +55,11 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 		var x := room(b, side)
 		if b[side] != player:
 			var share := Difficulty.foe_on_field(w)      # an easier campaign: the others stay in their army
-			if player_attacks:
+			if player_attacks and not b.has("guard"):       # a home guard is all in its own town
 				share *= State.thin(float(b.get("factor", 1.0)))
 			x["most"] = State.part_of(x["have"], x["most"], share)
+			var own := room(b, "attacker" if player_attacks else "defender")
+			_spare(x, State.force(own["have"], own["most"], null, own["on_foot"]), Difficulty.armour_over(w))
 		who[side] = State.force(x["have"], x["most"], b.get("pick") if b[side] == player else null, x["on_foot"])
 		if who[side].is_empty():
 			who[side] = {"rifles": 1}
@@ -95,6 +97,16 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 	b["order"] = order
 	b["player"] = player
 	return order
+
+static func _spare(foe: Dictionary, ours: Dictionary, over: int) -> void:
+	## Foot soldiers of a beginner against seven tanks learn nothing: on the easy level the enemy's machines beyond ours plus a few
+	## stay in their army. Counted by what we can send, not by what the player picks.
+	var room_for := int(ours.get("tank", 0)) + int(ours.get("ifv", 0)) + over
+	for k in ["tank", "ifv"]:
+		foe["most"][k] = mini(int(foe["most"].get(k, 0)), int(foe["have"].get(k, 0)))
+	while int(foe["most"]["tank"]) + int(foe["most"]["ifv"]) > room_for:
+		var k := "tank" if int(foe["most"]["tank"]) >= int(foe["most"]["ifv"]) else "ifv"
+		foe["most"][k] -= 1
 
 static func stand(time: String, mine: Array, theirs: Array) -> String:
 	## Foot without armour against armour is relieved a minute and a half earlier (never under five minutes): left alone in a
