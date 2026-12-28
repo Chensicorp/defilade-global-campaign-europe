@@ -1,11 +1,13 @@
 extends RefCounted
 ## The other languages of the texts in the data files (events, stories, cards, captions, names of movements).
-## The files hold Russian; data/world2026/lang/en/<name of the file>.json holds {"the Russian text exactly as in the file": "the English one"}, lang/es the same in Spanish.
-## Names (countries, districts, people, posts) have their Spanish in lang/es/names.json by the English name.
+## The files hold Russian; data/world2026/lang/en/<name of the file>.json holds {"the Russian text exactly as in the file": "the English one"}, lang/es the same in Spanish, lang/uk in Ukrainian.
+## Names (countries, districts, people, posts) are in names.json of lang/es and lang/uk by the English name.
 ## State and saves keep the Russian text, it is translated when it is shown: the language switches with the interface.
 ## A text without a translation is shown as it is; tests/test_lang.gd does not let one through.
 
 const Tx := preload("gc_text.gd")
+
+const Names := preload("gc_names.gd")
 
 const NAMES := "names"
 static var folder := ""           # .../lang, set by gc_campaign.localise()
@@ -54,25 +56,36 @@ static func everything(lang := "en") -> Dictionary:
 
 static func name(en: String) -> String:
 	## A country, a district, a person, a post in the language of the interface, by the English name. Not for Russian: the data has it.
-	return spanish(en) if Tx.lang == "es" else en
+	return named(en)
 
-static func spanish(en: String) -> String:
-	return str(_book("es").get(NAMES, {}).get(en, en))
+static func named(en: String, lang: String = Tx.lang) -> String:
+	if not Tx.BOOKS.has(lang):
+		return en
+	var known: Dictionary = _book(lang).get(NAMES, {})
+	if known.has(en) or lang != "uk":
+		return str(known.get(en, en))
+	var invented: String = Names.ukrainian(en)       # Latin letters do not stand in a Ukrainian sentence
+	return invented if invented != "" else en
 
-static func side(en: String, ru: String) -> String:
-	## The Spanish name of a country, a district or a movement.
-	var known: Dictionary = _book("es").get(NAMES, {})
+const MADE := {"es": [[" separatists", "Separatistas (%s)"], [" rebels", "Rebeldes (%s)"]],      # movements made by gc_ops.gd
+	"uk": [[" separatists", "Сепаратисти (%s)"], [" rebels", "Повстанці (%s)"]]}
+
+static func side(en: String, ru: String, lang: String = Tx.lang) -> String:
+	## The name of a country, a district or a movement in a language that has a book of names.
+	if not Tx.BOOKS.has(lang):
+		return en
+	var known: Dictionary = _book(lang).get(NAMES, {})
 	if known.has(en):
 		return known[en]
-	for x in [[" separatists", "Separatistas (%s)"], [" rebels", "Rebeldes (%s)"]]:      # made by gc_ops.gd
+	for x in MADE[lang]:
 		if en.ends_with(x[0]):
 			var of_ := en.trim_suffix(x[0])
 			return x[1] % known.get(of_, of_)
-	var said := told(ru, "movements", "es")
-	return en if said == ru else said
+	var own: Dictionary = _book(lang).get("movements", {})
+	return str(own.get(ru, _all[lang].get(ru, en)))
 
 static func form(en: String, how: String) -> String:
-	## A place, an officer or a unit of the repeated events with its preposition: the texts say {city.in}, {raion.from}, {unit.gen}.
+	## In Spanish. A place, an officer or a unit of the repeated events with its preposition: the texts say {city.in}, {raion.from}, {unit.gen}.
 	## A district is "el distrito de ...", a town has no article.
 	var s := ""
 	if en.ends_with(" District"):
@@ -95,6 +108,16 @@ static func form(en: String, how: String) -> String:
 		"ins":
 			return "con " + s
 	return s
+
+const VOWELS := "аеєиіїоуюя"
+const HEAVY := ["ль", "св", "хв", "тв", "зв", "дв"]
+
+static func smooth(before: String, place: String) -> String:
+	## Ukrainian says «у Києві» after a consonant and «в Києві» after a vowel. The forms are written with «у» (tools/words_uk.py), the word before decides.
+	var start := place.substr(2, 2).to_lower()
+	if place.begins_with("у ") and before.length() > 1 and before.right(1) == " " and before[-2].to_lower() in VOWELS and not (start.left(1) in "вф" or start in HEAVY):
+		return "в" + place.substr(1)
+	return place
 
 static func of(text, file := "") -> String:
 	## A text of the data in the language of the interface.
@@ -138,4 +161,4 @@ static func names(faction: Dictionary, ru: String, en := "") -> void:
 	## A movement gets its names in both languages (older saves knew only the Russian one).
 	faction["name_ru"] = ru
 	faction["name_en"] = en if en != "" else english(ru, "movements")
-	faction["name"] = ru if Tx.lang == "ru" else (side(faction["name_en"], ru) if Tx.lang == "es" else str(faction["name_en"]))
+	faction["name"] = ru if Tx.lang == "ru" else side(faction["name_en"], ru)

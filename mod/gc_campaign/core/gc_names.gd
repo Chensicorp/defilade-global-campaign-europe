@@ -3,6 +3,7 @@ extends RefCounted
 ## and keeps it in units/service_record.gd "first" and "last"; in the campaign the player's army may be any country's.
 
 const Tx := preload("gc_text.gd")
+const Uk := preload("gc_names_uk.gd")
 
 ## people -> [first names, last names], every name "Russian/English".
 const NAMES := {
@@ -59,7 +60,30 @@ const PEOPLE := {"RUS": "rus", "BLR": "rus", "KAZ": "rus", "bashkir": "rus", "gr
 	"GBR": "eng", "IRL": "eng", "MLT": "eng", "ulster": "eng", "FRA": "fra", "BEL": "fra", "committees": "fra", "ITA": "ita", "ESP": "esp", "PRT": "esp", "catalonia": "esp", "NLD": "deu",
 	"NOR": "nor", "SWE": "nor", "DNK": "nor", "ISL": "nor", "FIN": "fin", "EST": "fin", "LTU": "bal", "LVA": "bal", "CZE": "ces", "SVK": "ces", "HUN": "hun", "ROU": "rou", "MDA": "rou",
 	"SRB": "srb", "HRV": "srb", "BIH": "srb", "MNE": "srb", "SVN": "srb", "srpska": "srb", "BGR": "bgr", "MKD": "bgr", "GRC": "grc", "CYP": "grc", "TUR": "tur", "AZE": "tur", "ncyprus": "tur", "kurd_turkey": "tur",
-	"ARM": "arm", "GEO": "geo", "abkhazia": "geo", "ALB": "alb", "XKX": "alb", "ISR": "isr", "IRN": "irn", "kurd_iran": "irn"}
+	"ARM": "arm", "GEO": "geo", "abkhazia": "geo", "ALB": "alb", "XKX": "alb", "ISR": "isr", "IRN": "irn", "kurd_iran": "irn",
+	"basque": "esp", "scotland": "eng", "corsica": "fra", "padania": "ita", "ibar": "srb"}
+
+## Surnames of invented generals where the list above is shared with a neighbour.
+const OFFICERS := {
+	"NLD": "Де Врис/De Vries Янсен/Jansen Баккер/Bakker Виссер/Visser Смит/Smit Мейер/Meijer Мюлдер/Mulder Бос/Bos Петерс/Peters Хендрикс/Hendriks",
+	"PRT": "Силва/Silva Сантуш/Santos Феррейра/Ferreira Перейра/Pereira Оливейра/Oliveira Родригеш/Rodrigues Мартинш/Martins Соуза/Sousa Гомеш/Gomes Рибейру/Ribeiro",
+	"EST": "Тамм/Tamm Саар/Saar Сепп/Sepp Мяги/Magi Каск/Kask Кукк/Kukk Ребане/Rebane Ильвес/Ilves Пярн/Parn Кооп/Koop",
+	"LVA": "Берзиньш/Berzins Калниньш/Kalnins Озолс/Ozols Янсонс/Jansons Круминьш/Krumins Зариньш/Zarins Балодис/Balodis Витолс/Vitols Эглитис/Eglitis Петерсонс/Petersons",
+	"LTU": "Казлаускас/Kazlauskas Петраускас/Petrauskas Янкаускас/Jankauskas Стонкус/Stonkus Буткус/Butkus Жукаускас/Zukauskas Вилкас/Vilkas Урбонас/Urbonas Навицкас/Navickas Раманаускас/Ramanauskas",
+	"HRV": "Хорват/Horvat Ковачевич/Kovacevic Бабич/Babic Марич/Maric Юрич/Juric Новак/Novak Вукович/Vukovic Кнежевич/Knezevic Матич/Matic Павич/Pavic",
+	"SVN": "Новак/Novak Хорват/Horvat Краньц/Kranjc Зупанчич/Zupancic Поточник/Potocnik Майцен/Majcen Космач/Kosmac Видмар/Vidmar Голоб/Golob Турк/Turk",
+	"DNK": "Нильсен/Nielsen Йенсен/Jensen Хансен/Hansen Педерсен/Pedersen Андерсен/Andersen Кристенсен/Christensen Ларсен/Larsen Сёренсен/Sorensen Расмуссен/Rasmussen Мадсен/Madsen",
+	"SWE": "Андерссон/Andersson Юханссон/Johansson Карлссон/Karlsson Нильссон/Nilsson Эрикссон/Eriksson Линдберг/Lindberg Нюстрём/Nystrom Экман/Ekman Сандберг/Sandberg Бергстрём/Bergstrom"}
+
+static func surnames(faction: String) -> Dictionary:
+	## {surname: its Russian spelling}; {} for a side without a list of its own.
+	var out := {}
+	if not OFFICERS.has(faction) and not PEOPLE.has(faction):
+		return out
+	var all: String = OFFICERS[faction] if OFFICERS.has(faction) else NAMES[PEOPLE[faction]][1]
+	for pair in RegEx.create_from_string("([^/]+)/(De \\S+|\\S+)\\s*").search_all(all):
+		out[pair.get_string(2)] = pair.get_string(1)
+	return out
 
 static func of(faction: String, id: int) -> Array:
 	## [first, last] in the capitals and the language of the campaign; the same man always gets the same name.
@@ -69,6 +93,27 @@ static func of(faction: String, id: int) -> Array:
 	dice.seed = hash("%s|%d" % [faction, id])
 	for i in 2:
 		var all: PackedStringArray = lists[i].split(" ")
-		var pair: String = all[dice.randi() % all.size()]
-		out.append(pair.get_slice("/", 0 if Tx.lang == "ru" else 1).to_upper())
+		var n: int = dice.randi() % all.size()
+		out.append((all[n].get_slice("/", 0 if Tx.lang == "ru" else 1) if Tx.lang != "uk" else Uk.UK[PEOPLE.get(faction, "ara")][i].split(" ")[n]).to_upper())
 	return out
+
+static var _uk := {}
+
+static func ukrainian(en: String) -> String:
+	## The surname of an invented general by its English spelling, "" when it is not of these lists.
+	if _uk.is_empty():
+		_uk = Uk.MORE.duplicate()
+		for f in OFFICERS:
+			var said: PackedStringArray = Uk.OFFICERS[f].split("|")
+			var n := 0
+			for x in surnames(f):
+				if not _uk.has(x):
+					_uk[x] = said[n]
+				n += 1
+		for p in NAMES:
+			var all: PackedStringArray = NAMES[p][1].split(" ")
+			for n in all.size():
+				var x := all[n].get_slice("/", 1)
+				if not _uk.has(x):
+					_uk[x] = Uk.UK[p][1].split(" ")[n]
+	return str(_uk.get(en, ""))

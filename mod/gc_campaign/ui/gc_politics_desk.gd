@@ -30,7 +30,7 @@ func _build() -> void:
 	var fd: Dictionary = campaign.world.factions[player]
 	var box := _v(_plate, 8)
 	var head := _h(box, 8)
-	_text(head, Tx.t("POLITICS"), 22, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text(head, _title(), 22, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(head, "✕", _close)
 	var bars := _h(box, 10)
 	for k in [["stability", Say.pick("Страна", "The country")], ["war_support", Say.pick("Готовность воевать", "Will to fight")]]:
@@ -43,6 +43,9 @@ func _build() -> void:
 	var cols := _h(box, 14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_content(cols)
+
+func _title() -> String:
+	return Tx.t("POLITICS")
 
 func _pages(_box: Control) -> void:
 	pass      # gc_state_desk: more pages for a country with a campaign book
@@ -128,6 +131,7 @@ func _promise(v: Control) -> void:
 	_text(v, Tx.t("Name a city and the date by which the army will take it."), 12, DIM)
 	var ts: Array = campaign.sim.offensives.targets(player)
 	if ts.is_empty():
+		_text(v, Say.pick("Сейчас обещать нечего: рядом с нашей землёй нет земли противника.", "There is nothing to promise now: no enemy land lies next to ours."), 13, PALE)
 		return
 	if not (_promise_at in ts):
 		_promise_at = ts[0]

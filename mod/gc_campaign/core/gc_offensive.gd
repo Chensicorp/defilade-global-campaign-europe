@@ -46,7 +46,7 @@ const ACTIONS := {
 }
 const COUNTER := {
 	"scout": {"name": "Uncover the plan", "supply": 50.0, "text": "More drones and agents: we learn the target and the date."},
-	"brace": {"name": "Brace the defence", "supply": 100.0, "text": "Mines will be laid and new fortifications built in the region where the attack is expected."},
+	"brace": {"name": "Brace the defence", "supply": 100.0, "text": "New fortifications will be built in the region where the attack is expected."},
 }
 const BASE_PREP := 25.0
 const PREP_STEP := 30.0
@@ -871,12 +871,16 @@ func reasons(op: Dictionary, ready: float, kind: String) -> Array:
 	out.append(["Trenches and city", ground / sim.cover_at(op["target"]) - 1.0])
 	return out.filter(func(x): return absf(float(x[1])) >= 0.01)
 
+func on_the_way(op: Dictionary) -> int:
+	## Armies of the operation that have not reached the start line yet.
+	return _troops(op).filter(func(x): return x["region"] != op["target"] and not _borders(x["region"], op["target"])).size()
+
 func estimate(op: Dictionary) -> Dictionary:
-	## The odds of an operation under way, if it struck this week.
+	## The odds of an operation under way, if it struck this week: only with the troops that already stand by the target.
 	var kind: String = sim.weather.at(op["target"])
 	var ready: float = float(op.get("ready0", 0.0)) if op["stage"] == "assault" else readiness(op)
 	var att := 0.0
-	for a in _troops(op):
+	for a in _troops(op).filter(func(x): return x["region"] == op["target"] or _borders(x["region"], op["target"])):
 		att += w.army_power(a) * sim.nation.general_factor(a, true)
 	att *= _factor(op, ready, kind) + float(sim.field.order_of(op)["factor"]) + float(op.get("boost", 0.0))
 	att *= _season(op)
@@ -1015,7 +1019,7 @@ func end_turn() -> void:
 		if not w.factions[f]["alive"]:
 			w.offensives.erase(op)
 			continue
-		if target["owner"] == f or (op["stage"] == "assault" and w.allied(f, target["owner"])) or (op["stage"] == "assault" and str(target.get("core", "")) == target["owner"] and not w.at_war(f, target["owner"])):
+		if target["owner"] == f or (op["stage"] == "assault" and w.allied(f, target["owner"])) or (op["stage"] == "assault" and target["owner"] != op["enemy"] and str(target.get("core", "")) == target["owner"] and not w.at_war(f, target["owner"])):
 			if op["plan"] == HASTY:
 				_close(op, "success", Tx.t("%s is taken by an attack off the march") % target["name"])
 				continue

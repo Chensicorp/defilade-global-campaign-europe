@@ -10,6 +10,8 @@ extends RefCounted
 const Tx := preload("gc_text.gd")
 const State := preload("gc_battle_state.gd")
 const FieldSky := preload("gc_sky.gd")
+const Ground := preload("gc_ground.gd")
+const Prep := preload("gc_prep.gd")
 const Words := preload("gc_staff_words.gd")
 const SMALL := 4.0            # power of the weaker side below which a clash is a skirmish
 const ONE_SIDED := 4.0        # ... or our superiority that leaves nothing to decide
@@ -70,6 +72,10 @@ func can_storm(b: Dictionary) -> bool:
 func stakes(b: Dictionary, f: String) -> Array:
 	## What the battle decides, in plain words.
 	var name: String = w.regions[b["region"]]["name"]
+	if b["attacker"] == f and b.get("local", false):
+		return [Words.pick("Наша бригада атакует передовые траншеи противника, дальше она не пойдёт", "One of our brigades attacks the enemy's forward trenches and will go no further"),
+			Words.pick("При победе противник потеряет линию траншей, но район останется у него: %s", "A victory costs the enemy a trench line, but the district stays his: %s") % name,
+			Words.pick("При поражении бригада вернётся на свои позиции", "After a defeat the brigade returns to its own positions")]
 	if b["attacker"] == f:
 		return [Tx.t("A decisive victory takes %s at once, without a siege") % name if can_storm(b) else
 				Tx.t("A decisive victory tears two trench lines open; without a prepared operation it cannot take %s") % name,
@@ -149,7 +155,21 @@ func works(b: Dictionary) -> int:
 	## Trench lines on the field, 0 to 3: what they have dug there lately or the fortifications of the region, whichever is more. The odds count
 	## both; without the second a fortress of the map was open ground in Defilade (Zaporizhzhia, "little hope", taken without a loss).
 	var r: Dictionary = w.regions[b["region"]]
-	return clampi(maxi(int(b.get("dug", 0)), int(r.get("fort", 0)) if b["defender"] == r["owner"] else 0), 0, 3)
+	return clampi(maxi(int(b.get("dug", 0)), int(r.get("fort", 0)) if b["defender"] == r["owner"] else 0), 0, 1 if b.get("forward", false) else 3)
+
+func _armour(b: Dictionary, who: String) -> bool:
+	var f: Dictionary = b.get("order", {}).get("force", {}).get(who, {})
+	return int(f.get("tank", 0)) + int(f.get("ifv", 0)) > 0
+
+func clock_lines(b: Dictionary) -> Array:
+	## How long a defence lasts and how much of that is left to dig in. The card has it at the top: in a small window the rest is scrolled for.
+	var order: Dictionary = b.get("order", {})
+	var out := []
+	if order.has("hold"):
+		out.append(Tx.t("Hold for %s minutes") % Prep.stand(order))
+		if Prep.has(order):
+			out.append(Tx.t("%d of them to dig in before they come") % (Prep.seconds(order) / 60))
+	return out
 
 func field_lines(b: Dictionary, f: String) -> Array:
 	## The preparation as the player will meet it on the field: [[+1 | 0 | -1, text]].
@@ -159,11 +179,11 @@ func field_lines(b: Dictionary, f: String) -> Array:
 	var lines := mini(2, int(d.get("dug", 0)))
 	var before := int(b.get("order", {}).get("ground", {}).get("battles", 0))
 	if before > 0:
-		out.append([0, Tx.t("The same field as before, battles fought here: %d") % before])
+		out.append([0, Tx.t("Battles fought in this district before: %d") % before])
 	var sky := str(d.get("weather", "clear"))
 	if sky in FieldSky.HIDES:
 		out.append([1 if att else -1, Tx.t("Nobody sees far: we start closer to them") if att else Tx.t("Nobody sees far: they come up close unseen")])
-	elif sky == "mud":
+	elif sky == "mud" and _armour(b, "player" if att else "enemy"):
 		out.append([-1 if att else 1, Tx.t("Mud: our armour comes late") if att else Tx.t("Mud: their armour comes late")])
 	var old := int(d.get("old_trench", 0))
 	out.append([0, Tx.t(["We attack from the north", "We attack from the east", "We attack from the south", "We attack from the west"][int(b.get("order", {}).get("side", 0))] if att
@@ -191,8 +211,6 @@ func field_lines(b: Dictionary, f: String) -> Array:
 		if bool(d.get("their_guns", false)):
 			out.append([-1, Tx.t("Their mortars answer once you are in")])
 	else:
-		if b.get("order", {}).has("hold"):
-			out.append([0, Tx.t("Hold for %s minutes") % str(b["order"]["hold"])])
 		out.append([1, Tx.t("Our trench lines: %d") % lines] if lines > 0 else [-1, Tx.t("We have no trenches here")] if old == 0 else [1, Tx.t("We sit in the trench of an earlier battle")])
 		if str(d.get("plan", "")) == "waves":
 			out.append([-1, Tx.t("Infantry waves: more of them, but no armour")])
@@ -218,6 +236,8 @@ func _guns(s: Dictionary, ids: Array, f: String) -> bool:
 	## Guns and mortars that have something to fire.
 	return int(s["units"].get("artillery", 0)) + int(s["units"].get("mortar", 0)) > 0 and float(State.condition(w, ids, f)["guns"]) >= 0.4
 
+const DOUBT := 0.8               # below this in the staff's estimate a garrison on foot strikes back while the fight for its trench goes on
+
 func dress(b: Dictionary, f: String) -> void:
 	## Everything the map knows about this battle, for gc_battlefield.gd.
 	var att: bool = b["attacker"] == f
@@ -227,7 +247,7 @@ func dress(b: Dictionary, f: String) -> void:
 	var plan := str(op.get("plan", ""))
 	# Nobody has dug here this time, but a trench of an earlier battle is still a trench.
 	var lines := works(b)
-	var old := mini(1, int(sim.w.regions[b["region"]].get("ground", {}).get("trench", 0))) if lines == 0 else 0
+	var old := mini(1, Ground.trench_at(sim.w.regions[b["region"]].get("ground", {}), b.get("order", {}).get("site", {}))) if lines == 0 else 0
 	var d := {"dug": lines, "old_trench": old, "plan": plan, "weather": str(b.get("weather", "clear")),
 		"our_guns": _guns(ours, b["attackers"] if att else b["defenders"], f),
 		"their_guns": _guns(theirs, b["defenders"] if att else b["attackers"], b["defender"] if att else b["attacker"])}
@@ -238,6 +258,7 @@ func dress(b: Dictionary, f: String) -> void:
 			known = float(op["seen0"])
 		d["name"] = str(op.get("name", ""))
 		d["recon"] = recon
+		d["doubt"] = float(b.get("chance", 1.0)) < DOUBT
 		d["surprise"] = not op.is_empty() and int(op.get("assaults", 0)) == 0 and known < 30.0
 		d["barrage"] = d["our_guns"] and (plan == "fires" or str(op.get("order", "")) == "barrage") and float(op.get("stores", 0.0)) > 0.0
 		d["reserve"] = not op.is_empty() and plan != "waves" and float(op.get("ready0", 0.0)) >= 85.0
@@ -280,7 +301,8 @@ func judge(b: Dictionary, f: String) -> void:
 			g = "covered"
 	b["grade"] = g
 	b["fought"] = f
-	b["odds"] = odds(b, f)
+	if not b.has("odds"):
+		b["odds"] = odds(b, f)
 
 func after(b: Dictionary) -> void:
 	## The map moves. Called once the losses and the retreat are done, before the turn is finished.
@@ -295,7 +317,11 @@ func after(b: Dictionary) -> void:
 	var news := []
 	var ours: Array = b["attackers"] if att else b["defenders"]
 	var theirs: Array = b["defenders"] if att else b["attackers"]
-	if att and b["winner"] == f:
+	if att and b.get("local", false):
+		if b["winner"] == f:
+			_org(theirs, -0.35 if big else -0.2)
+			news.append(Words.pick("Передовые траншеи противника взяты, бригада вернулась на свои позиции", "The enemy's forward trenches have been taken, and the brigade has returned to its own positions"))
+	elif att and b["winner"] == f:
 		if big and can_storm(b):
 			r["stormed"] = f
 			r.erase("dug_t")

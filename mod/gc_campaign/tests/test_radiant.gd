@@ -121,3 +121,42 @@ func test_the_player_leads_two_battles_a_week_at_most() -> void:
 			w.add_army("UKR", id, {"rifles": 12, "tank": 4})
 			n += 1
 	eq(c._main_battles().size(), c.BATTLES)
+
+func test_civilian_life_is_told_of_our_own_towns() -> void:
+	## The bakers and mayors of Rylsk and Valuyki do not write to Kyiv.
+	var c = _new()
+	var ev = c.sim.events
+	for r in c.world.regions_of("RUS"):
+		if c.world.regions[r]["core"] == "RUS" and c.world.regions[r].has("area") and c.world.regions[r]["neighbors"].any(func(x): return c.world.regions[x]["owner"] == "UKR"):
+			c.world.set_owner(r, "UKR")
+	check(c.world.regions_of("UKR").any(func(r): return c.world.regions[r]["core"] == "RUS" and ev.radiant.words["places"].has(r)), "there is foreign land in our hands")
+	var n := 0
+	for id in ["r_bakery", "r_concrete", "r_rumour", "r_school_cellar", "r_dig"]:
+		for i in 25:
+			ev.radiant._book()["region"].clear()
+			ev.radiant._picked = {}
+			var cast: Dictionary = ev.radiant._cast(ev.events[id], "UKR")
+			if not cast.is_empty():
+				n += 1
+				eq(c.world.regions[cast["here"]]["core"], "UKR", id)
+	check(n > 50, "they still find a place: %d" % n)
+
+func test_stories_too_much_alike_keep_apart() -> void:
+	## Three forged recordings in a month are one too many. A single, a common and a repeated event are remembered in different books.
+	var c = _new()
+	var ev = c.sim.events
+	c.world.turn = 20
+	check(ev.condition({"apart": ["hs_forged", "g_blackout", "r_power"], "weeks": 6}, "UKR", ""), "nothing came yet")
+	c.world.events_done["hs_forged"] = 15
+	check(not ev.condition({"apart": ["hs_forged"], "weeks": 6}, "UKR", ""), "a single one")
+	check(ev.condition({"apart": ["hs_forged"], "weeks": 5}, "UKR", ""), "long enough ago")
+	c.world.event_last["g_blackout|POL"] = 19
+	check(ev.condition({"apart": ["g_blackout"], "weeks": 6}, "UKR", ""), "it was in another country")
+	c.world.event_last["g_blackout|UKR"] = 19
+	check(not ev.condition({"apart": ["g_blackout"], "weeks": 6}, "UKR", ""), "a common one")
+	ev.radiant._book()["last"]["r_power"] = 18
+	check(not ev.condition({"apart": ["r_power"], "weeks": 6}, "UKR", ""), "a repeated one")
+	for e in ev.events.values():
+		for x in e.get("when", []):
+			for id in x.get("apart", []):
+				check(ev.events.has(id), "%s keeps apart from an event that exists: %s" % [e["id"], id])

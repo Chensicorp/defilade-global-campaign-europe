@@ -1,4 +1,4 @@
-Global Campaign: Europe 1.1.0 - credits and licences
+Global Campaign: Europe 1.2.0 - credits and licences
 
 The licences below cover the photos only. CC BY-SA photos stay under the same CC BY-SA licence if you
 share them further, including changed copies. All photos were resized; event photos were also cropped
@@ -12,7 +12,7 @@ No real person was used as a reference. Any likeness is accidental. Real public 
 MAP
 Borders, coasts, roads, railways, ports and terrain: Natural Earth 1:10m, public domain, https://www.naturalearthdata.com
 
-EVENT PHOTOS (181)
+EVENT PHOTOS (205)
 
 images/winter_city.jpg
   shows: tram stop in Karlsruhe on a winter night
@@ -1642,6 +1642,222 @@ images/tv_studio_ru.jpg
   licence text: https://creativecommons.org/licenses/by/4.0
   source: https://commons.wikimedia.org/wiki/File:Opening_of_new_studio_of_GTRK_Tula_01.jpg
   changes: cropped, resized, common tone
+
+images/dragon_teeth.jpg
+  shows: Anti-tank dragon's teeth of the Westwall near Aachen, 2003
+  title: Westwall-Monschauer-Str-Schmithofer-Weg
+  author: Peter Tritthart
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:Westwall-Monschauer-Str-Schmithofer-Weg.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/dragon_snow.jpg
+  shows: Anti-tank dragon's teeth in the woods near Rötgen, Germany, 2025
+  title: 56th SBCT commemorates Battle of the Huertgen Forest with staff ride (8865399)
+  author: U.S. Army National Guard photo by Capt. Leanne Demboski
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:56th_SBCT_commemorates_Battle_of_the_Huertgen_Forest_with_staff_ride_(8865399).jpg
+  source: https://commons.wikimedia.org/wiki/File:56th_SBCT_commemorates_Battle_of_the_Huertgen_Forest_with_staff_ride_(8865399).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/fishing_boat.jpg
+  shows: A fishing boat off the coast of Malta
+  title: Fishing trawler (3730089942)
+  author: KNOW MALTA by Peter Grima from MALTA
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:Fishing_trawler_(3730089942).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG, name of the boat blurred
+
+images/truck_convoy.jpg
+  shows: A convoy of military trucks on a road in Finland, 2024
+  title: U S Marines Conduct Convoy Operations in Finland (8716324)
+  author: U.S. Marine Corps photo by Lance Cpl. Christian Salazar
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:U_S_Marines_Conduct_Convoy_Operations_in_Finland_(8716324).jpg
+  source: https://commons.wikimedia.org/wiki/File:U_S_Marines_Conduct_Convoy_Operations_in_Finland_(8716324).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/railway_bridge.jpg
+  shows: A freight train on a bridge over the Gudbrandsdalslågen river, Norway, 2020
+  title: CN 185 Kvam - Sjoa
+  author: Kabelleger / David Gubler
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:CN_185_Kvam_-_Sjoa.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tractors.jpg
+  shows: Tractors in a field near Radoszowy, Poland, 2012
+  title: 2012-09 Radoszowy 41
+  author: Ralf Lotys (Sicherlich)
+  licence: CC BY 4.0
+  licence text: https://creativecommons.org/licenses/by/4.0
+  source: https://commons.wikimedia.org/wiki/File:2012-09_Radoszowy_41.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/weather_balloon.jpg
+  shows: Launching a weather balloon in the polar night, Spitsbergen, 2011
+  title: Atmosfääri sondeerimine
+  author: Timo Palo
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Atmosf%C3%A4%C3%A4ri_sondeerimine.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/mine_sign.jpg
+  shows: A minefield of 1982 in the Falkland Islands, 2003
+  title: Falklands-Minefield
+  author: Apcbg
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:Falklands-Minefield.JPG
+  source: https://commons.wikimedia.org/wiki/File:Falklands-Minefield.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/container_port.jpg
+  shows: Port cranes in Hamburg at sunset
+  title: HH Hafen Kontainerbruecken Sonnenuntergang 2015-03-23 19-55-39 - 0045
+  author: Usien
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:HH_Hafen_Kontainerbruecken_Sonnenuntergang_2015-03-23_19-55-39_-_0045.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/submarine.jpg
+  shows: A Dutch navy ship escorting a Russian submarine in the North Sea, 2015
+  title: Zr. Ms. Johan de Witt intercepts Kilo class submarine
+  author: Defensie
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Zr._Ms._Johan_de_Witt_intercepts_Kilo_class_submarine.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/hospital_ward.jpg
+  shows: A ward of a new hospital in Apatzingán, Mexico, 2015
+  title: Inauguración del Hospital Regional de Apatzingán. (20503993770)
+  author: Presidencia de la República Mexicana
+  licence: CC BY 2.0
+  licence text: https://creativecommons.org/licenses/by/2.0
+  source: https://commons.wikimedia.org/wiki/File:Inauguraci%C3%B3n_del_Hospital_Regional_de_Apatzing%C3%A1n._(20503993770).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/bunker.jpg
+  shows: The entrance to an underground bunker in Berlin-Britz, 2026
+  title: Berlin-Britz-Tiefbunker-Massiner-Weg-100-I
+  author: Bildarbeiter
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Berlin-Britz-Tiefbunker-Massiner-Weg-100-I.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/lithuania_town.jpg
+  shows: A street in Marijampolė, Lithuania, 2013
+  title: Marijampolė - panoramio
+  author: Raimundas Budzeika
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:Marijampol%C4%97_-_panoramio.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/car_factory.jpg
+  shows: The assembly line of a car factory in Gliwice, Poland, 2015
+  title: 001 Car factory assembly line - Opel factory in Gliwice, Poland
+  author: Marek Ślusarczyk (Tupungato) Photo portfolio
+  licence: CC BY 3.0
+  licence text: https://creativecommons.org/licenses/by/3.0
+  source: https://commons.wikimedia.org/wiki/File:001_Car_factory_assembly_line_-_Opel_factory_in_Gliwice,_Poland.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/coal_mine.jpg
+  shows: A coal mine in Silesia, Poland, 2008
+  title: Kopalni-wegla-kamiennego-Ziemowit-w-Lędzinach
+  author: Adampach
+  licence: CC BY-SA 3.0
+  licence text: http://creativecommons.org/licenses/by-sa/3.0/
+  source: https://commons.wikimedia.org/wiki/File:Kopalni-wegla-kamiennego-Ziemowit-w-L%C4%99dzinach.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/parliament.jpg
+  shows: The meeting hall of the Prague city council, 2009
+  title: MHMP sal
+  author: Petr Vilgus
+  licence: CC BY-SA 3.0
+  licence text: https://creativecommons.org/licenses/by-sa/3.0
+  source: https://commons.wikimedia.org/wiki/File:MHMP_sal.JPG
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/school_children.jpg
+  shows: A school bus in Mannheim, Germany, 2025
+  title: Schulbus, 1, Schönau, Mannheim
+  author: GeorgDerReisende@Vicuna
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Schulbus,_1,_Sch%C3%B6nau,_Mannheim.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG, number plate blurred
+
+images/suitcases.jpg
+  shows: A help point for refugees at Warsaw Central station, 2022
+  title: 20220401 130036 April 2022 in Warsaw
+  author: Rakoon
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:20220401_130036_April_2022_in_Warsaw.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/victory_crowd.jpg
+  shows: Festive fireworks over a crowd in a suburb of Lille, France, 2009
+  title: 100 ans Grand Boulevard
+  author: Pascaline Chombart, un agent de LMCU
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:100_ans_Grand_Boulevard.jpg
+  source: https://commons.wikimedia.org/wiki/File:100_ans_Grand_Boulevard.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/march.jpg
+  shows: A trade union march in Brussels
+  title: ABVV-FGTB protest against the 1996 wage margin law, September 24, 2021, Brussels
+  author: DimiTalen
+  licence: CC0
+  licence text: http://creativecommons.org/publicdomain/zero/1.0/deed.en
+  source: https://commons.wikimedia.org/wiki/File:ABVV-FGTB_protest_against_the_1996_wage_margin_law,_September_24,_2021,_Brussels.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tanks_snow.jpg
+  shows: An infantry fighting vehicle on the range of a training centre in Kovrov, Russia, 2011
+  title: 467th Guards District Training Center (414-06)
+  author: Vitaly V. Kuzmin
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:467th_Guards_District_Training_Center_(414-06).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/tank_repair.jpg
+  shows: Czech soldiers load a tank onto a trailer, Parsberg, Germany, 2015
+  title: Czech Army prepares for Allied Spirit II at Hohenfels 150803-A-ZK151-155
+  author: Staff Sgt. Jerry Boffen
+  licence: Public domain
+  licence text: https://commons.wikimedia.org/wiki/File:Czech_Army_prepares_for_Allied_Spirit_II_at_Hohenfels_150803-A-ZK151-155.jpg
+  source: https://commons.wikimedia.org/wiki/File:Czech_Army_prepares_for_Allied_Spirit_II_at_Hohenfels_150803-A-ZK151-155.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/broad_gauge.jpg
+  shows: A goods train on the broad-gauge line near Bukowno, Poland, 2022
+  title: 06.07.22 Bukowno ST44-2059+ST44-2054 (52220852266)
+  author: Phil Richards from London, UK
+  licence: CC BY-SA 2.0
+  licence text: https://creativecommons.org/licenses/by-sa/2.0
+  source: https://commons.wikimedia.org/wiki/File:06.07.22_Bukowno_ST44-2059%2BST44-2054_(52220852266).jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
+
+images/dark_tanker.jpg
+  shows: A ship at sunset off the coast of Zeeland, the Netherlands, 2022
+  title: Zoutelande (NL), Strand, Buhnen -- 2022 -- 4988
+  author: Dietmar Rabich
+  licence: CC BY-SA 4.0
+  licence text: https://creativecommons.org/licenses/by-sa/4.0
+  source: https://commons.wikimedia.org/wiki/File:Zoutelande_(NL),_Strand,_Buhnen_--_2022_--_4988.jpg
+  changes: cropped to 16:9, reduced, saved as JPEG
 
 PORTRAITS (142)
 

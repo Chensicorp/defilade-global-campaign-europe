@@ -18,6 +18,7 @@ extends RefCounted
 
 const Tx := preload("gc_text.gd")
 const Lang := preload("gc_lang.gd")
+const Names := preload("gc_names.gd")
 const Politics := preload("gc_politics.gd")
 const Difficulty := preload("gc_difficulty.gd")
 const Words := preload("gc_staff_words.gd")
@@ -67,6 +68,7 @@ const OWN_NAMES := {"TUR": ["Yilmaz", "Demir", "Kaya", "Aydin", "Arslan"], "AZE"
 	"UKR": ["Bondar", "Kravchuk", "Lysenko", "Melnyk", "Moroz", "Savchenko", "Tkachenko"]}
 
 var w = null
+var surnames := Callable()       # {surname: its Russian spelling} for the generals of a country; set by gc_europe.gd
 
 func _init(world) -> void:
 	w = world
@@ -288,6 +290,9 @@ func aid_targets(donor: String) -> Array:
 	for f in w.factions:
 		if f == donor or not w.factions[f]["alive"] or w.enemies_of(f).is_empty():
 			continue
+		if dd.has("europe") and f == "UKR":           # the campaign of the common staff: the war at home does not stop the convoys
+			out.append(f)
+			continue
 		# A rising at home stops the help; an ally the player deals with sends half (gc_allies).
 		if not (states if w.factions[f].get("allies", {}).has(donor) else busy).is_empty():
 			continue
@@ -370,7 +375,7 @@ func on_army_destroyed(a: Dictionary) -> void:
 			g["army"] = ""
 			if w.rng.randf() < GENERAL_LOST:
 				pool.erase(g)
-				w.note("general", Tx.t("%s general %s is lost with his army") % [_n(a["faction"]), g["name"]], {"faction": a["faction"]})
+				w.note("general", Tx.t("%s general %s is lost with his army") % [_n(a["faction"]), Lang.person(g)], {"faction": a["faction"]})
 			return
 
 func _news(f: String, d: float) -> void:
@@ -479,13 +484,20 @@ func assign_generals(f: String) -> void:
 func _fictional(f: String) -> Dictionary:
 	var traits := ["assault", "line", "armor", "line", "assault"]
 	var n: int = w.factions[f].get("generals", []).size() + 1
-	var names: Array = OWN_NAMES.get(f, FICTIONAL.keys().slice(0, 20))
-	var taken: Array = w.factions[f].get("generals", []).map(func(g): return g["name"])
-	var free: Array = names.filter(func(x): return not x in taken)
+	var own: Dictionary = surnames.call(f) if surnames.is_valid() else {}
+	if own.is_empty() and not OWN_NAMES.has(f):          # a rising has the names of its own land: no General Taylor with the Kurds
+		own = Names.surnames(f.right(3).to_upper() if f.begins_with("rebels_") or f.begins_with("sep_") else f)
+	var names: Array = own.keys() if not own.is_empty() else OWN_NAMES.get(f, ARAB)
+	var taken: Array = w.factions[f].get("generals", []).map(func(g): return str(g["name"]))
+	var spare := func(x): return not taken.any(func(t): return t == x or t.ends_with(" " + x))
+	var free: Array = names.filter(spare)
+	if free.is_empty():              # a large army: the surnames of its soldiers
+		own = Names.surnames(f)
+		free = own.keys().filter(spare)
 	if not free.is_empty():
 		names = free
 	var gname: String = names[w.rng.randi() % names.size()]
-	return {"id": "%s-G%d" % [f, n], "name": gname, "name_ru": FICTIONAL[gname],
+	return {"id": "%s-G%d" % [f, n], "name": gname, "name_ru": own.get(gname, FICTIONAL.get(gname, gname)),
 		"post": "", "photo": "", "level": 1 + w.rng.randi() % 2, "trait": traits[w.rng.randi() % traits.size()],
 		"wins": 0, "army": "", "fictional": true}
 

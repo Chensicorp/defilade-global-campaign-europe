@@ -49,6 +49,12 @@ static func advisor(f: String) -> String:
 	## The chief of staff who speaks to the player.
 	return {"RUS": _file("rus", 33), "BLR": _file("rus", 33), "UKR": _file("ukr", 8)}.get(f, _file("eur", 8))
 
+const TEAM := ["chief", "field", "minister", "diplomat", "interior", "spy", "rival", "reporter", "captain", "rebel"]
+
+static func team(role: String) -> String:
+	## The people of the campaign "Europe": one face for each part, whatever the country calls them.
+	return _file("team", TEAM.find(role))
+
 static func chief() -> String:
 	return _file("staff", 15)
 

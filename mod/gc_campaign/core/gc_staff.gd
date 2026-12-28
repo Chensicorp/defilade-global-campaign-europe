@@ -54,7 +54,8 @@ const TRAITOR := 20.0             # loyalty below which a man starts to write th
 const ORDER_EVERY := [2, 4]       # weeks between a report and the next order
 const ORDER_TIME := [5, 8]
 const CARD_EVERY := [3, 4]
-const CARD_REPEAT := 24
+const CARD_REPEAT := 99            # a small card is met once in a campaign
+const CARD_WAIT := 7               # weeks without a small card, and then nothing new begins before it
 const CASES := 2                  # investigations at a time
 const CASE_STEP := 25.0
 const CASE_JAIL := 60.0
@@ -621,11 +622,17 @@ func _give_order() -> void:
 	if pool.any(func(id): return w.hub(id)):
 		pool = pool.filter(func(id): return w.hub(id))      # the Kremlin reads the names of towns, not of villages
 	pool.sort()
+	# Another town than last time, if the front has one; when all have been named, the one named longest ago.
+	var told: Dictionary = st.get("towns", {})
+	var oldest: int = pool.map(func(id): return int(told.get(id, -1))).min()
+	pool = pool.filter(func(id): return int(told.get(id, -1)) == oldest)
 	var region: String = pool[int(_roll("where") * pool.size()) % pool.size()]
 	var weeks: int = ORDER_TIME[0] + int(_roll("weeks") * (ORDER_TIME[1] - ORDER_TIME[0] + 1))
 	if float(st["trust"]) > 75.0:
 		weeks -= 1          # appetite comes with good news
 	st["order"] = {"kind": kind, "region": region, "due": w.turn + weeks, "given": w.turn, "far": kind == "take" and not region in sim.offensives.targets(F) and sim.offensives.stagings(F, region).is_empty()}
+	told[region] = w.turn
+	st["towns"] = told
 	st["ask"] = {"kind": "order"}
 	_log(order_text(), 0)
 
@@ -1096,6 +1103,8 @@ func ultimatum(f: String) -> Dictionary:
 	if yes:
 		_subdue(f)
 	elif not w.at_war(F, f):
+		if w.allied(F, f):
+			w.factions[f]["alliance"] = ""       # an ally that has been threatened is no longer one
 		w.declare_war(F, f, "ultimatum")
 	return _r(true, text)
 
@@ -1132,7 +1141,8 @@ func fitting() -> Array:
 	var have := facts()
 	var path: String = "power" if in_power() else str(s()["path"])
 	return book.get("cards", []).filter(func(c): return c["path"] == path and w.turn - int(s()["seen"].get(c["id"], -99)) >= (6 if c["id"] == "traitor" else CARD_REPEAT) \
-		and c["need"].all(func(k): return have.get(k, false)))
+		and c["need"].all(func(k): return have.get(k, false)) \
+		and not stories.tales().has(c.get("twin", "")))      # a story about the same thing has been told
 
 func _pick(sel: String) -> String:
 	var men := present().filter(func(p): return not p.get("honest", false))
@@ -1152,9 +1162,15 @@ func _pick(sel: String) -> String:
 			return men[0]["id"]
 	return men[int(_roll("who") * men.size()) % men.size()]["id"]
 
+func card_waits() -> bool:
+	## The pages and the repeated events have kept the small cards away for too long.
+	var last: int = s()["seen"].values().reduce(func(a, b): return maxi(int(a), int(b)), int(s()["start"]))
+	return w.turn - last >= CARD_WAIT and not fitting().is_empty()
+
 func _card_week() -> void:
 	var st := s()
-	if stories.week() or not st["ask"].is_empty() or w.turn < int(st["card_next"]):
+	var late := card_waits()
+	if stories.week(late) or not st["ask"].is_empty() or (w.turn < int(st["card_next"]) and not late):
 		return
 	var fit := fitting()
 	if fit.is_empty():
@@ -1269,7 +1285,7 @@ func answer(i: int) -> String:
 		out = news          # a page that tells the news itself needs no second telling
 	var hit: bool = o.has("risk") and _roll("risk" + str(c["id"])) < float(o["risk"]["chance"])
 	if hit:
-		out = fill(str(o["risk"]["text"]), who) if Stories.is_page(str(c["id"])) else (out + "\n\n" + fill(str(o["risk"]["text"]), who)).strip_edges()
+		out = fill(str(o["risk"]["text"]), who) if Stories.is_page(str(c["id"])) or o["risk"].has("instead") else (out + "\n\n" + fill(str(o["risk"]["text"]), who)).strip_edges()
 		apply(o["risk"]["fx"], who)
 	if Stories.is_page(str(c["id"])):
 		stories.answered(str(c["id"]), o, hit)
@@ -1385,7 +1401,7 @@ func _hydra_week() -> void:
 	_add("knows", level)
 	for p in present():
 		_loyal(p, float(TRIBUTES[int(st["tribute"])]["loyal"]) + 0.15 * (int(st["levels"][p["branch"]]) - 1))
-	if st["talking"]:
+	if st["talking"] and front_holds():        # while too much land is lost the go-betweens only wait: nothing to pay for
 		if float(st["cash"]) < TALKS_COST:
 			st["talking"] = false
 			_log(Tx.t("The talks have stopped: the go-betweens have not been paid"), -1)

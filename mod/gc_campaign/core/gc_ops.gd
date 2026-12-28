@@ -227,7 +227,7 @@ func data_targets(op: Dictionary, f: String) -> Array:
 			near[n] = true
 	var has_port := false
 	for r in w.regions_of(f):
-		if str(w.regions[r].get("port", "")) == "sea":
+		if sim.europe.ships(r):
 			has_port = true
 	var out := []
 	var ids: Array = w.regions.keys()
@@ -241,7 +241,7 @@ func data_targets(op: Dictionary, f: String) -> Array:
 		var mov: bool = str(w.factions[o].get("movement", "")) != ""
 		var ok := false
 		match str(op.get("target", "")):
-			"enemy_port": ok = w.at_war(f, o) and str(g.get("port", "")) == "sea" and has_port
+			"enemy_port": ok = w.at_war(f, o) and has_port and sim.europe.can_come_ashore(f, r)
 			"enemy_region": ok = w.at_war(f, o) and near.has(r)
 			"weak_neighbour": ok = not mine and not mov and near.has(r) and w.alliance_of(o) != w.alliance_of(f) and w.regions_of(o).size() > 1
 			"country": ok = not mine and not mov and w.factions[o]["capital"] == r and (near.has(r) or w.at_war(f, o)) and not w.allied(f, o)
@@ -250,7 +250,7 @@ func data_targets(op: Dictionary, f: String) -> Array:
 			"movement_region_own_core": ok = mov and str(g.get("core", "")) == f and _movement_type(o) != "extremist" and w.at_war(f, o)
 			"own_unrest": ok = mine and int(g.get("unrest", 0)) > 0
 			"own_region": ok = mine
-			"own_port": ok = mine and str(g.get("port", "")) != ""
+			"own_port": ok = mine and sim.europe.ships(r)
 			"own_frontier": ok = mine and w.is_frontier(r, f)
 			"country_self": ok = mine and w.factions[f]["capital"] == r
 		if ok and sim.events.conditions(op.get("when", []), f, r):

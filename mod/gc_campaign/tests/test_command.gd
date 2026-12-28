@@ -49,6 +49,9 @@ func test_men_and_machines_add_up_in_every_army() -> void:
 			c.step(orders)
 			while c.phase == c.Phase.BATTLES:
 				var b: Dictionary = c.world.pending_battles[0]
+				if b.has("sortie"):
+					c.settle(b["region"], "commander")
+					continue
 				var men: Dictionary = b["order"]["men"]
 				c.submit_result(b["region"], {"outcome": "won" if t % 2 else "lost", "men_start": {"BLUE": men["player"], "RED": men["enemy"]},
 					"men_left": {"BLUE": int(men["player"] * 0.6), "RED": int(men["enemy"] * 0.4)}})
@@ -56,7 +59,7 @@ func test_men_and_machines_add_up_in_every_army() -> void:
 				break
 			var n: Dictionary = M.park(who)["weeks"][-1]
 			var g := func(k: String) -> int: return int(n.get(k, 0))
-			eq(g.call("men_field"), int(had["men_field"]) + g.call("men_new") + g.call("men_fill") + g.call("men_gift") - g.call("men_lost") - g.call("men_away"), "%s week %d: men" % [who, t])
+			eq(g.call("men_field"), int(had["men_field"]) + g.call("men_new") + g.call("men_fill") + g.call("men_gift") + g.call("men_lent") + g.call("men_guard") - g.call("men_lost") - g.call("men_away"), "%s week %d: men" % [who, t])
 			for k in M.KINDS:
 				var came := 0
 				for s in ["works", "allies", "stores", "repair", "gift"]:
@@ -302,5 +305,5 @@ func test_the_words_about_both_sides_are_honest() -> void:
 		Tx.lang = l
 		var s: String = Say.balance(b)
 		check("400" in s and "1500" in s, s)
-		check(({"ru": "Но ", "en": "But ", "es": "Pero "}[l] in s), "and why it is hard all the same: " + s)
+		check(({"ru": "Но ", "en": "But ", "es": "Pero ", "uk": "Але "}[l] in s), "and why it is hard all the same: " + s)
 	Tx.lang = was

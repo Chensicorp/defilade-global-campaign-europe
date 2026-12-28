@@ -43,7 +43,8 @@ func _sync_phase() -> void:
 		phase = next
 		phase_changed.emit(from, next)
 
-func new_game(data_dir: String, scenario_file: String, world_seed: int, player_faction := "", regions_file := "") -> void:
+func new_game(data_dir: String, scenario_file: String, world_seed: int, player_faction := "", regions_file := "", book := "") -> void:
+	## book: "europe" = the campaign of the common staff (gc_europe), "" = what the country has.
 	## scenario_file and regions_file are relative to data_dir; regions default to the scenario's folder.
 	world = World.new()
 	var units = World.read_json(data_dir.path_join("units.json"))
@@ -57,6 +58,8 @@ func new_game(data_dir: String, scenario_file: String, world_seed: int, player_f
 	world.events_dir = str(scenario.get("events_dir", ""))
 	_wire(player_faction)
 	sim.events.apply_setup()
+	if book == "europe":
+		sim.europe.begin_new(player)
 	sim.outcome.begin(player)
 
 static func read_scenario(data_dir: String, scenario_file: String) -> Dictionary:
@@ -118,7 +121,11 @@ func load_game(path: String, player_faction := "", data_root := "") -> bool:
 	if player_faction == "auto":
 		player_faction = saved_player(world)
 	_wire(player_faction)
+	sim.europe.begin()
 	sim.outcome.begin(player)
+	# A battle that waits in a save of 1.1.0 was drawn up for the old field: no place, no time to dig in.
+	if world.pending_battles.any(func(b): return b.has("order") and b["order"].get("type", "") != "ambush" and not b["order"].has("site")):
+		relabel()
 	return true
 
 static func saved_player(w) -> String:
@@ -193,11 +200,19 @@ func _is_tactical(b: Dictionary) -> bool:
 		return false
 	if b["attacker"] != player and b["defender"] != player:
 		return false
-	if not every_skirmish and not sim.showdown.worth_fighting(b, player):
+	if b.has("sortie"):
+		bridge.sortie_order(b)
+		return true
+	var must: bool = every_skirmish or sim.europe.leads(b)
+	if not must and not sim.showdown.worth_fighting(b, player):
 		return false     # a skirmish: the commanders on the spot settle it
-	if not every_skirmish and not b.get("local", false) and not b.has("guard") and not b["region"] in _main_battles():
+	if not must and not b.get("local", false) and not b.has("guard") and not b["region"] in _main_battles():
 		return false     # the front is long: the player leads the battles that decide the week
-	bridge.battle_order(b, player)
+	_draw_up(b)
+	if not every_skirmish and not bridge.is_battle(b):
+		for k in ["order", "player", "sector"]:
+			b.erase(k)
+		return false     # a handful of them, also of a blow: nothing to lead
 	sim.showdown.dress(b, player)
 	return true
 
@@ -240,6 +255,25 @@ func recruit_package(region: String) -> Dictionary:
 	## One doctrine package of the player's faction, for the recruit button.
 	return ai.DOCTRINE.get(player, ai.DEFAULT).duplicate()
 
+func can_queue_recruits(region: String) -> Dictionary:
+	## One more package for the end of the week, after those already ordered. The week's income comes before the recruits.
+	if not world.regions.has(region) or world.regions[region]["owner"] != player:
+		return {"ok": false, "text": Tx.t("Select your region")}
+	if not world.regions[region]["supplied"]:
+		return {"ok": false, "text": Tx.pick("Район отрезан от столицы, новобранцам туда не добраться", "The district is cut off from the capital, recruits cannot reach it")}
+	var all: Dictionary = recruit_package(region)
+	for o in queue():
+		if o["kind"] == "recruit":
+			for k in o["units"]:
+				all[k] = int(all.get(k, 0)) + int(o["units"][k])
+	var bill: Dictionary = sim.cost_of(all)
+	var stock: Dictionary = world.factions[player]["stock"]
+	if float(bill["supply"]) > float(stock["supply"]) + maxf(0.0, sim.week_balance(player)):
+		return {"ok": false, "text": Tx.pick("Не хватит припасов на складах", "The depots are short of supplies for this")}
+	if float(bill["manpower"]) > float(stock["manpower"]) + float(sim.week_income(player)["manpower"]):
+		return {"ok": false, "text": Tx.pick("Не хватит людей в запасе", "The reserve is short of men for this")}
+	return {"ok": true, "text": ""}
+
 func pending_orders() -> Array:
 	var out := []
 	for b in world.pending_battles:
@@ -260,10 +294,10 @@ func auto_resolve_pending() -> void:
 		_close_battle(b)
 
 func _close_battle(b: Dictionary) -> void:
-	## A battle has its result. The last one ends the turn; a sortie was fought between turns and does not.
+	## A battle has its result. The last one ends the turn; a sortie the player ordered was fought between turns and does not.
 	world.pending_battles.erase(b)
 	sim.disband_guard(b)
-	if world.pending_battles.is_empty() and not b.has("sortie"):
+	if world.pending_battles.is_empty() and (not b.has("sortie") or b.get("week", false)):
 		sim.finish_turn()
 		sim.outcome.check(player)
 	_sync_phase()
@@ -280,12 +314,17 @@ func start_sortie(kind: String, region: String, op_id := "") -> Dictionary:
 		_sync_phase()
 	return chk
 
+func _draw_up(b: Dictionary) -> void:
+	## The bridge draws up both sides; how many of ours find room follows from the staff's estimate, so that the field agrees with the card.
+	b["chance"] = sim.showdown.odds(b, player)
+	bridge.battle_order(b, player)
+
 func order_delay(region: String) -> void:
 	## The waiting defence becomes a fighting withdrawal: hold them up, then bring the troops out.
 	for b in world.pending_battles:
 		if b["region"] == region and not b.has("sortie") and b["defender"] == player:
 			b["delay"] = true
-			bridge.battle_order(b, player)
+			_draw_up(b)
 			sim.showdown.dress(b, player)
 
 func relabel() -> void:
@@ -295,7 +334,7 @@ func relabel() -> void:
 		if b.has("sortie"):
 			bridge.sortie_order(b)
 		else:
-			bridge.battle_order(b, player)
+			_draw_up(b)
 			sim.showdown.dress(b, player)
 
 func set_force(region: String, pick: Dictionary) -> Dictionary:
@@ -303,7 +342,7 @@ func set_force(region: String, pick: Dictionary) -> Dictionary:
 	for b in world.pending_battles:
 		if b["region"] == region and not b.has("sortie"):
 			b["pick"] = pick
-			bridge.battle_order(b, player)
+			_draw_up(b)
 			sim.showdown.dress(b, player)
 			return b["order"]["force"]["player"]
 	return {}
@@ -319,6 +358,8 @@ func settle(region: String, how: String) -> void:
 					sim.sortie.call_off(b)
 				else:
 					sim.sortie.by_commander(b)
+			elif how == "withdraw" and b.get("local", false) and b["attacker"] == player:
+				b["status"] = "withdrawn"      # the staff only proposed it: the brigade has not left its trenches
 			else:
 				if how == "withdraw":
 					sim.showdown.withdraw(b, player)
@@ -335,6 +376,8 @@ func submit_result(region: String, result: Dictionary) -> bool:
 		return false
 	for b in world.pending_battles:
 		if b["region"] == region:
+			if not b.has("sortie"):
+				b["odds"] = sim.showdown.odds(b, player)      # what the staff said before the battle: whoever was called up during it is not in that
 			bridge.apply_result(b, result)
 			var att: bool = b["attacker"] == player
 			var before := [sim.showdown.count(b["attackers"] if att else b["defenders"]), sim.showdown.count(b["defenders"] if att else b["attackers"])]
@@ -349,6 +392,7 @@ func submit_result(region: String, result: Dictionary) -> bool:
 			if player == sim.staff.F:
 				sim.staff.on_battle(sim.showdown.last)
 			sim.outcome.fought(player, str(sim.showdown.last.get("grade", "")))
+			sim.europe.fought(b, str(sim.showdown.last.get("grade", "")))
 			_close_battle(b)
 			return true
 	return false

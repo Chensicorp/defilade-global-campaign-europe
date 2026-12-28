@@ -70,7 +70,7 @@ func test_stages_go_up_and_down() -> void:
 func test_the_choice_follows_the_front() -> void:
 	# [strain, land back, new risings, flags, last week, fate]
 	for x in [[90.0, 0.95, 0, [], false, "abdication"], [90.0, 0.5, 7, [], false, "civil_war"], [90.0, 0.5, 3, ["mem_regions"], false, "civil_war"], [90.0, 0.5, 2, [], false, "treaty"],
-			[90.0, 0.95, 0, ["mem_plot"], false, "abdication"], [90.0, 0.5, 0, ["mem_plot"], false, "palace"], [90.0, 0.5, 0, ["mem_talks"], false, "treaty"], [72.0, 0.5, 0, [], true, "treaty"], [67.0, 0.5, 0, [], true, "retirement"], [50.0, 0.3, 0, [], true, "retirement"],
+			[90.0, 0.7, 0, ["mem_plot"], false, "palace"], [90.0, 0.7, 3, ["mem_regions"], false, "civil_war"], [90.0, 0.7, 0, ["mem_regions"], false, "abdication"], [90.0, 0.7, 0, ["mem_talks"], false, "abdication"], [90.0, 0.5, 0, ["mem_plot"], false, "palace"], [90.0, 0.5, 0, ["mem_talks"], false, "treaty"], [72.0, 0.5, 0, [], true, "treaty"], [67.0, 0.5, 0, [], true, "retirement"], [50.0, 0.3, 0, [], true, "retirement"],
 			[10.0, 0.0, 0, [], true, "stood"], [50.0, 0.3, 0, [], false, ""], [72.0, 0.5, 5, [], false, ""]]:
 		var c = _new()
 		_free(c, x[1])
@@ -280,7 +280,101 @@ func test_no_common_government_for_the_giant() -> void:
 func test_old_events_wait() -> void:
 	var c = _new()
 	check(c.sim.giant.muted("p_russia_coup") and c.sim.giant.muted("s_kazan"))
+	check(not c.sim.giant.muted("m_ukr_offer"), "Moscow dictates its terms while it holds")
 	_at(c, 50.0)
+	check(c.sim.giant.muted("m_ukr_offer"), "... and not when its troops refuse to fight")
 	check(not c.sim.giant.muted("p_russia_coup"))
 	_g(c)["fate"] = "treaty"
 	check(c.sim.giant.muted("p_russia_coup"))
+
+func test_the_hill_is_told_while_the_front_is_there() -> void:
+	var c = _new()
+	var w = c.world
+	var ev = c.sim.events
+	var here := "ukr_kramatorsk"
+	var enemy: Array = w.regions[here]["neighbors"].filter(func(n): return w.regions[n]["owner"] == "RUS")
+	check(not enemy.is_empty() and ev.condition({"front": here}, "UKR", ""), "the front is at the hill")
+	w.scheduled = [{"turn": w.turn, "id": "cf_truce"}]
+	for r in enemy:
+		w.set_owner(r, "UKR")
+	check(not ev.condition({"front": here}, "UKR", ""), "the front has gone")
+	ev.end_turn()
+	check(not w.events_done.has("cf_truce") and w.events_done.has("cf_grechka"), "nobody is left to call a truce: the commander comes for his award")
+	c = _new()
+	w = c.world
+	w.scheduled = [{"turn": w.turn, "id": "cf_truce"}]
+	w.set_owner(here, "RUS")
+	c.sim.events.end_turn()
+	check(not w.events_done.has("cf_truce") and not w.events_done.has("cf_grechka"), "a lost hill brings no award")
+
+func test_the_strike_is_offered_late() -> void:
+	## A way out of the war by one decision is for those who have already broken the giant at the front.
+	var c = _new()
+	var ev = c.sim.events
+	var when: Array = ev.events["mk_offer"]["when"]
+	c.world.flags["mem_wm_guard"] = 1
+	_free(c, 0.35)
+	_at(c, 72.0)
+	check(not ev.conditions(when, "UKR", "ukr_kyiv"), "a third of the land is too little")
+	_free(c, 0.55)
+	check(ev.conditions(when, "UKR", "ukr_kyiv"), "half of the land and a broken front")
+	_at(c, 40.0)
+	check(not ev.conditions(when, "UKR", "ukr_kyiv"), "the giant still holds")
+	check(ev.conditions(ev.events["mk_eve"]["when"], "UKR", "ukr_kyiv"), "a plan signed earlier goes on")
+
+func test_a_step_of_a_chain_waits_for_its_season() -> void:
+	var c = _new()
+	var w = c.world
+	w.month = 1
+	w.scheduled = [{"turn": w.turn, "id": "fb_wedding"}]
+	c.sim.events.end_turn()
+	check(not w.events_done.has("fb_wedding") and w.scheduled.size() >= 1, "nobody ploughs in January")
+	w.month = 4
+	c.sim.events.end_turn()
+	check(w.events_done.has("fb_wedding"), "in April the tractors come")
+
+func test_the_end_overtakes_the_pages_of_its_week() -> void:
+	var c = _new()
+	c.sim.events.fire(c.sim.events.events["ks_letter"], "UKR", "ukr_kyiv")
+	c.sim.events.fire(c.sim.events.events["cw_field"], "UKR", "ukr_kyiv")
+	c.sim.giant._end("kyiv")
+	var ids: Array = c.world.player_events.map(func(p): return str(p["id"]))
+	eq(ids, ["cw_field", "gf_kyiv"])
+
+func test_a_bitter_peace_and_a_hollow_victory() -> void:
+	## The two ends campaigns rarely reach: Kyiv stands and most of the country does not; the land is back and the state is not.
+	var c = _new()
+	var aim: Dictionary = c.sim.outcome.aim("UKR")
+	for id in c.sim.outcome.home("UKR"):
+		if id != "ukr_kyiv" and c.sim.outcome.have("UKR") >= int(c.sim.outcome.stand_at("UKR")):
+			c.world.set_owner(id, "RUS")
+	c.world.turn = int(aim["until"])
+	eq(c.sim.giant._choose(false, true, false), "lost")
+	c.sim.giant._end("lost")
+	_read(c)
+	eq(str(aim["verdict"]), "lost")
+	c = _new()
+	_free(c, 1.0)
+	c.world.factions["UKR"]["stability"] = 5.0
+	c.sim.giant._end("treaty")
+	_read(c)
+	eq(c.sim.giant.verdict(), "hollow")
+
+func test_all_the_land_back_is_an_abdication() -> void:
+	## Whatever was decided before: nothing is left to bargain for.
+	for flag in ["", "mem_plot", "mem_regions", "mem_talks"]:
+		var c = _new()
+		_free(c, 1.0)
+		_at(c, 50.0)
+		if flag != "":
+			c.world.flags[flag] = 1
+		eq(c.sim.giant._choose(true, false, false), "abdication", flag)
+
+func test_a_defeat_at_home_is_told_apart() -> void:
+	## Three governments fall while the army advances: the card must not speak of victors.
+	var c = _new()
+	_free(c, 0.8)
+	check(not c.sim.outcome.fell_at_home("UKR"))
+	c.world.factions["UKR"]["falls"] = 3
+	eq(c.sim.outcome.verdict("UKR"), "defeat")
+	check(c.sim.outcome.fell_at_home("UKR"), "the front holds")

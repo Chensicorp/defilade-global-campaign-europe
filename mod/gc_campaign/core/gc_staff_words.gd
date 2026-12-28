@@ -10,10 +10,16 @@ static func pick(ru: String, en: String) -> String:
 static func weeks(n: int) -> String:
 	if Tx.lang == "es":
 		return "%d semana%s" % [n, "" if n == 1 else "s"]
-	if Tx.lang != "ru":
+	if Tx.lang == "en":
 		return "%d week%s" % [n, "" if n == 1 else "s"]
-	var m := n % 100
-	return "%d %s" % [n, "недель" if m in range(11, 15) or n % 10 == 0 or n % 10 > 4 else ("неделя" if n % 10 == 1 else "недели")]
+	var many := n % 100 in range(11, 15) or n % 10 == 0 or n % 10 > 4
+	if Tx.lang == "uk":
+		return "%d %s" % [n, "тижнів" if many else ("тиждень" if n % 10 == 1 else "тижні")]
+	return "%d %s" % [n, "недель" if many else ("неделя" if n % 10 == 1 else "недели")]
+
+static func army_uk(n: int) -> String:
+	## «1-ша армія», «2-га армія», «12-та армія».
+	return "%d-%s армія" % [n, "та" if n % 100 in range(11, 15) else ("ва" if n == 40 else {1: "ша", 2: "га", 3: "тя", 7: "ма", 8: "ма"}.get(n % 10, "та"))]
 
 static func over(n: int) -> String:
 	## The same after "through", "ago", "lasted": «через 1 неделю».
@@ -106,7 +112,7 @@ static func time(weeks: int) -> String:
 	if weeks <= 8:
 		return pick("около двух месяцев", "about two months")
 	if weeks <= 30:
-		return pick("до полугода", "up to half a year")
+		return pick("меньше полугода", "less than half a year")
 	if weeks <= 60:
 		return pick("около года", "about a year")
 	return pick("больше года", "more than a year")
@@ -146,4 +152,4 @@ static func harm(key: String, add: float) -> String:
 		return ""
 	var bad: bool = add < 0.0 if key in LESS_IS_WORSE else add > 0.0
 	var said: String = d[key][2 if not bad else (1 if absf(add) >= 0.15 else 0)]
-	return Tx.es(said) if Tx.lang == "es" else said
+	return Tx.by(said) if Tx.lang != "ru" else said

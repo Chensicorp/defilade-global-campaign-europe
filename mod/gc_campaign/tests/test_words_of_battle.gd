@@ -36,6 +36,7 @@ func test_a_battle_speaks_one_language() -> void:
 	var was: String = Tx.lang
 	var latin := RegEx.create_from_string("[A-Za-z]")
 	var cyrillic := RegEx.create_from_string("[А-Яа-яЁё]")
+	var russian := RegEx.create_from_string("[ЫыЭэЁёЪъ]|(?<!\\p{L})(и|что|из|или|если|нет|бы)(?![\\p{L}-])")
 	var english := RegEx.create_from_string("(?i)\\b(the|and|with|from|they|of|enemy|is|are)\\b(?![áéíóúñ])")
 	var seen := {}
 	for o in _orders():
@@ -63,6 +64,15 @@ func test_a_battle_speaks_one_language() -> void:
 				check(false, "task without Spanish words: %s" % [t])
 		check(Tx.unknown.is_empty(), "no Spanish: %s" % [Tx.unknown.keys()])
 		Tx.unknown = null
+		Tx.lang = "uk"
+		Tx.unknown = {}
+		var uk: Dictionary = Mission.from_order(o.duplicate(true))
+		for s in _spoken(uk) + Words.tasks(uk).map(func(t): return t["text"]):
+			if s == "" or latin.search(s) != null or russian.search(s) != null:
+				check(false, "another language in a Ukrainian battle: %s" % s)
+		check(Tx.unknown.is_empty(), "no Ukrainian: %s" % [Tx.unknown.keys()])
+		Tx.unknown = null
+	eq(Words.say("Counterattack! They come from the south.").contains("з півдня"), true, "the side of the world in its form")
 	Tx.lang = "ru"
 	check(seen.size() >= 25, "most of the texts were tried: %d" % seen.size())
 	eq(Words.say("Counterattack! They come from the south."), "Контратака! Они идут с юга.")
@@ -83,6 +93,16 @@ func test_names_belong_to_the_country() -> void:
 				check(pair.count("/") == 1 and RegEx.create_from_string("^[А-Яа-яЁё]+/[A-Za-z]+$").search(pair) != null, "%s: %s" % [p, pair])
 	for f in Names.PEOPLE:
 		check(Names.NAMES.has(Names.PEOPLE[f]), f)
+	for p in Names.NAMES:
+		for i in 2:
+			eq(Names.Uk.UK[p][i].split(" ").size(), Names.NAMES[p][i].split(" ").size(), "Ukrainian names, " + p)
+	for f in Names.OFFICERS:
+		eq(Names.Uk.OFFICERS[f].split("|").size(), Names.surnames(f).size(), "Ukrainian surnames, " + f)
+	for x in preload("res://core/gc_nation.gd").FICTIONAL.keys() + Names.surnames("POL").keys() + Names.surnames("NLD").keys():
+		check(Names.ukrainian(x) != "", "an invented general without a Ukrainian name: " + x)
+	eq(Names.ukrainian("De Vries"), "Де Вріс")
+	Tx.lang = "uk"
+	check(RegEx.create_from_string("^[А-ЯІЇЄҐ’]+$").search(Names.of("UKR", 9)[1]) != null)
 	Tx.lang = "en"
 	check(RegEx.create_from_string("^[A-Z]+$").search(Names.of("UKR", 9)[1]) != null)
 	Tx.lang = was

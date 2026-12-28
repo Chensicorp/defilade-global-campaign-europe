@@ -24,8 +24,10 @@ extends SceneTree
 ##   --forces PAGE   open the men and machines desk (forces, week)
 ##   --politics PAGE open the politics desk (allies, country, courses)
 ##   --staff PAGE    the Russian General Staff, with --player RUS (choice, tree, money, kremlin, army, europe, peace, fork, card, order, report, blame, end; --path reform)
+##   --book europe   the campaign of the common staff;  --europe PAGE  its desk (staff, people);  --start europe  the choice of its country
 ##   --cabinet PAGE  a small window: focus, countries, papers, or a country id for its embassy
 ##   --supply PAGE   open the supply desk (troops, enemy)
+##   --thanks        the request for an opinion of the mod, as after the first won battle
 ##   --event ID      put this scenario event before the player (for screenshots of the decision window)
 
 const Campaign := preload("res://core/gc_campaign.gd")
@@ -51,7 +53,7 @@ func _init() -> void:
 		if player == "auto":
 			player = "UKR"
 		c = Campaign.new()
-		c.new_game("res://data", str(_opts.get("scenario", "world2026/scenario_crisis2027.json")), int(_opts.get("seed", 1)), player)
+		c.new_game("res://data", str(_opts.get("scenario", "world2026/scenario_crisis2027.json")), int(_opts.get("seed", 1)), player, "", str(_opts.get("book", "")))
 		_fresh = true
 	player = c.player
 	if _opts.has("shot") and str(_opts.get("offensive", "")) != "aim" and not c.sim.outcome.aim(player).is_empty():
@@ -109,6 +111,14 @@ func _setup() -> void:
 	if _opts.has("shot"):
 		c.world.factions.get(player, {})["guide"] = int(_opts["guide"]) if _opts.has("guide") else 99
 		screen.refresh()
+	if _opts.has("thanks"):
+		load("res://core/gc_text.gd").cfg = "user://gc_thanks_shot.cfg"
+		load("res://core/gc_text.gd").keep("nexus", "due")
+		screen.news_queue.clear()
+		screen.strike_queue.clear()
+		screen.report_queue.clear()
+		c.world.player_events.clear()
+		screen.refresh()
 	if _opts.has("cabinet"):
 		var pg := str(_opts["cabinet"])
 		match pg:
@@ -138,6 +148,16 @@ func _setup() -> void:
 			if "page" in screen._event_dlg and str(_opts["politics"]) in ["allies", "country", "courses"]:
 				screen._event_dlg.page = str(_opts["politics"])
 				screen._event_dlg._build()).call_deferred()
+	if _opts.has("europe"):
+		screen.news_queue.clear()
+		screen.strike_queue.clear()
+		screen.report_queue.clear()
+		c.world.player_events.clear()
+		screen.open_europe.call_deferred(str(_opts["europe"]))
+	if str(_opts.get("start", "")) == "europe":
+		(func():
+			screen._event_dlg._eu = player
+			screen._event_dlg._pick("EUROPE")).call_deferred()
 	if _opts.has("staff"):
 		_staff(str(_opts["staff"]))
 	if _opts.has("deal") and not c.sim.allies.of(player).is_empty():      # for screenshots: this ally's offer on the table

@@ -75,6 +75,26 @@ func test_a_beginner_is_not_run_over_by_tanks() -> void:
 	eq(most["recruit"], 2)
 	check(most["officer"] > 4, str(most))
 
+func test_tanks_do_not_attack_without_infantry() -> void:
+	## Poland, week 17: 31 men and 38 machines of the enemy were "worn out" for the staff and 12 machines on the field.
+	var c = _new("UKR", "officer")
+	var w = c.world
+	var ours: Dictionary = w.armies_of("UKR")[0]
+	var theirs: Dictionary = w.armies_of("RUS")[0]
+	ours["units"] = {"rifles": 20, "mg": 4}
+	theirs["units"] = {"rifles": 1, "tank": 2, "ifv": 2}
+	var hulls := func(men: int, attacks: bool) -> int:
+		c.sim.machines.set_men(theirs, men)
+		var b := {"region": ours["region"], "attacker": "RUS", "defender": "UKR", "attackers": [theirs["id"]], "defenders": [ours["id"]], "factor": 1.0, "turn": 1}
+		if not attacks:
+			b = {"region": theirs["region"], "attacker": "UKR", "defender": "RUS", "attackers": [ours["id"]], "defenders": [theirs["id"]], "factor": 1.0, "turn": 1}
+		var f: Dictionary = c.bridge.battle_order(b, "UKR")["force"]["enemy"]
+		return int(f.get("tank", 0)) + int(f.get("ifv", 0))
+	eq(hulls.call(30, true), 2, "hardly a man left to go with them")
+	check(hulls.call(30, false) == 4, "a garrison without men has a few more, not all of them")
+	theirs["units"]["rifles"] = 10
+	check(hulls.call(500, true) >= 10, "an attack with its infantry is as strong as before")
+
 func test_names_in_both_languages() -> void:
 	var lang: String = D.Words.Tx.lang
 	for l in D.Words.Tx.LANGS:

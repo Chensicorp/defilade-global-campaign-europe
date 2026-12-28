@@ -9,6 +9,7 @@ signal region_clicked(id: String)
 signal region_hovered(id: String)
 signal army_clicked(id: String, more: bool)
 signal region_ordered(id: String)
+signal legend_moved
 
 const Tx := preload("../core/gc_text.gd")
 const Say := preload("gc_say.gd")
@@ -137,9 +138,11 @@ func show_land(f: String) -> void:
 		var ll: Array = campaign.world.regions[spots[i]].get("lonlat", [0, 50])
 		var p := Vector2(float(ll[0]), float(ll[1]))
 		b = Rect2(p, Vector2.ZERO) if i == 0 else b.expand(p)
-	b = b.grow(5.0)
-	var all := _data_bounds()
-	zoom = clampf(minf(all.size.x / b.size.x, all.size.y / b.size.y), 1.0, 4.0)
+	b = b.grow(1.2)
+	b = Rect2(b.position - Vector2(0, b.size.y * 0.12), b.size * Vector2(1.0, 1.12))      # the south a little higher: the bar and the notes lie on the lower edge
+	zoom = 1.0
+	if size.x > 100.0 and size.y > 100.0:          # as close as the whole front allows: the counters of neighbours must not lie on each other
+		zoom = clampf(minf(size.x / (b.size.x * LON_SQUASH), size.y / b.size.y) / _scale(), 1.0, 9.0)
 	center = b.get_center()
 
 func look_at_region(id: String) -> void:
@@ -1059,6 +1062,7 @@ func _gui_input(e: InputEvent) -> void:
 	elif e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		if Rect2(Vector2(8, size.y - 30), Vector2(86, 22)).has_point(e.position):
 			legend_open = not legend_open
+			legend_moved.emit()
 			queue_redraw()
 			accept_event()
 			return

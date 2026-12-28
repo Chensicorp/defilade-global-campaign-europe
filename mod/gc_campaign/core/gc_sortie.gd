@@ -14,10 +14,11 @@ const RISK := 0.12            # a wiped-out party costs the army behind it this 
 const KINDS := {
 	"raid": {"name": "Raid their camp", "supply": SUPPLY, "title": "Raid on %s",
 		"text": "Six squads slip behind their line, burn what they find and come home. You lead them in Defilade; once a week.",
-		"stake": "Success throws their preparation back, burns stores and shakes the troops there"},
+		"stake": "If we succeed, the enemy will need longer to prepare his attack, lose part of his stores, and his troops here will be in disorder"},
 	"ambush": {"name": "Ambush a convoy", "supply": SUPPLY, "title": "Ambush in %s",
 		"text": "Four squads wait at the road for a supply convoy. You lead them in Defilade; once a week.",
-		"stake": "Success cuts the road, starves the armies behind it and brings trophies"},
+		"stake": "If we succeed, the road will be cut, the enemy armies nearby will go short of supplies, and part of the load will be ours"},
+	"hunt": {"name": "Round-up", "supply": 0.0, "title": "Round-up: %s", "text": "", "stake": ""},      # gc_europe.hunt proposes it and has its words
 }
 
 var w = null
@@ -27,12 +28,12 @@ func _init(world, simulation) -> void:
 	w = world
 	sim = simulation
 
-func party(f: String, region: String) -> String:
-	## Our strongest fit army next to the region.
+func party(f: String, region: String, at_home := false) -> String:
+	## Our strongest fit army next to the region (at home: also in it).
 	var best := ""
 	var p := 0.0
 	for a in w.armies_of(f):
-		if float(a["org"]) >= 0.3 and region in w.regions[a["region"]]["neighbors"] and w.army_power(a) > p:
+		if float(a["org"]) >= 0.3 and (region in w.regions[a["region"]]["neighbors"] or at_home and region == a["region"]) and w.army_power(a) > p:
 			p = w.army_power(a)
 			best = a["id"]
 	return best
@@ -69,6 +70,8 @@ func battle(f: String, kind: String, region: String, op_id := "") -> Dictionary:
 
 func call_off(b: Dictionary) -> void:
 	## The party never left: the supply comes back, the week is still used up.
+	if b["sortie"] == "hunt":
+		return
 	var s: Dictionary = w.factions[b["attacker"]]["stock"]
 	s["supply"] = float(s["supply"]) + SUPPLY
 
@@ -94,11 +97,14 @@ func apply(b: Dictionary, k := 1.0) -> Dictionary:
 		sim._apply_loss(b["attackers"], RISK * float(b["attacker_loss"]))
 	if b.has("defender_people_lost"):
 		sim.machines.write_off_people(b["defenders"], int(b["defender_people_lost"]), int(b["defender_people_wounded"]))
+	if b["sortie"] == "hunt":
+		news.append(sim.europe.hunted(b, won, k))
 	if not won:
 		for id in b["attackers"]:
 			if w.armies.has(id):
 				w.armies[id]["org"] = maxf(0.05, float(w.armies[id]["org"]) - 0.1)
-		news.append(Tx.t("The enemy was ready for the raid, and our group suffered losses"))
+		if b["sortie"] != "hunt":
+			news.append(Tx.t("Our ambush failed: the enemy fought our group off") if b["sortie"] == "ambush" else Tx.t("The enemy was ready for the raid, and our group suffered losses"))
 	elif b["sortie"] == "raid":
 		if not b.has("defender_people_lost"):
 			sim._apply_loss(b["defenders"], 0.08 * k * float(b["defender_loss"]))
@@ -113,7 +119,7 @@ func apply(b: Dictionary, k := 1.0) -> Dictionary:
 			op["damage"] = float(op["damage"]) + hit
 			op["stores"] = float(op["stores"]) * (1.0 - 0.3 * k)
 			news.append(Words.pick("Подготовка противника задержана, часть его запасов уничтожена", "The enemy's preparations have been delayed, and some of his supplies destroyed"))
-	else:
+	elif b["sortie"] == "ambush":
 		sim.logistics.break_way(b["region"], 0.6 * k)
 		var n := 0
 		for a in w.armies.values():
@@ -128,5 +134,5 @@ func apply(b: Dictionary, k := 1.0) -> Dictionary:
 		for id in b["attackers"]:
 			if w.armies.has(id):
 				w.armies[id]["xp"] = minf(1.0, float(w.armies[id]["xp"]) + 0.05 * k)
-	w.note("showdown", "%s: %s" % [Tx.t(KINDS[b["sortie"]]["title"]) % r["name"], "; ".join(news)], {"region": b["region"], "faction": f})
+	w.note("showdown", "%s: %s" % [Tx.t(KINDS[b.get("as", b["sortie"])]["title"]) % r["name"], "; ".join(news)], {"region": b["region"], "faction": f})
 	return {"won": won, "news": news}

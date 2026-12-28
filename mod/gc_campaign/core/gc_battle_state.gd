@@ -57,17 +57,41 @@ static func available(w, army_ids: Array) -> Dictionary:
 			out[k] = Machines.to_field(k, n)
 	return out
 
-static func in_battle(w, army_ids: Array, who: Dictionary) -> Dictionary:
+static func in_battle(w, army_ids: Array, who: Dictionary, beside := 1.0) -> Dictionary:
 	## Those on the field stand for the whole battle: {people, tank, ifv, artillery} of the map, never more than the armies have.
-	var out := {"people": men_in(who) * int(Machines.SCALE["people"])}
+	## beside: how many more stand for them where the sector was made narrow for a fair fight (gc_bridge._beside).
+	var out := {"people": int(men_in(who) * int(Machines.SCALE["people"]) * beside)}
 	for k in PER_SQUAD:
 		var n := 0
 		for id in army_ids:
 			if w.armies.has(id):
 				n += int(Machines.of(w.armies[id]).get(k, 0))
 		if int(who.get(k, 0)) > 0:
-			out[k] = mini(n, int(who[k]) * int(Machines.SCALE[k]))
+			out[k] = mini(n, int(int(who[k]) * int(Machines.SCALE[k]) * beside))
+	return at_most(w, army_ids, out)
+
+static func at_most(w, army_ids: Array, sent: Dictionary) -> Dictionary:
+	## Nobody loses more than he has: {people, tank ...} of the map cut down to the men and machines the armies have now.
+	var out := {}
+	for k in sent:
+		var n := 0
+		for id in army_ids:
+			if w.armies.has(id):
+				n += Machines.men_of(w.armies[id]) if k == "people" else int(Machines.of(w.armies[id]).get(k, 0))
+		out[k] = mini(int(sent[k]), n)
 	return out
+
+static func joined(w, army_ids: Array, sent: Dictionary, more: Dictionary) -> Dictionary:
+	## The same battle with the squads and machines called up during it. They stand for themselves only (Machines.SCALE), not for those who
+	## fight beside the sector: multiplied like the rest, 102 men on the field were 1918 of the map, more than both armies had (Valencia).
+	var called := {"people": men_in(more)}
+	for k in PER_SQUAD:
+		called[k] = int(more.get(k, 0))
+	var out := sent.duplicate()
+	for k in called:
+		if called[k] > 0:
+			out[k] = int(out.get(k, 0)) + called[k] * int(Machines.SCALE[k])
+	return at_most(w, army_ids, out)
 
 static func thin(factor: float) -> float:
 	## Share of the defenders who stand where the player strikes: he picks the place, they have the whole front to hold. The better the

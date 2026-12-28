@@ -3,6 +3,7 @@ extends RefCounted
 ## Land of the enemy held at the end is exchanged for the lost regions (liberate); a campaign book sets the price ("trade": regions for one).
 ##   liberate  at war, more of the homeland is lost than foreign land is held: take all of it back
 ##   conquer   at war and holding foreign land: hold the homeland and take TAKE regions more
+##   europe    the campaign of the common staff (gc_europe has its own ends)
 ##   endure    at peace: come through the years of the crisis without losing the homeland
 ## The end comes with the aim reached, the fall of the country, the end of the war or the last week (WEEKS).
 ## With a campaign book (gc_home, "hold") the first aim is to stand: reach the last week with a stable country that keeps most of its
@@ -72,6 +73,8 @@ func begin(f: String) -> void:
 		a["need"] = all + _take(f)
 	else:
 		a["need"] = held
+	if sim.europe.on():
+		a.merge({"kind": "europe", "need": points}, true)
 	if sim.home.active(f):
 		_book(a)
 	w.factions[f]["aim"] = a
@@ -116,10 +119,17 @@ func stand_at(f: String) -> int:
 func falls_left(f: String) -> int:
 	return maxi(0, FALLS - int(w.factions[f].get("falls", 0)))
 
+func fell_at_home(f: String) -> bool:
+	## The last government is gone and the army is not beaten: nobody has won this war, it has nobody to lead it.
+	return int(aim(f).get("hold", 0)) > 0 and falls_left(f) == 0 and w.factions[f]["alive"] and int(w.factions[f].get("capitulated", 0)) == 0 and not overrun(f) and have(f) >= int(aim(f)["start"])
+
+func overrun(f: String) -> bool:
+	return _held(f) < FALL * int(aim(f)["own"])
+
 func fallen(f: String) -> bool:
 	## The country can no longer go on: beaten in the field, or its government fell for the last time.
 	var fd: Dictionary = w.factions[f]
-	return not fd["alive"] or int(fd.get("capitulated", 0)) > 0 or _held(f) < FALL * int(aim(f)["own"]) or (int(aim(f).get("hold", 0)) > 0 and falls_left(f) == 0)
+	return not fd["alive"] or int(fd.get("capitulated", 0)) > 0 or overrun(f) or (int(aim(f).get("hold", 0)) > 0 and falls_left(f) == 0)
 
 func verdict(f: String) -> String:
 	## "" while the war goes on.
@@ -128,6 +138,8 @@ func verdict(f: String) -> String:
 		return ""
 	if sim.staff.on(f):
 		return sim.staff.verdict()          # the General Staff has its own ends
+	if sim.europe.me() == f and sim.europe.on():
+		return sim.europe.verdict()
 	if sim.giant.hero() == f and sim.giant.verdict() != "-":
 		return sim.giant.verdict()
 	var own := _held(f)
@@ -154,13 +166,19 @@ func check(f: String) -> void:
 	var a := aim(f)
 	if a.is_empty():
 		return
+	if a.get("foes", []).is_empty():       # it began in peace: the enemies are those it met later
+		for e in wars(f):
+			if not e in a.get_or_add("met", []):
+				a["met"].append(e)
 	var v := verdict(f)
 	if v == "" or v == str(a["verdict"]) or (str(a["verdict"]) != "" and not v in ["victory", "stood", "defeat"]) or str(a["verdict"]) in ["victory", "defeat"]:
 		return
 	a["verdict"] = v
 	var foe := {}
-	for e in a.get("foes", []):
+	for e in a.get("foes", []) + a.get("met", []):
 		_sum(foe, w.factions.get(e, {}).get("losses", {}))
+	if sim.europe.on() and sim.europe.me() == f:
+		foe = sim.europe.enemy_losses()
 	var own := {}
 	_sum(own, w.factions[f].get("losses", {}))
 	a["card"] = {"verdict": v, "have": have(f), "traded": traded(f) if str(a["kind"]) == "liberate" and v != "defeat" else 0, "turn": w.turn, "ours": own, "theirs": foe}

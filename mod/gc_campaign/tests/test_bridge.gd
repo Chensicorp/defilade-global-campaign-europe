@@ -53,3 +53,32 @@ func test_a_waiting_battle_speaks_the_new_language() -> void:
 	check(now["title"].begins_with("TAKE") or now["title"].begins_with("HOLD"), now["title"])
 	eq(now["force"], o["force"])
 	eq(now["type"], o["type"])
+
+func test_a_battle_waiting_in_an_old_save_gets_the_new_field() -> void:
+	## 1.1.0 wrote orders without a place and without time to dig in.
+	for who in ["UKR", "RUS"]:
+		var c = Campaign.new()
+		c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, who)
+		c.tactical_battles = true
+		for i in 20:
+			if c.phase == c.Phase.BATTLES and c.world.pending_battles.any(func(b): return b["order"]["type"] == "hold"):
+				break
+			for b in c.world.pending_battles.duplicate():
+				c.submit_result(b["region"], {"outcome": "lost", "men_left": {"BLUE": 5, "RED": 9}, "units_left": {"BLUE": 1, "RED": 2}})
+			c.step(c.advisor_orders())
+		var was: Array = c.world.pending_battles.map(func(b): return b["order"]["type"])
+		check("hold" in was, "a defence waits for " + who)
+		var force: Dictionary = c.world.pending_battles[0]["order"]["force"].duplicate(true)
+		for b in c.world.pending_battles:
+			b["order"].erase("site")
+			b["order"].erase("prep")
+		var path := "user://old_order.json"
+		c.world.save_json(path)
+		var d = Campaign.new()
+		check(d.load_game(path, "auto", "res://data"), "opens")
+		eq(d.phase, d.Phase.BATTLES)
+		eq(d.world.pending_battles.map(func(b): return b["order"]["type"]), was)
+		eq(d.world.pending_battles[0]["order"]["force"], force, "the same troops")
+		for b in d.world.pending_battles:
+			check(b["order"].has("site"), "a place")
+			eq(b["order"].has("prep"), b["order"]["type"] in ["hold", "delay"], "time to dig in")

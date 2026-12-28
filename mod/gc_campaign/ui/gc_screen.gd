@@ -23,6 +23,7 @@ const Start := preload("gc_start.gd")
 const Difficulty := preload("../core/gc_difficulty.gd")
 const Saves := preload("../core/gc_saves.gd")
 const Guide := preload("gc_guide.gd")
+const Thanks := preload("gc_thanks.gd")
 const ArmyBar := preload("gc_army_bar.gd")
 const CommandDesk := preload("gc_command_desk.gd")
 ## Inks of the side panel (bbcode).
@@ -51,6 +52,7 @@ var orders: Array:                   # recruits for the end of the week; they li
 			campaign.queue().assign(v.duplicate())
 var hand := []                       # ids of the armies the player has picked; their orders are in core/gc_command.gd
 var last_battle := {}
+var _said := ""                      # the answer to the last button of the side panel, until the week or the choice changes
 var turn_news := []                  # log entries of the last turn (the panel's "this turn" block)
 
 var _map = null
@@ -62,6 +64,7 @@ var _photo_cache := {}
 var _hover: Label = null
 var _bar = null                      # the armies in hand (gc_army_bar.gd)
 var _guide = null                    # the notes of the first weeks (gc_guide.gd)
+var _thanks = null                   # the request for an opinion of the mod, once after the first won battle (gc_thanks.gd)
 var can_film := false                # the map runs inside Defilade: the clips of the strikes can be filmed
 var start_due := false               # nobody has chosen a campaign yet: the first screen opens before anything else
 var _buttons := {}
@@ -94,6 +97,7 @@ func _ready() -> void:
 	_map.region_hovered.connect(_on_hover)
 	_map.army_clicked.connect(_on_army)
 	_map.region_ordered.connect(order_to)
+	_map.legend_moved.connect(func(): refresh())
 	add_child(_map)
 	_bar = ArmyBar.new()
 	_bar.anchor_top = 1.0
@@ -125,6 +129,12 @@ func _ready() -> void:
 		changed.emit()
 		refresh())
 	add_child(_guide)
+	_thanks = Thanks.new()
+	_thanks.anchor_top = 1.0
+	_thanks.anchor_bottom = 1.0
+	_thanks.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_thanks.offset_left = 12
+	add_child(_thanks)
 	var folder := Panel.new()            # the player's notebook beside the map
 	_folder = folder
 	folder.anchor_left = 1.0
@@ -157,6 +167,7 @@ func _ready() -> void:
 	top.add_child(_title)
 	_info = RichTextLabel.new()
 	_info.bbcode_enabled = true
+	_info.meta_clicked.connect(func(m): _follow(str(m)))
 	_info.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_info.scroll_following = false
 	_info.add_theme_font_size_override("normal_font_size", 14)
@@ -174,8 +185,8 @@ func _ready() -> void:
 	for spec in [["advisor", "AUTO ORDERS (AI ADVISOR)", advisor], ["diplomacy", "DIPLOMACY & AGENTS", open_diplomacy],
 			["armies", "ARMIES AND FRONTS", open_fronts],
 			["offensive", "MILITARY OPERATIONS", open_offensives], ["strike", "STRIKES", open_strikes], ["supply", "SUPPLY", open_supply],
-			["forces", "MEN AND MACHINES", open_forces], ["politics", "POLITICS", open_politics], ["staff", "GENERAL STAFF", open_staff],
-			["posture", "ECONOMY", cycle_posture], ["focus", "PROGRAMME", open_focus],
+			["forces", "MEN AND MACHINES", open_forces], ["politics", "POLITICS", open_politics], ["staff", "GENERAL STAFF", open_staff], ["europe", "COMMON STAFF", open_europe],
+			["posture", "ECONOMY", open_economy], ["focus", "PROGRAMME", open_focus],
 			["recruit", "RECRUIT IN SELECTED", recruit], ["build", "BUILD ROADS", build_selected],
 			["aid", "AID", cycle_aid], ["clear", "CLEAR ORDERS", clear_orders],
 			["new", "NEW CAMPAIGN", choose_country], ["credits", "CREDITS", show_credits],
@@ -214,6 +225,9 @@ func _dress() -> void:
 	_info.add_theme_stylebox_override("normal", Look.paper("sheet", Look.EDGE, 10, 3))
 	_bar.dress()
 	_guide.dress()
+	_thanks.dress()
+	if _supply != null:
+		_supply.dress()              # the only desk that leaves the button of the theme free
 	_buttons["night"].set_meta("key", "LIGHT THEME" if Look.night else "DARK THEME")
 	_buttons["night"].text = Tx.t(str(_buttons["night"].get_meta("key")))
 
@@ -239,6 +253,17 @@ func _fit() -> void:
 func set_campaign(c) -> void:
 	if _supply != null:
 		_supply._close()
+	if c != campaign:                 # nothing on the desk belongs to the campaign before
+		turn_news = []
+		news_queue = []
+		strike_queue = []
+		report_queue = []
+		_reported = {}
+		_battle_seen = ""
+		_lit = ""
+		_said = ""
+		if _map != null:
+			_map.selected = ""
 	campaign = c
 	hand = []
 	if is_inside_tree():
@@ -275,11 +300,11 @@ func choose_country() -> void:
 	win.language.connect(func(l):
 		set_lang(l)
 		win.choices = country_choices())
-	win.chosen.connect(func(id):
+	win.chosen.connect(func(id, book):
 		start_due = false
 		Tx.keep("started", true)
 		player = id
-		new_campaign(int(Time.get_unix_time_from_system()) % 100000))
+		new_campaign(int(Time.get_unix_time_from_system()) % 100000, book))
 	win.begin(country_choices(), under_way())
 
 func show_land() -> void:
@@ -304,15 +329,13 @@ func _cabinet():
 		win.closed.connect(_card_closed)
 	return win
 
-func new_campaign(seed: int) -> void:
+func new_campaign(seed: int, book := "") -> void:
 	var Campaign = load(get_script().resource_path.get_base_dir().path_join("../core/gc_campaign.gd"))
 	var c = Campaign.new()
-	c.new_game(data_dir, scenario, seed, player)
+	c.new_game(data_dir, scenario, seed, player, "", book)
 	c.tactical_battles = tactical
 	set_campaign(c)
 	last_battle = {}
-	report_queue = []
-	_reported = {}
 	_map.show_land(player)
 	changed.emit()
 	open_intro()
@@ -337,6 +360,7 @@ func end_turn() -> Dictionary:
 	orders = []
 	var rep: Dictionary = campaign.step(week)
 	_bar.says = ""
+	_said = ""
 	_bar.sending = false
 	if not tactical and campaign.phase == campaign.Phase.BATTLES:
 		campaign.auto_resolve_pending()
@@ -354,14 +378,18 @@ func resolve_pending() -> void:
 	refresh()
 
 func advisor() -> void:
+	var before: int = orders.size() + campaign.sim.command.ordered(player)
 	campaign.advise()
+	var more: int = orders.size() + campaign.sim.command.ordered(player) - before
+	_said = Say.pick("Штаб отдал приказов: %d. Их можно изменить до конца хода.", "The staff has given orders: %d. You can change them until the end of the turn.") % more if more > 0 else Say.pick("Штабу нечего добавить: у всех армий есть приказы или им лучше стоять на месте.", "The staff has nothing to add: every army has its orders or does better to stay where it is.")
 	changed.emit()
 	refresh()
 
 func recruit() -> void:
-	if _map.selected == "":
+	if _map.selected == "" or not campaign.can_queue_recruits(_map.selected)["ok"]:
 		return
 	orders.append({"kind": "recruit", "faction": player, "region": _map.selected, "units": campaign.recruit_package(_map.selected), "into": _recruits_go()})
+	_said = Say.pick("Набор назначен: %s. Новобранцы придут в конце недели.", "Recruiting ordered: %s. The recruits will come at the end of the week.") % campaign.world.regions[_map.selected]["name"]
 	changed.emit()
 	refresh()
 
@@ -377,11 +405,13 @@ func clear_orders() -> void:
 	orders = []
 	campaign.sim.command.clear(player)
 	_bar.says = ""
+	_said = Say.pick("Приказы этой недели отменены.", "This week's orders are cancelled.")
 	changed.emit()
 	refresh()
 
 func select(id: String) -> void:
 	_lit = ""
+	_said = ""
 	_map.selected = id
 	var here: Array = campaign.world.armies_in(id, player) if id != "" else []
 	hand = [here[0]["id"]] if here.size() == 1 else []
@@ -509,9 +539,19 @@ func _place_guide() -> void:
 	var up: float = -44.0 - (_bar.size.y + 8.0 if _bar.visible else 0.0)
 	_guide.offset_bottom = up
 	_guide.offset_top = up
+	if _map.legend_open:             # the open legend stands in the same corner: the note waits
+		_guide.visible = false
 	var left := _guide_left()
 	_guide.offset_right += left - _guide.offset_left
 	_guide.offset_left = left
+	_thanks.offset_bottom = up
+	_thanks.offset_top = up
+	_thanks.sync(_corner_free())
+
+func _corner_free() -> bool:
+	## The request waits while the note, the legend, a desk or a battle of the week needs the player.
+	return campaign != null and not start_due and _supply == null and not _map.legend_open and not _guide.visible \
+		and campaign.phase == campaign.Phase.ORDERS and campaign.world.winner == ""
 
 func _on_hover(id: String) -> void:
 	_map.preview = {}
@@ -555,6 +595,16 @@ func refresh() -> void:
 	var w = campaign.world
 	var t := _aim_line()
 	var season: String = ("%s, %s de %d" if Tx.lang == "es" else "%s, %s %d") % [Say.pick("Неделя %d", "Week %d") % int(s["turn"]), _month(int(s["month"])), int(s.get("year", 2026))]
+	if _said != "":
+		t += "[color=%s]%s[/color]\n" % [GREEN, _said]
+	t += _battles_block()
+	t += _region_block(_map.selected)
+	t += _desk_block()
+	var given: int = orders.size() + campaign.sim.command.ordered(player)
+	if given > 0:
+		t += "  " + Tx.t("Orders queued: %d") % given + "\n"
+	t += _turn_block()
+	t += "\n"
 	if not w.flags.is_empty() and not campaign.sim.staff.on(player):
 		# The latest world news first (flags keep the order they were raised in), the rest counted.
 		var fl: Array = w.flags.keys().filter(func(x): return Tx.flag(str(x)) != "")      # what has no words (mem_*, the memory of the stories) is not for the player
@@ -601,9 +651,33 @@ func refresh() -> void:
 		elif w.factions.has(player):
 			t += "\n  " + Say.pick("Войска: %s", "Forces: %s") % Say.strength(float(fs["power"]), float(s["factions"][player]["power"]))
 		t += "\n"
-	t += _turn_block()
 	if w.factions.has(player) and campaign.sim.nation.active(player):
 		t += "\n[b]%s[/b]\n" % Tx.t("Your country") + _country_card(player, false)
+	var sel: String = _map.selected
+	t += "\n"
+	var lines := []
+	for i in range(w.log.size() - 1, -1, -1):
+		var e: Dictionary = w.log[i]
+		if str(e.get("kind", "")) in QUIET_LOG or int(e["turn"]) <= 0:
+			continue
+		if str(e.get("kind", "")) == "strike" and not _our_strike(e):
+			continue
+		if str(e.get("kind", "")) == "offensive" and not (OffensiveMenu.sees(e, player)):
+			continue
+		lines.push_front("[color=%s]%s[/color]" % [GREY, Retell.say(str(e["text"]), w)])
+		if lines.size() >= LOG_LINES:
+			break
+	t += "\n".join(lines)
+	_info.text = t
+	_heading(w.regions[sel]["owner"] if sel not in ["", _lit] else player, season)
+	_refresh_buttons(sel)
+	_refresh_guide(sel)
+	if _supply != null:
+		_supply.sync(sel)
+
+func _battles_block() -> String:
+	## The battles that wait for the player's word.
+	var t := ""
 	var pending: Array = campaign.pending_orders()
 	if not pending.is_empty():
 		t += "\n[color=%s]%s[/color]\n" % [RED, Tx.t("Battles waiting: %d") % pending.size()]
@@ -611,7 +685,12 @@ func refresh() -> void:
 			t += Say.pick("  %s (людей %d против %d)", "  %s (%d against %d men)") % [o["title"], _sent(o, "player"), _sent(o, "enemy")] + "\n"
 			for line in o.get("state", []):     # what supply takes from the troops on the field
 				t += "    [color=%s]· %s[/color]\n" % [BROWN, line]
-	var sel: String = _map.selected
+	return t
+
+func _region_block(sel: String) -> String:
+	## The chosen district: whose it is and who stands there.
+	var w = campaign.world
+	var t := ""
 	if sel != "":
 		var r: Dictionary = w.regions[sel]
 		t += "\n[b]%s[/b] · %s · %s\n" % [r["name"], Tx.t(str(r["terrain"])), _owner_name(str(r["owner"]))]
@@ -634,33 +713,12 @@ func refresh() -> void:
 			t += "  " + Say.up("%s, %s" % [Say.force(float(a["strength"])), Say.order(float(a["org"]))]) + "\n"
 			if a["faction"] == player and float(a.get("sup", 1.0)) < 0.95:
 				t += "  [color=%s]%s[/color]\n" % [RED if float(a["sup"]) < 0.6 else GREY, Say.pick("припасы: %s", "supplies: %s") % Say.stores(float(a["sup"]))]
-	var given: int = orders.size() + campaign.sim.command.ordered(player)
-	t += "\n" + Tx.t("Orders queued: %d") % given
-	t += "\n\n"
-	var lines := []
-	for i in range(w.log.size() - 1, -1, -1):
-		var e: Dictionary = w.log[i]
-		if str(e.get("kind", "")) in QUIET_LOG or int(e["turn"]) <= 0:
-			continue
-		if str(e.get("kind", "")) == "strike" and not _our_strike(e):
-			continue
-		if str(e.get("kind", "")) == "offensive" and not (OffensiveMenu.sees(e, player)):
-			continue
-		lines.push_front("[color=%s]%s[/color]" % [GREY, Retell.say(str(e["text"]), w)])
-		if lines.size() >= LOG_LINES:
-			break
-	t += "\n".join(lines)
-	_info.text = t
-	_heading(w.regions[sel]["owner"] if sel not in ["", _lit] else player, season + _level())
-	_refresh_buttons(sel)
-	_refresh_guide(sel)
-	if _supply != null:
-		_supply.sync(sel)
+	return t
 
 func _level() -> String:
 	## How hard this campaign is, for the heading (core/gc_difficulty.gd).
 	var id := Difficulty.of(campaign.world)
-	return "" if id == Difficulty.NORMAL else " · " + Difficulty.name_of(id)
+	return "" if id == Difficulty.NORMAL else "\n" + Difficulty.name_of(id)
 
 func _month(m: int) -> String:
 	var name := Lang.month(m)
@@ -686,11 +744,11 @@ func _refresh_guide(sel: String) -> void:
 			_buttons[k].remove_theme_stylebox_override("normal")
 
 const NEWS_KINDS := ["capture", "battle", "war", "peace", "rising", "landing", "capitulation", "capital", "defeat", "riot",
-	"operation", "decision", "destroyed", "surrender", "siege", "government", "mutiny", "breakthrough", "election", "alliance", "strike", "offensive"]
+	"operation", "decision", "destroyed", "surrender", "siege", "government", "mutiny", "breakthrough", "election", "alliance", "strike", "offensive", "blow"]
 const WORLD_KINDS := ["war", "peace", "capitulation", "rising", "landing", "defeat"]
 
 func _turn_block() -> String:
-	## What changed for the player last turn, the big news elsewhere, and what to do next.
+	## What changed for the player last turn and the big news elsewhere.
 	var w = campaign.world
 	var me := _owner_name(player)
 	var mine := []
@@ -716,12 +774,51 @@ func _turn_block() -> String:
 			t += "  " + Tx.t("%d more") % (mine.size() - 5) + "\n"
 		for x in world.slice(0, 3):
 			t += "  [color=%s]• %s[/color]\n" % [GREY, x]
+	return t
+
+func _desk_block() -> String:
+	## What to do next, at most three things.
+	var t := ""
 	var tips := advice()
 	if not tips.is_empty():
 		t += "\n[b][color=%s]%s[/color][/b]\n" % [PEN, Say.pick("На столе", "On the desk")]
 		for x in tips.slice(0, 3):
-			t += "  [color=%s]%s[/color]\n" % [PEN, x]
+			t += "  [color=%s]• %s[/color]\n" % [PEN, x]
 	return t
+
+static func _link(to: String, text: String) -> String:
+	return "[url=%s]%s[/url]" % [to, text]
+
+func _follow(to: String) -> void:
+	## A hint of the desk leads to what it speaks of: "forces", "offensive", "supply", "focus", "region:ID", "order:ID".
+	if campaign == null or campaign.phase != campaign.Phase.ORDERS or _event_dlg != null:
+		return
+	var at := to.get_slice(":", 1) if ":" in to else ""
+	if at != "" and campaign.world.regions.has(at):
+		select(at)
+		_map.look_at_region(at)
+	match to.get_slice(":", 0):
+		"forces":
+			open_forces()
+		"offensive":
+			open_offensives()
+		"supply":
+			if _supply == null:
+				open_supply()
+		"focus":
+			open_focus()
+		"order":
+			open_diplomacy()
+
+func _name_of(k: String) -> String:
+	## What stands on a button of the side panel now. The hints quote it, so that the player finds the very words they read.
+	if k == "offensive":
+		var ready: int = campaign.sim.offensives.prepared_of(player).size()
+		return Tx.t("OPERATIONS HEADQUARTERS") if ready == 0 else Say.pick("Операции: %d", "Operations: %d") % ready
+	if k == "supply":
+		var dry: int = campaign.world.armies_of(player).filter(func(a): return float(a.get("sup", 1.0)) < campaign.sim.logistics.HUNGRY).size()
+		return Tx.t("Supply: hungry %d") % dry if dry > 0 else Tx.t("Supply: all fed")
+	return Tx.t(str(_buttons[k].get_meta("key")))
 
 func advice() -> Array:
 	## A few plain hints for the player's next turn, most urgent first.
@@ -736,43 +833,45 @@ func advice() -> Array:
 	if w.regions.has(cap):
 		for n in w.regions[cap]["neighbors"]:
 			if w.hostile_power_in(n, player) > 0.0 and w.regions[n]["owner"] != player:
-				out.append(Tx.t("Enemy troops next to your capital: move armies to %s") % w.regions[cap]["name"])
+				out.append(_link("region:" + cap, Tx.t("Enemy troops next to your capital: move armies to %s") % w.regions[cap]["name"]))
 				break
 	var bare: Array = campaign.sim.outcome.empty_front(player)
 	if not bare.is_empty():
-		out.append(Tx.t("Nobody holds %s, and the enemy is next door: move an army there") % w.regions[bare[0]]["name"])
+		out.append(_link("region:" + str(bare[0]), Tx.t("Nobody holds %s, and the enemy is next door: move an army there") % w.regions[bare[0]]["name"]))
 	for v in campaign.sim.offensives.known(player):
 		if not v["assault"]:
-			out.append(Tx.t("%s prepares an attack: strike its troops and depots from OPERATIONS") % _owner_name(v["faction"]))
+			out.append(_link("offensive", Say.pick("%s готовит наступление: ударьте по войскам и складам через «%s»", "%s prepares an attack: strike its troops and depots from “%s”") % [_owner_name(v["faction"]), _name_of("offensive")]))
 			break
 	if not w.enemies_of(player).is_empty() and campaign.sim.offensives.prepared_of(player).is_empty() and not campaign.sim.offensives.targets(player).is_empty():
-		out.append(Tx.t("No operation is planned: open OPERATIONS and prepare an attack"))
+		out.append(_link("offensive", Say.pick("Операций нет: откройте «%s» и подготовьте наступление", "No operation is planned: open “%s” and prepare an attack") % _name_of("offensive")))
 	for a in w.armies_of(player):
 		if float(a.get("sup", 1.0)) < campaign.sim.logistics.HUNGRY:
-			out.append(Tx.t("Troops in %s are running dry: open SUPPLY") % w.regions[a["region"]]["name"])
+			out.append(_link("supply", Say.pick("У войск кончаются запасы (%s): откройте «%s»", "Troops in %s are running dry: open “%s”") % [w.regions[a["region"]]["name"], _name_of("supply")]))
 			break
 	for id in w.regions_of(player):
 		if int(w.regions[id].get("unrest", 0)) > 0:
-			out.append(Tx.t("Unrest in %s: restore order in DIPLOMACY") % w.regions[id]["name"])
+			out.append(_link("order:" + str(id), Say.pick("Беспорядки (%s): откройте «%s» и наведите порядок", "Unrest in %s: open “%s” and restore order") % [w.regions[id]["name"], _name_of("diplomacy")]))
 			break
-	if float(fd["stock"]["supply"]) >= 0.97 * campaign.sim.store_cap(player):
+	var short: bool = campaign.sim.nation.active(player) and campaign.sim.week_balance(player) < 0.0
+	if short:
+		out.append(_link("forces", Say.pick("Войска расходуют больше припасов, чем приходит: сократите армии в окне «Люди и техника»", "The troops use more supplies than arrive: cut the armies in MEN AND MACHINES")))
+	elif float(fd["stock"]["supply"]) >= 0.97 * campaign.sim.store_cap(player):
 		out.append(Say.pick("Склады полны, новые припасы хранить негде: потратьте их на операции, удары, технику или союзников", "The depots are full and new supplies have nowhere to go: spend them on operations, strikes, machines or allies"))
 	elif not w.enemies_of(player).is_empty() and float(fd["stock"]["supply"]) > 1200.0:
 		out.append(Tx.t("The depots are well stocked: choose a region near the front and recruit troops"))
 	if not w.enemies_of(player).is_empty() and campaign.sim.command.ordered(player) == 0 and w.turn <= 4:
 		out.append(Say.pick("Щёлкните фишку армии, затем правой кнопкой район, куда ей идти", "Click an army's counter, then right-click the district it should go to"))
 	if campaign.sim.nation.active(player) and campaign.sim.focus.current(player).is_empty():
-		out.append(Tx.t("No state programme has been chosen"))
+		out.append(_link("focus", Tx.t("No state programme has been chosen")))
 	if w.enemies_of(player).is_empty() and str(fd.get("posture", "")) == "peace" and w.turn <= 2:
 		out.append(Tx.t("There is no war: you can build roads and choose a state programme"))
 	return out
 
 func _refresh_buttons(sel: String) -> void:
 	var waiting: bool = campaign.phase == campaign.Phase.BATTLES
-	_buttons["fight"].visible = tactical
-	_buttons["fight"].disabled = not waiting
-	_buttons["resolve"].visible = tactical or waiting
-	_buttons["resolve"].disabled = not waiting
+	_buttons["fight"].visible = tactical and waiting
+	_buttons["resolve"].visible = waiting
+	_tips()
 	_buttons["turn"].disabled = campaign.phase != campaign.Phase.ORDERS
 	_buttons["news"].text = Tx.t("News: %s") % Tx.t("news:" + news_mode)
 	_buttons["news"].tooltip_text = Say.pick("Какие новости показывать", "Which news to show")
@@ -786,7 +885,7 @@ func _refresh_buttons(sel: String) -> void:
 	_buttons["offensive"].visible = player != "" and campaign.world.factions.has(player) and campaign.sim.nation.active(player)       # at peace too: the window says why nothing can be prepared
 	_buttons["offensive"].disabled = waiting
 	if _buttons["offensive"].visible:
-		_buttons["offensive"].text = Tx.t("OPERATIONS HEADQUARTERS") if campaign.sim.offensives.prepared_of(player).is_empty() else Say.pick("Операции: %d", "Operations: %d") % campaign.sim.offensives.prepared_of(player).size()
+		_buttons["offensive"].text = _name_of("offensive")
 		_buttons["offensive"].tooltip_text = Tx.t("Plan attacks, watch them ripen, read what reconnaissance knows about the enemy's plans")
 	_buttons["armies"].visible = player != "" and campaign.sim.nation.active(player)
 	_buttons["armies"].disabled = waiting
@@ -799,16 +898,19 @@ func _refresh_buttons(sel: String) -> void:
 	_buttons["politics"].tooltip_text = Tx.t("What the government decides changes the army on the map and the troops in your battles.")
 	_buttons["staff"].visible = campaign.sim.staff.on(player)
 	_buttons["staff"].disabled = waiting
+	_buttons["europe"].visible = player != "" and campaign.sim.europe.me() == player
+	_buttons["europe"].disabled = waiting
+	_buttons["europe"].tooltip_text = Say.pick("Союзники, главное направление и люди вокруг вас", "The allies, the main direction and the people around you")
 	_buttons["supply"].visible = player != "" and campaign.sim.nation.active(player)
 	_buttons["supply"].disabled = waiting
 	if _buttons["supply"].visible:
-		var dry: int = campaign.world.armies_of(player).filter(func(a): return float(a.get("sup", 1.0)) < campaign.sim.logistics.HUNGRY).size()
-		_buttons["supply"].text = Tx.t("Supply: hungry %d") % dry if dry > 0 else Tx.t("Supply: all fed")
+		_buttons["supply"].text = _name_of("supply")
 		_buttons["supply"].tooltip_text = Tx.t("Where supplies come from, where the way breaks, and what to do about it")
 	var ours: bool = sel != "" and campaign.world.regions[sel]["owner"] == player
-	_buttons["recruit"].disabled = not ours or waiting
-	_buttons["recruit"].tooltip_text = "" if ours else Tx.t("Select your region")
-	if ours:
+	var may: Dictionary = campaign.can_queue_recruits(sel) if ours else {"ok": false, "text": Tx.t("Select your region")}
+	_buttons["recruit"].disabled = not may["ok"] or waiting
+	_buttons["recruit"].tooltip_text = may["text"]
+	if may["ok"]:
 		var bill: Dictionary = campaign.sim.cost_of(campaign.recruit_package(sel))
 		_buttons["recruit"].tooltip_text = Say.pick("Из запаса уйдёт людей %d, со складов припасов %d", "Men from the reserve %d, supplies from the depots %d") % [int(bill["manpower"]), int(bill["supply"])] + "\n" + (Say.pick("Из новобранцев будет создана новая армия", "The recruits will form a new army") if _recruits_go() == "new" else Say.pick("Новобранцы пополнят: %s", "The recruits will join the %s") % campaign.sim.command.title_of(_recruits_go()))
 	var nat = campaign.sim.nation
@@ -816,14 +918,12 @@ func _refresh_buttons(sel: String) -> void:
 	for k in ["posture", "focus", "build", "diplomacy"]:
 		_buttons[k].visible = active
 	if active:
-		var fdp: Dictionary = campaign.world.factions[player]
-		var left: int = nat.POSTURE_LOCK - (campaign.world.turn - int(fdp["posture_since"]))
-		_buttons["posture"].text = Tx.t("Economy: %s") % Tx.t(str(fdp["posture"]))
-		_buttons["posture"].tooltip_text = (Tx.one(Tx.t("Economy, locked for %d turns") % left)) if left > 0 else Tx.t("Switch the economy: peace → mobilised → war")
-		_buttons["posture"].disabled = left > 0 or waiting
+		_buttons["posture"].text = Tx.t("Economy: %s") % Tx.t(str(campaign.world.factions[player]["posture"]))
+		_buttons["posture"].tooltip_text = Say.pick("Сколько промышленность работает на армию и чего это стоит стране", "How much of the industry works for the army, and what it costs the country")
+		_buttons["posture"].disabled = waiting
 		var cur: Dictionary = campaign.sim.focus.current(player)
 		_buttons["focus"].text = (Say.pick("Программа: %d нед.", "Programme: %d wk") % int(cur["left"])) if not cur.is_empty() else Tx.t("Programme: none")
-		_buttons["focus"].tooltip_text = (Tx.t("Focus: %s (%d)") % [Tx.t(campaign.sim.focus.FOCUSES[cur["id"]]["name"]), int(cur["left"])]) if not cur.is_empty() else Tx.t("Programme: none")
+		_buttons["focus"].tooltip_text = (Tx.t("Focus: %s (%d)") % [Tx.t(campaign.sim.focus.FOCUSES[cur["id"]]["name"]), int(cur["left"])]) if not cur.is_empty() else Say.pick("Большая работа правительства на много недель: заводы, дороги, призыв. Одновременно идёт одна программа.", "A long work of the government: factories, roads, conscription. One programme runs at a time.")
 		_buttons["focus"].disabled = waiting
 		var cb: Dictionary = nat.can_build(player, sel) if sel != "" else {"ok": false, "text": Tx.t("Select your region")}
 		_buttons["build"].disabled = waiting or not cb["ok"]
@@ -839,16 +939,30 @@ func _refresh_buttons(sel: String) -> void:
 	_buttons["close"].visible = show_close
 	_buttons["new"].disabled = data_dir == ""
 
+func _tips() -> void:
+	## What the buttons do whose words never change.
+	for x in [["fight", Say.pick("Командовать ближайшим боем самому", "Command the next battle yourself")],
+			["resolve", Say.pick("Все бои этой недели проведут местные командиры", "The local commanders will fight all the battles of this week")],
+			["turn", Say.pick("Пройдёт неделя: войска выполнят приказы, придут припасы и новости", "A week will pass: the troops carry out their orders, supplies and news arrive")],
+			["advisor", Say.pick("Штаб сам отдаст приказы армиям, которые их ждут, и назначит набор. Ваши приказы не изменятся.", "The staff gives orders to the armies that have none and calls up recruits. Your own orders do not change.")],
+			["diplomacy", Say.pick("Война и мир, союзы, тайные операции, порядок в стране. Страну или район сначала выберите на карте.", "War and peace, alliances, secret operations, order at home. First choose a country or a district on the map.")],
+			["staff", Say.pick("Задания Кремля, генералы, деньги и доклады", "The Kremlin's tasks, the generals, the money and the reports")],
+			["clear", Say.pick("Отменить марши, атаки с ходу и набор этой недели. Операции, которые уже готовятся, останутся.", "Cancel this week's marches, attacks off the march and recruits. Operations under preparation stay.")],
+			["new", Say.pick("Выбрать другую страну или другую сложность и начать заново", "Choose another country or another difficulty and begin again")],
+			["credits", Say.pick("Откуда взяты карта, данные о странах и фотографии", "Where the map, the country data and the photographs come from")],
+			["night", Say.pick("Цвет бумаги во всех окнах", "The colour of the paper in every window")],
+			["close", Say.pick("Кампания сохраняется сама, к ней можно вернуться в любой момент", "The campaign saves itself; you can come back to it at any time")]]:
+		_buttons[x[0]].tooltip_text = x[1]
+
 func _country_card(f: String, short: bool) -> String:
 	## Leader, economy, politics and alliances of a country. short: for a foreign country in the region panel.
 	var w = campaign.world
 	if not w.factions.has(f):
 		return ""
 	var fd: Dictionary = w.factions[f]
-	var t := "  [color=%s]■[/color] [b]%s[/b]" % [fd.get("color", "#fff"), fd.get("name", f)]
-	if str(fd.get("alliance", "")) != "":
-		t += " · " + Tx.t(str(fd["alliance"]))
-	t += "\n"
+	var t := ""
+	if short:                        # the player's own name and alliance stand a few lines above
+		t = "  [color=%s]■[/color] [b]%s[/b]%s\n" % [fd.get("color", "#fff"), fd.get("name", f), " · " + Tx.t(str(fd["alliance"])) if str(fd.get("alliance", "")) != "" else ""]
 	var leader: Dictionary = fd.get("leader", {}) if fd.get("leader") is Dictionary else {}
 	var lname := Lang.person(leader)
 	if lname != "":
@@ -871,7 +985,7 @@ func _country_card(f: String, short: bool) -> String:
 		var parts := [Tx.t("%.0f infantry") % float(L.get("infantry", 0.0))]
 		for k in ["tank", "ifv", "artillery"]:
 			if float(L.get(k, 0)) >= 1.0:
-				parts.append("%s %d" % [Tx.t(k), int(L[k])] if Tx.lang == "ru" else "%d %s" % [int(L[k]), Tx.t(k)])
+				parts.append("%s %d" % [Tx.t(k), int(L[k])] if Tx.lang in ["ru", "uk"] else "%d %s" % [int(L[k]), Tx.t(k)])
 		t += Tx.t("    losses so far: %s") % ", ".join(parts) + "\n"
 	var foes: Array = w.enemies_of(f)
 	if not foes.is_empty():
@@ -897,7 +1011,7 @@ func _heading(f: String, season: String) -> void:
 	var l: Dictionary = fd["leader"] if fd.get("leader") is Dictionary else {}
 	_portrait.tex = _texture(campaign.photo_path(Faces.leader(l, f)))
 	_portrait.queue_redraw()
-	_title.text = "%s\n%s" % [_owner_name(f), season]
+	_title.text = "%s\n%s%s" % [_owner_name(f), season, _level()]
 
 func credits_text() -> String:
 	## Map data, country data sources and portrait authors/licences (data/world2026/photos/credits.json).
@@ -984,7 +1098,11 @@ func open_event(id: String) -> void:
 	add_child(card)
 	card.open_country(ev, id, player, campaign.world)
 	card.answered.connect(func(): changed.emit())
-	card.closed.connect(_card_closed)
+	card.closed.connect(func():
+		if _lit != "" and _map.selected == _lit:      # the card is read: the place it spoke of is let go, nobody chose it
+			_map.selected = ""
+			_lit = ""
+		_card_closed())
 
 func open_news(id: String) -> void:
 	## A world news item as a newspaper clipping (applied already; the card only tells about it).
@@ -1216,7 +1334,7 @@ func _aim_due() -> String:
 	var a: Dictionary = campaign.sim.outcome.aim(player)
 	if a.is_empty():
 		return ""
-	return "end" if not a["card"].is_empty() else ("aim" if not a.has("told") else "")
+	return "end" if not a["card"].is_empty() else ("aim" if not a.has("told") and not campaign.sim.staff.on(player) else "")
 
 func _aim_line() -> String:
 	var a: Dictionary = campaign.sim.outcome.aim(player) if player != "" else {}
@@ -1226,6 +1344,8 @@ func _aim_line() -> String:
 		return StaffDesk.line(campaign)
 	if campaign.sim.staff.choice_due(player):
 		return ""
+	if campaign.sim.europe.me() == player:
+		return EuropeDesk.line(campaign)
 	if str(a["verdict"]) != "":
 		return "[b][color=%s]%s[/color][/b]\n" % [BROWN, Tx.t("The campaign is over: %s") % Tx.t(BattleCard.VERDICTS[a["verdict"]][0])]
 	var t: String = "[b][color=%s]%s[/color][/b]\n%s\n" % [BROWN, Tx.t(BattleCard.AIMS[BattleCard.aim_key(a)][0]),
@@ -1323,6 +1443,24 @@ func open_politics() -> void:
 	desk.closed.connect(_card_closed)
 	desk.start()
 
+# ------------------------------------------------------------------ the common staff (the campaign "Europe")
+
+const EuropeDesk := preload("gc_europe_desk.gd")
+
+func open_europe(page := "staff") -> void:
+	if _event_dlg != null or campaign == null or campaign.phase != campaign.Phase.ORDERS or campaign.sim.europe.me() != player:
+		return
+	var desk = EuropeDesk.new()
+	_event_dlg = desk
+	add_child(desk)
+	desk.setup(campaign, player, _map._geo, func(path): return _texture(path))
+	desk.page = page
+	desk.changed.connect(func():
+		changed.emit()
+		refresh())
+	desk.closed.connect(_card_closed)
+	desk.start()
+
 # ------------------------------------------------------------------ the General Staff (Russia)
 
 const StaffDesk := preload("gc_staff_desk.gd")
@@ -1372,6 +1510,7 @@ func open_supply(page := "troops") -> void:
 	_map.add_child(_supply)
 	_supply.setup(campaign, player, _map._geo, func(path): return _texture(path))
 	_supply.picked.connect(select)
+	_supply.forces_wanted.connect(open_forces)
 	_supply.showing.connect(func(f): _supply_map.country = f)
 	_supply.changed.connect(func():
 		changed.emit()
@@ -1397,6 +1536,7 @@ func build_selected() -> void:
 	if campaign == null or _map.selected == "":
 		return
 	var r: Dictionary = campaign.build_infra(player, _map.selected)
+	_said = r["text"]
 	if r["ok"]:
 		changed.emit()
 	refresh()
@@ -1418,7 +1558,7 @@ func diplomacy_actions(target: String) -> Array:
 			var j: Dictionary = d.can_join(player, al)
 			out.append([Tx.t("Join %s") % Tx.t(al), func(): return d.join(player, al), j["ok"], j["text"]])
 	if w.alliance_of(player) != "":
-		out.append([Tx.t("Leave %s") % Tx.t(w.alliance_of(player)), func(): return d.leave(player), w.enemies_of(player).is_empty(), ""])
+		out.append([Tx.t("Leave %s") % Tx.t(w.alliance_of(player)), func(): return d.leave(player), w.enemies_of(player).is_empty(), "" if w.enemies_of(player).is_empty() else Tx.t("Cannot leave an alliance during a war")])
 	# Special operations against the selected country, and restoring order at home.
 	var ops = campaign.sim.ops
 	if not ops.data_ops().is_empty():
@@ -1472,15 +1612,10 @@ func cycle_aid() -> void:
 	changed.emit()
 	refresh()
 
-func cycle_posture() -> void:
-	## The player's economy switch: peace -> mobilised -> war -> peace (locked for 8 turns after a change).
-	if campaign == null or not campaign.sim.nation.active(player):
-		return
-	var order := ["peace", "mobilised", "war"]
-	var now: String = campaign.world.factions[player]["posture"]
-	if campaign.set_posture(player, order[(order.find(now) + 1) % order.size()]):
-		changed.emit()
-	refresh()
+func open_economy() -> void:
+	## Peace, mobilised or war: a change holds for weeks, so it is chosen in a window that says what comes of it.
+	if campaign != null and campaign.phase == campaign.Phase.ORDERS and campaign.sim.nation.active(player) and _event_dlg == null:
+		_cabinet().open_economy()
 
 func _units_text(a: Dictionary) -> String:
 	## An army in heads and machines.
@@ -1504,4 +1639,6 @@ func _sent(o: Dictionary, side: String) -> int:
 	## Men who go to the battle; a raid is one party and counts its squads as they are on the field.
 	if o.has("battle"):
 		return int(o["battle"][side]["people"])
+	if o.has("men"):
+		return int(o["men"][side])
 	return campaign.bridge.State.SQUAD["rifles"] * int(o["sent"][side])

@@ -5,15 +5,16 @@ extends RefCounted
 ## and what the player sees: a veil over the field, rain, the game's own snowfall.
 
 const HIDES := ["fog", "snow", "storm"]
-const NEARER := 60
+const NEARER := 150
 const STUCK := "2:30"
 const STUCK_WAVE := "5:00"       # on dry ground their armour comes at 4:00
-const STUCK_LATE := "6:30"       # in a fighting withdrawal, where dry ground gives 5:30
+const STUCK_LATE := "7:45"       # in a fighting withdrawal, where dry ground gives 6:45
 ## The game's own sky (logistics/campaign_weather.gd Skies): it drives the snowfall of a winter field.
 const SKIES := {"clear": 0, "overcast": 1, "rain": 1, "mud": 1, "fog": 4, "snow": 2, "frost": 0, "storm": 3}
 ## [red, green, blue, thickness of the veil], [strength of the rain]
 const VEIL := {"overcast": [0.30, 0.33, 0.38, 0.12, 0.0], "rain": [0.27, 0.31, 0.36, 0.24, 0.9], "mud": [0.30, 0.29, 0.27, 0.16, 0.0],
-	"fog": [0.72, 0.74, 0.76, 0.42, 0.0], "snow": [0.78, 0.80, 0.84, 0.16, 0.0], "storm": [0.24, 0.27, 0.33, 0.34, 1.0]}
+	"fog": [0.72, 0.74, 0.76, 0.42, 0.0], "snow": [0.78, 0.80, 0.84, 0.16, 0.0], "storm": [0.24, 0.27, 0.33, 0.34, 1.0],
+	"dusk": [0.07, 0.09, 0.17, 0.42, 0.0]}
 
 static func dress(m: Dictionary, kind: String, attack: bool) -> void:
 	if kind in HIDES:

@@ -1,6 +1,6 @@
 extends RefCounted
-## Interface language. Keys are the English texts; RU holds the Russian ones, gc_text_es.gd the Spanish ones. The core writes its log
-## through t(), the screen draws every label through it. lang: "en" (default), "ru" or "es".
+## Interface language. Keys are the English texts; RU holds the Russian ones, gc_text_es.gd the Spanish and gc_text_uk.gd the Ukrainian ones. The core writes its log
+## through t(), the screen draws every label through it. lang: "en" (default), "ru", "es" or "uk".
 
 const War := preload("gc_text_war.gd")   # weather and operations
 const Supply := preload("gc_text_supply.gd")
@@ -8,9 +8,11 @@ const Politics := preload("gc_text_politics.gd")
 const Home := preload("gc_text_home.gd")
 const Staff := preload("gc_text_staff.gd")
 const Es := preload("gc_text_es.gd")
-const LANGS := {"en": "English", "es": "Español", "ru": "Русский"}      # in the order of the button
+const Uk := preload("gc_text_uk.gd")
+const BOOKS := {"es": Es.ES, "uk": Uk.UK}      # languages told by the English text of the code
+const LANGS := {"en": "English", "es": "Español", "uk": "Українська", "ru": "Русский"}      # in the order of the button
 static var lang := "en"
-static var unknown = null        # tests put a Dictionary here: English texts of the code that have no Spanish
+static var unknown = null        # tests put a Dictionary here: English texts of the code that the language of the interface does not have
 
 static var cfg := "user://gc_campaign_ui.cfg"
 
@@ -24,15 +26,17 @@ static func next_lang() -> String:
 	var all_ := LANGS.keys()
 	return all_[(all_.find(lang) + 1) % all_.size()]
 
-static func es(en: String) -> String:
-	## The Spanish of a text of the code, by its English.
-	if unknown is Dictionary and not Es.ES.has(en) and not en in LANGS.values():
+static func by(en: String, to := lang) -> String:
+	## A text of the code in a language that has a book, by its English. English itself has none and gets the text back.
+	if not BOOKS.has(to):
+		return en
+	if unknown is Dictionary and not BOOKS[to].has(en) and not en in LANGS.values():
 		unknown[en] = true
-	return str(Es.ES.get(en, en))
+	return str(BOOKS[to].get(en, en))
 
 static func pick(ru: String, en: String) -> String:
 	## A phrase that stands in the code in Russian and English side by side.
-	return ru if lang == "ru" else (es(en) if lang == "es" else en)
+	return ru if lang == "ru" else by(en)
 
 static func kept(key: String, otherwise):
 	var cf := ConfigFile.new()
@@ -57,8 +61,8 @@ static func t(s: String) -> String:
 		if EN.has(s):
 			return EN[s]
 		return s.trim_prefix("stat:").replace("_", " ") if s.begins_with("stat:") else s
-	if lang == "es":
-		return es(s)
+	if BOOKS.has(lang):
+		return by(s)
 	return str(RU.get(s, War.RU.get(s, Supply.RU.get(s, Politics.RU.get(s, Home.RU.get(s, Staff.RU.get(s, s)))))))
 
 static var _single := RegEx.create_from_string("\\b1 (more )?(week|turn|day|month)s\\b")
@@ -77,7 +81,7 @@ static func flag(id: String) -> String:
 		return str(FLAGS[id])
 	if lang == "ru" or not FLAGS_EN.has(id):
 		return ""
-	return es(FLAGS_EN[id]) if lang == "es" else str(FLAGS_EN[id])
+	return by(FLAGS_EN[id])
 
 ## The main ally is never named: its flags keep their old ids and get neutral texts.
 const FLAGS_EN := {"us_emergency": "state of emergency in the main ally's country", "us_out_of_nato": "the main ally has left NATO", "us_out_of_war": "the main ally has left the war",
@@ -245,6 +249,7 @@ const RU := {
 	"a weak neighbour": "слабый сосед",
 	"claims": "территориальные претензии",
 	"landing": "десант",
+	"ultimatum": "ультиматум",
 	"%s and %s agree a ceasefire along the front": "%s и %s: перемирие по линии фронта",
 	"%s joins %s, fearing %s": "%s вступает в %s, опасаясь: %s",
 	"No such country": "Нет такой страны",
@@ -343,6 +348,8 @@ const RU := {
 	"%s wins the war": "%s побеждает в войне",
 	"%s sues for peace": "%s просит мира",
 	"%s is wiped off the map": "%s исчезает с карты",
+	"%s is beaten, but its people have gone into hiding and may rise again": "%s: отряды разбиты, но их люди ушли в подполье и могут подняться снова",
+	"%s is beaten, and nobody is left in hiding": "%s: отряды разбиты, и в подполье никого не осталось",
 	"%s declares war on %s%s": "%s объявляет войну: %s%s",
 	"%s and %s make peace": "%s и %s заключают мир",
 	"neutrals": "нейтралы",
@@ -360,6 +367,9 @@ const RU := {
 	"The enemy has a reserve and will counterattack.": "У противника есть резерв, он пойдёт в контратаку.",
 	"The camp is destroyed. Bring the men back to HOME.": "Лагерь уничтожен. Отведите людей на точку сбора.",
 	"Enemy reinforcements arrive in %s.": "Подкрепление противника подойдёт через %s.",
+	"You are in command: pick your squads and give orders. The button above hands them to the officers.": "Командуете вы: выбирайте отряды и отдавайте приказы. Кнопка выше передаёт их офицерам.",
+	"Ready: let them come": "Готовы: пусть идут",
+	"Stop, more time is needed": "Стоп, нужно ещё время",
 	"The officers are in command. Take over": "Командуют офицеры. Взять команду",
 	"You are in command. Hand over to the officers": "Командуете вы. Передать офицерам",
 	"The officers are in command. To give orders, press the button above.": "Командуют офицеры. Чтобы отдавать приказы, нажмите кнопку выше.",
@@ -475,8 +485,6 @@ const RU := {
 	"Programme: none": "Программа: нет",
 	"Aid: %d%%": "Помощь: %d%%",
 	"Roads: %.0f": "Дороги: %.0f",
-	"Economy, locked for %d turns": "Экономика: смена через %d ход.",
-	"Switch the economy: peace → mobilised → war": "Переключить экономику: мирная → мобилизация → военная",
 	"Share of supply sent to %s; click to change": "Доля снабжения для: %s; щёлкните, чтобы изменить",
 	"English": "English",
 	"Русский": "Русский",
@@ -488,7 +496,6 @@ const RU := {
 	"What to do": "Что делать",
 	"Answer the event in the window": "Ответьте на событие в окне",
 	"Enemy troops next to your capital: move armies to %s": "Враг у столицы: стяните армии в регион %s",
-	"Unrest in %s: restore order in DIPLOMACY": "Беспорядки (%s): наведите порядок через «Дипломатию»",
 	"The depots are well stocked: choose a region near the front and recruit troops": "На складах много припасов: выберите прифронтовой регион и наберите войска",
 	"No state programme has been chosen": "Государственная программа не выбрана",
 	"There is no war: you can build roads and choose a state programme": "Войны нет: можно строить дороги и выбрать государственную программу",

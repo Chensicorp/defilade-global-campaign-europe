@@ -55,10 +55,10 @@ func test_every_man_and_machine_is_accounted_for() -> void:
 				var n: Dictionary = c.sim.machines.park(f)["weeks"][-1]
 				var g := func(k: String) -> float: return float(n.get(k, 0.0))
 				var now := _count(c, f)
-				var men: float = was[f]["men"] + g.call("men_new") + g.call("men_fill") + g.call("men_gift") - g.call("men_away") - g.call("men_lost")
+				var men: float = was[f]["men"] + g.call("men_new") + g.call("men_fill") + g.call("men_gift") + g.call("men_lent") + g.call("men_guard") - g.call("men_away") - g.call("men_passed") - g.call("men_lost")
 				check(absf(men - now["men"]) < 0.5, "%s week %d: men by the ledger %d, in the armies %d" % [f, i + 1, men, now["men"]])
 				for k in KINDS:
-					var x: float = was[f][k] + g.call(k + "_works") + g.call(k + "_allies") + g.call(k + "_stores") + g.call(k + "_repair") + g.call(k + "_gift") + g.call(k + "_taken") - g.call(k + "_lost")
+					var x: float = was[f][k] + g.call(k + "_works") + g.call(k + "_allies") + g.call(k + "_stores") + g.call(k + "_repair") + g.call(k + "_gift") + g.call(k + "_lent") + g.call(k + "_taken") - g.call(k + "_lost") - g.call(k + "_passed")
 					check(absf(x - now[k]) < 0.5, "%s week %d: %s by the ledger %d, really %d" % [f, i + 1, k, x, now[k]])
 
 		check(fought > 0, "%s: some battles came from Defilade" % who)

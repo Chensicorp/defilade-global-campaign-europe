@@ -7,10 +7,13 @@ const Kit := preload("gc_kit.gd")
 const Battlefield := preload("gc_battlefield.gd")
 const Ground := preload("gc_ground.gd")
 const Layout := preload("gc_layout.gd")
+const Prep := preload("gc_prep.gd")
 const Words := preload("gc_text_field.gd")
 const DEFAULT_MAP := "W2-1C4T-R1H1W1-F-4ZK2"
 const OBJECTIVE := [1417, 1640]
-const APPROACH := [1417, 1330]
+const ROUND := 70                 # metres: every trench of gc_site.gd lies in the place or at its edge
+const APPROACH := [1417, 960]     # 680 m. From 310 m the first man fell 25 to 40 s after the start, and nobody had time to manoeuvre
+const GO := Prep.GO
 const RULES := {"player": "WEST", "general": "OFF",
 	"leave_out": ["economy", "reserve", "morale", "zones", "utility", "drops", "air"]}
 const REAR := ["economy", "reserve"]       # on where the player has troops and stores behind him (gc_purse.gd)
@@ -25,11 +28,14 @@ static func from_order(order: Dictionary) -> Dictionary:
 static func _built(order: Dictionary) -> Dictionary:
 	var kind := str(order.get("type", "hold"))
 	if kind == "raid":
-		return Ground.lay(Layout.turn(raid_mission(order), int(order.get("side", 0))), order)
+		return Ground.lay(Layout.turn(raid_mission(order), int(order.get("side", 0)), order.get("site", {})), order)
 	if kind == "ambush":
 		return Ground.lay(ambush_mission(order), order)
 	var m: Dictionary = take_mission(order) if kind == "take" else hold_mission(order)
-	m = Ground.lay(Layout.turn(Battlefield.dress(m, order), int(order.get("side", 0))), order)      # trenches, guns, reserves: what the map prepared; the holes of the battles before
+	m = Battlefield.dress(m, order)      # trenches, guns, reserves: what the map prepared
+	if kind != "take":
+		m = Prep.put_off(m, order)
+	m = Ground.lay(Layout.turn(m, int(order.get("side", 0)), order.get("site", {})), order)      # its place on the map; the holes of the battles before
 	# The game writes the name of the place on its task card: "Take BELGOROD", not "Take OBJECTIVE".
 	return _renamed(m, "OBJECTIVE", str(order["place"]).to_upper()) if str(order.get("place", "")) != "" else m
 
@@ -85,27 +91,32 @@ static func hold_mission(order: Dictionary) -> Dictionary:
 	for i in attackers.size():
 		var group := "ENEMY WAVE %d" % (i + 1)
 		groups.append({"name": group, "side": "ENEMY", "units": attackers[i], "at": "OBJECTIVE",
-			"arrive": {"from": "APPROACH", "walk": "APPROACH"}})      # no order: the game's general leads them
+			"arrive": {"from": "APPROACH", "walk": "APPROACH"}, "order": storm("OBJECTIVE")})
 		triggers.append({"name": "WAVE %d" % (i + 1), "when": wave_time(i),
 			"then": [{"send": group}, {"radio": "The enemy is coming. Wave %d on the approach." % (i + 1)}]})
-	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": 55}, "APPROACH": {"point": APPROACH}}
+	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": ROUND}, "APPROACH": {"point": APPROACH}}
 	m["groups"] = groups
 	# Defilade's own general leads every enemy group without an order of the mission. Only when they attack: in our attacks he
 	# opens fire with their guns on the men walking up (46 of 76 dead in ninety seconds), and the game's own attack missions do without him.
 	m["rules"]["general"] = "FULL"
-	m["objectives"] = [{"name": "HOLD THE POSITION", "do": "DEFEND", "for": order.get("hold", "4:00"), "place": "OBJECTIVE"}]
+	m["objectives"] = [{"name": "HOLD THE POSITION", "do": "DEFEND", "for": Prep.clock(Prep.of(str(order.get("hold", "4:00"))) + Prep.MARCH), "place": "OBJECTIVE"}]
 	m["triggers"] = triggers
 	if str(order.get("type", "")) == "delay":
-		# Hold them up, then bring out who is left. Their armour follows a minute and a half after the word to go: with the usual
-		# second wave it came at that very minute and shot everybody in the open.
+		# Hold them up, then bring out who is left. Their armour sets off three quarters of a minute after the word to go and needs a
+		# minute and a half for its way: with the usual second wave it came at that very minute and shot everybody in the open.
 		for i in range(1, triggers.size()):
-			triggers[i]["when"] = {"after": "%d:30" % (3 + 2 * i)}
+			triggers[i]["when"] = {"after": Prep.clock(GO + 45 + 120 * (i - 1))}
 		m["names"]["THE REAR"] = {"zone": [1417, 1840], "r": 45}
-		m["objectives"] = [{"name": "HOLD THE POSITION", "do": "DELAY", "for": "4:00", "place": "OBJECTIVE"},
+		m["objectives"] = [{"name": "HOLD THE POSITION", "do": "DELAY", "for": Prep.clock(GO), "place": "OBJECTIVE"},
 			{"name": "FALL BACK", "do": "REACH", "place": "THE REAR", "after": "HOLD THE POSITION", "count": maxi(2, defenders.filter(func(u): return u in FOOT).size() * 2)}]
 		triggers.append({"name": "GO", "when": {"done": "HOLD THE POSITION"}, "then": [{"radio": "Enough! Everybody back to the rear, now."}]})
-		triggers.append({"name": "TOO LATE", "when": {"after": "12:00"}, "then": [{"fail": "FALL BACK"}]})
+		triggers.append({"name": "TOO LATE", "when": {"after": "14:00"}, "then": [{"fail": "FALL BACK"}]})
 	return m
+
+static func storm(place: String) -> Dictionary:
+	## Defilade's own way into a trench, the first wave of its mission "The long morning" has the same. Left to its general a weak wave went
+	## home, and with a plain ATTACK 88 men stopped 150 m short of 63 of ours and lay there until the clock ran out: 3 of ours fell.
+	return {"do": "COUNTERATTACK", "place": place, "play": "TRENCH ASSAULT", "out": "AT THE PLACE"}
 
 static func wave_time(i: int) -> Dictionary:
 	## The rhythm of Defilade's own preset "defend the line": the first wave after a minute and a half, the next one when half of
@@ -116,60 +127,76 @@ static func wave_time(i: int) -> Dictionary:
 
 static func take_mission(order: Dictionary) -> Dictionary:
 	var m := _base(order)
-	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": 55}, "START": {"point": APPROACH}}
+	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": ROUND}, "START": {"point": APPROACH}}
 	m["groups"] = [
 		{"name": "OUR ASSAULT", "side": "PLAYER", "units": order.get("player", ["rifles", "rifles", "mg"]), "at": "START"},
 		{"name": "ENEMY HOLDING FORCE", "side": "ENEMY", "units": order.get("enemy", ["rifles", "mg"]), "at": "OBJECTIVE",
 			"dug": mini(1, int(order.get("dug", 1))), "order": {"do": "DEFEND AN AREA", "place": "OBJECTIVE"}}]
 	m["objectives"] = [
 		{"name": "TAKE THE OBJECTIVE", "do": "TAKE", "place": "OBJECTIVE"},
-		{"name": "HOLD THE OBJECTIVE", "do": "HOLD", "place": "OBJECTIVE", "for": order.get("hold", "2:00"),
+		{"name": "HOLD THE OBJECTIVE", "do": "HOLD", "place": "OBJECTIVE", "for": order.get("hold", "3:00"),       # those who strike back have 440 m to walk
 			"after": "TAKE THE OBJECTIVE"}]
 	m["triggers"] = []
 	return m
 
+const ROAD := [1417, 1330]        # an ambush waits by the road of the map, near the place as before
 const HIDE := [1375, 1650]
 const EXIT := [1417, 1850]
 
-const RAID_HOME := [1335, 1470]      # the party has crept up in the dark: 180 m from the camp, on its flank
+const RAID_HOME := [1190, 1412]      # 320 m from the camp, on its flank: from 180 m the shooting began at once
 
 static func raid_mission(order: Dictionary) -> Dictionary:
 	## In, destroy the camp, out again before their reserve closes the way.
 	var m := _base(order)
-	m["names"] = {"CAMP": {"zone": OBJECTIVE, "r": 55}, "HOME": {"zone": RAID_HOME, "r": 45}, "EAST ENTRY": {"point": [1690, 1470]}}
+	m["names"] = {"CAMP": {"zone": OBJECTIVE, "r": 55}, "HOME": {"zone": RAID_HOME, "r": 45}, "EAST ENTRY": {"point": Battlefield.EAST}}
 	m["groups"] = [
 		{"name": "OUR RAIDERS", "side": "PLAYER", "units": order["player"], "at": "HOME", "auto": {"do": "ATTACK", "place": "CAMP"}},
 		{"name": "GUARDS", "side": "ENEMY", "units": order["enemy"], "at": "CAMP", "order": {"do": "HOLD", "place": "CAMP"}}]
 	m["objectives"] = [{"name": "RAID THE CAMP", "do": "RAID", "place": "CAMP", "groups": ["GUARDS"], "to": "HOME"}]
 	m["triggers"] = [{"name": "THE ORDER", "when": {"after": "0:05"}, "then": [{"radio": "Hit the camp, then straight back. Their reserve is minutes away."}]},
-		{"name": "TOO LATE", "when": {"after": "14:00"}, "then": [{"fail": "RAID THE CAMP"}]}]
+		{"name": "TOO LATE", "when": {"after": "16:00"}, "then": [{"fail": "RAID THE CAMP"}]}]
 	if not order.get("cover", []).is_empty():
 		# The officers fire it at once (gc_lead.gd); the radio speaks to a player who has taken command.
-		m["names"]["MORTAR PIT"] = {"zone": [1417, 1300], "r": 25}
+		m["names"]["MORTAR PIT"] = {"zone": [1290, 1270], "r": 25}
 		m["groups"].append({"name": "OUR MORTAR", "side": "PLAYER", "units": order["cover"], "at": "MORTAR PIT"})
 		m["triggers"].append({"name": "OUR MORTAR IS READY", "when": {"after": "0:12"}, "then": [{"radio": "The mortar waits for your order: put its fire on the camp, go in while they keep their heads down."}]})
 	if not order.get("late", []).is_empty():
 		m["groups"].append({"name": "THEIR RESERVE", "side": "ENEMY", "units": order["late"], "at": "CAMP",
 			"arrive": {"from": "EAST ENTRY", "walk": "EAST ENTRY"}, "order": {"do": "COUNTERATTACK", "place": "CAMP"}})
-		m["triggers"].append({"name": "THEIR RESERVE", "when": {"after": "5:00"}, "then": [{"send": "THEIR RESERVE"}, {"radio": "Their reserve is coming from the east. Get out!"}]})
+		m["triggers"].append({"name": "THEIR RESERVE", "when": {"after": "5:30"}, "then": [{"send": "THEIR RESERVE"}, {"radio": "Their reserve is coming from the east. Get out!"}]})
 	m["briefing"] = [{"from": "HOME", "draw": "arrow", "to": "CAMP", "ink": "blue"},
 		{"note": "Their camp. Destroy it and come home.", "on": "CAMP", "ink": "black", "objective": "RAID THE CAMP"}]
 	return m
 
 static func ambush_mission(order: Dictionary) -> Dictionary:
 	## The convoy drives from the north, halts next to our hiding place and then goes on; it must not reach the south.
+	## Its escort walks behind it: ahead of it, it met our squads first, and the vehicles stopped 180 m short of the ambush (Stary Oskol).
+	## Two vehicles and two trucks burnt in 100 s and the battle was over before the escort came up, so the road has to be held for the load.
+	## A way home for the party was tried: squads under fire do not carry out WITHDRAW, one stood where it was
+	## for twelve minutes and a burnt convoy counted as a defeat in two of three.
 	## The halt matters: the way between two points follows the roads of the generated map and may pass far from us.
 	var m := _base(order)
-	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": 90}, "HIDE": {"zone": HIDE, "r": 30}, "HALT": {"zone": OBJECTIVE, "r": 25}, "APPROACH": {"point": APPROACH}, "EXIT": {"zone": EXIT, "r": 40}}
+	m["names"] = {"OBJECTIVE": {"zone": OBJECTIVE, "r": 90}, "HIDE": {"zone": HIDE, "r": 30}, "HALT": {"zone": OBJECTIVE, "r": 25}, "APPROACH": {"point": ROAD}, "EXIT": {"zone": EXIT, "r": 40}, "THE ROAD": {"zone": HIDE, "r": 60}}
+	var guard := func(u): return u in FOOT
 	m["groups"] = [
 		{"name": "OUR AMBUSH", "side": "PLAYER", "units": order["player"], "at": "HIDE", "auto": {"do": "HOLD", "place": "HIDE"}},
-		{"name": "THE CONVOY", "side": "ENEMY", "units": order["enemy"].filter(func(u): return u != "rifles"), "at": "APPROACH",
+		{"name": "THE CONVOY", "side": "ENEMY", "units": order["enemy"].filter(func(u): return not guard.call(u)), "at": "APPROACH",
 			"arrive": {"from": "APPROACH"}, "order": {"do": "MOVE", "place": "HALT"}},
-		{"name": "THEIR ESCORT", "side": "ENEMY", "units": ["rifles"], "at": "APPROACH", "arrive": {"from": "APPROACH"}, "order": {"do": "MOVE", "place": "HALT"}}]
-	m["objectives"] = [{"name": "AMBUSH THE CONVOY", "do": "STOP THE CONVOY", "groups": ["THE CONVOY"], "place": "EXIT"}]
-	m["triggers"] = [{"name": "THE CONVOY SETS OFF", "when": {"after": "1:00"}, "then": [{"send": "THE CONVOY"}, {"send": "THEIR ESCORT"}, {"radio": "The convoy is on the road. It will halt next to you. Let them in, then hit them."}]},
+		{"name": "THEIR ESCORT", "side": "ENEMY", "units": order["enemy"].filter(guard), "at": "APPROACH", "arrive": {"from": "APPROACH"}, "order": {"do": "MOVE", "place": "HALT"}}]
+	m["groups"] = m["groups"].filter(func(g): return not g["units"].is_empty())
+	m["objectives"] = [{"name": "AMBUSH THE CONVOY", "do": "STOP THE CONVOY", "groups": ["THE CONVOY"], "place": "EXIT"},
+		{"name": "HOLD THE ROAD", "do": "HOLD", "place": "THE ROAD", "for": "3:00", "after": "AMBUSH THE CONVOY"}]
+	m["triggers"] = [{"name": "THE CONVOY SETS OFF", "when": {"after": "1:00"}, "then": [{"send": "THE CONVOY"}, {"radio": "The convoy is on the road. It will halt next to you. Let them in, then hit them."}]},
 		{"name": "THE CONVOY GOES ON", "when": {"after": "6:00"}, "then": [{"do": {"do": "MOVE", "place": "EXIT"}, "order": "THE CONVOY"}, {"do": {"do": "MOVE", "place": "EXIT"}, "order": "THEIR ESCORT"}, {"radio": "They are starting their engines!"}]},
-		{"name": "TOO LATE", "when": {"after": "12:00"}, "then": [{"fail": "AMBUSH THE CONVOY"}]}]
+		{"name": "TOO LATE", "when": {"after": "12:00"}, "then": [{"fail": "AMBUSH THE CONVOY"}]},
+		{"name": "THE LOAD", "when": {"done": "AMBUSH THE CONVOY"}, "then": [{"radio": "The convoy is burning. Hold the road while we carry off the load."}]}]
+	if m["groups"].any(func(g): return g["name"] == "THEIR ESCORT"):
+		m["triggers"].push_front({"name": "THE ESCORT SETS OFF", "when": {"after": "1:25"}, "then": [{"send": "THEIR ESCORT"}]})
+		m["triggers"].filter(func(t): return t["name"] == "THE LOAD")[0]["then"].append({"do": {"do": "COUNTERATTACK", "place": "THE ROAD"}, "order": "THEIR ESCORT"})
+	if not order.get("late", []).is_empty():
+		m["groups"].append({"name": "THEIR RESERVE", "side": "ENEMY", "units": order["late"], "at": "APPROACH",
+			"arrive": {"from": "APPROACH"}, "order": {"do": "COUNTERATTACK", "place": "THE ROAD"}})
+		m["triggers"].append({"name": "THEIR RESERVE", "when": {"any": [{"done": "AMBUSH THE CONVOY"}, {"after": "3:30"}]}, "then": [{"send": "THEIR RESERVE"}, {"radio": "Enemy reinforcements are on the road."}]})
 	m["briefing"] = [{"from": "APPROACH", "draw": "arrow", "to": "EXIT", "ink": "red"},
 		{"note": "They halt here. Wait, then hit them.", "on": "OBJECTIVE", "ink": "black", "objective": "AMBUSH THE CONVOY"}]
 	return m
@@ -188,12 +215,19 @@ static func enlist(roster: Dictionary, units: Array) -> void:
 		x["men"] = maxi(maxi(int(x["men"]), int(u["men"])), x["who"].size())
 		x["hulls"] = maxi(int(x["hulls"]), int(u["hulls"]))
 
-const LAST_COMERS := 200.0      # seconds: by then every reserve of ours is on the field
+const LAST_COMERS := 200.0      # seconds: by then every reserve of ours is on the field, unless the mission says otherwise
 
-static func nobody_left(raw: Dictionary) -> bool:
+static func last_comers(m: Dictionary) -> float:
+	var out := LAST_COMERS
+	for t in m.get("triggers", []):
+		if t["when"].has("after") and t["then"].any(func(x): return x.has("reinforce")):
+			out = maxf(out, Prep.of(t["when"]["after"]) + 20.0)
+	return out
+
+static func nobody_left(raw: Dictionary, last := LAST_COMERS) -> bool:
 	if not raw["started"]:
 		return false
-	return float(raw["t"]) > LAST_COMERS and not raw["units"].any(func(u): return int(u["side"]) == 0 and int(u["men"]) > 0)
+	return float(raw["t"]) > last and not raw["units"].any(func(u): return int(u["side"]) == 0 and int(u["men"]) > 0)
 
 static func fielded(roster: Dictionary) -> Dictionary:
 	var out := {"BLUE": 0, "RED": 0}

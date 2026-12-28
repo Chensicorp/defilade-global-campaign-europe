@@ -6,6 +6,7 @@ extends "gc_offensive_menu.gd"
 ## Uses the parts (panels, bars, buttons) of the operations headquarters.
 
 signal picked(region: String)
+signal forces_wanted                # the desk where armies are cut
 signal showing(country: String)      # whose supply the map shows
 
 const WIDE := 440.0
@@ -50,7 +51,11 @@ func _build() -> void:
 	_button(head, "✕", _close)
 	var st: Dictionary = campaign.world.factions[player]["stock"]
 	_text(box, Say.pick("На складах %.0f, помещается %.0f. За неделю приходит %.0f, войска расходуют %.0f", "In the depots %.0f, room for %.0f. A week brings %.0f, the troops use %.0f") % [float(st["supply"]), campaign.sim.store_cap(player),
-		campaign.sim.week_supply(player) + maxf(0.0, float(campaign.world.factions[player].get("aid_last", 0.0))), campaign.sim.upkeep(player)], 13, DIM)
+		campaign.sim.week_balance(player) + campaign.sim.upkeep(player), campaign.sim.upkeep(player)], 13, DIM)
+	if campaign.sim.nation.active(player) and campaign.sim.week_balance(player) < 0.0:
+		_text(box, Say.pick("Войска расходуют больше, чем приходит. Когда склады опустеют, солдаты начнут расходиться. Сократите армии в окне «Люди и техника». Доход зависит и от экономики: в мирное время он меньше.",
+			"The troops use more than arrives. Once the depots are empty, the soldiers will start going home. Cut the armies in MEN AND MACHINES. The income also depends on the economy: in peacetime it is smaller."), 13, BAD)
+		_button(box, Say.pick("Сократить армии", "Cut the armies"), func(): forces_wanted.emit())
 	var tabs := _h(box, 6)
 	for t in [["troops", Tx.t("Our supply")], ["enemy", Tx.t("The enemy's rear")]]:
 		var b := _button(tabs, t[1], func():

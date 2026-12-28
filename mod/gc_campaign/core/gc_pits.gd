@@ -4,24 +4,27 @@ extends RefCounted
 ## (defence_line.gd PIT_BACK); the pit, its bank and the way a machine sits in it are the game's (world/tank_pit.gd).
 
 const Ground := preload("gc_ground.gd")
+const Site := preload("gc_site.gd")
 const SCRIPT := "res://scripts/world/tank_pit.gd"
 const BACK := 28.0
 const APART := 16.0             # a pit is 5 m wide and 16 m long with its ramp
-const FLANK_FROM := [1522, 1642]        # past the eastern end of the trench
+const FLANK_FROM := [22, 9]             # past the eastern end of the trench
 const FLANK_STEP := [11.8, 10.8]        # across the way from the eastern entry
 const NEAR := 30.0              # a machine this close to its place gets the pit
 const TRIES := [[0, 0], [0, 6], [0, -6], [6, 0], [-6, 0], [0, 12], [8, 8], [-8, 8], [0, 18], [0, 24], [12, 16], [-12, 16]]
 
-static func places(n: int, level: int, flank: bool) -> Array:
+static func places(n: int, level: int, flank: bool, plan: Dictionary = Site.PLANS["line"]) -> Array:
 	## [[place, name of the place it looks at]]: one half watches the way of the first wave, the other the flank of the second.
 	var aside := n / 2 if flank else 0
 	var ahead := n - aside
-	var y := (1662.0 if level >= 3 else 1632.0) + BACK
+	var lines: Array = plan["first"] + (plan["second"] if level >= 3 else [])
+	var from := Site.end(plan["first"])
 	var out := []
 	for i in ahead:
-		out.append([[1422.0 + (i - (ahead - 1) / 2.0) * APART, y], "APPROACH"])
+		var x := 1422.0 + (i - (ahead - 1) / 2.0) * APART
+		out.append([[x, snappedf(Site.behind(lines, x) + BACK, 0.1)], "APPROACH"])
 	for i in aside:
-		out.append([[FLANK_FROM[0] + FLANK_STEP[0] * i, FLANK_FROM[1] + FLANK_STEP[1] * i], "EAST ENTRY"])
+		out.append([[from[0] + FLANK_FROM[0] + FLANK_STEP[0] * i, from[1] + FLANK_FROM[1] + FLANK_STEP[1] * i], "EAST ENTRY"])
 	return out
 
 static func dig(game: Object, mission: Dictionary) -> Dictionary:

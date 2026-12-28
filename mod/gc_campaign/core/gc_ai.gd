@@ -41,7 +41,7 @@ func orders_for(faction: String) -> Array:
 	if w.factions[faction].has("claims"):
 		var claims: Array = w.factions[faction]["claims"]
 		out = out.filter(func(o): return o["kind"] != "move" or w.regions[o["to"]]["owner"] == faction or o["to"] in claims)
-	return out
+	return sim.europe.command(faction, out)
 
 # ------------------------------------------------------------------ evaluation
 
@@ -126,6 +126,7 @@ func choose_posture(faction: String) -> void:
 		nat.set_posture(faction, want)
 
 func recruit_orders(faction: String) -> Array:
+	var room: float = sim.events.room_for_men(faction)
 	var st: Dictionary = w.factions[faction]["stock"]
 	# Peacetime: a country without enemies keeps its army's upkeep within PEACE_UPKEEP of its income.
 	if sim.nation.active(faction) and w.enemies_of(faction).is_empty():
@@ -134,7 +135,7 @@ func recruit_orders(faction: String) -> Array:
 	# The player's staff leaves supplies for battles, operations and strikes, and raises no army the country cannot feed.
 	var kept := 0.0
 	if not w.factions[faction].get("ai", true) and not w.enemies_of(faction).is_empty():
-		kept = ADVISER_KEEPS
+		kept = sim.europe.staff_keeps(ADVISER_KEEPS)
 		if sim.upkeep(faction) > WAR_UPKEEP * (sim.week_supply(faction) + float(w.factions[faction].get("aid_last", 0.0))):
 			return []
 	var budget := maxf(0.0, float(st["supply"]) - kept) * SPEND_SHARE
@@ -151,9 +152,12 @@ func recruit_orders(faction: String) -> Array:
 		if c["supply"] <= 0.0:
 			continue
 		var k := int(minf(floor(budget / c["supply"]), floor(manpower / maxf(1.0, c["manpower"]))))
-		var pw := 0.0
+		var one := 0.0
 		for u in p:
-			pw += float(w.units[u]["power"]) * int(p[u]) * k
+			one += float(w.units[u]["power"]) * int(p[u])
+		if one * k > room:
+			k = maxi(0, int(room / one))
+		var pw := one * k
 		if pw > best_power:
 			best_power = pw
 			pack = p
@@ -187,7 +191,7 @@ func move_orders(faction: String) -> Array:
 	var free: Array = []
 	for a in w.armies_of(faction):
 		# Armies standing in land they do not own yet are taking it: they stay.
-		if w.regions[a["region"]]["owner"] == faction and sim.offensives.op_of_army(a["id"]).is_empty():
+		if w.regions[a["region"]]["owner"] == faction and sim.offensives.op_of_army(a["id"]).is_empty() and not sim.europe.pinned(a):
 			free.append(a)
 	free.sort_custom(func(a, b): return w.army_power(a) > w.army_power(b))
 	var idle := int(w.factions[faction].get("idle", 0))
@@ -204,6 +208,8 @@ func move_orders(faction: String) -> Array:
 		var targets := {}
 		for a in free:
 			for n in w.regions[a["region"]]["neighbors"]:
+				if w.is_frozen(faction, w.regions[n]["owner"]):
+					continue
 				if w.at_war(faction, w.regions[n]["owner"]) or w.hostile_power_in(n, faction) > 0.0:
 					targets[n] = true
 		var keys: Array = targets.keys()

@@ -1,5 +1,45 @@
 # Changelog
 
+## 1.2.0
+
+- Campaigns started in 1.0.0 and 1.1.0 continue in this version. Update by deleting `mods\gc_campaign` and extracting the new archive.
+
+### New campaign and language
+
+- Europe, the Joint Staff of the Alliance: lead one of 26 European countries of NATO together with the allies, with its own events, a staff of invented people and several endings. Smaller countries get more small battles between the big ones: saboteurs, stragglers, raids and an ambush for an ally.
+- Ukrainian. It was translated with AI, and corrections are welcome. Many texts of the older campaigns were read again and corrected.
+
+### Battles
+
+- More room: assaults and defences start about 680 metres apart instead of 310, nearer in fog, snow and storm. Raids start farther from the camp too.
+- More variety: ten places to fight around a town and five kinds of trench lines. The place changes as the fighting goes on.
+- Prepare a defence yourself: five minutes to place trenches, wire and mines near your squads, three before a fighting withdrawal. Your men build them. The first ones are free, more cost supplies. "Ready: let them come" makes the clock run three times as fast.
+- You are in command from the first second. One button hands the battle to the officers and takes it back.
+- The two sides are closer in strength. A very weak enemy and a hopeless defence are left to the commanders, but you can always fight for your own capital.
+- When the battle card promises shelling, the enemy brings the guns or mortars for it.
+- Enemy vehicles attack together with their infantry and no longer rush in alone.
+- Your guns wait for your order.
+- Assaults: the last soldiers of a garrison surrender.
+- Raids: a destroyed camp counts even if enemy reserves arrive.
+- A battle that was waiting in an old save is fought on the new field. Ambushes stay as they were.
+- Fixed: one faulty shot could destroy every vehicle on the field.
+- The battle card shows how long you have to hold and how much of that is for digging in. The report lists the losses of vehicle crews separately.
+- An ambush now has two parts: burn the column, then hold the road.
+
+### Map
+
+- Fixed: after switching to a peace economy a big army kept supply below zero, and there was no way to make it smaller. The Supply window now warns you and has a button, "Cut the armies". It opens "Men and machines", where you can cut the infantry of one army or of all armies by a third.
+- Free game: armed movements in your own country come back once at most.
+- Fixed: Marseille returns to France when the news says so.
+- Landings from the sea happen only where there is a sea coast.
+- Hints use the exact names of the buttons, and the first weeks are explained better.
+- A link to the mod page on the first screen.
+
+### Known weak spots
+
+- Attacks led by the officers are unreliable and can fail even when the staff expects a win. Lead important assaults yourself. This is next on the list.
+- Battles need about as much memory as Defilade's own: about 6 GB of RAM in our test, 13 GB together with the page file. PCs with 8 GB have not been tested. If a battle does not load, use AUTO-RESOLVE BATTLES on the map.
+
 ## 1.1.0
 
 - Campaigns started in 1.0.0 continue in this version. Update by deleting `mods\gc_campaign` and extracting the new archive.

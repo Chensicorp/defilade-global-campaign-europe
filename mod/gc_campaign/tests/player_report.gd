@@ -132,6 +132,9 @@ func _init() -> void:
 		c.step(orders)
 		while c.phase == c.Phase.BATTLES:
 			var b: Dictionary = c.world.pending_battles[0]
+			if b.has("sortie"):          # no odds of the staff there: the commander takes the party out
+				c.settle(b["region"], "commander")
+				continue
 			var won: bool = rng.randf() < clampf(c.sim.showdown.odds(b, who) + fewer(c) + skill + 0.6 * log(field_force(P, who) / field_force(P, b["defender"] if b["attacker"] == who else b["attacker"])), 0.02, 0.98)
 			c.submit_result(b["region"], Losses.result(b, who, won, rng))
 			var g := "%s %s" % ["attack" if c.sim.showdown.last["attack"] else "defence", c.sim.showdown.last["grade"]]

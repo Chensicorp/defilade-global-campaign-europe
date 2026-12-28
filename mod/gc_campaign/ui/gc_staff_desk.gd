@@ -454,7 +454,7 @@ func _silence_panel() -> void:
 	_bar(p, Tx.t("Money abroad"), float(st["abroad"]) / _s().GOAL, "%s / %s" % [_s().money(float(st["abroad"])), _s().money(_s().GOAL)], GOLD)
 	_bar(p, Tx.t("Terms of the armistice"), float(st["talks"]) / 100.0, Words.terms(float(st["talks"])), BLUE)
 	_bar(p, Tx.t("The front"), minf(1.0, float(st["quiet"]) / _s().TALKS_QUIET), Words.pick("не меняется", "unchanged") if int(st["quiet"]) >= _s().TALKS_QUIET else Words.pick("меняется", "changing"), GOOD if int(st["quiet"]) >= _s().TALKS_QUIET else GOLD)
-	_text(p, Words.pick("Линия фронта устойчива. Если город перейдёт из рук в руки, условия придётся обсуждать заново.", "The front line is stable. If a town changes hands, the terms will have to be discussed again.") if _s().front_holds() else Words.pick("Армия потеряла слишком много земли. Другая сторона не станет обсуждать перемирие, пока мы не вернём позиции.", "The army has lost too much ground. The other side will not discuss an armistice until we recover our positions."), 13, GOOD if _s().front_holds() else BAD)
+	_text(p, Words.pick("Линия фронта устойчива. Если город перейдёт из рук в руки, условия придётся обсуждать заново.", "The front line is stable. If a town changes hands, the terms will have to be discussed again.") if _s().front_holds() else Words.pick("Армия потеряла слишком много земли. Другая сторона не станет обсуждать перемирие, пока мы не вернём позиции. Посредники ждут и денег пока не берут.", "The army has lost too much ground. The other side will not discuss an armistice until we recover our positions. The go-betweens are waiting and take no money meanwhile."), 13, GOOD if _s().front_holds() else BAD)
 	_act(p, Tx.t("Break off the talks") if st["talking"] else Tx.t("Start secret talks"), _s().can_talk(), func():
 		_s().set_talking(not st["talking"])
 		return {"text": ""})
@@ -507,7 +507,7 @@ func _kremlin() -> void:
 		_text(o, Tx.t("There is no order from the Kremlin at present."), 13, DIM)
 	else:
 		_text(o, _s().order_text(), 14, PALE)
-		_text(o, Tx.t("Weeks left: %d") % _s().order_left(), 13, DIM)
+		_text(o, Tx.t("Weeks left: %d") % _s().order_left() if _s().order_left() > 0 else Words.pick(DUE[0], DUE[1]), 13, DIM)
 		if st["order"].get("far", false):
 			_text(o, Tx.t("The city is far behind the front line."), 12, BAD)
 		for x in _s().report_options():
@@ -850,22 +850,30 @@ func _reported(r: Dictionary) -> void:
 const ENDS := {
 	"hero": ["The War Has Been Halted, and the General Has Retired", "The armistice has been signed along the line where the armies stood. The president announced a victory and stayed in power, and Europe restored relations with Moscow. At a ceremony in the Kremlin you were called a hero and seen into retirement. Nobody asked about your accounts abroad. Next week you are flying to the sea."],
 	"peacemaker": ["The Armistice Has Come into Force", "Last night, for the first time, there was no firing at the front. Trains are taking soldiers home, and the exchange of prisoners has begun. The government has called elections and promised open trials for those who robbed the army. Rebuilding the country will take many years, but the war is over."],
-	"revanche": ["Generals Have Wrecked the Armistice", "The day before the armistice was to be signed you were arrested by officers who demanded that the war go on. Several regiments supported them. The new military leadership recalled the delegation and announced that the offensive will resume."],
-	"europe": ["The Army Has Reached the Ocean", "The campaign is over. The countries of Europe have been occupied or have recognised your authority, and the troops have reached the Atlantic. The old bribe-takers are gone from the staff. The new marshal in charge of supply reported the other day that contractors are offering him money again. Keeping order is now your task."],
+	"revanche": ["Generals Have Wrecked the Armistice", "The day before the delegations were to meet again you were arrested by officers who demanded that the war go on. Several regiments supported them. The new military leadership recalled the delegation and announced that the offensive will resume."],
+	"europe": ["Most of Europe Has Submitted to Moscow", "The campaign is over. More than half of Europe has been occupied or has recognised your authority, and the remaining governments are asking for talks. The old bribe-takers are gone from the staff. The new marshal in charge of supply reported the other day that contractors are offering him money again. Keeping order is now your task."],
 	"fled": ["The General Has Left the Country", "Your plane landed at dawn. Under new papers you have settled in a house by the sea and live on the money you managed to transfer. Moscow announced the disappearance of the Chief of the General Staff a week later. The war goes on under another general."],
 	"late": ["The Talks Were Not Finished in Time", "The campaign has ended, and the terms of the armistice were never signed. Another general has replaced you. The money is still in the accounts abroad, but the new chief has already ordered a check of the financial documents."],
-	"half": ["Europe Is Divided in Half", "By the end of the campaign half the countries of Europe had accepted your terms or been occupied. The rest have united and are building fortifications along the new border. Both sides have halted, but nobody has signed a peace treaty."],
+	"half": ["Europe Is Divided", "By the end of the campaign some of the countries of Europe had accepted your terms or been occupied. The rest have united and are building fortifications along the new border. Both sides have halted, but nobody has signed a peace treaty."],
 	"poor": ["The Chief of the General Staff Has Retired", "The campaign has ended, and you have been retired on an ordinary general's pension. You did not manage to build up a large fortune abroad. The subordinates who shared their income with you are still serving under the new chief."],
 	"tired": ["The Changes on the Staff Have Been Halted", "During your service the army came to be better supplied, and some of the bribe-takers were convicted. At the end of the campaign another general replaced you. On his very first day he sent for the former contractors, and the unfinished cases were closed."],
 	"jailed": ["The Chief of the General Staff Has Been Arrested", "The president was given a folder of documents about your accounts. In the morning investigators came to your home and charged you with embezzling the military budget. Several of your subordinates are among the witnesses."],
 	"fired": ["The Chief of the General Staff Has Been Dismissed", "The president lost confidence in you and signed an order for your dismissal. It gives no reasons. The same evening another general took over your office."],
+	"jailed_reform": ["The Chief of the General Staff Has Been Arrested", "The president was given a recording of your conversation with the regimental commanders. In the morning investigators came to your home and charged you with preparing a coup. The generals whose cases you had opened came back to their offices the same week."],
+	"tired_power": ["The War Has Outlasted the Government", "The campaign has ended, but the war has not. What you promised the country when you took power has not been done, and the regimental commanders who brought you to the Kremlin have chosen another leader. You handed over your office without a shot. Your successor has asked the generals for a new plan."],
+	"fallen_power": ["The Front Has Been Broken", "Enemy troops have broken through the defences, and there is no organised resistance any more. The regimental commanders who brought you to power have asked for peace over your head. You left the Kremlin by the back gate, and nobody tried to stop you."],
 	"failed": ["The Attempt to Change the Government Has Failed", "Two regiments you had counted on stayed in their barracks. By morning those involved had been arrested. Television changed its programme and did not report what had happened."],
 	"fallen": ["The Front Has Been Broken", "Enemy troops have broken through the defences, and there is no organised resistance any more. The government has asked for peace. The General Staff has been dissolved, and its chief has been removed from service."]}
+
+static func end_text(S) -> Array:
+	## The honest officer has no accounts to be arrested for, and nobody replaces the head of the country with another general.
+	var id: String = S.s()["ending"]
+	return ENDS.get(id + ("_power" if S.in_power() else "" if S.hydra() else "_reform"), ENDS[id])
 
 func open_verdict(d: Dictionary, again: Callable) -> void:
 	var st := _st()
 	var a: Dictionary = campaign.sim.outcome.aim(player)
-	var e: Array = ENDS[st["ending"]]
+	var e: Array = end_text(_s())
 	var v := str(d["verdict"])
 	var box := _card()
 	_text(box, Tx.t({"victory": "Victory", "peace": "A draw", "lost": "A loss", "defeat": "Defeat"}[v]), 16, {"victory": GOLD, "peace": BLUE}.get(v, BAD), true)
@@ -898,6 +906,7 @@ func open_verdict(d: Dictionary, again: Callable) -> void:
 		_close()
 		again.call_deferred(), GOLD).alignment = HORIZONTAL_ALIGNMENT_CENTER
 
+const DUE := ["срок вышел, Кремль ждёт доклада", "time is up, the Kremlin awaits a report"]
 const SOON := 20                 # weeks before the end when the player hears that time is short
 
 static func line(campaign_) -> String:
@@ -905,11 +914,11 @@ static func line(campaign_) -> String:
 	var S = campaign_.sim.staff
 	var st: Dictionary = S.s()
 	if S.over():
-		return "[b][color=%s]%s[/color][/b]\n" % [Look.hex("HEAD", "#572b12"), Tx.t("The campaign is over: %s") % Tx.t(ENDS[st["ending"]][0])]
+		return "[b][color=%s]%s[/color][/b]\n" % [Look.hex("HEAD", "#572b12"), Tx.t("The campaign is over: %s") % Tx.t(end_text(S)[0])]
 	var left: int = campaign_.sim.outcome.weeks_left(S.F)
 	var a: String
 	var b: String
-	var time: String = ", " + Words.time(left) if S.in_power() or left <= SOON else ""
+	var time: String = Words.pick(". До конца кампании: %s", ". Time left: %s") % Words.time(left) if S.in_power() or left <= SOON else ""
 	if S.in_power() and S.goal() != "europe":
 		a = Words.pick("Переговоры о перемирии: %s", "Armistice talks: %s") % Words.terms(float(st["talks"])) + time
 	elif S.in_power():
@@ -922,7 +931,7 @@ static func line(campaign_) -> String:
 		return "[b][color=%s]%s[/color][/b]\n" % [Look.hex("HEAD", "#572b12"), a]
 	b = Words.pick("Президент %s. О ваших доходах ему известно: %s", "The president %s. He knows about your income: %s") % [Words.trust(float(st["trust"])), Words.knows(float(st["knows"]))] if S.hydra() else Words.pick("Президент %s и %s", "The president %s and %s") % [Words.trust(float(st["trust"])), Words.suspicion(float(st["knows"]))]
 	if not st["order"].is_empty():
-		b += "\n%s (%s)" % [S.order_text(), Tx.one(Tx.t("%d weeks") % S.order_left())]
+		b += "\n%s (%s)" % [S.order_text(), Tx.one(Tx.t("%d weeks") % S.order_left()) if S.order_left() > 0 else Words.pick(DUE[0], DUE[1])]
 	return "[b][color=%s]%s[/color][/b]\n[color=%s]%s[/color]\n" % [Look.hex("HEAD", "#572b12"), a, Look.hex("RED", "#a01c14") if float(st["knows"]) > 70.0 or float(st["trust"]) < 20.0 else Look.hex("INK", "#332c24"), b]
 
 # ------------------------------------------------------------------ drawing

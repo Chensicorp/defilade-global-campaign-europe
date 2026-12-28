@@ -1,5 +1,7 @@
 {
  "кадрировано до 16:9, уменьшено, сохранено в JPEG": "cropped to 16:9, reduced, saved as JPEG",
+ "кадрировано до 16:9, уменьшено, сохранено в JPEG, номер автобуса размыт": "cropped to 16:9, reduced, saved as JPEG, number plate blurred",
+ "кадрировано до 16:9, уменьшено, сохранено в JPEG, название судна размыто": "cropped to 16:9, reduced, saved as JPEG, name of the boat blurred",
  "кадрирование, размер, общий тон": "cropped, resized, common tone",
  "кадрировано, уменьшено, сохранено в JPEG": "cropped, reduced, saved as JPEG",
  "Mos.ru / Денис Гришкин": "Mos.ru / Denis Grishkin",

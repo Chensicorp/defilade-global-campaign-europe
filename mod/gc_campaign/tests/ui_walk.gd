@@ -17,15 +17,20 @@ var bad := {}
 var seen := {}
 var russian := {}
 var _window: SubViewport = null
+var europe := false
+var _quoted := RegEx.create_from_string("[«“]([^»”]+)[»”]")
 var _cyr := RegEx.create_from_string("[А-Яа-яЁё]{3,}")
+var _ru := RegEx.create_from_string("[ЫыЭэЁёЪъ]|(?<!\\p{L})(и|что|из|или|если|нет|бы)(?![\\p{L}-])|(?!Defilade|Nexus)\\b[A-Za-z]{4,}")          # what has no place on a Ukrainian screen
 
 func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	who = a[0] if a.size() > 0 else who
+	europe = who.ends_with("+europe")          # POL+europe: the campaign of the common staff
+	who = who.trim_suffix("+europe")
 	lang = a[1] if a.size() > 1 else lang
 	var wh: PackedStringArray = (a[2] if a.size() > 2 else "1280x720").split("x")
 	weeks = int(a[3]) if a.size() > 3 else weeks
-	Tx.cfg = "user://ui_walk_%s_%s.cfg" % [who, lang]          # never the player's own settings
+	Tx.cfg = "user://ui_walk_%s_%s_%s.cfg" % [who, lang, europe]          # never the player's own settings
 	DirAccess.remove_absolute(Tx.cfg)
 	Tx.lang = lang
 	Tx.unknown = {}
@@ -54,7 +59,13 @@ func _walk() -> void:
 	await _wait()
 	_need(screen._event_dlg != null and screen._event_dlg.has_signal("language"), "the first screen opens by itself")
 	_look("start")
-	if who in ["UKR", "RUS"]:
+	if europe:
+		screen._event_dlg._eu = who
+		screen._event_dlg._pick("EUROPE")
+		await _wait()
+		_look("common staff")
+		screen._event_dlg._go(who)
+	elif who in ["UKR", "RUS"]:
 		_press(screen._event_dlg, 0 if who == "UKR" else 1, true)
 	else:
 		screen._event_dlg._sandbox = true
@@ -83,10 +94,11 @@ func _walk() -> void:
 			_note("the week %d does not end" % t)
 			break
 		_look("map")
+	var played: int = screen.campaign.world.turn - 1
+	await _again()
 	DirAccess.remove_absolute(Tx.cfg)
-	if lang == "es":
-		for k in Tx.unknown:
-			_note("no Spanish: " + k)
+	for k in Tx.unknown:
+		_note("no %s: %s" % [lang, k])
 	for k in bad:
 		print("FAIL ui_walk %s %s: %s" % [who, lang, k])
 	if lang != "ru" and not russian.is_empty():
@@ -94,7 +106,7 @@ func _walk() -> void:
 		for k in russian.keys().slice(0, 12):
 			print("    %s: %s" % [russian[k], k.left(110)])
 	if bad.is_empty() and (lang == "ru" or russian.is_empty()):
-		print("ok   ui_walk %s %s: %d windows, %d weeks" % [who, lang, seen.size(), screen.campaign.world.turn - 1])
+		print("ok   ui_walk %s %s: %d windows, %d weeks" % [who, lang, seen.size(), played])
 	quit(0 if bad.is_empty() and russian.is_empty() else 1)
 
 func _need(ok: bool, what: String) -> void:
@@ -133,7 +145,7 @@ func _press(d: Node, n: int, big: bool) -> bool:
 	return true
 
 func _desks() -> void:
-	for x in [["open_offensives", ["new"]], ["open_forces", ["forces"]], ["open_forces", ["week"]], ["open_politics", []], ["open_staff", []], ["open_diplomacy", []],
+	for x in [["open_offensives", ["new"]], ["open_forces", ["forces"]], ["open_forces", ["week"]], ["open_politics", []], ["open_staff", []], ["open_europe", ["staff"]], ["open_europe", ["people"]], ["open_diplomacy", []],
 			["open_focus", []], ["open_strikes", []], ["choose_country", []]]:
 		screen.callv(x[0], x[1])
 		await _wait()
@@ -142,10 +154,18 @@ func _desks() -> void:
 			screen._event_dlg._close()
 			await _cards(x[0])
 	await _armies()
+	await _hints()
 	_need(screen._guide.visible, "the chief of staff still has something to say when the supply desk opens")
 	screen.open_supply()
 	await _wait()
 	_look("open_supply")
+	for i in 2:            # the theme changes while the desk is open, there and back
+		screen.toggle_night()
+		await _wait()
+		var paper: Color = Look.theme().get_stylebox("normal", "Button").bg_color
+		for b in screen._supply.find_children("*", "Button", true, false):
+			if b.get_theme_stylebox("normal").bg_color != paper:
+				_note("the supply desk keeps the buttons of the other theme: " + b.text)
 	_need(not screen._guide.visible or not screen._guide.get_global_rect().intersects(screen._supply._plate.get_global_rect()), "the chief of staff's note lies on the supply desk")
 	_need(not screen._guide.visible or screen._map.get_global_rect().grow(1.0).encloses(screen._guide.get_global_rect()), "the note leaves the map")
 	screen.open_supply()
@@ -160,7 +180,11 @@ func _armies() -> void:
 	_look("open_fronts")
 	screen._event_dlg._close()
 	await _wait()
-	var a: Dictionary = w.armies_of(who).filter(func(x): return K.can_split(x)["ok"])[0]
+	var large: Array = w.armies_of(who).filter(func(x): return K.can_split(x)["ok"])
+	if large.is_empty():            # a country with one small army has nothing to divide
+		print("     no army of %s can be divided, the walk skips the orders" % who)
+		return
+	var a: Dictionary = large[0]
 	screen._on_army(a["id"], false)
 	await _wait()
 	_need(screen._bar.visible and screen.hand == [a["id"]], "the bar shows the army in hand")
@@ -200,8 +224,98 @@ func _armies() -> void:
 	screen._on_bar("close")
 	await _wait()
 
+func _hints() -> void:
+	## The economy is changed in a window and never by one click; every hint with a link leads somewhere; every button says what it does.
+	var fd: Dictionary = screen.campaign.world.factions[who]
+	var was := str(fd["posture"])
+	screen._buttons["posture"].pressed.emit()
+	await _wait()
+	_need(screen._event_dlg != null and str(fd["posture"]) == was, "the economy button opens a window and changes nothing")
+	_look("open_economy")
+	screen._event_dlg._close()
+	await _wait()
+	for x in screen.advice():
+		if not "[url=" in x:
+			continue
+		var to: String = x.get_slice("[url=", 1).get_slice("]", 0)
+		screen._follow(to)
+		await _wait()
+		_need(screen._event_dlg != null or screen._supply != null or to.begins_with("region:") and screen._map.selected != "", "the hint %s leads somewhere" % to)
+		if screen._event_dlg != null:
+			_look("hint " + to)
+			screen._event_dlg._close()
+		if screen._supply != null:
+			screen.open_supply()
+		await _wait()
+	screen.select("")
+	await _wait()
+	var note: bool = screen._guide.visible
+	screen._map.legend_open = true
+	screen._map.legend_moved.emit()
+	await _wait()
+	_need(not screen._guide.visible, "the chief's note does not lie on the open legend")
+	screen._map.legend_open = false
+	screen._map.legend_moved.emit()
+	await _wait()
+	_need(screen._guide.visible == note, "the note comes back when the legend is folded")
+	await _thanks()
+	for k in screen._buttons:
+		var b: Button = screen._buttons[k]
+		_need(not b.is_visible_in_tree() or b.tooltip_text != "" or k == "lang", "the button %s says what it does" % k)
+
+func _thanks() -> void:
+	## The request for an opinion of the mod: after a won battle, in the corner the chief's note leaves free, and never again once it is closed.
+	var card = screen._thanks
+	var done: int = screen._guide.at()
+	_need(not card.visible, "nobody is asked before a battle is won")
+	screen.Thanks.fought(true)
+	screen.refresh()
+	await _wait()
+	_need(not (card.visible and screen._guide.visible), "the request waits for the chief's note")
+	screen.campaign.world.factions[screen.player]["guide"] = screen.Guide.END
+	screen.refresh()
+	await _wait()
+	_need(card.visible, "the request is on the map")
+	var r: Rect2 = card.get_global_rect()
+	_need(screen._map.get_global_rect().grow(1.0).encloses(r), "the request leaves the map: %s" % r)
+	_need(not screen._bar.visible or not r.intersects(screen._bar.get_global_rect()), "the request lies on the armies")
+	_need(card._go.get_minimum_size().x + card._off.get_minimum_size().x <= r.size.x, "both buttons of the request fit")
+	_look("thanks")
+	card._off.pressed.emit()
+	screen.Thanks.fought(true)
+	screen.refresh()
+	await _wait()
+	_need(not card.visible, "a closed request does not come back")
+	screen.campaign.world.factions[screen.player]["guide"] = done
+	screen.refresh()
+	await _wait()
+
+func _again() -> void:
+	## A new campaign keeps nothing of the old one on the screen.
+	var there: Array = screen.campaign.world.regions_of("UKR" if who != "UKR" else "RUS")
+	screen.select(there[0])
+	screen.news_queue = ["x"]
+	screen.player = "PRT"
+	screen.new_campaign(5)
+	await _wait()
+	_need(screen._map.selected == "" and screen.hand.is_empty() and screen.news_queue.is_empty() and screen.turn_news.is_empty(), "a new campaign starts with a clean desk")
+	_need(screen._title.text.begins_with(screen._owner_name("PRT")), "the heading is the new country's: " + screen._title.text)
+
+func _quotes(where: String) -> void:
+	## A hint that names a button names it as the button does now.
+	var there: Array = screen._buttons.values().filter(func(b): return b.visible).map(func(b): return b.text.to_upper())
+	var said: Array = screen.advice()
+	if screen._guide.visible:
+		said = said + [screen._guide._words.text]
+	for s in said:
+		for m in _quoted.search_all(s):
+			if not m.get_string(1).to_upper() in there:
+				_note("%s: no button is called %s: %s" % [where, m.get_string(), s])
+
 func _look(where: String) -> void:
 	seen[where] = true
+	if screen._event_dlg == null:
+		_quotes(where)
 	var frame := Rect2(Vector2.ZERO, Vector2(_window.size)).grow(1.0)
 	var top = screen._event_dlg if screen._event_dlg != null else screen
 	if top != screen and "_plate" in top and top._plate != null and is_instance_valid(top._plate) and not frame.encloses(top._plate.get_global_rect()):
@@ -217,8 +331,8 @@ func _look(where: String) -> void:
 		var s: String = x.get_parsed_text() if x is RichTextLabel else x.text
 		if s == "":
 			continue
-		if lang != "ru" and s != "Русский" and _cyr.search(s.get_slice({"ru": "Фото: ", "en": "Photo: ", "es": "Foto: "}[lang], 0)) != null:          # a photographer keeps his name
-			russian[_cyr.sub(s, "$0").left(140).replace("\n", " ")] = where
+		if lang != "ru" and not s in Tx.LANGS.values() and (_ru if lang == "uk" else _cyr).search(s.get_slice({"en": "Photo: ", "es": "Foto: ", "uk": "Фото: "}[lang], 0)) != null:          # a photographer keeps his name
+			russian[((_ru.search(s).get_string() + " | ") if lang == "uk" else "") + s.left(140).replace("\n", " ")] = where
 		if x is Button and x.clip_text and not (x is OptionButton):
 			var f: Font = x.get_theme_font("font")
 			var wide := f.get_string_size(s, HORIZONTAL_ALIGNMENT_LEFT, -1, x.get_theme_font_size("font_size")).x

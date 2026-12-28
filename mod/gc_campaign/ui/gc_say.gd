@@ -223,10 +223,10 @@ static func _one(ev, ef: Dictionary, this: String, here: String) -> String:
 		"infra":
 			return (pick("%s: дороги починят", "%s: the roads will be mended") if add > 0 else pick("%s: дороги разобьют", "%s: the roads will be wrecked")) % at
 		"fort":
-			return (pick("%s: окопаются глубже", "%s: they will dig in deeper") if add > 0 else pick("%s: укрепления пропадут", "%s: the defences will be lost")) % at
+			return (pick("%s: укреплений станет больше", "%s: the defences will grow stronger") if add > 0 else pick("%s: укрепления пропадут", "%s: the defences will be lost")) % at
 		"army", "reinforce":
 			return pick("%s: придут свежие части", "%s: fresh units will arrive") % at
-		"event":
+		"event", "flag", "disarm":             # the text of the card has told it
 			return ""
 		"aid":
 			return pick("%s: пойдут поставки", "%s: shipments begin") % w._fname(ev.who(ef.get("to", "THIS"), this, here))
@@ -258,7 +258,19 @@ static func effects(ev, list: Array, this: String, here: String) -> String:
 			var s := _one(ev, ef, this, here)
 			if s != "" and not (s in out):
 				out.append(s)
-	return sentence(out)
+	# What happens to the player's own country first, then a sentence for every other country or place.
+	var own: Array = out.filter(func(s): return not ": " in s)
+	var others := {}
+	for s in out:
+		if ": " in s:
+			others.get_or_add(s.get_slice(": ", 0), []).append(s.substr(s.find(": ") + 2))
+	var said := [sentence(own)] if not own.is_empty() else []
+	var alike := {}                  # the same thing in several places is said once
+	for k in others:
+		alike.get_or_add(", ".join(others[k]), []).append(k)
+	for what in alike:
+		said.append(sentence(["%s: %s" % [", ".join(alike[what]), what]]))
+	return " ".join(said)
 
 static func sentence(parts: Array) -> String:
 	if parts.is_empty():

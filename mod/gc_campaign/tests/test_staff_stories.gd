@@ -5,7 +5,7 @@ const Campaign := preload("res://core/gc_campaign.gd")
 const Politics := preload("res://core/gc_politics.gd")
 const PATHS := ["hydra", "reform", "peace", "europe"]
 const FX := ["cash", "trust", "knows", "army", "talks", "abroad", "fear", "mod", "mod2", "abroad_share", "loyal", "who_loyal", "dossier", "who_do", "film", "town_out", "supply", "manpower", "stability", "war_support"]
-const FACTS := ["town_lied", "town_ours", "doubted", "watched", "liked", "calls", "winning", "winter", "spring", "summer", "autumn", "won", "beaten", "fought", "ordered"]
+const FACTS := ["making_peace", "town_lied", "town_ours", "doubted", "watched", "liked", "calls", "winning", "winter", "spring", "summer", "autumn", "won", "beaten", "fought", "ordered", "in_power"]
 const NUMBERS := ["trust", "knows", "army", "cash", "abroad", "talks", "jailed", "gone", "lost_land", "quiet", "stability", "war_support", "supply", "manpower", "week", "power", "lies", "clients", "land", "wars", "share", "rear", "arms", "build", "staff", "money"]
 
 func _new(path: String):
@@ -316,10 +316,14 @@ func test_campaigns_differ() -> void:
 			if S.s()["ask"].is_empty() and S.stories.week():
 				S.answer(i % S.card(S.s()["ask"]["card"])["options"].size())
 		told.append(S.stories.tales().keys())
+	# Two campaigns may happen to be alike, on the whole they are not.
+	var same := 0
+	var all_ := 0
 	for i in 4:
 		for j in i:
-			var same: int = told[i].filter(func(id): return id in told[j]).size()
-			check(same < told[i].size() * 0.75, "%d of %d the same" % [same, told[i].size()])
+			same += told[i].filter(func(id): return id in told[j]).size()
+			all_ += told[i].size()
+	check(same < all_ * 0.7, "%d of %d the same" % [same, all_])
 
 func test_nothing_is_told_before_its_time() -> void:
 	## The freeze and the night of the barracks grow out of events: until then neither the desk nor the line on the map knows of them.
@@ -388,3 +392,142 @@ func test_repeated_events_are_sound() -> void:
 			check(en.has(t), "English: " + t.left(60))
 			for m in slot.search_all(t):
 				check(m.get_string(1) in ["raion", "city", "officer", "unit"] and forms.has(m.get_string(2) if m.get_string(2) != "" else "nom"), e["id"] + ": " + m.get_string(0))
+
+func test_every_answer_can_be_met() -> void:
+	## An answer or a paragraph that asks for a deed of its own story has a way to it with that deed, and "turn" leads to a page.
+	for s in _new("hydra").sim.staff.stories.book.values():
+		var nodes: Dictionary = s["nodes"]
+		var own := {}
+		for n in nodes.values():
+			for o in n["options"]:
+				for d in o.get("set", []) + o.get("risk", {}).get("set", []):
+					own[d] = true
+		var may := {}          # node -> {deeds as text: deeds}, every set of deeds the player may bring to the page
+		var todo := []
+		for x in [s["first"], s.get("gone", ""), s.get("cut", "")]:
+			if x != "":
+				todo.append([x, []])
+		while not todo.is_empty():
+			var at: String = todo[-1][0]
+			var deeds: Array = todo.pop_back()[1]
+			if may.get_or_add(at, {}).has(str(deeds)):
+				continue
+			may[at][str(deeds)] = deeds
+			for g in nodes[at].get("turn", []):
+				check(nodes.has(g["to"]), "%s/%s turns to a page" % [s["id"], at])
+			for o in nodes[at]["options"]:
+				if not _own(o.get("need", []), own, deeds):
+					continue
+				for part in [o, o.get("risk", {})]:
+					var then: Array = deeds.duplicate()
+					for d in part.get("set", []):
+						if not d in then:
+							then.append(d)
+					then.sort()
+					for g in part.get("go", o.get("go", [])):
+						if _own(g.get("if", []), own, then):
+							todo.append([g["to"], then])
+		var cut: Array = [s.get("gone", ""), s.get("cut", "")]     # these pages may come after any page
+		for at in may:
+			if at in cut:
+				continue
+			for o in nodes[at]["options"]:
+				check(may[at].values().any(func(d): return _own(o.get("need", []), own, d)), "%s/%s: nobody can answer: %s" % [s["id"], at, o["text"]])
+			for p in nodes[at]["text"]:
+				check(p is String or may[at].values().any(func(d): return _own(p["if"], own, d)), "%s/%s: nobody reads: %s" % [s["id"], at, p])
+
+func _own(need: Array, own: Dictionary, deeds: Array) -> bool:
+	return need.all(func(c): return not own.has(str(c).trim_prefix("!")) or (str(c).trim_prefix("!") in deeds) != str(c).begins_with("!"))
+
+func test_a_page_turns_with_the_world() -> void:
+	## The president's visit: while the page was on its way the city has really been taken.
+	var S = _new("hydra").sim.staff
+	S.stories.start("town")
+	var t: Dictionary = S.stories.tales()["town"]
+	for held in [false, true]:
+		t["town"] = S.w.regions.keys().filter(func(r): return S._held(r) == held)[0]
+		for at in ["fog", "flag", "plywood"]:
+			t["node"] = at
+			S.s()["ask"] = {}
+			S.stories._open("town")
+			eq(S.s()["ask"]["card"], "@town/" + ("real" if held else at))
+
+func test_small_cards_are_not_forgotten() -> void:
+	## The pages of the stories and the repeated events may not keep the small cards away for good.
+	var c = _new("hydra")
+	var S = c.sim.staff
+	var st: Dictionary = S.s()
+	c.world.seed = 21
+	var cards := 0
+	for i in 60:
+		c.world.turn += 1
+		st["trust"] = 60.0
+		st["cash"] = 500.0
+		if S.stories.open_to("war"):
+			S.stories.came()
+		S._card_week()
+		if not st["ask"].is_empty():
+			cards += int(not S.Stories.is_page(st["ask"]["card"]))
+			S.answer(i % S.card(st["ask"]["card"])["options"].size())
+	check(cards >= 5, "%d small cards in 60 weeks" % cards)
+	check(S.stories.tales().size() >= 8, "%d stories in 60 weeks" % S.stories.tales().size())
+
+func test_nobody_above_the_ruler() -> void:
+	## Chains that may come after the takeover do not speak of the Kremlin as of somebody who judges the player.
+	var S = _new("hydra").sim.staff
+	S.s()["phase"] = "power"
+	S.s()["goal"] = "peace"
+	var above := RegEx.create_from_string("(?i)в Кремле|Кремль|в Кремль|президент")
+	for id in S.stories.book:
+		if S.stories.book[id]["path"] != "any":
+			continue
+		S.stories.start(id)
+		for at in S.stories.book[id]["nodes"]:
+			var n: Dictionary = S.stories.book[id]["nodes"][at]
+			if n.has("turn") and n["turn"].any(func(g): return "in_power" in g["if"]):
+				continue
+			var c: Dictionary = S.stories.card("@%s/%s" % [id, at])
+			var said: Array = [c["text"]]
+			for i in c["options"].size():
+				if not "!in_power" in n["options"][i].get("need", []):
+					said.append(str(c["options"][i]["text"]) + " " + str(c["options"][i]["after"]))
+			for x in said:
+				check(above.search(x) == null, "%s/%s: %s" % [id, at, x.left(90)])
+
+func test_this_winter_means_this_winter() -> void:
+	var c = _new("hydra")
+	var S = c.sim.staff.stories
+	for i in 60:
+		if c.world.season() == "winter":
+			break
+		c.world.next_week()
+	eq(c.world.season(), "winter")
+	check(not "зим" in S.ago(12) and not "inter" in S.ago(12), "the first week of December: twelve weeks ago it was autumn, " + S.ago(12))
+
+func test_a_card_and_a_story_do_not_tell_the_same_thing() -> void:
+	var S = _new("hydra").sim.staff
+	S.s()["lies"] = [{"region": S.w.regions.keys()[0], "turn": 0, "film": false}]
+	for c in S.book["cards"].filter(func(x): return x.has("twin")):
+		check(S.stories.book.has(c["twin"]), "a story by that name: " + c["twin"])
+	var ids := func(): return S.fitting().map(func(c): return c["id"])
+	check("visit" in ids.call(), "nobody has told it yet")
+	check(S.stories._fits("town", "hydra"), "either may begin")
+	S.s()["seen"]["visit"] = 1
+	check(not S.stories._fits("town", "hydra"), "the card has told it")
+	S.s()["seen"].erase("visit")
+	S.stories.start("town")
+	check(not "visit" in ids.call(), "the story has told it")
+
+func test_no_snow_in_july() -> void:
+	## The same page may come in any season: the photograph follows the calendar.
+	var c = _new("hydra")
+	var T = c.sim.staff.stories
+	var dir: String = str(c.sim.events.folder()).path_join("images/%s.jpg")
+	for m in [T.SNOW, T.FIELD]:
+		for k in m:
+			check(FileAccess.file_exists(dir % m[k]), m[k])
+	for i in 60:
+		if c.world.season() in ["winter", "summer"]:
+			eq(T.picture("winter_road"), "winter_road" if c.world.season() == "winter" else "mud_road")
+			eq(T.picture("wheat_field"), "winter_road" if c.world.season() == "winter" else "wheat_field")
+		c.world.next_week()

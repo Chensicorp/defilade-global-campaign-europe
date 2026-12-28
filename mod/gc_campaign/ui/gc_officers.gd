@@ -4,9 +4,9 @@ extends RefCounted
 ## Trenches: Defilade's world/trench.gd plan_stroke; the soldiers near by take the spades themselves.
 
 const Layout := preload("../core/gc_layout.gd")
-const Ground := preload("../core/gc_ground.gd")
+const Site := preload("../core/gc_site.gd")
 const CENTRE := 1400.0           # a mission counts metres from the corner of the map, the scene from its middle
-const AHEAD := 14.0              # metres from the old line of the field (gc_ground.gd) towards the enemy
+const AHEAD := 14.0              # metres from the trenches of the field (gc_site.gd) towards the enemy
 const EVERY := 60.0              # seconds between two calls to the reserve
 const SHARE := 0.5               # of the purse the officers may spend; the rest is the player's
 const LOST := 0.25               # of the men gone before anybody is called
@@ -16,12 +16,15 @@ const WANTED := ["ifv", "tanks", "rifles", "at", "mg"]
 var dug := {}                    # what has been staked: "ours", "theirs"
 var _next := 0.0
 
-static func line(side: int, ahead := AHEAD) -> PackedVector2Array:
-	## Before the objective, towards the quarter `side`; in metres of the scene.
-	var out := PackedVector2Array()
-	for p in Ground.TRENCH:
-		var q := Layout.at([p[0], p[1] - ahead], side)
-		out.append(Vector2(q[0] - CENTRE, q[1] - CENTRE))
+static func lines(side: int, site := {}, ahead := AHEAD) -> Array:
+	## Before the objective, towards the quarter `side`: a PackedVector2Array for every trench of the plan, in metres of the scene.
+	var out := []
+	for l in Site.plan(site)["first"]:
+		var one := PackedVector2Array()
+		for p in l:
+			var q := Layout.at([p[0], p[1] - ahead], side, site)
+			one.append(Vector2(q[0] - CENTRE, q[1] - CENTRE))
+		out.append(one)
 	return out
 
 static func front(side: int) -> Vector2:
@@ -51,7 +54,9 @@ func tick(game, order: Dictionary, mine: bool, taken: bool) -> Array:
 			continue
 		var side := posmod(int(order.get("side", 0)) + int(d[2]), 4)
 		var before: Array = tr.get("works").keys() if tr.get("works") is Dictionary else []
-		dug[d[0]] = tr.call("plan_stroke", line(side), 0, front(side), int(d[1]), {})
+		dug[d[0]] = []
+		for l in lines(side, order.get("site", {})):
+			dug[d[0]].append(tr.call("plan_stroke", l, 0, front(side), int(d[1]), {}))
 		out.append(d[0])
 		if d[0] == "theirs" and tr.get("works") is Dictionary:
 			# He has been at it since yesterday: the first shot finds him with the spade in his hand, not with bare ground.

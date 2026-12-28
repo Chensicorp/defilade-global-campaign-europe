@@ -5,7 +5,7 @@ extends RefCounted
 const Strikes := preload("gc_strikes.gd")
 const WEST := 0
 const EAST := 1
-const EASTERN_TOO := ["bashkir", "grey", "garrisons", "transnistria", "bd_caucasus"]
+const EASTERN_TOO := ["bashkir", "grey", "garrisons", "transnistria", "bd_caucasus", "eu_rising"]
 
 static func of(country: String) -> int:
 	return EAST if country in Strikes.EASTERN or country in EASTERN_TOO else WEST

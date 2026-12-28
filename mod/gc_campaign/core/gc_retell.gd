@@ -6,6 +6,7 @@ extends RefCounted
 const Tx := preload("gc_text.gd")
 const Lang := preload("gc_lang.gd")
 const State := preload("gc_battle_state.gd")
+const Words := preload("gc_staff_words.gd")
 
 ## Sentences of the log that are written in the code in Russian and English, not in the dictionaries. tests/test_lang.gd holds them to the code.
 const SAID := [
@@ -48,9 +49,11 @@ const KEEP := 1500               # sentences remembered
 const TRIES := 3000              # a sentence with no answer is given up, not turned over for ever
 
 static var _cyr := RegEx.create_from_string("[А-Яа-яЁёІіЇїЄє]")
+static var _uk := RegEx.create_from_string("[ІіЇїЄєҐґ’]")
+static var _ru := RegEx.create_from_string("[ЫыЭэЁёЪъ]")
 static var _gap := RegEx.create_from_string("%(\\+?d|s|%)|\\{[a-z_.]+\\}")
 static var _number := RegEx.create_from_string("^[+\\-−]?\\d+$")
-static var _army := RegEx.create_from_string("^(?:(\\d+)-я армия|(\\d+)(?:st|nd|rd|th) Army|(\\d+)\\.º Ejército)$")
+static var _army := RegEx.create_from_string("^(?:(\\d+)-(?:я армия|(?:ша|га|тя|та|ма|ва) армія)|(\\d+)(?:st|nd|rd|th) Army|(\\d+)\\.º Ejército)$")
 static var _money := RegEx.create_from_string("^(?:\\$([\\d.]+) (bn|m)|([\\d,]+) (млрд|млн|mil M|M) ?\\$)$")
 static var _es := RegEx.create_from_string("(?i)[áéíóúñ¿¡«]|\\b(el|la|los|las|de|del|en|un|una|al|y|por|para|con|se|su|que|ha|han)\\b")
 static var _en := RegEx.create_from_string("(?i)\\b(the|of|in|at|on|an|and|to|by|for|with|is|are|has|have|its|from|against)\\b(?![áéíóúñ])")
@@ -72,9 +75,9 @@ static func say(text: String, world) -> String:
 	return _told[key]
 
 static func _tongue(text: String) -> String:
-	## The language a sentence was written in; "" when its words do not tell English from Spanish: then the dictionaries are asked.
+	## The language a sentence was written in; "" when its words do not tell English from Spanish or its letters Russian from Ukrainian: then the dictionaries are asked.
 	if _cyr.search(text) != null:
-		return "ru"
+		return "uk" if _uk.search(text) != null else ("ru" if _ru.search(text) != null else "")
 	var es := _es.search_all(text).size()
 	var en := _en.search_all(text).size()
 	return "" if es == en else ("es" if es > en else "en")
@@ -89,17 +92,19 @@ static func _names(world) -> Dictionary:
 			var d: Dictionary = group[id]
 			var ru := str(d.get("name_ru", "")) if d.get("name_ru") != null else ""
 			var en := str(d.get("name_en", ""))
-			_same(out, ru, en, Lang.side(en, ru))
+			_same(out, ru, en, func(l): return Lang.side(en, ru, l))
 			var men = d.get("generals", [])
 			var staff = d.get("staff", {})
 			for g in (men.values() if men is Dictionary else men) + [d.get("leader")] + (staff.get("people", []) if staff is Dictionary else []):
 				if g is Dictionary:
-					_same(out, str(g.get("name_ru", "")), str(g.get("name", "")), Lang.spanish(str(g.get("name", ""))))
+					_same(out, str(g.get("name_ru", "")), str(g.get("name", "")), func(l): return Lang.named(str(g.get("name", "")), l))
 	return out
 
-static func _same(out: Dictionary, ru: String, en: String, es: String) -> void:
-	## One text in the three languages: from the other two into the present one.
-	var said := {"ru": ru, "en": en, "es": es}
+static func _same(out: Dictionary, ru: String, en: String, other: Callable) -> void:
+	## One text in every language: from the others into the present one. other: language -> the text in it.
+	var said := {"ru": ru, "en": en}
+	for l in Tx.BOOKS:
+		said[l] = str(other.call(l))
 	var to: String = said[Tx.lang]
 	if to in ["", "<null>"]:
 		return
@@ -110,7 +115,7 @@ static func _same(out: Dictionary, ru: String, en: String, es: String) -> void:
 static func _pairs(x, out: Dictionary) -> void:
 	## What happened to an operation: the file has Russian and English side by side.
 	if x is Dictionary and x.get("ru") is String and x.get("en") is String:
-		_same(out, x["ru"], x["en"], Lang.told(x["ru"], "operation_incidents", "es"))
+		_same(out, x["ru"], x["en"], func(l): return Lang.told(x["ru"], "operation_incidents", l))
 	elif x is Dictionary or x is Array:
 		for y in (x.values() if x is Dictionary else x):
 			_pairs(y, out)
@@ -121,14 +126,13 @@ static func _table() -> Dictionary:
 		return t
 	var same := {}
 	for p in SAID + [["Мир", "World"]] + State.FELT.values().map(func(x): return [x[0], x[2]]) + State.FELT.values().map(func(x): return [x[1], x[3]]):
-		_same(same, p[0], p[1], Tx.es(p[1]))
+		_same(same, p[0], p[1], func(l): return Tx.by(p[1], l))
 	for d in [Tx.RU, Tx.War.RU, Tx.Supply.RU, Tx.Politics.RU, Tx.Home.RU, Tx.Staff.RU]:
 		for k in d:
-			_same(same, str(d[k]), str(Tx.EN.get(k, k)), Tx.es(k))
+			_same(same, str(d[k]), str(Tx.EN.get(k, k)), func(l): return Tx.by(k, l))
 	var en := Lang.everything("en")
-	var es := Lang.everything("es")
 	for ru in en:
-		_same(same, str(ru), str(en[ru]), str(es.get(ru, "")))
+		_same(same, str(ru), str(en[ru]), func(l): return str(Lang.everything(l).get(ru, "")))
 	_pairs(JSON.parse_string(FileAccess.get_file_as_string(Lang.folder.get_base_dir().path_join("operation_incidents.json"))), same)
 	var forms := []
 	var glue := []                   # " and hands it back to ", ", roads and rail cut"
@@ -180,6 +184,8 @@ static func _tell(s: String, names: Dictionary, deep: int):
 		var n := int(army.get_string(1) + army.get_string(2) + army.get_string(3))
 		if Tx.lang == "es":
 			return "%d.º Ejército" % n
+		if Tx.lang == "uk":
+			return Words.army_uk(n)
 		return "%d-я армия" % n if Tx.lang == "ru" else "%d%s Army" % [n, "th" if n % 100 in [11, 12, 13] else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")]
 	var sum := _money.search(s)
 	if sum != null:                  # the way gc_staff.money() writes it

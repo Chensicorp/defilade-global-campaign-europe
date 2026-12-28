@@ -381,12 +381,12 @@ func arrive() -> void:
 				else:
 					enter(f, "%s_%s" % [k, s], int(came[s][k]))
 
-func gift(id: String) -> void:
-	## A whole formation that did not come out of the reserve: an event, a government programme, the allies.
+func gift(id: String, line := "gift") -> void:
+	## A whole formation that did not come out of the reserve: an event, a government programme; line "lent": an ally's, under our orders for a time.
 	var a: Dictionary = w.armies[id]
-	enter(a["faction"], "men_gift", men_of(a))
+	enter(a["faction"], "men_" + line, men_of(a))
 	for k in KINDS:
-		enter(a["faction"], k + "_gift", int(of(a).get(k, 0)))
+		enter(a["faction"], "%s_%s" % [k, line], int(of(a).get(k, 0)))
 
 func issue_all() -> void:
 	## After the economy: the week's supplies are in.
@@ -547,8 +547,69 @@ func transfer(f: String, from: String, to: String, what: String, n: int) -> Dict
 
 # ------------------------------------------------------------------ the week in numbers
 
+const TRIM := 3          # a third of the squads goes home at a time
+
+static func spare_squads(a: Dictionary) -> Dictionary:
+	## What trim() takes: {kind: squads}. The last squad of every kind stays.
+	var out := {}
+	for k in a["units"]:
+		var n := int(a["units"][k])
+		if not PER.has(k) and n >= 2:
+			out[k] = maxi(1, n / TRIM)
+	return out
+
+func trimmed_need(id: String) -> float:
+	## Supplies a week that trim() would save.
+	return sim.logistics.army_need({"units": spare_squads(w.armies[id])}) if w.armies.has(id) else 0.0
+
+func can_trim(f: String, id: String) -> String:
+	## "" or why not.
+	if not w.armies.has(id) or w.armies[id]["faction"] != f:
+		return Words.pick("Такой армии нет", "There is no such army")
+	if sim.logistics.army_level(w.armies[id]) <= 0.0:
+		return Words.pick("Дорога к армии перерезана", "The road to the army is cut")
+	if spare_squads(w.armies[id]).is_empty():
+		return Words.pick("Армия и так мала", "The army is small already")
+	return ""
+
+func trim(f: String, id: String) -> Dictionary:
+	## The player sends squads home: the bill of an army goes by its squads, manned or not, and after a war a country could feed them no longer.
+	## The empty squads go first, the men without a place return to the reserve. {ok, n = men, text}
+	var no := can_trim(f, id)
+	if no != "" or park(f).is_empty():
+		return {"ok": false, "n": 0, "text": no}
+	var a: Dictionary = w.armies[id]
+	var men_now := men_of(a)
+	var gone := spare_squads(a)
+	for k in gone:
+		a["units"][k] = int(a["units"][k]) - int(gone[k])
+	set_men(a, mini(men_now, establishment(a)))
+	var home := men_now - int(a["people"])
+	w.factions[f]["stock"]["manpower"] = float(w.factions[f]["stock"]["manpower"]) + home
+	enter(f, "men_new", -home)
+	return {"ok": true, "n": home, "text": Words.pick("Армия сокращена, в запас вернулось людей: %d", "The army has been cut, men back in the reserve: %d") % home}
+
+func trim_all_plan(f: String) -> Dictionary:
+	## What trim_all() would do, before anything is done: {armies: [ids], men, supply = saved a week}.
+	var out := {"armies": [], "men": 0, "supply": 0.0}
+	for a in w.armies_of(f):
+		if can_trim(f, a["id"]) != "":
+			continue
+		var gone := spare_squads(a)
+		out["armies"].append(a["id"])
+		out["men"] += maxi(0, men_of(a) - establishment(a) + establishment({"units": gone}))
+		out["supply"] += trimmed_need(a["id"])
+	return out
+
+func trim_all(f: String) -> int:
+	## Every army that can be cut, cut once. Men who went back to the reserve.
+	var home := 0
+	for id in trim_all_plan(f)["armies"]:
+		home += int(trim(f, id)["n"])
+	return home
+
 func enter(f: String, key: String, n: float) -> void:
-	## One line of the week's ledger: men_call, men_aid, men_new, men_fill, men_gift, men_lost; KIND_works, _gift, _allies, _stores, _repair, _lost, _shop, _issued.
+	## One line of the week's ledger: men_call, men_aid, men_new, men_fill, men_gift, men_lost, men_passed (back to an ally), men_lent (an ally's, under our orders), men_guard (townsfolk who fell in the home guard: they are in men_lost, but were in no army); KIND_works, _gift, _allies, _stores, _repair, _lost, _passed, _lent, _shop, _issued.
 	if n != 0.0 and w.factions.has(f) and w.factions[f].has("park"):
 		var now: Dictionary = w.factions[f]["park"]["now"]
 		now[key] = float(now.get(key, 0.0)) + n

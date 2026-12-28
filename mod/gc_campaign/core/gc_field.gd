@@ -50,8 +50,8 @@ func _seed(op_id: String, tag: String) -> void:
 	rng.seed = hash("%d|%d|%s|%s" % [w.seed, w.turn, op_id, tag])
 
 static func say(v) -> String:
-	## A text of the incident file: {"en": .., "ru": ..}. The Spanish one is in lang/es, by the Russian.
-	if Tx.lang == "es" and v is Dictionary:
+	## A text of the incident file: {"en": .., "ru": ..}. The others are in lang/, by the Russian.
+	if Tx.BOOKS.has(Tx.lang) and v is Dictionary:
 		return Lang.told(str(v.get("ru", "")), "operation_incidents")
 	return str(v.get(Tx.lang, v.get("en", ""))) if v is Dictionary else str(v)
 
@@ -271,7 +271,13 @@ func roll_incident(op: Dictionary) -> void:
 	if fit.is_empty():
 		return
 	fit.sort()
+	if not w.radiant.has("incident"):
+		w.radiant["incident"] = {}
+	var told: Dictionary = w.radiant["incident"]       # what the player has not read yet comes first, then what was longest ago
+	var oldest: int = fit.map(func(k): return int(told.get(k, -1))).min()
+	fit = fit.filter(func(k): return int(told.get(k, -1)) == oldest)
 	var id: String = fit[rng.randi() % fit.size()]
+	told[id] = w.turn
 	op["incidents"] = had + [id]
 	op["incident"] = id
 	op["ask"] = "incident"
@@ -308,8 +314,14 @@ func fill(op: Dictionary, s: String) -> String:
 		gn = name_of(g)
 	if s.begins_with("{general}"):
 		gn = Words.up(gn)
-	return s.replace("{target}", str(w.regions[op["target"]]["name"])).replace("{staging}", str(w.regions[op["staging"]]["name"])) \
-		.replace("{depot}", str(w.regions[op["depot"]]["name"])).replace("{general}", gn).replace("{name}", Tx.t(str(op["name"])))
+	for k in ["target", "staging", "depot"]:
+		s = s.replace("{%s}" % k, str(w.regions[op[k]]["name"])).replace("{%s.by}" % k, _by(str(op[k])))
+	return s.replace("{general}", gn).replace("{name}", Tx.t(str(op["name"])))
+
+func _by(region: String) -> String:
+	## "near the town" in the languages that decline names (gc_radiant has the forms); elsewhere in the world the plain name after "region".
+	var forms: Dictionary = sim.events.radiant.words["places"].get(region, {}).get("city", {}).get(Tx.lang, {})
+	return str(forms.get("by", str({"ru": "в регионе %s", "uk": "у регіоні %s"}.get(Tx.lang, "%s")) % str(w.regions[region]["name"])))
 
 const EFFECTS := {
 	"prep": "readiness %+d", "stores": "stores %+d%%", "supply": "supply %+d", "men": "men %+d", "seen": "enemy's knowledge %+d%%", "recon": "target mapped %+d%%",

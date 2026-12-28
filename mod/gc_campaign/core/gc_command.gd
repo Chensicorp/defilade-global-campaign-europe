@@ -44,6 +44,8 @@ func title(a: Dictionary) -> String:
 		return "%d-я армия" % n
 	if Words.Tx.lang == "es":
 		return "%d.º Ejército" % n
+	if Words.Tx.lang == "uk":
+		return Words.army_uk(n)
 	return "%d%s Army" % [n, "th" if n % 100 in [11, 12, 13] else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")]
 
 func title_of(id: String) -> String:

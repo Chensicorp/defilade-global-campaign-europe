@@ -27,6 +27,8 @@ var ev = null
 var event_id := ""
 var news := false
 var _box: VBoxContainer = null
+var _sc: ScrollContainer = null
+var _placed: Control = null
 var _view: Control = null         # the picture: it gives up height first
 
 func _init() -> void:
@@ -157,29 +159,40 @@ func _panel(kind: String) -> PanelContainer:
 	_box.add_theme_constant_override("separation", 8)
 	_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	sc.add_child(_box)
-	var fit := func():
-		var over: float = _box.get_combined_minimum_size().y - (size.y - 56.0)
-		if over > 0.0 and _view != null and _view.custom_minimum_size.y > 130.0:
-			_view.custom_minimum_size.y = maxf(130.0, _view.custom_minimum_size.y - over)
-			return
-		sc.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, size.y - 56.0)
-	_box.minimum_size_changed.connect(func(): fit.call_deferred())
-	resized.connect(fit)
-	fit.call_deferred()
+	_sc = sc
+	_box.minimum_size_changed.connect(func(): _fit.call_deferred())
+	if not resized.is_connected(_fit):
+		resized.connect(_fit)
+	_fit.call_deferred()
 	add_child(card)
 	return card
 
+func _fit() -> void:
+	## Methods and not lambdas: a card closed before the end of the frame must not be measured.
+	if not is_instance_valid(_sc) or not is_instance_valid(_box):
+		return
+	var over: float = _box.get_combined_minimum_size().y - (size.y - 56.0)
+	if over > 0.0 and is_instance_valid(_view) and _view.custom_minimum_size.y > 130.0:
+		_view.custom_minimum_size.y = maxf(130.0, _view.custom_minimum_size.y - over)
+		return
+	_sc.custom_minimum_size.y = minf(_box.get_combined_minimum_size().y, size.y - 56.0)
+
 func _center(card: Control) -> void:
-	var place := func():
-		card.reset_size()
-		var s: Vector2 = card.get_combined_minimum_size()
-		card.size = s
-		card.position = ((size - s) * 0.5).floor().max(Vector2(8, 8))
-		if s.y > size.y - 16:
-			card.position.y = 8.0
-	place.call_deferred()
-	card.minimum_size_changed.connect(func(): place.call_deferred())
-	resized.connect(place)
+	_placed = card
+	_place.call_deferred()
+	card.minimum_size_changed.connect(func(): _place.call_deferred())
+	if not resized.is_connected(_place):
+		resized.connect(_place)
+
+func _place() -> void:
+	if not is_instance_valid(_placed):
+		return
+	_placed.reset_size()
+	var s: Vector2 = _placed.get_combined_minimum_size()
+	_placed.size = s
+	_placed.position = ((size - s) * 0.5).floor().max(Vector2(8, 8))
+	if s.y > size.y - 16:
+		_placed.position.y = 8.0
 
 func _rule(c: Color) -> Control:
 	var r := ColorRect.new()

@@ -1,12 +1,16 @@
 extends "gc_offensive_menu.gd"
 ## The small windows over the map, in the look of all the others:
 ##   open_focus       the long work of the government (core/gc_focus.gd)
+##   open_economy     peace, mobilised or war economy
 ##   open_embassy     another country: war, peace, pacts, secret operations (the actions come from gc_screen)
 ##   open_strikes     missiles and drones against the selected region and the best targets in reach
 ##   open_papers      long text: sources and authors
 
 signal clips_toggled(on: bool)
 signal film_wanted(seasons: int)
+
+var _roll: ScrollContainer = null
+var _rows: VBoxContainer = null
 
 const BEST := 5
 const FOCUS := {
@@ -34,11 +38,15 @@ func _sheet(title: String, wide := 720.0) -> VBoxContainer:
 	box.add_child(sc)
 	var list := _v(sc, 8)
 	list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	var fit := func():
-		sc.custom_minimum_size.y = minf(list.get_combined_minimum_size().y, maxf(200.0, size.y - 130.0))
-	list.minimum_size_changed.connect(func(): fit.call_deferred())
-	fit.call_deferred()
+	_roll = sc
+	_rows = list
+	list.minimum_size_changed.connect(func(): _fit_list.call_deferred())
+	_fit_list.call_deferred()
 	return list
+
+func _fit_list() -> void:
+	if is_instance_valid(_roll) and is_instance_valid(_rows):
+		_roll.custom_minimum_size.y = minf(_rows.get_combined_minimum_size().y, maxf(200.0, size.y - 130.0))
 
 func _wipe() -> void:
 	for c in get_children():
@@ -75,6 +83,31 @@ func open_focus() -> void:
 	var done: Array = campaign.world.factions[player].get("focus_done", [])
 	if not done.is_empty():
 		_text(list, Say.pick("Уже сделано: ", "Done already: ") + ", ".join(done.map(func(x): return Tx.t(fo.FOCUSES[x]["name"]))), 13, DIM)
+
+func open_economy() -> void:
+	## How much of the industry works for the army. The change holds for weeks, so everything is said before it.
+	var nat = campaign.sim.nation
+	var fd: Dictionary = campaign.world.factions[player]
+	var now := str(fd["posture"])
+	var left: int = nat.POSTURE_LOCK - (int(campaign.world.turn) - int(fd["posture_since"]))
+	var list := _sheet(Say.pick("Экономика", "The economy"))
+	_text(list, Say.pick("Следующая перемена возможна через %s.", "The next change is possible in %s.") % Say.over(left) if left > 0 else Say.pick("После перемены новый порядок останется надолго: раньше чем через %s его не изменить.", "A change holds for long: it cannot be altered again sooner than in %s.") % Say.over(nat.POSTURE_LOCK), 14, BAD if left > 0 else PALE)
+	var week: float = campaign.sim.week_income(player)["supply"]
+	for x in [["peace", Say.pick("Мирная экономика", "Peacetime economy"), Say.pick("Заводы выпускают мирные товары. В стране постепенно становится спокойнее, долги понемногу уменьшаются.", "The factories make goods for civilian life. The country gradually grows calmer and the debts slowly shrink.")],
+			["mobilised", Say.pick("Мобилизация", "Mobilisation"), Say.pick("Часть заводов работает на армию. Долги медленно растут.", "Some of the factories work for the army. The debts grow slowly.")],
+			["war", Say.pick("Военная экономика", "War economy"), Say.pick("Вся промышленность работает на армию. Товаров не хватает, недовольство усиливается, долги растут быстро.", "All the industry works for the army. Goods are scarce, discontent grows, and the debts rise fast.")]]:
+		var v := _v(_panel(list, CARD, GOLD if x[0] == now else EDGE, 10), 4)
+		var h := _h(v, 10)
+		_text(h, x[1], 17, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		if x[0] == now:
+			_text(h, Say.pick("Сейчас", "Now"), 14, GOOD).autowrap_mode = TextServer.AUTOWRAP_OFF
+		else:
+			var b := _button(h, Say.pick("Перейти", "Switch to this"), func():
+				campaign.set_posture(player, x[0])
+				_done())
+			b.disabled = left > 0
+		_text(v, x[2], 14, PALE)
+		_text(v, Say.pick("Припасов за неделю: %d", "Supplies a week: %d") % roundi(week * float(nat.POSTURE[x[0]]["supply"]) / float(nat.POSTURE[now]["supply"])), 14, BLUE)
 
 func _focus(id: String) -> String:
 	return Say.pick(FOCUS[id][0], FOCUS[id][1]) if FOCUS.has(id) else ""

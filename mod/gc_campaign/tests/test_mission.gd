@@ -14,10 +14,10 @@ func test_hold_order_builds_waves() -> void:
 	eq(m["groups"].size(), 3)
 	eq(m["rules"]["general"], "FULL")
 	eq(Mission.from_order({"name": "t", "type": "take", "player": ["rifles"], "enemy": ["rifles"]})["rules"]["general"], "OFF", "our attack: as in the game's own missions")
-	check(m["groups"].all(func(g): return g["side"] != "ENEMY" or not g.has("order")), "the game's own general leads the waves")
-	eq(m["triggers"][0]["when"], {"after": "1:30"})
+	check(m["groups"].all(func(g): return g["side"] != "ENEMY" or g["order"].get("play", "") == "TRENCH ASSAULT"), "the waves storm the trench")
+	eq(m["triggers"][0]["when"], {"after": "1:30"}, "an order of an older save: no time to prepare")
 	var delay: Dictionary = Mission.from_order({"name": "d", "type": "delay", "defenders": ["mg"], "attackers": [["rifles"], ["tanks"]]})
-	eq(delay["triggers"][1]["when"], {"after": "5:30"}, "time to walk to the rear")
+	eq(delay["triggers"][1]["when"], {"after": "6:45"}, "time to walk to the rear")
 	eq(m["triggers"][1]["when"], {"any": [{"half": "ENEMY WAVE 1"}, {"after": "4:00"}]})
 
 func test_our_squads_go_in_by_themselves() -> void:
@@ -37,7 +37,6 @@ func test_the_armour_covers_the_foot_and_they_go_in_together() -> void:
 	var Lead = load("res://core/gc_lead.gd")
 	var order := {"name": "a", "type": "take", "place": "Belgorod", "player": ["rifles", "rifles", "rifles", "rifles", "rifles", "rifles", "mg", "mg", "tanks", "tanks", "ifv", "artillery"], "enemy": ["rifles", "mg"], "field": {"dug": 1, "reserve": true}}
 	var m: Dictionary = Mission.from_order(order)
-	check(not Lead.player_leads_first(m), "an attack starts under the officers")
 	var here := func(g): return 0 if g.begins_with("OUR SECOND") else 5
 	var did := func(list: Array) -> Dictionary:
 		var out := {}
@@ -45,31 +44,41 @@ func test_the_armour_covers_the_foot_and_they_go_in_together() -> void:
 			out[s["group"]] = s["order"]["do"]
 		return out
 	var steps: Array = Lead.plan(m)
-	eq(did.call(Lead.due(steps, 4.0, here, 350.0)), {"OUR ARMOUR": "SUPPORT BY FIRE"}, "first the armour, to its line")
+	eq(Lead.due(steps, 4.0, here, 680.0), [], "a moment to look around")
 	for side in 4:
 		order["side"] = side
 		var turned: Dictionary = Mission.from_order(order)["names"]
 		var line: Array = turned["FIRE LINE"]["zone"]
 		var town: Array = turned["BELGOROD"]["zone"]
 		var off := Vector2(line[0], line[1]).distance_to(Vector2(town[0], town[1]))
-		check(off > 150.0 and off < 250.0, "the armour shoots from afar: %.0f m" % off)
+		check(off > 350.0 and off < 450.0, "the armour waits out of reach of the missiles: %.0f m" % off)
 	order.erase("side")
-	var foot: Dictionary = did.call(Lead.due(steps, 20.0, here, 340.0))
-	check(foot.has("OUR ASSAULT") and foot.has("OUR LEFT") and not foot.has("OUR ARMOUR"), "then the men, the armour stays and shoots")
-	eq(Lead.due(steps, 60.0, here, 250.0), [], "still on their way")
-	eq(did.call(Lead.due(steps, 90.0, here, 130.0)), {"OUR ARMOUR": "ATTACK"}, "the men are level with the armour: in together")
-	eq(did.call(Lead.due(steps, 130.0, func(_g): return 5, 100.0)), {"OUR SECOND ECHELON": "ATTACK", "OUR SECOND ARMOUR": "ATTACK"}, "each order is given once")
+	var foot: Dictionary = did.call(Lead.due(steps, 20.0, here, 640.0))
+	eq(foot, {"OUR ASSAULT": "ATTACK", "OUR LEFT": "ATTACK", "OUR RIGHT": "MOVE"}, "the men first, one section goes round, the armour does not drive ahead alone")
+	eq(did.call(Lead.due(steps, 80.0, here, 440.0)), {"OUR GUNS": "FIRE MISSION"}, "shells while they cross the open")
+	eq(did.call(Lead.due(steps, 100.0, here, 400.0)), {"OUR ARMOUR": "SUPPORT BY FIRE"}, "the armour to its line")
+	eq(did.call(Lead.due(steps, 140.0, here, 290.0)), {"OUR GUNS": "FIRE MISSION"}, "once more before they are there")
+	eq(did.call(Lead.due(steps, 160.0, here, 180.0)), {"OUR ARMOUR": "ATTACK", "OUR RIGHT": "ATTACK"}, "the men are level with the armour: in together, from two sides")
+	eq(did.call(Lead.due(steps, 170.0, func(_g): return 5, 100.0)), {"OUR SECOND ECHELON": "ATTACK", "OUR SECOND ARMOUR": "ATTACK"}, "each order is given once")
 	check(did.call(Lead.due(steps, 200.0, func(g): return 2 if g == "ENEMY HOLDING FORCE" else 5)).values().has("PURSUE"), "the last two defenders do not hold the town for ever")
 	var last := func(g): return 2 if g == "ENEMY HOLDING FORCE" else 5
-	check(did.call(Lead.due(steps, 245.0, last)).size() == 1, "after a while the next group joins")
+	check(did.call(Lead.due(steps, 245.0, last)).keys().filter(func(g): return g != "OUR GUNS").size() == 1, "after a while the next group joins")
 	check(Lead.due(steps, 250.0, last).is_empty(), "not every second")
 	check(did.call(Lead.due(steps, 295.0, last)).size() >= 2, "and the word is repeated")
 	steps = Lead.plan(m)
-	Lead.due(steps, 20.0, here, 340.0)
-	eq(did.call(Lead.due(steps, 211.0, here, 250.0)), {"OUR ARMOUR": "ATTACK"}, "the men are pinned down: the armour comes to them")
+	Lead.due(steps, 20.0, here, 640.0)
+	Lead.due(steps, 210.0, here, 250.0)
+	eq(did.call(Lead.due(steps, 331.0, here, 250.0)), {"OUR ARMOUR": "ATTACK", "OUR RIGHT": "ATTACK", "OUR GUNS": "FIRE MISSION"}, "the men are pinned down: the armour comes to them")
+	steps = Lead.plan(m)
+	eq(did.call(Lead.due(steps, 600.0, here, 680.0, 590.0)), {"OUR ASSAULT": "ATTACK", "OUR LEFT": "ATTACK", "OUR RIGHT": "MOVE"}, "handed over after ten minutes: the attack begins from its first step")
+	steps = Lead.plan(m)
+	check(not did.call(Lead.due(steps, 900.0, here, 60.0, 500.0)).has("OUR GUNS"), "nobody shells his own men")
+	steps = Lead.plan(m)
+	Lead.due(steps, 200.0, here, 180.0)
+	check(not did.call(Lead.due(steps, 240.0, here, 150.0)).has("OUR GUNS") and did.call(Lead.due(steps, 285.0, here, 150.0)).has("OUR GUNS"), "the guns go on while the foot lies in front of the trench")
 	order["field"] = {"dug": 1}
 	order["player"] = ["rifles", "mg", "tanks"]
-	eq(did.call(Lead.due(Lead.plan(Mission.from_order(order)), 4.0, here, 350.0)), {"OUR ARMOUR": "SUPPORT BY FIRE"}, "a small attack too")
+	eq(did.call(Lead.due(Lead.plan(Mission.from_order(order)), 100.0, here, 400.0)), {"OUR ASSAULT": "ATTACK", "OUR ARMOUR": "SUPPORT BY FIRE"}, "a small attack too")
 	order["player"] = ["rifles", "rifles"]
 	check(Lead.plan(Mission.from_order(order)).all(func(s): return s.get("at", 0.0) == 0.0), "no armour: nobody waits")
 
@@ -77,7 +86,6 @@ func test_a_defence_can_be_handed_over() -> void:
 	var Lead = load("res://core/gc_lead.gd")
 	for side in 4:
 		var m: Dictionary = Mission.from_order({"name": "h", "type": "hold", "place": "Izium", "side": side, "defenders": ["mg", "rifles", "rifles", "tanks", "mortar"], "attackers": [["rifles"], ["tanks"]], "field": {"dug": 2}})
-		check(Lead.player_leads_first(m), "the player starts in command")
 		var steps: Array = Lead.plan(m)
 		eq(steps.filter(func(s): return s["order"]["do"] == "HOLD").size(), 4, "everybody holds his own place")
 		for s in steps:
@@ -85,11 +93,40 @@ func test_a_defence_can_be_handed_over() -> void:
 			if s["order"]["do"] == "HOLD":
 				var g: Dictionary = m["groups"].filter(func(x): return x["name"] == s["group"])[0]
 				eq(m["names"][s["order"]["place"]]["zone"], g["at"], "turned together with the field")
-		check(steps.any(func(s): return s["order"]["do"] == "FIRE MISSION"), "the mortar fires")
+		check(steps.filter(func(s): return s["order"]["do"] == "FIRE MISSION").size() == 2, "the mortar fires at the start of their way and in front of the trench")
 	var delay: Array = Lead.plan(Mission.from_order({"name": "d", "type": "delay", "defenders": ["mg", "rifles"], "attackers": [["rifles"], ["tanks"]], "field": {"dug": 1}}))
 	eq(delay.filter(func(s): return s["order"] == {"do": "WITHDRAW", "place": "THE REAR"}).size(), 6, "a withdrawal ends in the rear, both groups are told three times")
 	var heavy: Dictionary = Mission.from_order({"name": "d", "type": "delay", "defenders": ["mg", "rifles", "rifles", "tanks", "ifv", "ifv", "ifv"], "attackers": [["rifles"], ["tanks"]]})
 	eq(int(heavy["objectives"][1]["count"]), 6, "machines are not counted among those who have to come back")
+
+func test_a_raid_is_over_when_only_the_mortar_is_left() -> void:
+	var F = load("res://core/gc_finish.gd")
+	var m: Dictionary = Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "cover": ["mortar"]})
+	var alive := func(_g): return 5
+	var mem := {}
+	eq(F.judge(mem, m, [_u(0, 0, 10), _u(0, 3, 4), _u(1, 0, 10)], 100.0, alive, false)["end"], "")
+	eq(F.judge(mem, m, [_u(0, 3, 4), _u(1, 0, 10)], 200.0, alive, false)["end"], "", "not at once: somebody may be helped up")
+	eq(F.judge(mem, m, [_u(0, 3, 4), _u(1, 0, 10)], 216.0, alive, false)["end"], "lost")
+
+func test_the_escort_walks_behind_the_convoy() -> void:
+	var m: Dictionary = Mission.from_order({"name": "a", "type": "ambush", "player": ["rifles", "at", "mg", "at"], "enemy": ["apc", "ammo_truck", "rifles", "mg"], "late": ["rifles"]})
+	eq(m["groups"].map(func(g): return g["name"]), ["OUR AMBUSH", "THE CONVOY", "THEIR ESCORT", "THEIR RESERVE"])
+	eq(m["groups"][1]["units"], ["apc", "ammo_truck"], "the escort is no part of what has to burn")
+	eq(m["objectives"].map(func(o): return o["do"]), ["STOP THE CONVOY", "HOLD"])
+	var Lead = load("res://core/gc_lead.gd")
+	var steps: Array = Lead.plan(m)
+	var told := func(t, left): return Lead.due(steps, t, func(g): return left if g == "THE CONVOY" else 5).map(func(s): return s["order"]["do"])
+	eq(told.call(10.0, 0), ["HOLD"], "the convoy has not come yet")
+	eq(told.call(100.0, 3), [])
+	eq(told.call(150.0, 0), ["HOLD"], "it burns")
+	eq(told.call(400.0, 0), [], "and nobody leaves the road any more")
+	var sent := {}
+	for t in m["triggers"]:
+		for x in t["then"]:
+			if x.has("send"):
+				sent[x["send"]] = t["when"].get("after", "the convoy burns or 3:30")
+	eq(sent, {"THE CONVOY": "1:00", "THEIR ESCORT": "1:25", "THEIR RESERVE": "the convoy burns or 3:30"})
+	eq(Mission.from_order({"name": "a", "type": "ambush", "player": ["rifles", "at"], "enemy": ["apc", "ammo_truck", "rifles"]})["groups"].size(), 3, "an ambush of an older save has no relief")
 
 func test_every_kind_of_battle_can_be_led_by_the_officers() -> void:
 	var Lead = load("res://core/gc_lead.gd")
@@ -110,6 +147,24 @@ func test_the_kit_goes_by_country() -> void:
 	eq(Kit.factions("POL", "BLR"), [0, 1])
 	eq(Kit.factions("RUS", "bashkir"), [1, 0], "two alike must differ: the player's is right")
 
+func test_a_stuck_attack_is_called_off() -> void:
+	var F = load("res://core/gc_finish.gd")
+	var m := {"groups": [], "objectives": [{"name": "TAKE", "do": "TAKE", "place": "X"}]}
+	var alive := func(_g): return 1
+	eq(F.judge({}, m, [_u(0, 0, 25), _u(1, 0, 13)], 1000.0, alive, true)["end"], "")
+	eq(F.judge({}, m, [_u(0, 0, 25), _u(1, 0, 13)], 1081.0, alive, true)["end"], "lost")
+	eq(F.judge({"since": 900.0}, m, [_u(0, 0, 25), _u(1, 0, 13)], 1081.0, alive, true)["end"], "", "they have only just taken over")
+	eq(F.judge({}, m, [_u(0, 0, 25), _u(1, 0, 13)], 1081.0, alive, false)["end"], "", "the player may go on")
+	eq(F.judge({}, m, [_u(0, 0, 45), _u(1, 0, 13)], 1081.0, alive, true)["end"], "", "nearly there")
+
+func test_a_garrison_on_foot_strikes_back_in_time() -> void:
+	var when := func(units: Array, doubt: bool):
+		var order := {"name": "a", "type": "take", "place": "Opole", "player": ["rifles", "rifles", "rifles", "mg"], "enemy": units, "field": {"dug": 1, "doubt": doubt, "recon": 0.0, "weather": "clear"}}
+		return Mission.from_order(order)["triggers"].filter(func(t): return t["name"] == "THEIR COUNTERATTACK")[0]["when"]
+	eq(when.call(["rifles", "rifles", "rifles", "mg"], true).has("any"), true)
+	eq(when.call(["rifles", "rifles", "rifles", "mg"], false).has("any"), false, "not when the staff is sure")
+	eq(when.call(["rifles", "rifles", "rifles", "tanks"], true).has("any"), false)
+
 func test_a_raid_goes_home_before_their_reserve() -> void:
 	var Lead = load("res://core/gc_lead.gd")
 	var m: Dictionary = Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "cover": ["mortar"], "late": ["rifles"]})
@@ -117,11 +172,11 @@ func test_a_raid_goes_home_before_their_reserve() -> void:
 	var all := func(_g): return 5
 	eq(Lead.due(steps, 10.0, all).map(func(s): return s["order"]["do"]), ["FIRE MISSION"])
 	eq(Lead.due(steps, 60.0, all).map(func(s): return s["order"]["do"]), ["ATTACK"])
-	eq(Lead.due(steps, 100.0, all), [])
+	eq(Lead.due(steps, 100.0, all, 100.0).map(func(s): return s["order"]["do"]), ["FIRE MISSION"], "the mortar goes on while they lie in front of the camp")
 	eq(Lead.due(steps, 100.0, func(g): return 2 if g == "GUARDS" else 5).map(func(s): return s["order"]), [{"do": "PURSUE", "target": "GUARDS"}], "two guards in a hole are looked for")
 	eq(Lead.due(steps, 120.0, func(g): return 0 if g == "GUARDS" else 5).map(func(s): return s["order"]), [{"do": "WITHDRAW", "place": "HOME"}], "the camp is empty: home at once")
 	var late: Array = Lead.plan(Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "at"], "enemy": ["mg"], "cover": ["mortar"]}))
-	var told: Array = Lead.due(late, 300.0, func(g): return 5) + Lead.due(late, 400.0, func(g): return 2 if g == "GUARDS" else 5)
+	var told: Array = Lead.due(late, 400.0, func(g): return 5) + Lead.due(late, 460.0, func(g): return 2 if g == "GUARDS" else 5)
 	check(not told.any(func(s): return s["order"]["do"] == "PURSUE"), "after the word to go home nobody hunts the last guards")
 
 func _u(side: int, kind: int, men: int, hulls := 0) -> Dictionary:
@@ -166,7 +221,7 @@ func test_a_handful_surrenders() -> void:
 func test_one_tank_does_not_hold_a_town_against_eighty_men() -> void:
 	var F = load("res://core/gc_finish.gd")
 	var m: Dictionary = Mission.from_order({"name": "h", "type": "take", "player": ["rifles"], "enemy": ["rifles", "tanks"]})
-	for x in [[85, true], [30, false]]:
+	for x in [[85, true], [25, false]]:
 		var mem := {}
 		var alive := func(_g): return 5
 		F.judge(mem, m, [_u(0, 0, 85), _u(1, 0, 17)], 100.0, alive, true)
@@ -239,3 +294,83 @@ func test_every_battle_can_show_where_its_goal_is() -> void:
 		check(not g.is_empty(), "the goal has a place: %s" % o["name"])
 		for place in g:
 			check(m["names"].has(place), "the same word as on the task card: %s" % place)
+
+func test_a_wave_that_stands_still_is_sent_on() -> void:
+	const Lead := preload("res://core/gc_lead.gd")
+	var memory := {}
+	var goal := Vector2(1417, 1640)
+	var at := func(y): return [{"id": 27, "side": 1, "men": [1, 2], "hulls": [], "pos": Vector2(1417, y)}]
+	var groups := {"ENEMY WAVE 1": [27], "OUR POSITION": [1]}
+	eq(Lead.press(memory, groups, at.call(1330), goal, 95.0), [], "just arrived")
+	eq(Lead.press(memory, groups, at.call(1360), goal, 130.0), [], "on the march")
+	eq(Lead.press(memory, groups, at.call(1200), goal, 150.0), [], "he hesitates")
+	eq(Lead.press(memory, groups, at.call(1070), goal, 172.0), ["ENEMY WAVE 1"], "he goes back: told to attack")
+	eq(Lead.press(memory, groups, at.call(1070), goal, 214.0), [], "one word a minute")
+	eq(Lead.press(memory, groups, at.call(1070), goal, 250.0), ["ENEMY WAVE 1"], "and again")
+	eq(Lead.press(memory, groups, at.call(1560), goal, 400.0), [], "in the fight nobody disturbs them")
+
+func test_raiders_who_are_home_do_not_wait_for_the_clock() -> void:
+	var Finish = load("res://core/gc_finish.gd")
+	var m: Dictionary = Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"]})
+	var units := [{"side": 0, "kind": 0, "men": 10, "hulls": 0}, {"side": 1, "kind": 0, "men": 5, "hulls": 0}]
+	var memory := {"home": 1.0}
+	var alive := func(_g): return 5
+	eq(Finish.judge(memory, m, units, 100.0, alive, true)["end"], "", "they have not set out yet")
+	eq(Finish.judge(memory, m, units, 400.0, alive, true)["end"], "")
+	eq(Finish.judge(memory, m, units, 420.0, alive, true)["end"], "lost")
+	eq(Finish.judge({"home": 1.0, "back": 100.0}, m, units, 420.0, alive, false)["end"], "", "the player may go in again")
+
+func test_a_destroyed_camp_is_a_raid_won_though_their_reserve_came() -> void:
+	var Finish = load("res://core/gc_finish.gd")
+	var m: Dictionary = Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "late": ["rifles"]})
+	var ours := {"side": 0, "kind": 0, "men": 10, "hulls": 0}
+	var theirs := {"side": 1, "kind": 0, "men": 5, "hulls": 0}
+	var alive := func(_g): return 5
+	for officers in [true, false]:
+		var memory := {"home": 0.0}
+		Finish.judge(memory, m, [ours, theirs], 100.0, alive, officers)
+		eq(Finish.judge(memory, m, [ours], 260.0, alive, officers)["end"], "", "the camp is empty, but nobody is home yet")
+		eq(Finish.judge(memory, m, [ours, theirs], 350.0, alive, officers)["end"], "", "their reserve is here")
+		memory["home"] = 0.9
+		eq(Finish.judge(memory, m, [ours, theirs], 420.0, alive, officers)["end"], "")
+		eq(Finish.judge(memory, m, [ours, theirs], 424.0, alive, officers)["end"], "won")
+		memory = {"home": 0.9}          # the reserve came first, the last guard fell after that
+		var guards := func(g): return 0 if g == "GUARDS" else 5
+		Finish.judge(memory, m, [ours, theirs], 460.0, guards, officers)
+		eq(Finish.judge(memory, m, [ours, theirs], 464.0, guards, officers)["end"], "won")
+
+func test_raiders_who_are_many_go_in_and_the_mortar_keeps_its_last_shells() -> void:
+	var Lead = load("res://core/gc_lead.gd")
+	var steps: Array = Lead.plan(Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "cover": ["mortar"], "late": ["rifles"]}))
+	var at := func(ours: int, theirs: int): return func(g): return theirs if g == "GUARDS" else ours
+	var rush := func(told): return told.any(func(s): return s["order"]["do"] == "PURSUE")
+	check(not rush.call(Lead.due(steps, 100.0, at.call(25, 16), 110.0)), "too many guards")
+	check(not rush.call(Lead.due(steps, 110.0, at.call(25, 10), 300.0)), "too far")
+	check(rush.call(Lead.due(steps, 120.0, at.call(25, 10), 110.0)), "now they go in")
+	check(not rush.call(Lead.due(steps, 130.0, at.call(25, 10), 110.0)), "said a moment ago")
+	check(rush.call(Lead.due(steps, 165.0, at.call(25, 10), 110.0)) or rush.call(Lead.due(steps, 196.0, at.call(25, 10), 110.0)), "said again")
+	var slow: Array = Lead.plan(Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "cover": ["mortar"], "late": ["rifles"]}))
+	check(not rush.call(Lead.due(slow, 190.0, at.call(25, 16), 110.0)))
+	check(rush.call(Lead.due(slow, 205.0, at.call(25, 16), 110.0)), "their reserve is near: three against two is enough")
+	var fired := 0
+	steps = Lead.plan(Mission.from_order({"name": "r", "type": "raid", "player": ["rifles"], "enemy": ["rifles"], "cover": ["mortar"]}))
+	for t in range(0, 900, 5):
+		fired += Lead.due(steps, float(t), at.call(10, 10), 110.0).filter(func(s): return s["order"]["do"] == "FIRE MISSION").size()
+	eq(fired, 3)
+
+func test_the_last_men_in_the_place_do_not_hold_up_their_own_reserve() -> void:
+	var Finish = load("res://core/gc_finish.gd")
+	var m := {"objectives": [{"do": "TAKE", "name": "T"}], "groups": [{"name": "A", "side": "ENEMY"}, {"name": "THEIR RESERVE", "side": "ENEMY", "arrive": {}}],
+		"triggers": [{"when": {"done": "T"}, "then": [{"send": "THEIR RESERVE"}]}]}
+	var alive := func(g): return 0 if g == "THEIR RESERVE" else 3
+	var memory := {}
+	Finish.judge(memory, m, [_u(0, 0, 40), _u(1, 0, 24)], 100.0, alive, true)
+	eq(Finish.judge(memory, m, [_u(0, 0, 22), _u(1, 0, 3)], 800.0, alive, true)["hands_up"], false)
+	var f: Dictionary = Finish.judge(memory, m, [_u(0, 0, 22), _u(1, 0, 3)], 816.0, alive, true)
+	eq([f["hands_up"], f["end"]], [true, ""], "they give up, the reserve is still expected")
+	eq(Finish.judge(memory, m, [_u(0, 0, 22), _u(1, 0, 3)], 820.0, alive, true)["hands_up"], false, "once")
+	eq(Finish.judge(memory, m, [_u(0, 0, 22), _u(1, 0, 3)], 910.0, alive, true)["end"], "won", "nothing came of it: over")
+	memory = {}
+	Finish.judge(memory, m, [_u(0, 0, 40), _u(1, 0, 24)], 100.0, alive, true)
+	Finish.judge(memory, m, [_u(0, 0, 9), _u(1, 0, 3)], 800.0, alive, true)
+	eq(Finish.judge(memory, m, [_u(0, 0, 9), _u(1, 0, 3)], 830.0, alive, true)["hands_up"], false, "nine are no crowd")

@@ -3,14 +3,18 @@ extends RefCounted
 ## one battle for Bakhmut went on for three minutes after the last enemy was dead, another for five men out of 57. The player asked for an end.
 ## Nobody left and nobody expected: over. A handful without help against many: they surrender, and it is over.
 
+const Lead := preload("gc_lead.gd")
 const GUNS := [3, 8, 9]         # campaign_unit.gd Kind: mortar, artillery, grad; they stand far behind and hold nothing
 const HULLS := [5, 6, 14]       # tanks, ifv, apc
 const HULL_WORTH := 5           # a machine with its crew fights like a squad
 const SURE := 3.0               # seconds the field has to stay empty
 const SHAKEN := 15.0            # ... and a handful has to stand against many
 const SIEGE := 120.0            # ... and a last machine with a man or two against a whole assault
-const CROWD := 8                # so many times as many as they are
+const CROWD := 5                # so many times as many as they are (Silesia: 76 of ours sat on the place, seven men in the ends of the trench kept it "not taken" until the clock ran out)
+const CLEARED := 90.0           # time for the place to be taken after the last men in it gave up
 const HANDS_UP := 9.0           # time to see them surrender
+const STUCK := 1080.0           # an attack that has got nowhere so long after the officers took it over is over
+const AT_HOME := 0.7            # so many of the raiders are back
 const MANY := 3                 # times as many as they are
 
 static func strength(units: Array, side: int) -> int:
@@ -69,6 +73,16 @@ static func judge(memory: Dictionary, mission: Dictionary, units: Array, t: floa
 		if t - float(memory["hands_up"]) >= HANDS_UP:
 			return {"end": "won", "why": "the last of them surrendered", "hands_up": false}
 		return out
+	if mission.get("objectives", []).any(func(o): return o["do"] == "RAID"):
+		# Dobruja: the camp was empty, all 28 were on their way home, then their reserve came up, and the raid counted as lost: "the camp stands".
+		# The wounded still count as men in `units`: main.gd says when nobody of the camp is on his feet ("razed"). With the reserve on the field only the guards matter.
+		if int(memory["most"]) > 0 and (theirs == 0 or int(alive.call("GUARDS")) == 0):
+			memory["razed"] = true
+		if memory.has("razed") and ours > 0 and float(memory.get("home", 0.0)) >= AT_HOME:
+			if t - float(memory.get_or_add("done", t)) >= SURE:
+				return {"end": "won", "why": "the camp is destroyed, the raiders are home", "hands_up": false}
+		else:
+			memory.erase("done")
 	if int(memory["most"]) == 0 and to_come.is_empty():
 		return out          # nobody has been seen yet
 	if not to_come.is_empty():
@@ -77,6 +91,18 @@ static func judge(memory: Dictionary, mission: Dictionary, units: Array, t: floa
 		if theirs <= few(int(memory["most"])):
 			out["first"] = int(memory["most"]) == 0
 			out["coming"] = to_come.map(func(g): return seconds_to(mission, g, t)).min()
+		# Volnovakha: 22 of ours sat in the place, three men in the ends of the trench kept it "not taken", and their reserve waits until it is
+		# taken. It went on until the clock ran out. They give up; then the reserve comes and the battle goes on.
+		if theirs > 0 and theirs <= few(int(memory["most"])) and int(out["coming"]) < 0 and ours >= CROWD * theirs and not rolling(units, 1) \
+				and mission.get("objectives", []).any(func(o): return o["do"] == "TAKE"):
+			if t - float(memory.get_or_add("shut_in", t)) >= SHAKEN:
+				if not memory.has("cleared"):
+					memory["cleared"] = t
+					out["hands_up"] = true
+				elif t - float(memory["cleared"]) >= CLEARED:
+					return {"end": "won", "why": "the last of them surrendered", "hands_up": false}
+		else:
+			memory.erase("shut_in")
 	elif theirs == 0 and ours > 0:
 		if t - float(memory.get_or_add("empty", t)) >= SURE:
 			return {"end": "won", "why": "nobody of them is left", "hands_up": true}
@@ -99,6 +125,25 @@ static func judge(memory: Dictionary, mission: Dictionary, units: Array, t: floa
 	memory.erase("besieged")
 	# Our own handful in an attack: the officers call it off. The player may go on, and whoever defends holds to the last.
 	var attack: bool = mission.get("objectives", []).any(func(o): return o["do"] == "TAKE")
+	# The party of a raid is dead, only the mortar behind it lives: nothing can come of it, and the clock ran on for seven minutes (Kupiansk).
+	if ours == 0 and int(memory["our_most"]) > 0 and help.is_empty() and mission.get("objectives", []).any(func(o): return o["do"] in ["TAKE", "RAID"]):
+		if t - float(memory.get_or_add("ours_gone", t)) >= SHAKEN:
+			return {"end": "lost", "why": "only the gunners are left", "hands_up": false}
+	else:
+		memory.erase("ours_gone")
+	# The raiders are home and the camp stands: the mission waited for sixteen minutes to say so (Moravia).
+	if officers and not memory.has("razed") and float(memory.get("home", 0.0)) >= AT_HOME and t >= Lead.HOME_AFTER and theirs > 0 and mission.get("objectives", []).any(func(o): return o["do"] == "RAID"):
+		if t - float(memory.get_or_add("back", t)) >= SHAKEN:
+			return {"end": "lost", "why": "the raiders are home, the camp stands", "hands_up": false}
+	else:
+		memory.erase("back")
+	# Volnovakha: both sides lay 100 m apart for ten minutes until the clock of Defilade ran out. The longest attack that was won took 12:30, from half the distance.
+	if officers and attack and to_come.is_empty() and t - float(memory.get("since", 0.0)) >= STUCK and theirs > 0 and ours >= MANY * theirs and not rolling(units, 1):
+		memory["hands_up"] = t          # stuck the other way round: they are shut in and nobody comes for them
+		out["hands_up"] = true
+		return out
+	if officers and attack and t - float(memory.get("since", 0.0)) >= STUCK and theirs > few(int(memory["most"])) and ours < MANY * theirs:
+		return {"end": "lost", "why": "the attack is stuck, the officers called it off", "hands_up": false}
 	if officers and attack and help.is_empty() and ours > 0 and ours <= few(int(memory["our_most"])) and theirs >= MANY * ours:
 		if t - float(memory.get_or_add("ours_shaken", t)) >= SHAKEN:
 			return {"end": "lost", "why": "the officers called it off", "hands_up": false}

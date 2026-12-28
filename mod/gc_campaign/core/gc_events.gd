@@ -20,6 +20,9 @@ const REPEAT_DEFAULT := 16
 const REPEAT_PLAYER := 72          # the player reads the page itself: the same words come to his country once in a campaign
 const RERISE_CHANCE := 0.08       # a crushed movement goes underground and rises again in its old land
 const RERISE_LIVES := 3
+const RERISE_HOME := 1            # ... in the player's own country: beaten twice, it is over
+const HOME_BAND := 30.0           # the power at which such a band has all the men it will find
+const HOME_GUARD := 0.5           # ... and the part of the townsfolk who stand up for it
 const RERISE_AFTER := 6           # turns underground at least
 const RISE_FORT := 2.0            # a rising digs in at once
 const MOVEMENT_DEFAULT := {"color": "#6b6b6b", "type": "rebels",
@@ -168,7 +171,10 @@ func end_turn() -> void:
 			keep.append(s)
 			continue
 		var e: Dictionary = events.get(str(s["id"]), {})
-		if e.is_empty() or w.events_done.has(e["id"]) or sim.giant.muted(str(e["id"])):
+		if e.is_empty() or w.events_done.has(e["id"]) or sim.giant.muted(str(e["id"])) or sim.europe.muted(e):
+			continue
+		if e.has("season") and not e["season"].any(func(m): return int(m) == int(w.month)):      # nobody ploughs in January: the step waits for its months
+			keep.append(s)
 			continue
 		if s.has("cast"):
 			if radiant.step(s, e):
@@ -179,6 +185,11 @@ func end_turn() -> void:
 		if _alive(c) and conditions(e.get("when", []), c, h):
 			fire(e, c, h)
 			steps[c] = int(steps.get(c, 0)) + 1
+		elif e.has("else"):           # the map has overtaken the story: straight to its last page, if that one still holds
+			var x: Dictionary = events.get(str(e["else"]), {})
+			if not x.is_empty() and not w.events_done.has(x["id"]) and _alive(_country(x)) and conditions(x.get("when", []), _country(x), _region(x)):
+				fire(x, _country(x), _region(x))
+				steps[_country(x)] = int(steps.get(_country(x), 0)) + 1
 	w.scheduled = keep
 	_underground()
 	_spread()
@@ -190,7 +201,9 @@ func end_turn() -> void:
 		var x = ids[i]
 		ids[i] = ids[j]
 		ids[j] = x
-	ids = ids.filter(func(x): return events[x].get("spine", false)) + ids.filter(func(x): return not events[x].get("spine", false))      # the main line first
+	ids = ids.filter(func(x): return _main(x)) + ids.filter(func(x): return not _main(x))      # the main line first
+	if sim.europe.on():
+		ids = ids.filter(_last_call) + ids.filter(func(x): return not _last_call(x))
 	for id in ids:
 		var e: Dictionary = events[id]
 		if str(e.get("from", "0000-00")) > dk or str(e.get("to", "9999-99")) < dk:
@@ -199,12 +212,12 @@ func end_turn() -> void:
 			if w.rng.randf() < float(e.get("chance", 0.1)):
 				_generic(e)
 			continue
-		if w.events_done.has(id) or sim.giant.muted(id):
+		if w.events_done.has(id) or sim.giant.muted(id) or sim.europe.muted(e):
 			continue
 		var c := _country(e)
-		if int(got.get(c, 0)) >= MAX_PER_COUNTRY or int(steps.get(c, 0)) >= MAX_WITH_CHAINS or not _alive(c):
+		if int(got.get(c, 0)) >= (sim.europe.new_a_week() if e.get("book", false) else MAX_PER_COUNTRY) or int(steps.get(c, 0)) >= MAX_WITH_CHAINS or not _alive(c):
 			continue
-		if not conditions(e.get("when", []), c, _region(e)):
+		if not conditions(e.get("when", []), c, _region(e)) or (not e.get("spine", false) and photo_again(e, c)):
 			continue
 		if w.rng.randf() >= float(e.get("chance", 0.1)):
 			continue
@@ -212,10 +225,40 @@ func end_turn() -> void:
 		got[c] = int(got.get(c, 0)) + 1
 	radiant.end_turn(_player())
 
+const PHOTO_AGAIN := 5            # weeks before the player of the campaign "Europe" sees the same photograph again
+
+func photo_again(e: Dictionary, c: String) -> bool:
+	## The photograph of this event was in the player's news a few weeks ago: the event can wait.
+	if not sim.europe.on() or c != _player():
+		return false
+	var seen := {}
+	for id in w.events_done:
+		seen[id] = int(w.events_done[id])
+	for id in w.radiant.get("last", {}):
+		seen[id] = int(w.radiant["last"][id])
+	for k in w.event_last:
+		if str(k).ends_with("|" + c):
+			seen[str(k).get_slice("|", 0)] = int(w.event_last[k])
+	var cards: Dictionary = w.factions[c].get("pol_seen", {})      # the cards of politics: all of them the player's own
+	seen.merge(cards, true)
+	return seen.keys().any(func(id): return id != e["id"] and w.turn - int(seen[id]) < PHOTO_AGAIN \
+		and str(events.get(id, {}).get("image", "")) == str(e.get("image", "-")) \
+		and (cards.has(id) or str(events[id].get("country", "")) in ["ANY", c]))
+
 func card(id: String) -> Dictionary:
 	## An event as it is shown, in the language of the interface.
 	var e: Dictionary = events.get(id, {})
+	if e.get("book", false):
+		return sim.europe.shown(e)
 	return radiant.shown(e) if e.get("radiant", false) else Lang.all(e)
+
+func _last_call(id: String) -> bool:
+	## A page of the campaign "Europe" that can come this week or never: in Luxembourg three others took its places, and the rising at home,
+	## the story everything else speaks of, never began.
+	return events[id].get("book", false) and events[id].get("when", []).any(func(c): return c.has("week") and int(c["week"][1]) == sim.europe.week())
+
+func _main(id: String) -> bool:
+	return events[id].get("spine", false) or events[id].get("book", false)
 
 func _country(e: Dictionary) -> String:
 	var c = e.get("country", null)
@@ -242,7 +285,8 @@ func _generic(e: Dictionary) -> void:
 		var k := "%s|%s" % [e["id"], f]
 		if _alive(f) and w.factions.has(f) and w.factions[f].has("base_supply") \
 				and w.turn - int(w.event_last.get(k, -9999)) >= (maxi(every, REPEAT_PLAYER) if f == player else every) \
-				and conditions(e.get("when", []), f, ""):
+				and conditions(e.get("when", []), f, "") and not photo_again(e, f) \
+				and (_region(e) != "RANDOM_PORT" or w.regions_of(f).any(w.seaside)):
 			pool.append(f)
 	if pool.is_empty():
 		return
@@ -255,7 +299,7 @@ func _generic(e: Dictionary) -> void:
 	if spec == "CAPITAL":
 		region = str(w.factions[who]["capital"])
 	elif spec == "RANDOM" or spec == "RANDOM_PORT":
-		var rs: Array = w.regions_of(who).filter(func(r): return spec == "RANDOM" or str(w.regions[r].get("port", "")) != "")
+		var rs: Array = w.regions_of(who).filter(func(r): return spec == "RANDOM" or w.seaside(r))
 		if rs.is_empty():
 			return
 		region = rs[w.rng.randi() % rs.size()]
@@ -324,8 +368,8 @@ func choose(id: String, option: int, who = null, region = null) -> String:
 	if h in ["RANDOM", "RANDOM_PORT", "CAPITAL"] and w.factions.has(c):
 		h = str(w.factions[c]["capital"])   # a generic event answered outside its queue entry
 	w.player_events = w.player_events.filter(func(q): return str(q["id"]) != id)
-	if e.get("radiant", false):
-		e = radiant.shown(e)
+	if e.get("radiant", false) or e.get("book", false):
+		e = card(id)
 	_answered = id
 	var opts: Array = e.get("options", [])
 	if opts.is_empty():
@@ -336,6 +380,8 @@ func choose(id: String, option: int, who = null, region = null) -> String:
 		text = Lang.of(o.get("after", told["text"]))
 	told["text"] = text
 	sim.giant.answered(id, o)
+	if e.get("book", false):
+		sim.europe.answered(id, option)
 	sim.roads_changed()
 	w.note("decision", "%s: %s%s" % [w._fname(c) if c != "" else Tx.pick("Мир", "World"), Lang.of(o.get("text", "")), (" — " + text) if text != "" else ""],
 		{"event": id, "option": option, "faction": c})
@@ -420,6 +466,8 @@ func describe_effects(list: Array, this: String, here: String) -> Array:
 			"flag":
 				if ef.has("set") and not str(ef["set"]).begins_with("mem_"):      # mem_*: the memory of the stories
 					s = Tx.flag(str(ef["set"]))
+			"east", "council", "hotbed", "crews", "send":
+				s = sim.europe.describe(ef)
 			"event":
 				pass      # the player finds out when it comes
 			"giant":
@@ -465,7 +513,7 @@ func who(x, this: String, here := "", host := "") -> String:
 
 func _where(x, here: String) -> String:
 	var s := str(x)
-	return here if s == "HERE" else s
+	return here if s == "HERE" else sim.europe.place(s)
 
 func stat(f: String, name: String) -> float:
 	var fd: Dictionary = w.factions.get(f, {})
@@ -521,6 +569,11 @@ func condition(c: Dictionary, this: String, here: String, host := "") -> bool:
 	if c.has("peace"):
 		var q: Array = c["peace"]
 		return not w.at_war(who(q[0], this, here, host), who(q[1], this, here, host))
+	if c.has("front"):            # ours, and the enemy next to it
+		var at := _where(c["front"], here)
+		return w.regions.has(at) and w.regions[at]["owner"] == this and w.regions[at]["neighbors"].any(func(n): return w.regions.has(n) and w.regions[n]["owner"] != "" and w.at_war(this, w.regions[n]["owner"]))
+	if c.has("apart"):            # stories too much alike: none of the others came in the last weeks
+		return c["apart"].all(func(id): return w.turn - _came(str(id), this) >= int(c.get("weeks", 8)))
 	if c.has("movement"):
 		var m := str(c["movement"])
 		var n: int = w.regions_of(m).size() if w.factions.has(m) else 0
@@ -530,10 +583,16 @@ func condition(c: Dictionary, this: String, here: String, host := "") -> bool:
 		return w.factions.has(f) and w.factions[f]["alive"]
 	if c.has("giant") or c.has("fate") or c.has("near"):
 		return sim.giant.condition(c)
-	if c.has("weather") or c.has("hungry") or c.has("army") or c.has("near_core") or c.has("staff"):
+	if c.has("weather") or c.has("hungry") or c.has("army") or c.has("near_core") or c.has("own_land") or c.has("staff"):
 		return radiant.condition(c, this, here)
+	if ["week", "type", "held", "lost", "east", "council", "hotbed"].any(func(k): return c.has(k)):
+		return sim.europe.condition(c)
 	push_warning("gc_events: unknown condition %s" % str(c))
 	return false
+
+func _came(id: String, f: String) -> int:
+	## The turn an event last came to f: the single ones, the common ones and the repeated ones keep it in different books.
+	return maxi(int(w.events_done.get(id, -9999)), maxi(int(w.event_last.get("%s|%s" % [id, f], -9999)), int(w.radiant.get("last", {}).get(id, -9999))))
 
 static func _compare(v: float, c: Dictionary) -> bool:
 	var x := float(c.get("value", 0))
@@ -584,6 +643,9 @@ func effect(ef: Dictionary, this: String, here: String, host := "") -> void:
 			var b := who(ef["b"], this, here, host)
 			if w.factions.has(a) and w.factions.has(b) and w.factions[a]["alive"] and w.factions[b]["alive"]:
 				w.declare_war(a, b, str(ef.get("reason", "")))
+		"disarm":
+			# The text says they laid down their arms, so the land goes back too. With a region only that one; without, all of it for good.
+			_disarm(str(ef["movement"]), who(ef.get("of", "THIS"), this, here, host), _where(ef["region"], here) if ef.has("region") else "")
 		"peace":
 			w.make_peace(who(ef["a"], this, here, host), who(ef["b"], this, here, host))
 		"posture":
@@ -612,6 +674,8 @@ func effect(ef: Dictionary, this: String, here: String, host := "") -> void:
 			if events.get(str(ef["id"]), {}).get("radiant", false):
 				w.scheduled[-1]["cast"] = radiant.cast_of(_answered)
 				w.scheduled[-1]["from"] = _answered
+		"east", "council", "hotbed", "crews", "send":
+			sim.europe.effect(ef)
 		"giant", "fate":
 			sim.giant.effect(ef)
 		"staff":
@@ -714,6 +778,41 @@ func _spread() -> void:
 			st["supply"] = float(st["supply"]) - SPREAD_COST["supply"]
 			st["manpower"] = float(st["manpower"]) - SPREAD_COST["manpower"]
 
+func _disarm(m: String, f: String, only: String) -> void:
+	if not w.factions.has(m) or not w.factions.has(f):
+		return
+	for id in w.regions_of(m):
+		if str(w.regions[id].get("core", "")) == f and only in ["", id]:
+			for a in w.armies_in(id, m):
+				sim.dissolve(a)
+			w.set_owner(id, f)
+			w.regions[id]["fort"] = 0.0
+	if only == "":
+		w.factions[m]["lives"] = 0
+	if w.regions_of(m).is_empty():      # no word of a defeat: they went home
+		for a in w.armies_of(m):
+			sim.dissolve(a)
+		w.factions[m]["alive"] = false
+
+func home_rebels(f: String) -> bool:
+	## Armed bands in the player's own country (the Iron Watch in Germany, the committees in France): an episode of his war, not a second
+	## state. The campaigns with a book of their own (the common staff, Ukraine, the General Staff) weigh their risings themselves.
+	if not str(w.factions.get(f, {}).get("movement", "")) in ["rebels", "extremist"] or sim.europe.on():
+		return false
+	var p := _player()
+	return p != "" and not p in ["UKR", "RUS"] and w.factions[f].get("home", w.regions_of(f)).any(func(r): return w.regions.has(r) and str(w.regions[r].get("core", "")) == p)
+
+func room_for_men(f: String) -> float:
+	## The power such a band can still gather; everybody else has only stores and people to think of.
+	if not home_rebels(f):
+		return INF
+	return HOME_BAND - w.armies_of(f).reduce(func(s, a): return s + w.army_power(a), 0.0)
+
+func will_return(f: String) -> bool:
+	## Is there anybody left to rise again? Counted from the returns there have been, so an older save stops as well.
+	var left := int(w.factions[f].get("lives", RERISE_LIVES))
+	return left > (RERISE_LIVES - RERISE_HOME if home_rebels(f) else 0)
+
 func _underground() -> void:
 	## Movements are not wiped out by losing their land: they come back where people are restless or the
 	## state is weak, a few times per campaign.
@@ -726,7 +825,7 @@ func _underground() -> void:
 		if fd["alive"]:
 			fd["last_seen"] = w.turn
 			continue
-		if int(fd.get("lives", RERISE_LIVES)) <= 0 or w.turn - int(fd.get("last_seen", w.turn)) < RERISE_AFTER:
+		if not will_return(f) or w.turn - int(fd.get("last_seen", w.turn)) < RERISE_AFTER:
 			continue
 		if w.rng.randf() >= RERISE_CHANCE:
 			continue
@@ -756,7 +855,7 @@ func rise(movement: String, region: String, units: Dictionary) -> bool:
 	if owner == movement:
 		w.add_army(movement, region, units)
 		return true
-	if owner != "" and w.regions_of(owner).size() < 2:
+	if owner != "" and w.regions_of(owner).size() < 2 or not sim.europe.may_rise(region):
 		return false
 	ensure_movement(movement)
 	var fd: Dictionary = w.factions[movement]
@@ -793,12 +892,12 @@ func rise(movement: String, region: String, units: Dictionary) -> bool:
 		{"faction": movement, "region": region, "against": owner})
 	return true
 
-func landing(faction: String, region: String, units: Dictionary) -> bool:
+func landing(faction: String, region: String, units: Dictionary, told_as := "") -> bool:
 	## Troops come ashore in a coastal region; with the owner's armies there they fight next battle phase.
 	if not w.factions.has(faction) or not w.regions.has(region) or not w.factions[faction]["alive"]:
 		return false
 	var owner: String = w.regions[region]["owner"]
-	if owner == faction:
+	if owner == faction or w.is_frozen(faction, owner):
 		return false
 	if owner != "" and not w.allied(faction, owner) and not w.at_war(faction, owner):
 		w.declare_war(faction, owner, "landing")
@@ -809,6 +908,8 @@ func landing(faction: String, region: String, units: Dictionary) -> bool:
 	w.armies[id]["org"] = 0.8
 	w.armies[id]["from"] = ""
 	if w.armies_in(region).filter(func(a): return a["faction"] != faction and w.at_war(faction, a["faction"])).is_empty():
-		w.set_owner(region, faction)     # an undefended shore is simply taken
-	w.note("landing", Tx.t("%s lands troops in %s") % [w._fname(faction), w.regions[region]["name"]], {"faction": faction, "region": region})
+		var core: String = str(w.regions[region].get("core", ""))      # an undefended shore is simply taken; freed land goes back to its country (as in gc_sim.hand_over)
+		var home: bool = core != "" and core != owner and w.factions.has(core) and w.factions[core]["alive"] and w.allied(core, faction) and w.at_war(core, owner)
+		w.set_owner(region, core if home else faction)
+	w.note("landing", told_as if told_as != "" else Tx.t("%s lands troops in %s") % [w._fname(faction), w.regions[region]["name"]], {"faction": faction, "region": region})
 	return true

@@ -68,7 +68,7 @@ func show_armies(here: Array, hand: Array) -> void:
 	var mine: Array = hand.map(func(id): return W.armies[id])
 	_button(acts, Say.pick("Отправить", "Send"), "send", not hand.is_empty(), Say.pick("Затем щёлкните район на карте. Правый щелчок по району делает то же самое без этой кнопки.", "Then click a district on the map. A right click on a district does the same without this button."), sending)
 	_button(acts, Say.pick("Стоять", "Halt"), "stop", mine.any(func(a): return K.duty(a)["kind"] in ["march", "attack", "operation", "front"]), Say.pick("Отменить приказ. Армия, занятая в операции, выйдет из неё.", "Cancel the order. An army taking part in an operation will leave it."))
-	_button(acts, Say.pick("Подготовить операцию", "Prepare an operation"), "plan", not hand.is_empty() and not campaign.sim.offensives.targets(player).is_empty(), Say.pick("Открыть штаб операций с этими войсками.", "Open the operations headquarters with these troops."))
+	_button(acts, Say.pick("Подготовить операцию", "Prepare an operation"), "plan", not hand.is_empty() and not campaign.sim.offensives.targets(player).is_empty(), Say.pick("Открыть «Штаб операций» с этими войсками.", "Open “Operations” with these troops."))
 	var can: Dictionary = K.can_split(mine[0]) if mine.size() == 1 else {"ok": false, "text": Say.pick("Выберите одну армию", "Choose one army")}
 	_button(acts, Say.pick("Разделить", "Divide"), "split", can["ok"], can["text"] if not can["ok"] else Say.pick("Выделить из армии часть людей и техники.", "Detach some of the men and vehicles."))
 	var join: Dictionary = K.can_join(hand)

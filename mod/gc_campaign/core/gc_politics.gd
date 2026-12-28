@@ -284,9 +284,12 @@ func fitting(f: String) -> Array:
 	var have := facts(f)
 	var seen: Dictionary = w.factions[f].get("pol_seen", {})
 	return dilemmas.filter(func(e): return w.turn - int(seen.get(e["id"], -999)) >= DILEMMA_REPEAT \
-		and e.get("need", []).all(func(k): return have.get(k, false)) and not e.get("not", []).any(func(k): return have.get(k, false)))
+		and e.get("need", []).all(func(k): return have.get(k, false)) and not e.get("not", []).any(func(k): return have.get(k, false)) \
+		and not sim.events.photo_again(e, f))
 
 func _dilemma(f: String) -> void:
+	if sim.staff.on(f):          # they are written for a government with a parliament and allies; the General Staff has stories of its own
+		return
 	var fd: Dictionary = w.factions[f]
 	if not fd.has("pol_next"):
 		fd["pol_next"] = w.turn + FIRST_DILEMMA

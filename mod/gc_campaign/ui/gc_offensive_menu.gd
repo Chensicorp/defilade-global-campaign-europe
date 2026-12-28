@@ -57,6 +57,10 @@ func _init() -> void:
 static func _theme() -> Theme:
 	return Look.theme()
 
+func dress() -> void:
+	## After the button of the theme: the paper is built anew by _build, the buttons take their boxes from the theme.
+	theme = _theme()
+
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0, 0, 0, 0.55))
 
@@ -194,7 +198,7 @@ func _peace() -> String:
 	for e in truce:
 		var left: int = int(truce[e]) - w.turn
 		if left > 0 and w.factions.has(e) and w.factions[e]["alive"]:
-			t += "\n" + Say.pick("Перемирие, страна: %s. До его окончания %s.", "Armistice with %s. It runs for another %s.") % [_country(e), Say.weeks(left)]
+			t += "\n" + Say.pick("Перемирие: %s. До его окончания %s.", "Armistice with %s. It runs for another %s.") % [_country(e), Say.weeks(left)]
 	return t
 
 func _no_target() -> String:
@@ -212,15 +216,23 @@ func _no_target() -> String:
 		if not far.is_empty():
 			lines.append(Say.pick("Мы воюем, но общей границы нет: %s. Операцию можно начать, когда противник займёт соседний район. До этого можно предложить ему мир: выберите его район на карте и откройте окно дипломатии.",
 				"We are at war but share no border with: %s. An operation can start once the enemy holds a district next to ours. Until then you can offer peace: select one of his districts on the map and open the diplomacy window.") % ", ".join(far))
+	var lost := {}
 	for id in w.regions:                 # our own land in the hands of somebody we are not at war with
 		var o: String = w.regions[id]["owner"]
 		if w.regions[id].get("core", "") != player or o == player or o == "" or w.at_war(player, o) or w.allied(player, o):
 			continue
+		lost[o] = lost.get(o, []) + [_name(id)]
+	for o in lost:
 		var left: int = int(w.factions[player].get("truce", {}).get(o, 0)) - w.turn
-		if left > 0:
-			lines.append(Say.pick("Наш район %s держит %s. С ним перемирие, до его окончания %s.", "Our district %s is held by %s. An armistice is in force for another %s.") % [_name(id), _country(o), Say.weeks(left)])
+		var name: String = ", ".join(lost[o])
+		if lost[o].size() > 1:           # after a peace whole provinces are gone: one paragraph for each holder, not for each village
+			lines.append(Say.pick("Наши районы в чужих руках. %s: %s.", "Our districts held by %s: %s.") % [_country(o), name] + " " + (
+				Say.pick("Сейчас действует перемирие, до его окончания %s.", "An armistice with them is in force for another %s.") % Say.weeks(left) if left > 0 else
+				Say.pick("Чтобы вернуть их, выберите любой из них на карте и объявите войну в окне дипломатии.", "To take them back, select any of them on the map and declare war in the diplomacy window.")))
+		elif left > 0:
+			lines.append(Say.pick("Наш район в чужих руках: %s (%s). Сейчас действует перемирие, до его окончания %s.", "Our district %s is held by %s. An armistice is in force for another %s.") % [name, _country(o), Say.weeks(left)])
 		else:
-			lines.append(Say.pick("Наш район %s держит %s. Чтобы вернуть его, выберите район на карте и объявите войну в окне дипломатии.", "Our district %s is held by %s. To take it back, select it on the map and declare war in the diplomacy window.") % [_name(id), _country(o)])
+			lines.append(Say.pick("Наш район в чужих руках: %s (%s). Чтобы вернуть его, выберите район на карте и объявите войну в окне дипломатии.", "Our district %s is held by %s. To take it back, select it on the map and declare war in the diplomacy window.") % [name, _country(o)])
 	return "\n\n".join(lines)
 
 func _ours() -> void:
@@ -259,6 +271,8 @@ func _ours() -> void:
 		else:
 			_bar(v, Tx.t("Readiness"), ready / 120.0, Say.ready(ready), GOOD if ready >= 65 else (GOLD if ready >= 40 else BAD))
 		_bar(v, Tx.t("Chance to break in this week"), float(est["odds"]), Say.odds(float(est["odds"])), GOOD if est["odds"] >= 0.6 else (GOLD if est["odds"] >= 0.4 else BAD))
+		if ops.on_the_way(op) > 0:
+			_text(v, Say.pick("Ещё не подошли армии: %d. Без них удар будет слабее.", "Armies still on the way: %d. Without them the blow will be weaker.") % ops.on_the_way(op), 13, BAD)
 		_bar(v, Tx.t("Stores"), float(op["stores"]) / maxf(1.0, float(op["stores_need"])), Say.stores(float(op["stores"]) / maxf(1.0, float(op["stores_need"]))), GOLD)
 		var ex: float = ops.exposure(op)
 		if op["stage"] != "assault":
@@ -302,7 +316,7 @@ func _planning() -> void:
 	if pick.is_empty() or not (pick["target"] in ops.targets(player)):
 		_begin(str(pick.get("target", "")))
 	if pick.is_empty():
-		var why := _text(_body, _no_target(), 15, PALE)
+		var why := _text(_list(), _no_target(), 15, PALE)
 		why.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		return
 	pick["armies"] = pick["armies"].filter(func(a): return w.armies.has(a))
@@ -381,10 +395,10 @@ func _planning() -> void:
 		var g = campaign.sim.nation.general_of(a)
 		var busy: String = campaign.sim.command.duty(a)["text"] if not campaign.sim.command.idle(a) else ""
 		cb.text = "%s, %s: %s%s" % [campaign.sim.command.title(a), _name(a["region"]), Say.order(float(a["org"])),
-			"" if x[1] == 0 else Say.pick(" · в пути: %s", " · %s away") % Say.weeks(x[1])]
+			"" if x[1] == 0 else Say.pick(" · %s пути", " · %s away") % Say.weeks(x[1])]
 		cb.clip_text = true
 		cb.add_theme_font_size_override("font_size", 13)
-		cb.tooltip_text = ("%s\n" % _gname(g) if g != null else "") + ("%s\n" % busy if busy != "" else "") + ", ".join(a["units"].keys().map(func(u): return "%d %s" % [int(a["units"][u]), Tx.t(u)]))
+		cb.tooltip_text = cb.text + "\n" + ("%s\n" % _gname(g) if g != null else "") + ("%s\n" % busy if busy != "" else "") + ", ".join(a["units"].keys().map(func(u): return "%d %s" % [int(a["units"][u]), Tx.t(u)]))
 		cb.button_pressed = x[0] in pick["armies"]
 		cb.toggled.connect(func(on):
 			if on:
@@ -602,7 +616,7 @@ func open_decision(op: Dictionary) -> void:
 		"failed": Tx.t("The attack was beaten off"), "week": Tx.t("Week %d of the assault: what is the order?") % (int(op["assault_turns"]) + 1)}.get(op["ask"], ""), 15,
 		BAD if op["ask"] in ["damage", "failed"] else BLUE, true)
 	if size.y >= 890 or op["stage"] != "assault":     # the assault card is long: short windows go without the map
-		_sketch(box, op["target"], op["staging"], op["depot"], op["armies"], Vector2(640, 170 if op["stage"] == "assault" else 230), "")
+		_sketch(box, op["target"], op["staging"], op["depot"], op["armies"], Vector2(640, (170 if size.y >= 1000 else 110) if op["stage"] == "assault" else 230), "")
 		_person(box, player, str(op["commander"]), 64)
 	var ready: float = ops.readiness(op)
 	if op["stage"] == "assault":
@@ -946,8 +960,8 @@ func _reserves(box: Control, op: Dictionary, f: Callable) -> void:
 	_text(row, Tx.t("Commit reserves:"), 13, GOLD).autowrap_mode = TextServer.AUTOWRAP_OFF
 	for x in free.slice(0, 4):
 		var a: Dictionary = campaign.world.armies[x[0]]
-		_button(row, "%s, %s%s" % [_f()._army_name(x[0]), Say.order(float(a["org"])), "" if x[1] == 0 else Say.pick(" · в пути: %s", " · %s away") % Say.weeks(x[1])],
-			func(): f.call(_f().reinforce(op["id"], x[0])))
+		_button(row, "%s, %s%s" % [campaign.sim.command.title(a), Say.order(float(a["org"])), "" if x[1] == 0 else Say.pick(" · в пути: %s", " · %s away") % Say.weeks(x[1])],
+			func(): f.call(_f().reinforce(op["id"], x[0]))).tooltip_text = "%s · %s\n%s" % [_name(a["region"]), Say.pick("людей %d", "%d men") % campaign.sim.machines.men_of(a), _f()._army_name(x[0])]
 
 func _siege(box: Control, op: Dictionary) -> void:
 	var r: Dictionary = campaign.world.regions[op["target"]]

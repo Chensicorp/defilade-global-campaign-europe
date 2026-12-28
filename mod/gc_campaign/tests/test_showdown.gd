@@ -193,7 +193,7 @@ func test_all_of_them_surrender() -> void:
 
 func test_nobody_came_back() -> void:
 	const Words := preload("res://core/gc_staff_words.gd")
-	for lang in ["en", "ru", "es"]:
+	for lang in ["en", "ru", "es", "uk"]:
 		Words.Tx.lang = lang
 		for alive in [0, 12]:
 			for local in [true, false]:
@@ -206,10 +206,10 @@ func test_nobody_came_back() -> void:
 				c.sim.showdown.judge(b, "WEST")
 				c.sim.showdown.after(b)
 				var news := "; ".join(c.sim.showdown.last["news"])
-				var none := "никто не вернулся" in news or "obody came back" in news or "adie volvió" in news
+				var none := "никто не вернулся" in news or "obody came back" in news or "adie volvió" in news or "іхто не повернувся" in news
 				eq(none, alive == 0, "%s, %d back, local %s: %s" % [lang, alive, local, news])
 				if alive == 0:
-					check(not "вторую линию" in news and not "second line" in news and not "got away" in news and not "Уцелевшие" in news, news)
+					check(not "вторую линию" in news and not "second line" in news and not "got away" in news and not "Уцелевшие" in news and not "другу лінію" in news and not "Уцілілі" in news, news)
 
 func test_costly_victory_does_not_storm() -> void:
 	var c = _battle()
@@ -340,6 +340,7 @@ func test_ambush_cuts_the_road_and_keeps_the_turn() -> void:
 	var x: Array = _sortie("ambush")
 	var c = x[0]
 	eq(c.world.pending_battles[0]["order"]["player"].count("at"), 2, "one rocket team for the truck, one for the carrier")
+	eq(c.world.pending_battles[0]["order"]["men"], {"player": 14, "enemy": 23}, "the men of the list are the men on the field")
 	var cut: float = c.sim.logistics.cut("poland_n")
 	c.submit_result("poland_n", _result(true, 30, 0))
 	eq(c.world.turn, x[1], "a sortie does not end the turn")
@@ -426,7 +427,7 @@ func test_a_big_attack_starts_on_one_line() -> void:
 	var ours: Array = m["groups"].filter(func(g): return g["side"] == "PLAYER")
 	eq(ours.map(func(g): return g["name"]), ["OUR ASSAULT", "OUR ARMOUR", "OUR LEFT", "OUR RIGHT"])
 	eq(ours.reduce(func(n, g): return n + g["units"].size(), 0), 21, "nobody is lost on the way")
-	check(ours.all(func(g): return g["at"][1] <= 1335), "as far from the enemy as the start line")
+	check(ours.all(func(g): return g["at"][1] <= 1005), "as far from the enemy as the start line")
 
 
 func test_a_raid_starts_near_the_camp_and_the_mortar_is_ours_to_fire() -> void:
@@ -434,13 +435,13 @@ func test_a_raid_starts_near_the_camp_and_the_mortar_is_ours_to_fire() -> void:
 	var home: Array = m["names"]["HOME"]["zone"]
 	var camp: Array = m["names"]["CAMP"]["zone"]
 	var far := Vector2(home[0], home[1]).distance_to(Vector2(camp[0], camp[1]))
-	check(far > 130.0 and far < 220.0, "close enough to get home before their reserve, too far for their rifles: %d" % far)
+	check(far > 280.0 and far < 350.0, "close enough to get home before their reserve, too far for their rifles: %d" % far)
 	check(not JSON.stringify(m["triggers"]).contains("FIRE MISSION"), "no promise of a shelling that never comes")
 
 
 func test_the_ground_remembers_its_battles() -> void:
 	var G = load("res://core/gc_ground.gd")
-	var holes := PackedFloat32Array([17.0, 240.0, 4.3, 0.8, 17.5, 240.5, 4.3, 0.8, 30.0, 200.0, 0.9, 0.2, 900.0, 0.0, 9.0, 1.0])
+	var holes := PackedFloat32Array([17.0, 240.0, 4.3, 0.8, 17.5, 240.5, 4.3, 0.8, 30.0, 200.0, 0.9, 0.2, 1300.0, 0.0, 9.0, 1.0])
 	var front := {"front": {"mission": "one"}, "sectors": [{"craters": "", "wrecks": []}, {"craters": Marshalls.raw_to_base64(holes.to_byte_array()), "wrecks": [["LEOPARD", 30.0, 236.0, -0.4, 0]]}]}
 	check(G.read(front, "another").is_empty(), "the file of another match says nothing")
 	var found: Dictionary = G.read(front, "one")
@@ -462,7 +463,7 @@ func test_the_attack_comes_from_the_attackers_land() -> void:
 	var order := {"name": "x", "type": "hold", "defenders": ["rifles", "rifles"], "attackers": [["rifles"], ["rifles"]], "side": 1, "field": {"dug": 0, "old_trench": 1},
 		"ground": {"trench": 1, "faces": 0, "craters": [[1400.0, 1600.0, 4.0]]}}
 	var m: Dictionary = Mission.from_order(order)
-	eq(m["names"]["APPROACH"]["point"], [1727.0, 1640.0])
+	eq(m["names"]["APPROACH"]["point"], [2097.0, 1640.0])
 	eq(m["names"]["OBJECTIVE"]["zone"], [1417.0, 1640.0], "the place itself does not move")
 	eq(load("res://core/gc_ground.gd").holes(m, order)[-1], [1400.0, 1600.0, 4.0], "nor do the old holes")
 	eq(m["works"].map(func(x): return x["name"]), ["THE OLD TRENCH"])
@@ -490,14 +491,14 @@ func test_the_weather_reaches_the_field() -> void:
 	var units := ["rifles", "rifles", "rifles", "mg", "at", "rifles", "tanks", "ifv"]
 	for kind in ["clear", "fog", "mud"]:
 		var take: Dictionary = Mission.from_order({"name": "x", "type": "take", "player": units, "enemy": ["rifles", "mg"], "field": {"dug": 1, "recon": 1.0, "weather": kind}})
-		eq(take["names"]["START"]["point"][1], 1390 if kind == "fog" else 1330, kind)
+		eq(take["names"]["START"]["point"][1], 1110 if kind == "fog" else 960, kind)
 		var own := units.duplicate()
 		own.sort()
 		eq(_side_units(take, "PLAYER"), own, "nobody gets lost in the " + kind)
 		var late: Array = take["groups"].filter(func(g): return g["name"] == "THE ARMOUR IN THE MUD")
 		eq(late.size(), 1 if kind == "mud" else 0)
 		var hold: Dictionary = Mission.from_order({"name": "x", "type": "hold", "defenders": ["rifles", "mg"], "attackers": [["rifles", "tanks"], ["rifles", "ifv"]], "field": {"dug": 1, "weather": kind}})
-		eq(hold["names"]["APPROACH"]["point"][1], 1390 if kind == "fog" else 1330)
+		eq(hold["names"]["APPROACH"]["point"][1], 1110 if kind == "fog" else 960)
 		eq(_side_units(hold, "ENEMY"), ["ifv", "rifles", "rifles", "tanks"])
 		for m in [take, hold]:
 			check(m["groups"].all(func(g): return not g["units"].is_empty()), "no empty group: Defilade refuses the mission")
@@ -565,7 +566,9 @@ func test_no_pits_in_a_game_without_them() -> void:
 func test_the_armour_comes_with_the_second_wave() -> void:
 	var Bridge = load("res://core/gc_bridge.gd")
 	eq(Bridge.waves_of(["rifles", "rifles", "mg", "at", "tanks", "ifv"]), [["rifles", "rifles", "mg"], ["at", "tanks", "ifv"]])
+	eq(Bridge.waves_of(["rifles", "rifles", "mg", "ifv", "ifv", "ifv"]), [["rifles", "rifles", "mg", "ifv", "ifv"], ["ifv"]], "carriers go with their men")
 	eq(Bridge.waves_of(["rifles", "tanks"]), [["rifles"], ["tanks"]])
+	eq(Bridge.waves_of(["rifles", "rifles", "mg", "at", "tanks", "ifv"], false, true), [["rifles", "rifles", "mg", "tanks", "ifv"], ["at"]], "against as many of ours they come together")
 	eq(Bridge.waves_of(["rifles", "rifles", "rifles"], true), [["rifles", "rifles"], ["rifles"]], "nobody is lost")
 
 func test_a_weak_assault_is_warned_about() -> void:
@@ -582,11 +585,45 @@ func test_a_prepared_attack_meets_few_of_them() -> void:
 	var c = _battle()
 	var b: Dictionary = c.world.pending_battles[0]
 	c.world.difficulty = "officer"
+	for id in b["defenders"]:       # a garrison of thirty men stands together wherever we strike
+		c.world.armies[id]["units"]["rifles"] = 40
+		c.world.armies[id]["people"] = 1500
 	var men := []
 	for x in [0.8, 1.4]:
 		b["factor"] = x
 		men.append(int(c.bridge.battle_order(b, "WEST")["men"]["enemy"]))
 	check(b["attacker"] == "WEST" and men[1] < men[0], "fewer men: %s" % [men])
+
+func test_promised_shelling_has_somebody_to_fire_it() -> void:
+	var Bridge = load("res://core/gc_bridge.gd")
+	var with := func(foe: Dictionary, shells: bool) -> Dictionary:
+		Bridge._mortar(foe, shells)
+		return foe
+	eq(with.call({"rifles": 11, "tank": 1, "ifv": 1}, true), {"rifles": 9, "tank": 1, "ifv": 1, "mortar": 2}, "Lithuania")
+	eq(with.call({"rifles": 5, "tank": 1}, true), {"rifles": 4, "tank": 1, "mortar": 1})
+	eq(with.call({"rifles": 11, "tank": 1}, false), {"rifles": 11, "tank": 1}, "no shells, no promise")
+	eq(with.call({"rifles": 11}, false), {"rifles": 10, "mortar": 1}, "on foot as before")
+	eq(with.call({"rifles": 11, "tank": 1, "artillery": 2}, true), {"rifles": 11, "tank": 1, "artillery": 2}, "they have guns")
+	eq(with.call({"rifles": 3, "tank": 1}, true), {"rifles": 3, "tank": 1}, "too few to spare one")
+	# The whole way from the map: three guns in the brigade, tanks with the foot, and we are the ones attacked.
+	var c = _battle()
+	var b: Dictionary = c.world.pending_battles[0]
+	b["attacker"] = "EAST"
+	b["defender"] = "WEST"
+	var swap: Array = b["attackers"]
+	b["attackers"] = b["defenders"]
+	b["defenders"] = swap
+	for id in b["attackers"]:
+		c.world.armies[id]["units"] = {"rifles": 0, "tank": 0, "artillery": 0}
+	var a: Dictionary = c.world.armies[b["attackers"][0]]
+	a["units"] = {"rifles": 40, "tank": 3, "artillery": 1}
+	a["people"] = 1500
+	a["machines"] = {"tank": 9, "ifv": 0, "artillery": 3}       # three guns of the map are one on the field, and Defilade has them in pairs
+	var o: Dictionary = c.bridge.battle_order(b, "WEST")
+	c.sim.showdown.dress(b, "WEST")
+	check(o["field"]["their_guns"] and o["field"]["barrage"], "the shelling is promised")
+	check(int(o["force"]["enemy"].get("mortar", 0)) + int(o["force"]["enemy"].get("artillery", 0)) > 0, "and somebody fires it: %s" % [o["force"]["enemy"]])
+	check(o["attackers"].any(func(wave): return "mortar" in wave), "in a wave of theirs: %s" % [o["attackers"]])
 
 func test_a_recruit_meets_fewer_of_them() -> void:
 	var c = _battle()
@@ -693,6 +730,9 @@ func test_the_home_guard_is_met_in_a_battle() -> void:
 	for k in [c, d]:
 		var guard: String = k.world.pending_battles[0]["guard"]
 		check(k.submit_result(t, _result(true, 25, 20)), "fought")
+		var now: Dictionary = k.sim.machines.park("RUS")["weeks"][-1]        # the turn is over with the battle
+		check(float(now.get("men_guard", 0.0)) > 0.0, "the townsfolk who fell have a line of their own")
+		eq(float(now.get("men_gift", 0.0)), 0.0, "and are no new formation")
 		check(not k.world.armies.has(guard), "the home guard has gone home")
 		check(k.world.regions[t]["owner"] == "UKR" or str(k.world.regions[t].get("siege", "")) == "UKR", "the winners stay in the district")
 		check(k.world.armies.values().all(func(a): return not a.has("guard")), "nobody is left of it on the map")
@@ -720,3 +760,143 @@ func test_worn_out_brigades_attack_together() -> void:
 	for i in 20:
 		n += int(not c.sim.local_attack().is_empty())
 	check(n > 10, "a weak enemy does not leave the front dead: %d" % n)
+
+func test_the_crews_of_burnt_tanks_count() -> void:
+	var c = _battle()
+	var b: Dictionary = c.world.pending_battles[0]
+	var r: Dictionary = _result(true, 40, 0)
+	r["gear"] = {"BLUE": {"tank": [2, 0], "ifv": [1, 1]}, "RED": {}}
+	c.bridge.apply_result(b, r)
+	eq([b["attacker_field"]["dead"], b["attacker_field"]["wounded"], b["attacker_field"]["crew"]], [0, 0, [2, 2]], "two tanks burnt: two men killed, two hurt, and none of the foot, who all came back")
+	check(int(b["attacker_people_lost"]) > 0 and int(b["attacker_people_wounded"]) > 0, "and the armies behind lose their crews")
+
+func test_a_battle_is_worth_the_time() -> void:
+	## Hamburg: 96 of ours in the trench against 18, and nothing happened for eight minutes.
+	const Bridge := preload("res://core/gc_bridge.gd")
+	var c = _battle()
+	var w = c.world
+	var region: String = c.world.pending_battles[0]["region"]
+	for units in [{"rifles": 4, "mg": 1}, {"rifles": 1}, {"rifles": 12, "at": 2, "mg": 2}]:
+		var few: String = w.add_army("EAST", region, units)
+		var many: String = w.add_army("WEST", region, {"rifles": 60, "mg": 10, "at": 10})
+		var b := {"region": region, "turn": w.turn, "attacker": "EAST", "defender": "WEST", "attackers": [few], "defenders": [many], "terrain": "plains", "season": "summer", "dug": 0}
+		c.bridge.battle_order(b, "WEST")
+		var f: Dictionary = b["order"]["force"]
+		check(Bridge.worth(f["player"]) <= maxf(Bridge.SECTOR_LEAST, Bridge.STAND * Bridge.worth(f["enemy"])) + 5.0, "a sector, not the whole army: %s" % f)
+		eq(c.bridge.is_battle(b), Bridge.worth(f["enemy"]) >= Bridge.WORTH_LEAST, str(f["enemy"]))
+		eq(c.sim.showdown.clock_lines(b).size(), 2, "how long and how much of it to dig in")
+		check(float(b["order"]["beside"]) >= 1.0 and float(b["order"]["beside"]) <= 3.0, "a narrow sector does not make the battle smaller")
+		var again: Dictionary = c.bridge.battle_order(b, "WEST")
+		eq(again["force"], f, "the same when the language changes")
+		if units["rifles"] == 12:       # poor odds on the card are poor odds on the field
+			b["chance"] = 0.1
+			check(Bridge.worth(c.bridge.battle_order(b, "WEST")["force"]["player"]) < Bridge.worth(f["player"]), "fewer of ours where the staff expects a defeat")
+
+func test_a_handful_does_not_wait_for_a_company() -> void:
+	## Five men of ours in the trench, 42 on their way (General Staff, week 91).
+	var c = _battle()
+	for x in [[{"rifles": 1}, {"rifles": 8, "mg": 1}, false], [{"rifles": 3}, {"rifles": 4}, true], [{"rifles": 1, "mg": 1, "tank": 1, "ifv": 2}, {"rifles": 8}, true], [{"rifles": 5}, {"rifles": 12}, true]]:
+		var b := {"player": "WEST", "attacker": "EAST", "defender": "WEST", "order": {"force": {"player": x[0], "enemy": x[1]}}}
+		eq(c.bridge.is_battle(b), x[2], str(x))
+		b["region"] = c.world.factions["WEST"]["capital"]
+		check(c.bridge.is_battle(b), "the capital is not lost without the player")
+		b.erase("region")
+		b["attacker"] = "WEST"
+		check(c.bridge.is_battle(b), "an attack is the player's own choice")
+
+func test_quiet_weeks_are_not_all_alike() -> void:
+	## Seven weeks in a row "hold the line against one brigade" was all a new player saw of Ukraine and the General Staff.
+	for who in ["UKR", "RUS"]:
+		var c = Campaign.new()
+		c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, who)
+		c.tactical_battles = true
+		var kinds := {}
+		for i in 12:
+			c.world.factions[who].erase("sortie_t")
+			var b: Dictionary = c.sim.quiet_week()
+			if not b.is_empty():
+				kinds[b["sortie"] if b.has("sortie") else ("push" if b["attacker"] == who else "hold")] = b
+		check(kinds.has("hold") and kinds.has("push") and (kinds.has("raid") or kinds.has("ambush")), "%s: %s" % [who, kinds.keys()])
+		var b: Dictionary = kinds["push"]
+		check(c._is_tactical(b), "the player leads it")
+		eq(b["order"]["type"], "take")
+		c.world.regions[b["region"]]["dug_t"] = 2 * c.sim.DUG_EVERY
+		var owner: String = c.world.regions[b["region"]]["owner"]
+		var home: String = c.world.armies[b["attackers"][0]]["region"]
+		b["status"] = "pending"
+		c.world.pending_battles = [b]
+		c._sync_phase()
+		var t: int = c.world.turn
+		var at: String = b["region"]
+		check(c.submit_result(at, _result(true, 30, 5)), "fought")
+		eq(c.world.turn, t + 1, "the week is over")
+		eq(c.world.regions[at]["owner"], owner, "nobody has marched")
+		eq(c.world.armies[b["attackers"][0]]["region"], home, "the brigade is at home")
+
+func test_a_raid_of_the_staff_ends_the_week() -> void:
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, "UKR")
+	c.tactical_battles = true
+	var b: Dictionary = c.sim._party_out("UKR", "raid")
+	check(not b.is_empty() and c._is_tactical(b) and b["order"]["type"] == "raid", "ready to go")
+	c.world.pending_battles = [b]
+	c._sync_phase()
+	var t: int = c.world.turn
+	c.settle(b["region"], "commander")
+	eq([c.world.turn, c.phase], [t + 1, c.Phase.ORDERS], "the next week")
+
+func test_the_word_about_the_commander_is_honest() -> void:
+	## "Rather yes than no" was won 73 times of 73 and "with luck" 0 of 7 when the battle was left to him.
+	var c = _battle()
+	var b: Dictionary = c.world.pending_battles[0]
+	for mult in [0.6, 0.9, 1.0, 1.1, 1.6]:
+		b["def_mult"] = mult * float(c.sim.showdown.powers(b)[0]) / float(c.sim.showdown.powers(b)[1]) * float(b.get("def_mult", 1.0))
+		var state: int = c.world.rng.state
+		var said: float = c.sim.commander_odds(b, b["attacker"])
+		eq(c.world.rng.state, state, "the dice of the world are not touched")
+		var won := 0
+		for i in 200:
+			c.sim.resolve_auto(b)
+			won += int(b["winner"] == b["attacker"])
+		check(absf(said - won / 200.0) < 0.15, "%s: said %.2f, won %.2f" % [mult, said, won / 200.0])
+
+func test_an_attack_of_our_own_is_only_proposed() -> void:
+	## Every other quiet week cost a brigade half its men for one trench, and nearly every campaign of the General Staff was lost.
+	for seed_ in 12:
+		var c = Campaign.new()
+		c.new_game("res://data", "world2026/scenario_crisis2027.json", seed_ + 1, "RUS")
+		c.tactical_battles = true
+		var b: Dictionary = c.sim.local_push("RUS")
+		if b.is_empty():
+			continue
+		check(c.sim.showdown.odds(b, "RUS") >= c.sim.PUSH_ODDS, "a fair chance")
+		c.bridge.battle_order(b, "RUS")
+		var o: Dictionary = b["order"]
+		check(int(o["battle"]["player"]["people"]) < int(o["men"]["player"]) * float(o["beside"]) * 5.0, "few fight beside it: %s" % o["battle"])
+		var id: String = b["attackers"][0]
+		var before: Dictionary = c.world.armies[id].duplicate(true)
+		c.world.pending_battles = [b, b.duplicate(true)]        # the second one keeps the week from ending
+		c.world.pending_battles[1]["region"] = "nowhere"
+		c._sync_phase()
+		c.settle(b["region"], "withdraw")
+		eq(c.world.armies[id]["people"], before["people"], "nobody lost")
+		eq(c.world.armies[id]["org"], before["org"], "nobody shaken")
+		return
+	check(false, "no attack of our own in twelve games")
+
+func test_no_snow_in_the_south() -> void:
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 1, "UKR")
+	c.world.month = 1
+	var south := ""
+	var north := ""
+	for id in c.world.regions:
+		var p = c.world.regions[id].get("lonlat")
+		if p is Array and str(c.world.regions[id]["terrain"]) == "plains":
+			if float(p[1]) < 41.0:
+				south = id
+			elif float(p[1]) > 50.0:
+				north = id
+	eq(c.bridge.battle_look(south)["style"], 0, south)
+	eq(c.bridge.battle_look(north)["style"], 1, north)
+	check(not c.bridge.map_code(south).begins_with("W"), c.bridge.map_code(south))

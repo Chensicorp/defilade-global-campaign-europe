@@ -1,8 +1,8 @@
 extends SceneTree
 ## A whole campaign clicked through by a careless player: random desks, random buttons, random orders, battles won and lost,
 ## the save written and read back in the middle of everything. Looks at every window on the way.
-##   godot --headless --path mod/gc_campaign --script res://tests/qa_play.gd -- PLAYER LANG WxH WEEKS SEED [PATH hydra|reform] [calm]
-##   ... -- PLAYER LANG WxH 0 SEED [PATH] I/N    every card of the scenario (with PATH: of the General Staff) with every answer, part I of N
+##   godot --headless --path mod/gc_campaign --script res://tests/qa_play.gd -- PLAYER LANG WxH WEEKS SEED [PATH hydra|reform|europe] [calm]
+##   ... -- PLAYER LANG WxH 0 SEED [PATH] I/N    every card of the scenario (with PATH: of that campaign) with every answer, part I of N
 ## Reports: windows that do not fit, texts of the other language, codes and unfilled places in texts, broken figures in the world,
 ## weeks that do not end, saves that change the campaign. Script errors go to stderr as usual. calm: no random clicks on the desks.
 
@@ -25,6 +25,7 @@ var verdicts := []
 var rng := RandomNumberGenerator.new()
 var _save := ""
 var _window: SubViewport = null
+var _ru := RegEx.create_from_string("[ЫыЭэЁёЪъ]|(?<!\\p{L})(и|что|из|или|если|нет|бы)(?![\\p{L}-])")
 var _cyr := RegEx.create_from_string("[А-Яа-яЁё]{3,}")
 var _eng := RegEx.create_from_string("(?i)(?<![\\wáéíóúñ])(the|and|with|from|was|were|weeks?|your?|of|is)(?![\\wáéíóúñ])")
 var _lat := RegEx.create_from_string("\\b[A-Za-z]{4,}\\b")
@@ -40,7 +41,7 @@ func _init() -> void:
 	weeks = int(a[3])
 	rng.seed = int(a[4])
 	for x in a.slice(5):
-		if x in ["hydra", "reform"]:
+		if x in ["hydra", "reform", "europe"]:
 			path = x
 		elif x == "calm":
 			calm = true
@@ -50,13 +51,13 @@ func _init() -> void:
 	Tx.cfg = "user://qa_%s.cfg" % "_".join(a).replace("/", "-")
 	DirAccess.remove_absolute(Tx.cfg)
 	Tx.lang = lang
-	if lang == "es":
+	if Tx.BOOKS.has(lang):
 		Tx.unknown = {}
 	_window = SubViewport.new()
 	_window.size = Vector2i(int(wh[0]), int(wh[1]))
 	root.add_child(_window)
 	var c = Campaign.new()
-	c.new_game("res://data", "world2026/scenario_crisis2027.json", int(a[4]), who)
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", int(a[4]), who, "", "europe" if path == "europe" else "")
 	screen = load("res://ui/gc_screen.gd").new()
 	screen.data_dir = "res://data"
 	screen.player = who
@@ -83,6 +84,10 @@ func _fight(b: Dictionary) -> void:
 	screen.changed.emit()
 	screen.refresh()
 
+func _choose(c) -> void:
+	if path != "europe":
+		c.sim.staff.choose(path)
+
 func _wait(n := 2) -> void:
 	for i in n:
 		await process_frame
@@ -95,7 +100,7 @@ func _note(what: String) -> void:
 func _play() -> void:
 	await _wait()
 	if path != "":
-		screen.campaign.sim.staff.choose(path)
+		_choose(screen.campaign)
 		screen.campaign.sim.outcome.aim(who)["told"] = true
 		screen.refresh()
 	if weeks == 0:
@@ -367,24 +372,26 @@ func _look(where: String) -> void:
 func _words(where: String, s: String) -> void:
 	if s == "" or s.begins_with("http") or where.contains("credits"):
 		return
+	if s in ["English", "Español", "Українська", "Русский"]:          # the choice of the language on the first screen
+		return
 	s = s.get_slice("Photo: ", 0).get_slice("Фото: ", 0).get_slice("Foto: ", 0)          # a photographer keeps his name
 	var hit := _code.search(s)
 	if hit != null and not "http" in s:
 		_note("%s: code in the text «%s» … %s" % [where, hit.get_string(), s.substr(maxi(0, hit.get_start() - 50), 110).replace("\n", " ")])
 	if lang != "ru":
-		var m := _cyr.search(s)
-		if m != null and s != "Русский":
+		var m := (_ru if lang == "uk" else _cyr).search(s)
+		if m != null and not s in Tx.LANGS.values():
 			_note("%s: Russian text … %s" % [where, s.substr(maxi(0, m.get_start() - 40), 110).replace("\n", " ")])
-		if lang == "es":
+		if Tx.BOOKS.has(lang):
 			m = _eng.search(s)
 			if m != null:
 				_note("%s: English text … %s" % [where, s.substr(maxi(0, m.get_start() - 40), 110).replace("\n", " ")])
 			for k in Tx.unknown.keys().filter(func(k): return not k in Tx.LANGS.values()):
-				_note("no Spanish: " + k)
+				_note("no %s: %s" % [lang, k])
 			Tx.unknown = {}
 	else:
 		for m in _lat.search_all(s):
-			if not m.get_string() in ["English", "Defilade", "Leopard", "Bradley", "Grad", "HIMARS", "Patriot", "Shahed", "Telegram", "Starlink", "ATACMS", "Storm", "Shadow", "Taurus", "Shift", "AIWA", "Ever", "Given", "Northern", "Rock", "Eithne", "Troll"]:
+			if not m.get_string() in ["English", "Defilade", "Leopard", "Bradley", "Grad", "HIMARS", "Patriot", "Shahed", "Telegram", "Starlink", "ATACMS", "Storm", "Shadow", "Taurus", "Shift", "AIWA", "Ever", "Given", "Northern", "Rock", "Eithne", "Troll", "Nexus"]:
 				_note("%s: Latin word «%s» … %s" % [where, m.get_string(), s.substr(maxi(0, m.get_start() - 40), 100).replace("\n", " ")])
 
 # ------------------------------------------------------------------ every card
@@ -393,8 +400,10 @@ func _all_cards() -> void:
 	## Every page of the scenario with every answer; for RUS also the pages of the General Staff and its ends. "I/N": this part of them.
 	var part: PackedStringArray = Array(OS.get_cmdline_user_args()).filter(func(x): return "/" in x)[0].split("/")
 	var n := 0
-	if path == "":
+	if path in ["", "europe"]:
 		for id in screen.campaign.sim.events.events.keys():
+			if path == "europe" and not screen.campaign.sim.events.events[id].get("book", false):
+				continue
 			n += 1
 			if n % int(part[1]) == int(part[0]):
 				await _event_card(str(id))
@@ -412,10 +421,10 @@ func _all_cards() -> void:
 
 func _fresh() -> void:
 	var c = Campaign.new()
-	c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, who)
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, who, "", "europe" if path == "europe" else "")
 	c.tactical_battles = true
 	if path != "":
-		c.sim.staff.choose(path)
+		_choose(c)
 	screen._event_dlg = null
 	c.sim.outcome.aim(who)["told"] = true
 	screen.set_campaign(c)

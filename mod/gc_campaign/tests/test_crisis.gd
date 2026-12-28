@@ -172,6 +172,65 @@ func test_generic_event_picks_a_country() -> void:
 		seen[0] += int(w.event_last.get("t_any|FRA") != before)
 	eq(seen[0], 1, "once to the player")
 
+func test_who_laid_down_arms_gives_the_town_back() -> void:
+	## "The committees handed in their weapons and returned the city to the government", and they held Marseille for ever, behind an armistice.
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 2, "FRA")
+	var w = c.world
+	var ev = c.sim.events
+	if w.regions["fra_marseille"]["owner"] != "committees":
+		ev.rise("committees", "fra_marseille", {"rifles": 5})
+	ev.rise("committees", "fra_nord", {"rifles": 5})
+	var flour: Dictionary = ev.events["u_marseille"]["options"][0]["outcomes"][0]
+	ev.apply_effects(flour["effects"], "FRA", "fra_marseille")
+	eq(w.regions["fra_marseille"]["owner"], "FRA", "Marseille is ours")
+	eq(w.armies_in("fra_marseille", "committees"), [], "nobody armed is left there")
+	eq(w.regions["fra_nord"]["owner"], "committees", "the north made no such promise")
+	ev.apply_effects(ev.events["fr_hall"]["options"][0]["outcomes"][0]["effects"], "FRA", "fra_paris")
+	eq(w.regions["fra_nord"]["owner"], "FRA", "the constitution brings back the rest")
+	check(not w.factions["committees"]["alive"] and not ev.will_return("committees"), "and that is the end of them")
+
+func test_a_band_at_home_does_not_come_back_for_ever() -> void:
+	## Reported on 1.1.0: the Iron Watch "somehow returned" to Germany and no army could beat it.
+	var c = Campaign.new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 5, "DEU")
+	var w = c.world
+	var ev = c.sim.events
+	if not w.factions.has("patrols") or w.regions_of("patrols").is_empty():
+		check(ev.rise("patrols", "deu_berlin", {"rifles": 4}), "they rise in Berlin")
+	check(ev.home_rebels("patrols"), "a band in the player's own country")
+	var r: String = w.regions_of("patrols")[0]
+	var guard: float = c.sim.militia_power(r)
+	w.factions["DEU"]["ai"] = true
+	check(c.sim.militia_power(r) > 1.9 * guard, "the town stands up for it by half")
+	w.factions["DEU"]["ai"] = false
+	w.factions["patrols"]["stock"] = {"supply": 5000.0, "manpower": 5000.0}
+	for i in 5:
+		for o in c.ai.recruit_orders("patrols"):
+			c.sim.recruit("patrols", o["region"], o["units"])
+	check(ev.room_for_men("patrols") < 10.0, "a small band finds men")
+	check(ev.room_for_men("patrols") > -1.0, "but captured stores do not make a corps of it")
+	w.add_army("patrols", r, {"rifles": 60})
+	eq(c.ai.recruit_orders("patrols"), [], "a big one has all it will find")
+	var told := []
+	for life in 2:
+		ev._underground()            # seen alive this week
+		for a in w.armies_of("patrols"):
+			w.armies.erase(a["id"])
+		for x in w.regions_of("patrols"):
+			w.set_owner(x, "DEU")
+		c.sim._victory_world()
+		told.append(str(w.log[-1]["text"]))
+		w.turn += 10
+		for i in 400:
+			ev._underground()
+			if w.factions["patrols"]["alive"]:
+				break
+		eq(w.factions["patrols"]["alive"], life == 0, "beaten %d times" % (life + 1))
+	check(told[0] != told[1], "the player is told whether they may return: %s" % str(told))
+	w.factions["patrols"]["lives"] = 1      # a save of 1.1.0 where they have returned twice already
+	check(not ev.will_return("patrols"), "an older save is spared the third return")
+
 func test_a_beaten_movement_lays_down_its_arms_to_the_player() -> void:
 	## Reported on 1.0.0: Germany beat the Iron Watch in Berlin every week for years and never got the city.
 	var c = Campaign.new()

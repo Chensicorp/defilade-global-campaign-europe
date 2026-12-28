@@ -45,6 +45,7 @@ const SLIDE_MAX := 8.0
 const BREAK := 5.0               # lost battles, less the won ones, after which the front gives way with every further loss
 const BREAK_EVERY := 6
 const MUTED := {"p_russia_coup": 2, "n_moscow_column": 2, "w_mutiny_front": 2, "s_kazan": 1}      # older events wait for a stage
+const LATE := {"m_ukr_offer": 2}  # ... and these no longer come from it on: Moscow does not dictate terms while its troops refuse to fight
 
 var w = null
 var sim = null
@@ -83,7 +84,7 @@ func pending() -> bool:
 	return w.player_events.any(func(p): return str(p["id"]).begins_with("gf_")) or w.scheduled.any(func(p): return str(p["id"]).begins_with("gf_"))
 
 func muted(id: String) -> bool:
-	return on() and MUTED.has(id) and (stage() < int(MUTED[id]) or over())
+	return on() and (MUTED.has(id) and stage() < int(MUTED[id]) or LATE.has(id) and stage() >= int(LATE[id]) or (MUTED.has(id) or LATE.has(id)) and over())
 
 # ------------------------------------------------------------------ what the map says
 
@@ -223,12 +224,14 @@ func _choose(free: bool, last: bool, sues: bool) -> String:
 	if s >= 4 or free or w.regions[MOSCOW]["owner"] == hero():
 		if risings() >= CIVIL[0]:
 			return "civil_war"
-		if free or back() >= MOST:
+		if free:
 			return "abdication"
 		if w.flags.has("mem_regions") and risings() >= CIVIL[1]:
 			return "civil_war"
 		if w.flags.has("mem_plot"):
 			return "palace"
+		if back() >= MOST:              # after what the player has decided, or nobody would ever see where it led
+			return "abdication"
 		if w.flags.has("mem_talks") or sues:
 			return "treaty"
 		var p := parts()
@@ -282,6 +285,8 @@ func _end(id: String) -> void:
 			for i in 4:
 				_next_rising(5)
 	var e: Dictionary = sim.events.events.get("gf_" + id, {})
+	# A page of the same week that the end has overtaken is not read after it: nobody offers a surrender to a city that has fallen.
+	w.player_events = w.player_events.filter(func(p): return not sim.events.events.get(str(p["id"]), {}).get("when", []).any(func(c): return str(c.get("fate", "")) == "none"))
 	if not e.is_empty():
 		sim.events.fire(e, f, KYIV)
 	sim.roads_changed()

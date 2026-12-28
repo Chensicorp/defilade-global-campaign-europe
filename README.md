@@ -8,7 +8,7 @@ armies, supply, operations, politics. Your battles are fought in Defilade itself
 This repository holds the source of the mod. **To play, download the release from
 [Nexus Mods](https://www.nexusmods.com/defilade/mods/315)**; the full description is there too.
 
-> **Spoilers.** The story of both campaigns lies here as plain text (`data/world2026/`, and some of the tests).
+> **Spoilers.** The story of all three campaigns lies here as plain text (`data/world2026/`, and some of the tests).
 > If you want to play it first, stay out of those files.
 
 > **Fiction.** The campaign starts in July 2027, in an invented crisis. Countries, borders and some office holders are real;
@@ -44,14 +44,14 @@ The map, the turns and all windows run in stock [Godot 4.7](https://godotengine.
 | `mod/gc_campaign/core/` | Rules without any interface: world, turns, AI, supply, operations, politics, events, battle setup |
 | `mod/gc_campaign/ui/` | The map, the windows and the cards |
 | `mod/gc_campaign/data/` | Regions, countries, balance numbers, story texts, photos |
-| `mod/gc_campaign/data/world2026/lang/` | English (`en/`) and Spanish (`es/`) texts, by file. The Russian originals are in the data files themselves |
+| `mod/gc_campaign/data/world2026/lang/` | English (`en/`), Spanish (`es/`) and Ukrainian (`uk/`) texts, by file. The Russian originals are in the data files themselves |
 | `mod/gc_campaign/tests/` | `test_*.gd` are tests; `*_report.gd` print balance numbers over many simulated wars |
 
 Good to know before you edit:
 
 - Mod files load each other by relative path (`"../core/..."`). `res://` paths work in the tests but not inside Defilade.
-- A new Russian text needs its pairs in `lang/en/` and `lang/es/`; tests check this.
-- The Spanish texts have not been proofread by a native speaker yet. Corrections are very welcome.
+- A new Russian text needs its pairs in `lang/en/`, `lang/es/` and `lang/uk/`; tests check this.
+- The Spanish and Ukrainian texts were translated with AI and have not been proofread by a native speaker yet. Corrections are very welcome.
 - A new photo needs an author, a licence and a source in the `credits.json` next to it.
 
 ## Contributing

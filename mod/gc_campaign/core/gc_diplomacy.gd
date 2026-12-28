@@ -147,7 +147,7 @@ func end_turn() -> void:
 		for t in neighbours(f):
 			var why := war_reason(f, t)
 			if why != "":
-				w.declare_war(f, t, {"claim": "claims", "provocation": Tx.t("exposed covert operations")}.get(why, Tx.t("a weak neighbour")))
+				w.declare_war(f, t, {"claim": "claims", "provocation": "exposed covert operations"}.get(why, "a weak neighbour"))
 				w.factions[f]["aggression_turn"] = w.turn
 				break
 	_join_pacts()

@@ -1,5 +1,6 @@
 extends "res://tests/gc_test.gd"
 ## Tanks, IFVs and guns one by one: gc_machines.gd.
+const Machines := preload("res://core/gc_machines.gd")
 const Campaign := preload("res://core/gc_campaign.gd")
 
 func _new(player := "UKR"):
@@ -168,6 +169,53 @@ func test_the_player_hands_men_and_machines_out() -> void:
 	eq(M.men("UKR"), all, "nobody is lost on the way")
 	check(not M.transfer("UKR", id, far[0]["id"], "people", 5)["ok"], "too far")
 	check(not M.transfer("UKR", "", c.world.armies_of("RUS")[0]["id"], "tank", 1)["ok"], "not ours")
+
+func test_an_army_too_big_to_feed_can_be_cut() -> void:
+	## A player's Germany after its war: the bill goes by squads, and there was no way to have fewer of them.
+	var c = _new("DEU")
+	var w = c.world
+	var a: Dictionary = w.armies_of("DEU")[0]
+	a["units"]["rifles"] = 48
+	a["units"]["mg"] = 16
+	Machines.set_men(a, Machines.establishment(a))
+	c.sim.logistics.update()
+	w.factions["DEU"]["posture"] = "peace"
+	var was: float = c.sim.logistics.army_need(a)
+	var before: float = c.sim.week_balance("DEU")
+	var men: int = Machines.men_of(a) + int(w.factions["DEU"]["stock"]["manpower"])
+	var saves: float = c.sim.machines.trimmed_need(a["id"])
+	check(c.sim.machines.trim("DEU", a["id"])["ok"])
+	check(absf(was - c.sim.logistics.army_need(a) - saves) < 0.01 and saves >= 40.0, "it eats less: %.0f of %.0f" % [saves, was])
+	check(absf(c.sim.week_balance("DEU") - before - saves) < 0.01, "and so does the country")
+	eq(Machines.men_of(a) + int(w.factions["DEU"]["stock"]["manpower"]), men, "nobody is lost")
+	Machines.set_men(a, roundi(0.4 * Machines.establishment(a)))
+	men = Machines.men_of(a)
+	eq(int(c.sim.machines.trim("DEU", a["id"])["n"]), 0, "empty squads go first")
+	eq(Machines.men_of(a), men)
+	for i in 30:
+		c.sim.machines.trim("DEU", a["id"])
+	check(w.armies.has(a["id"]) and int(a["units"]["rifles"]) == 1, "the last squad stays")
+	check(c.sim.machines.can_trim("DEU", a["id"]) != "" and c.sim.machines.can_trim("DEU", w.armies_of("FRA")[0]["id"]) != "")
+
+func test_all_the_armies_are_cut_at_once_as_promised() -> void:
+	var c = _new("UKR")
+	var w = c.world
+	c.sim.logistics.update()
+	var armies: Array = w.armies_of("UKR")
+	Machines.set_men(armies[0], roundi(0.5 * Machines.establishment(armies[0])))       # half empty: fewer men go home, the bill falls the same
+	var stock := int(w.factions["UKR"]["stock"]["manpower"])
+	var before: float = c.sim.week_balance("UKR")
+	var others: Array = w.armies_of("RUS").map(func(a): return a["units"].duplicate())
+	for i in 3:
+		var plan: Dictionary = c.sim.machines.trim_all_plan("UKR")
+		check(plan["armies"].size() > 1 and plan["supply"] > 0.0)
+		eq(c.sim.machines.trim_all("UKR"), int(plan["men"]), "as many men as the button said")
+		stock += int(plan["men"])
+		eq(int(w.factions["UKR"]["stock"]["manpower"]), stock)
+		check(absf(c.sim.week_balance("UKR") - before - float(plan["supply"])) < 0.01, "and as many supplies")
+		before = c.sim.week_balance("UKR")
+	eq(w.armies_of("UKR").size(), armies.size(), "no army is lost")
+	eq(w.armies_of("RUS").map(func(a): return a["units"]), others, "nobody else is cut")
 
 func test_the_works_listen() -> void:
 	var c = _new()

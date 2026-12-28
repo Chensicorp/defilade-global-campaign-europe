@@ -331,3 +331,57 @@ func test_a_rising_far_from_the_front_does_not_stop_the_talks() -> void:
 	w.set_owner(far[0], "UKR")
 	S._land_week()
 	check(float(S.s()["talks"]) < 50.0, "the enemy army there is another matter")
+
+func test_the_kremlin_names_another_town() -> void:
+	## The next order asks for a town the player has not been asked for, as long as the front has one.
+	var S = _new("hydra").sim.staff
+	var last := ""
+	var names := {}
+	for i in 6:
+		S.w.turn += 7
+		S.s()["order"] = {}
+		S.s()["ask"] = {}
+		S._give_order()
+		var r: String = S.s()["order"].get("region", "")
+		check(r != "" and r != last, "not the same town twice in a row: " + r)
+		names[r] = true
+		last = r
+	check(names.size() >= 4, "%d towns" % names.size())
+
+func test_no_parliament_for_the_general_staff() -> void:
+	var c = _new("hydra")
+	c.world.turn += 20
+	c.world.player_events.clear()
+	c.sim.politics._dilemma("RUS")
+	eq(c.world.player_events, [])
+
+func test_the_go_betweens_wait_for_the_front() -> void:
+	## Nothing is paid for talks that cannot go on.
+	var S = _new("hydra").sim.staff
+	S.s()["talking"] = true
+	S.s()["cash"] = 100.0
+	for b in S.BRANCHES:
+		S.s()["levels"][b] = 0
+	var land: float = S.s()["land0"]
+	S.s()["land0"] = land + 20.0
+	S._hydra_week()
+	eq(S.s()["cash"], 100.0)
+	check(S.s()["talking"], "they have not left")
+	S.s()["land0"] = land
+	S._hydra_week()
+	eq(S.s()["cash"], 100.0 - S.TALKS_COST)
+
+func test_a_threatened_ally_leaves() -> void:
+	var c = _new("reform")
+	var S = c.sim.staff
+	S.s()["phase"] = "power"
+	S.set_goal("europe")
+	S.s()["ask"] = {}
+	c.world.factions["RUS"]["stock"]["supply"] = 9999.0
+	var tried := 0
+	for f in S.candidates():
+		if c.world.allied("RUS", f) and S.can_ultimatum(f)["ok"]:
+			S.ultimatum(f)
+			tried += 1
+			check(not c.world.at_war("RUS", f) or not c.world.allied("RUS", f), f + " cannot be an enemy and an ally")
+	check(tried > 0, "an ally of the alliance can be asked too")

@@ -10,6 +10,9 @@ const STEPS := {"people": [50, 500], "tank": [1, 10], "ifv": [1, 10], "artillery
 var army := ""                   # the army in hand
 var other := ""                  # where to and from: "" = the depot and the reserve, else an army next to it
 
+var _sure := false               # "cut all the armies" is pressed and waits for a yes
+var _cut := false                # ... and has just been done
+
 func start(page := "forces", region := "") -> void:
 	tab = page
 	var mine: Array = _armies()
@@ -72,6 +75,7 @@ func _build() -> void:
 	for t in [["forces", Say.pick("Армии и склад", "Armies and the depot")], ["week", Say.pick("Что пришло и что потеряно", "What came and what was lost")]]:
 		var b := _button(tabs, t[1], func():
 			tab = t[0]
+			_cut = false
 			_says = ""
 			_build())
 		b.toggle_mode = true
@@ -141,6 +145,7 @@ func _army_list(list: Control) -> void:
 		card.gui_input.connect(func(e):
 			if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 				army = id
+				_cut = false
 				other = ""
 				_says = ""
 				_build.call_deferred())
@@ -164,6 +169,9 @@ func _hand(list: Control) -> void:
 	if not campaign.world.armies.has(army):
 		_text(list, Say.pick("Армий нет.", "There are no armies."), 14, DIM)
 		return
+	var short: bool = campaign.sim.week_balance(player) < 0.0 or _cut       # then it is what the player came for: on top, not under the list of twenty armies
+	if short:
+		_cut_all(list)
 	var a: Dictionary = campaign.world.armies[army]
 	var v := _v(_panel(list, CARD, EDGE, 10), 6)
 	_text(v, _title(a), 17, GOLD)
@@ -175,6 +183,7 @@ func _hand(list: Control) -> void:
 	for x in [{"id": ""}] + near:
 		var b := _button(from, _title(x) if x["id"] != "" else Say.pick("Склад и запас", "Depot and reserve"), func():
 			other = x["id"]
+			_cut = false
 			_says = ""
 			_build())
 		b.toggle_mode = true
@@ -193,9 +202,21 @@ func _hand(list: Control) -> void:
 		var there := _text(row, Say.pick("там %s", "there %s") % num(_has(other, k)), 13, DIM)
 		there.custom_minimum_size.x = 76
 		there.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
-	if _says != "":
+	if _says != "" and not _cut:
 		_text(v, _says, 14, BLUE)
 	_text(v, Say.pick("Чтобы вооружить людей из запаса и заправить технику, нужны припасы. Передача между армиями припасов не требует.", "Supplies are needed to arm men from the reserve and fuel the vehicles. Transfers between armies need no supplies."), 13, DIM)
+	var no: String = _m().can_trim(player, army)
+	var trim := _button(v, Say.pick("Сократить пехоту на треть", "Cut the infantry by a third"), func():
+		_cut = false
+		var r: Dictionary = _m().trim(player, army)
+		_says = str(r["text"])
+		changed.emit()
+		_build())
+	trim.disabled = no != ""
+	trim.tooltip_text = no
+	_text(v, no if no != "" else Say.pick("Солдаты вернутся в запас, армия станет слабее. Каждую неделю будет уходить меньше припасов: на %.0f.", "The soldiers return to the reserve, and the army becomes weaker. Supplies saved every week: %.0f.") % _m().trimmed_need(army), 13, DIM)
+	if not short:
+		_cut_all(list)
 	var p: Dictionary = _m().park(player)
 	var h := _v(_panel(list, CARD, EDGE, 10), 6)
 	_text(h, Say.pick("Кто раздаёт технику со склада", "Who hands out the machines"), 15, GOLD)
@@ -208,6 +229,38 @@ func _hand(list: Control) -> void:
 		b.set_pressed_no_signal(bool(p.get("by_hand", false)) == x[0])
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_works(h, p)
+
+func _cut_all(list: Control) -> void:
+	var plan: Dictionary = _m().trim_all_plan(player)
+	if plan["armies"].size() < 2:
+		_sure = false
+		if _cut:
+			_text(list, _says, 14, BLUE)
+		return
+	var v := _v(_panel(list, CARD, EDGE, 10), 6)
+	if _cut:
+		_text(v, _says, 14, BLUE)
+	var press := _button(v, Say.pick("Сократить пехоту всех армий на треть", "Cut the infantry of all the armies by a third"), func():
+		_sure = true
+		_cut = false
+		_says = ""
+		_build())
+	press.disabled = _sure
+	_text(v, Say.pick("Вернётся в запас людей: %s. Каждую неделю будет уходить меньше припасов: на %s.", "Men back in the reserve: %s. Supplies saved every week: %s.") % [num(plan["men"]), num(plan["supply"])], 13, DIM)
+	if not _sure:
+		return
+	var left: float = campaign.sim.week_balance(player) + float(plan["supply"])
+	_text(v, Say.pick("Все армии станут слабее. Сократить?", "All the armies will become weaker. Cut them?") + (" " + Say.pick("Припасов всё равно будет не хватать, понадобится ещё одно сокращение.", "Supplies will still fall short, and another cut will be needed.") if left < 0.0 else ""), 14, BAD)
+	var row := _h(v, 6)
+	for x in [[Tx.t("Yes, do it"), true], [Tx.t("No"), false]]:
+		var b := _button(row, x[0], func():
+			_sure = false
+			if x[1]:
+				_cut = true
+				_says = Say.pick("Армии сокращены, в запас вернулось людей: %s", "The armies have been cut, men back in the reserve: %s") % num(_m().trim_all(player))
+				changed.emit()
+			_build())
+		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func _works(h: Control, p: Dictionary) -> void:
 	_text(h, Say.pick("Что заводам выпускать в первую очередь", "What the factories should produce first"), 15, GOLD)
@@ -222,6 +275,7 @@ func _works(h: Control, p: Dictionary) -> void:
 		b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 
 func _send(k: String, step: int) -> void:
+	_cut = false
 	var r: Dictionary = _m().transfer(player, other if step > 0 else army, army if step > 0 else other, k, absi(step))
 	_says = str(r["text"]) if not r["ok"] else Say.pick("Передано. %s: %s", "Sent. %s: %s") % [kind_name(k), num(r["n"])]
 	changed.emit()
@@ -233,11 +287,13 @@ func _send(k: String, step: int) -> void:
 const LINES := [
 	["men_call", "works", "Призыв, с заводов", "Called up, from the works", 1],
 	["men_aid", "allies", "От союзников", "From the allies", 1],
+	["men_lent", "lent", "Одолжил союзник", "Lent by an ally", 1],
 	["", "stores", "Со старых складов", "Out of the old stores", 1],
 	["men_healed", "repair", "Из госпиталей и ремонта", "Hospitals and workshops", 1],
-	["men_away", "", "Вышли из разбитых армий", "Escaped broken armies", 1],
+	["men_away", "", "Уцелели при разгроме", "Escaped broken armies", 1],
 	["men_gift", "gift", "Новые соединения", "New formations", 1],
 	["men_other", "", "Решения правительства", "Government decisions", 1],
+	["men_passed", "passed", "Возвращены союзнику", "Returned to an ally", -1],
 	["men_lost", "lost", "Потеряно", "Lost", -1],
 	["men_shop", "shop", "Из них вернутся позже", "Of them, will return later", 0]]
 

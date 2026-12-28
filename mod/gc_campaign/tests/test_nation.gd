@@ -101,7 +101,7 @@ func test_credits_list_map_and_sources() -> void:
 	sc.campaign = world()
 	var Tx = load("res://core/gc_text.gd")
 	var before: String = Tx.lang
-	for x in [["en", "[b]Map[/b]", "[b]Portraits[/b]"], ["ru", "[b]Карта[/b]", "[b]Портреты[/b]"], ["es", "[b]Mapa[/b]", "[b]Retratos[/b]"]]:
+	for x in [["en", "[b]Map[/b]", "[b]Portraits[/b]"], ["ru", "[b]Карта[/b]", "[b]Портреты[/b]"], ["es", "[b]Mapa[/b]", "[b]Retratos[/b]"], ["uk", "[b]Мапа[/b]", "[b]Портрети[/b]"]]:
 		Tx.lang = x[0]
 		var t: String = sc.credits_text()
 		check(t.contains("Natural Earth") and t.contains(x[1]), "map credit shown: " + x[0])

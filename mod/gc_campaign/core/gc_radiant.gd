@@ -12,7 +12,7 @@ const CHANCE := 0.55              # weeks that bring one
 const BUSY := 2                   # with this many decisions waiting the week is full
 const REGION_AGAIN := 26
 const FRESH := 12                 # weeks a region counts as just taken
-const LOCAL := ["weather", "hungry", "army", "near_core", "owner"]    # conditions that look at the place
+const LOCAL := ["weather", "hungry", "army", "near_core", "own_land", "owner"]    # conditions that look at the place
 
 var w = null
 var sim = null
@@ -87,7 +87,7 @@ func end_turn(f: String) -> void:
 func _open(e: Dictionary, f: String) -> bool:
 	## Everything that does not depend on the place.
 	var c := str(e.get("country", ""))
-	if e.get("chain_only", false) or (c != f and c != "ANY") or (e.has("pool") and not f in e["pool"]):
+	if e.get("chain_only", false) or (c != f and c != "ANY") or (e.has("pool") and not f in e["pool"]) or ev.photo_again(e, f):
 		return false
 	var dk: String = w.date_key()
 	if str(e.get("from", "0000-00")) > dk or str(e.get("to", "9999-99")) < dk:
@@ -190,6 +190,9 @@ func _variant(e: Dictionary) -> int:
 func _enemy(r: String, f: String) -> bool:
 	return w.regions[r]["owner"] != "" and w.at_war(f, w.regions[r]["owner"])
 
+func _state(r: String, f: String) -> bool:
+	return _enemy(r, f) and str(w.factions[w.regions[r]["owner"]].get("movement", "")) == ""
+
 func _taken(r: String, weeks: int) -> bool:
 	return w.turn - int(w.regions[r].get("taken_t", -9999)) <= weeks
 
@@ -205,7 +208,8 @@ func _candidates(pick: String, f: String) -> Array:
 	var front := func(r): return w.regions[r]["neighbors"].any(func(n): return _enemy(n, f))
 	match pick:
 		"FRONT":
-			return own.filter(front)
+			# A line of trenches against a state: nobody signs an armistice with rebels or shouts across to them through a loudspeaker.
+			return own.filter(func(r): return w.regions[r]["neighbors"].any(func(n): return _state(n, f)))
 		"REAR":
 			return own.filter(func(r): return not front.call(r))
 		"KEY":
@@ -237,7 +241,7 @@ func _just_lost(r: String, f: String) -> bool:
 	return _enemy(r, f) and _taken(r, 3) and str(w.regions[r].get("taken_from", "")) == f
 
 func _near(here: String, f: String, lost: bool, ours: bool) -> String:
-	var all: Array = w.regions[here]["neighbors"].filter(func(n): return words["places"].has(n) and (_just_lost(n, f) if lost else _enemy(n, f)) \
+	var all: Array = w.regions[here]["neighbors"].filter(func(n): return words["places"].has(n) and (_just_lost(n, f) if lost else _state(n, f)) \
 		and (not ours or str(w.regions[n].get("core", "")) == f))
 	return "" if all.is_empty() else str(all[w.rng.randi() % all.size()])
 
@@ -276,6 +280,8 @@ func condition(c: Dictionary, this: String, here: String) -> bool:
 		return false
 	if c.has("weather"):
 		return sim.weather.at(here) in c["weather"]
+	if c.has("own_land"):           # a town of the country itself: abroad nobody bakes for our brigades and no mayor writes to us
+		return (str(w.regions[here].get("core", "")) == this) == bool(c["own_land"])
 	var ours: Array = w.armies_in(here, this)
 	if c.has("army"):
 		return ours.is_empty() != bool(c["army"])
@@ -314,12 +320,16 @@ func fill(text, c: Dictionary) -> String:
 		var word := _word(m.get_string(1), m.get_string(2), c)
 		if word == "":
 			push_error("gc_radiant: no word for %s in: %s" % [m.get_string(), t.left(80)])
+		if Tx.lang == "uk" and m.get_string(2) == "in":
+			word = Lang.smooth(out, word)
 		if _start.search(out) != null:
 			word = word.left(1).to_upper() + word.substr(1)
 		out += word
 	return out + t.substr(at)
 
 func _word(name: String, form: String, c: Dictionary) -> String:
+	if c.has("book"):
+		return sim.europe.word(name, form)
 	var forms: Dictionary = {}
 	match name:
 		"city", "raion":
@@ -331,4 +341,4 @@ func _word(name: String, form: String, c: Dictionary) -> String:
 			forms = all[int(c[name])] if int(c[name]) >= 0 and int(c[name]) < all.size() else {}
 	if Tx.lang == "es":
 		return Lang.form(str(forms.get("en", {}).get("nom", "")), form)
-	return str(forms.get("ru" if Tx.lang == "ru" else "en", {}).get("nom" if form == "" else form, ""))
+	return str(forms.get(Tx.lang, forms.get("en", {})).get("nom" if form == "" else form, ""))

@@ -13,6 +13,8 @@ const RU := {
 	"The mortar waits for your order: put its fire on the camp, go in while they keep their heads down.": "Миномёт ждёт вашего приказа. Накройте лагерь и входите, пока они не подняли головы.",
 	"Their reserve is coming from the east. Get out!": "Их резерв идёт с востока. Уходите!",
 	"The convoy is on the road. It will halt next to you. Let them in, then hit them.": "Колонна вышла на дорогу. Она остановится рядом с вами. Подпустите ближе и бейте.",
+	"The convoy is burning. Hold the road while we carry off the load.": "Колонна горит. Держите дорогу, пока мы снимаем груз.",
+	"Enemy reinforcements are on the road.": "На дороге подкрепление противника.",
 	"They are starting their engines!": "Они заводят моторы!",
 	"The armour is out of the mud and with you.": "Техника выбралась из грязи и подошла к вам.",
 	"Their armour is out of the mud. Here it comes.": "Их техника выбралась из грязи и идёт сюда.",
@@ -20,7 +22,8 @@ const RU := {
 	"The second line is coming up to you.": "К вам подходит вторая линия.",
 	"Their reserve is awake and coming from the east.": "Их резерв поднят по тревоге и идёт с востока.",
 	"Counterattack! They come from the east.": "Контратака! Они идут с востока.",
-	"Our guns are working on their trenches. Go in behind the shells.": "Наша артиллерия бьёт по их окопам. Идите следом за разрывами.",
+	"The guns wait for your order: put their fire on the trenches, then go in behind the shells.": "Артиллерия ждёт вашего приказа. Накройте окопы и идите следом за разрывами.",
+	"%d minutes until they come. Dig trenches, lay wire and mines close to your squads, put your men where you want them.": "Минут до их прихода: %d. Копайте окопы, ставьте проволоку и мины рядом с отрядами, разведите людей по местам.",
 	"Incoming! Their mortars have the place.": "Обстрел! Их миномёты пристрелялись по этому месту.",
 	"Incoming! They shell the position before the attack.": "Обстрел! Перед атакой они бьют по позиции.",
 	"A second battery has opened up.": "Открыла огонь вторая батарея.",
@@ -39,7 +42,7 @@ const RU := {
 	"Hold them up here, then everybody back.": "Задержать их здесь, потом всем отходить.",
 	"Ours. Hold it.": "Наша позиция. Удержать.",
 }
-const PLACES := {"OBJECTIVE": "ПОЗИЦИЯ", "THE REAR": "ТЫЛ", "CAMP": "ЛАГЕРЬ", "HOME": "ТОЧКА СБОРА", "EXIT": "ВЫЕЗД"}
+const PLACES := {"OBJECTIVE": "ПОЗИЦИЯ", "THE REAR": "ТЫЛ", "THE ROAD": "ДОРОГА", "CAMP": "ЛАГЕРЬ", "HOME": "ТОЧКА СБОРА", "EXIT": "ВЫЕЗД"}
 ## The sentences of the task card by what Defilade is told to do; %p the place, %t the time, %n how many men.
 const TASKS := {"TAKE": "Взять: %p.", "HOLD": "Удержать: %p. Время: %t.", "DEFEND": "Оборонять: %p. Время: %t.", "DELAY": "Не пускать врага: %p. Время: %t.",
 	"REACH": "Вывести в тыл людей: %n.", "RAID": "Уничтожить лагерь и вернуться к точке сбора.", "STOP THE CONVOY": "Не выпустить колонну."}
@@ -58,9 +61,9 @@ static func mission(m: Dictionary) -> Dictionary:
 
 static func say(text: String) -> String:
 	const LATE := " They do not know we are here."
-	var es: bool = Tx.lang == "es"
+	var ru: bool = Tx.lang == "ru"
 	if text.ends_with(LATE):
-		return say(text.trim_suffix(LATE)) + (Tx.es(LATE) if es else str(RU[LATE]))
+		return say(text.trim_suffix(LATE)) + (str(RU[LATE]) if ru else Tx.by(LATE))
 	var key := text
 	var flank := ""
 	for f in FLANKS:
@@ -73,9 +76,9 @@ static func say(text: String) -> String:
 	key = RegEx.create_from_string("\\d+").sub(key, "%d", true)
 	if not RU.has(key):
 		return text
-	var out: String = Tx.es(key) if es else str(RU[key])
+	var out: String = str(RU[key]) if ru else Tx.by(key)
 	if flank != "":
-		out = out.replace(Tx.es("the east"), Tx.es(flank)) if es else out.replace("с востока", "с " + FLANKS[flank])
+		out = out.replace("с востока", "с " + FLANKS[flank]) if ru else out.replace(Tx.by("the east"), Tx.by(flank))
 	return out % numbers if not numbers.is_empty() else out
 
 static func place(name: String) -> String:
@@ -83,5 +86,5 @@ static func place(name: String) -> String:
 
 static func tasks(m: Dictionary) -> Array:
 	## [{name, text}] for the card, in the order of the mission.
-	return m.get("objectives", []).map(func(o): return {"name": str(o["name"]), "text": (Tx.es("task:" + str(o["do"])) if Tx.lang == "es" else str(TASKS.get(str(o["do"]), ""))).replace("%p", place(str(o.get("place", "")))).replace(
+	return m.get("objectives", []).map(func(o): return {"name": str(o["name"]), "text": (str(TASKS.get(str(o["do"]), "")) if Tx.lang == "ru" else Tx.by("task:" + str(o["do"]))).replace("%p", place(str(o.get("place", "")))).replace(
 		"%t", str(o.get("for", ""))).replace("%n", str(o.get("count", "")))})

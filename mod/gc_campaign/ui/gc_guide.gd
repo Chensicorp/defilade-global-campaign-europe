@@ -52,9 +52,9 @@ func build(picture: Texture2D) -> void:
 static func notes(c, who: String) -> Array:
 	## [id, text, button it speaks of], in order. A country at peace has nobody to attack.
 	var war: bool = not c.sim.offensives.targets(who).is_empty()
-	var out := [["look", Say.pick("Армии отмечены на карте квадратами. Щёлкните свою армию, затем правой кнопкой район, куда ей идти: на карте появятся путь и срок. Внизу можно разделить армию, объединить её с другой или передать фронту.", "Armies are marked on the map by squares. Click an army of yours, then right-click the district it should go to: the map will show the road and the time. At the bottom you can divide the army, join it with another or give it to a front."), ""]]
+	var out := [["look", Say.pick("Фишки с числами на карте обозначают армии, число показывает, сколько в них солдат. Щёлкните свою фишку, затем правой кнопкой район, куда ей идти: на карте появятся путь и срок. Внизу можно разделить армию, объединить её с другой или передать фронту.", "The counters on the map are armies, and the number is how many soldiers they have. Click a counter of yours, then right-click the district it should go to: the map will show the road and the time. At the bottom you can divide the army, join it with another or give it to a front."), ""]]
 	if war:
-		out.append(["plan", Say.pick("Наступление нужно готовить несколько недель. Откройте штаб операций: там уже лежит план, который советует штаб. Его можно утвердить сразу или выбрать другую цель и другие войска.", "An offensive takes several weeks to prepare. Open the operations headquarters: the staff's own plan is already on the table. You can approve it at once or choose another target and other troops."), "offensive"])
+		out.append(["plan", Say.pick("Наступление нужно готовить несколько недель. Откройте «Штаб операций»: там уже лежит план, который советует штаб. Его можно утвердить сразу или выбрать другую цель и другие войска.", "An offensive takes several weeks to prepare. Open “Operations”: the staff's own plan is already on the table. You can approve it at once or choose another target and other troops."), "offensive"])
 	else:
 		out.append(["focus", Say.pick("Сейчас страна ни с кем не воюет. Это время можно использовать для подготовки: выберите государственную программу, например строительство заводов или дорог.", "The country is not at war at present. Use this time to prepare: choose a state programme, such as building factories or roads."), "focus"])
 	out.append(["turn", Say.pick("Один ход длится неделю. Отдайте приказы и нажмите «Конец хода», чтобы войска и правительство их выполнили.", "One turn lasts a week. Give your orders and press “End turn” so that the troops and the government carry them out."), "turn"])
@@ -95,7 +95,7 @@ func sync(selected: String) -> void:
 func _is_done(id: String, selected: String) -> bool:
 	match id:
 		"look":
-			return selected != "" and campaign.world.armies_in(selected).any(func(a): return a["faction"] == player)
+			return int(campaign.world.turn) > 2 or selected != "" and campaign.world.armies_in(selected).any(func(a): return a["faction"] == player)
 		"plan":
 			return not campaign.sim.offensives.prepared_of(player).is_empty()
 		"focus":

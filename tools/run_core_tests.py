@@ -15,7 +15,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GODOT = "godot"      # on PATH; or set the GODOT variable, or pass --godot
 
 
-WALKS = ["UKR ru 1280x720 6", "RUS ru 1280x720 6", "UKR en 1280x720 6", "RUS en 1280x720 6", "UKR es 1280x720 6", "RUS es 1280x720 6", "POL ru 1600x900 4"]
+WALKS = ["UKR ru 1280x720 6", "RUS ru 1280x720 6", "UKR en 1280x720 6", "RUS en 1280x720 6", "UKR es 1280x720 6", "RUS es 1280x720 6", "UKR uk 1280x720 6", "RUS uk 1280x720 6", "POL ru 1600x900 4", "POL+europe ru 1280x720 6", "ESP+europe es 1280x720 6", "LTU+europe uk 1280x720 6"]
 
 
 def main() -> int:

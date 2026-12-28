@@ -20,6 +20,8 @@ var next_army := 1
 var data_dir := ""
 var events_dir := ""             # scenario events folder under data_dir (gc_events), "" = none               # folder of the scenario's data (portraits etc.)
 var wars := []                  # ["A|B", ...] pairs at war, ids sorted; "" (neutral garrisons) fights everyone
+var unborn := {}                 # side: [Russian, English name] of one that has not risen yet but whose caches are already raided (gc_europe; not saved)
+var frozen := []                 # ["A|B", ...] wars that go on without end: no peace, no march, no land changes hands (gc_europe)
 var pending_battles := []       # battles waiting for a tactical result (see gc_bridge.gd)
 var log := []                   # [{turn, kind, text, ...}]
 var winner := ""
@@ -104,6 +106,7 @@ func setup(unit_defs: Dictionary, region_data: Dictionary, scenario: Dictionary,
 	offensives = []
 	offensives_done = []
 	next_offensive = 0
+	frozen = []
 	armies = {}
 	next_army = 1
 	for a in scenario.get("armies", []):
@@ -265,7 +268,10 @@ func allied(a: String, b: String) -> bool:
 func may_enter(faction: String, region: String) -> bool:
 	## Own land, allied land (access), and land of countries we are at war with.
 	var owner: String = regions[region]["owner"]
-	return allied(faction, owner) or at_war(faction, owner)
+	return allied(faction, owner) or (at_war(faction, owner) and not is_frozen(faction, owner))
+
+func is_frozen(a: String, b: String) -> bool:
+	return not frozen.is_empty() and war_key(a, b) in frozen
 
 func declare_war(attacker: String, target: String, reason := "") -> void:
 	## The target's alliance comes to its defence; the attacker's allies stay out unless already at war.
@@ -302,7 +308,7 @@ func aggressor(a: String, b: String) -> bool:
 
 func make_peace(a: String, b: String) -> void:
 	var k := war_key(a, b)
-	if k in wars:
+	if k in wars and not k in frozen:
 		wars.erase(k)
 		_foes_mark = []
 		for p in [[a, b], [b, a]]:
@@ -322,6 +328,8 @@ func in_truce(a: String, b: String) -> bool:
 	return int(factions[a].get("truce", {}).get(b, -1)) > turn
 
 func _fname(f: String) -> String:
+	if unborn.has(f) and not factions.has(f):
+		return unborn[f][0] if Tx.lang == "ru" else Lang.side(unborn[f][1], unborn[f][0])
 	return str(factions.get(f, {}).get("name", f if f != "" else Tx.t("neutrals")))
 
 func regions_of(faction: String) -> Array:
@@ -367,6 +375,12 @@ func land_in(ids: Array) -> float:
 	for id in ids:
 		n += size(id)
 	return n
+
+const RIVER_PORTS := ["deu_berlin", "pol_poznan", "hrv_zagreb", "fra_paris", "ita_turin", "fin_central", "rus_rostov", "tur_east"]
+
+func seaside(region: String) -> bool:
+	## A place on the open sea. The map gives a sea port to whole areas, some of them far from the water; news of mines and boats must not come from there.
+	return str(regions[region].get("port", "")) == "sea" and not region in RIVER_PORTS
 
 func hub(region: String) -> bool:
 	## A key point: every undivided region, and the districts with the big towns and junctions.
@@ -501,7 +515,7 @@ func to_dict() -> Dictionary:
 		"log": log, "winner": winner, "year": year, "flags": flags, "scheduled": scheduled,
 		"events_done": events_done, "events_dir": events_dir, "player_events": player_events, "radiant": radiant, "operations": operations,
 		"hotspots": hotspots, "event_last": event_last, "op_last": op_last,
-		"offensives": offensives, "offensives_done": offensives_done, "next_offensive": next_offensive, "difficulty": difficulty}
+		"offensives": offensives, "offensives_done": offensives_done, "next_offensive": next_offensive, "difficulty": difficulty, "frozen": frozen}
 
 func _old_numbers() -> void:
 	## Old saves count men in tenths of what stands on the map now (gc_machines.SCALE).
@@ -573,16 +587,17 @@ func from_dict(d: Dictionary) -> void:
 	offensives_done = d.get("offensives_done", [])
 	next_offensive = int(d.get("next_offensive", 0))
 	difficulty = str(d.get("difficulty", "officer"))
+	frozen = d.get("frozen", [])
 
 func apply_lang(lang: String) -> void:
-	## Region and country names in the interface language: name_en is kept, name_ru used when there is one, the Spanish is found by the English.
+	## Region and country names in the interface language: name_en is kept, name_ru used when there is one, the other languages are found by the English.
 	for group in [regions, factions]:
 		for id in group:
 			var d: Dictionary = group[id]
 			if not d.has("name_en"):
 				d["name_en"] = str(d.get("name", id))
 			var ru := str(d.get("name_ru", "")) if d.get("name_ru") != null else ""
-			d["name"] = ru if lang == "ru" and ru != "" else (Lang.side(str(d["name_en"]), ru) if lang == "es" else str(d["name_en"]))
+			d["name"] = ru if lang == "ru" and ru != "" else Lang.side(str(d["name_en"]), ru, lang)
 
 func date_key() -> String:
 	## "2027-03": the month events use for their windows.

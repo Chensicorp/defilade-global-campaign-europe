@@ -4,6 +4,9 @@ extends RefCounted
 ## logistics/supply_net.gd (supply, *_ready, stock_*), modes/campaign_book.gd (units and the sides that may have them).
 
 const Purse := preload("../core/gc_purse.gd")
+const Prep := preload("../core/gc_prep.gd")
+const Site := preload("../core/gc_site.gd")
+const Ground := preload("../core/gc_ground.gd")
 const STRIKES := [["strikes_ready", "stock_strike"], ["jets_ready", "stock_jet"], ["jdams_ready", "stock_jdam"], ["mines_ready", "stock_mines"], ["napalms_ready", "stock_napalm"]]
 const SIDE_WORDS := ["BLUE", "RED"]
 const ENEMY_POINTS := 600.0      # the enemy builds with it; his men are all in the battle already
@@ -11,7 +14,10 @@ const ENEMY_POINTS := 600.0      # the enemy builds with it; his men are all in 
 var purse := {}
 var called := {}                 # reserve number -> id of the unit
 var strikes_left := 0
+var allowance := 0.0             # points for works before a defence; the map does not pay for them
 var flown := 0
+var gate := Vector2.INF           # where the called come onto the field; INF: where Defilade lets them in
+var _rides := {}                 # lorries that have been put there
 var game = null
 var full := false                # no room for anybody else on the field
 var refused := ""                # the unit just turned down, for the line on the screen; the reader clears it
@@ -127,15 +133,42 @@ static func start(game, war, order: Dictionary):
 	var cap = _cap()
 	if cap != null:
 		cap.call("set_on", true, Purse.room(int(cap.call("held_cap", game, 0, 0).x), int(cap.call("held_cap", game, 1, 0).x)))
-	r._money = float(r.purse["supply"])
+	r.allowance = Prep.ALLOWANCE if Prep.has(order) else 0.0
+	r._money = float(r.purse["supply"]) + r.allowance
 	r._theirs = ENEMY_POINTS
 	r.strikes_left = int(r.purse["strikes"])
 	r._stock(0, r._money)
 	r._stock(1, r._theirs)
+	r._open_gate(order)
 	for s in STRIKES:
 		r._net.call(s[1], 0, r.strikes_left - int(r._net.call(s[0], 0)))
 	r.pulse()
 	return r
+
+func _open_gate(order: Dictionary) -> void:
+	## Machines come in at gate_at. The lorries with the squads start from the middle of the side's edge whatever stands there: _bring_lorries.
+	var at = _reserve.get("gate_at")
+	if not at is Array or at.is_empty() or not at[0] is Vector2:
+		return
+	var p := Site.gate(order)
+	gate = Vector2(p[0], p[1])
+	at[0] = gate
+
+func _bring_lorries() -> void:
+	var trucks = _reserve.get("_trucks")
+	var lifts = _reserve.get("lifts")
+	if not gate.is_finite() or not trucks is Dictionary or not lifts is Array:
+		return
+	for l in lifts:
+		if not l is Dictionary or int(l.get("side", 1)) != 0 or _rides.has(l.get("n")):
+			continue
+		var truck = trucks.get(l.get("n"))
+		if not truck is Node3D or not is_instance_valid(truck):
+			continue
+		# A second one at the same moment stands beside the first.
+		var at := gate + Vector2(12.0 * (_rides.size() % 4), 0.0)
+		_rides[l["n"]] = true
+		truck.global_position = Vector3(at.x - Ground.CENTRE, truck.global_position.y, at.y - Ground.CENTRE)
 
 func _id(def: int) -> String:
 	return str(_units[def]["id"]) if def >= 0 and def < _units.size() else ""
@@ -175,6 +208,7 @@ func send_for(id: String) -> bool:
 	return true
 
 func points() -> float:
+	## What the map pays for: whatever went beyond the allowance.
 	return maxf(0.0, float(purse["supply"]) - _money)
 
 func waiting() -> bool:
@@ -188,6 +222,7 @@ func _stock(side: int, points_now: float) -> void:
 		_eco.get("_offered")[side]["supply"] = points_now
 
 func pulse() -> void:
+	_bring_lorries()
 	_strikes()
 	var cap = _cap()
 	if cap != null:

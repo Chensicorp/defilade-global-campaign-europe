@@ -54,6 +54,7 @@ var sortie = null                # gc_sortie: raids and ambushes the player figh
 var allies = null                # gc_allies: the player's allies, trips and deals
 var home = null                  # gc_home: weariness, parliament and elections behind the front
 var giant = null                 # gc_giant: Russia cracks in the campaign for Ukraine, and how it ends
+var europe = null
 var staff = null                 # gc_staff: the campaign of the Russian General Staff
 var outcome = null               # gc_outcome: the player's aim and the end of the campaign
 var politics = null              # gc_politics: courses, promises, dilemmas of the player
@@ -82,6 +83,7 @@ const Showdown := preload("gc_showdown.gd")
 const Sortie := preload("gc_sortie.gd")
 const Outcome := preload("gc_outcome.gd")
 const Giant := preload("gc_giant.gd")
+const Europe := preload("gc_europe.gd")
 const Allies := preload("gc_allies.gd")
 const Home := preload("gc_home.gd")
 const Staff := preload("gc_staff.gd")
@@ -111,6 +113,7 @@ func _init(world) -> void:
 	outcome = Outcome.new(world, self)
 	staff = Staff.new(world, self)
 	giant = Giant.new(world, self)
+	europe = Europe.new(world, self)
 
 # ------------------------------------------------------------------ turn
 
@@ -161,11 +164,13 @@ func run_turn(orders: Array) -> Dictionary:
 		report["battles"].append(b)
 	report["battles"].append_array(guard_battles())
 	if w.pending_battles.is_empty() and tactical.is_valid():
-		var b := local_attack()
+		var b := quiet_week()
 		if not b.is_empty() and tactical.call(b):
 			b["status"] = "pending"
 			w.pending_battles.append(b)
 			report["battles"].append(b)
+		elif b.has("sortie") and b["sortie"] != "hunt":
+			sortie.call_off(b)
 	if w.pending_battles.is_empty():
 		report["captured"] = finish_turn()
 	return report
@@ -226,6 +231,72 @@ func disband_guard(b: Dictionary) -> void:
 	if b.has("guard"):
 		w.armies.erase(b["guard"])
 
+const QUIET := ["hold", "push", "raid", "hold", "push", "ambush"]     # what the weeks without a battle bring, one after another
+
+func quiet_week() -> Dictionary:
+	## A week without a battle of the big war. Before this it was always the same: hold the line in the open against one brigade, seven weeks in a row.
+	var f := _player()
+	if f == "" or not w.factions[f]["alive"] or int(w.factions[f].get("sortie_t", -1)) == w.turn or w.rng.randf() >= LOCAL:
+		return {}
+	var n := int(w.factions[f].get("quiet", 0))
+	for i in QUIET.size():
+		var kind: String = QUIET[(n + i) % QUIET.size()]
+		var b: Dictionary = local_attack() if kind == "hold" else (local_push(f) if kind == "push" else _party_out(f, kind))
+		if not b.is_empty():
+			w.factions[f]["quiet"] = (n + i + 1) % QUIET.size()
+			return b
+	return europe.hunt()
+
+func _player() -> String:
+	for x in w.factions:
+		if not w.factions[x].get("ai", true):
+			return x
+	return ""
+
+const PARTY_REST := 3            # weeks between two parties the staff proposes
+const PARTY_PLACE := 8           # ... and between two of them in one district
+
+func _party_out(f: String, kind: String) -> Dictionary:
+	## The staff proposes a raid or an ambush of its own (gc_sortie): the battle of this week, and the turn ends with it. A campaign with one
+	## rebel town got a raid and an ambush there by turns, ten weeks out of twelve, on one and the same field (Norway): a quiet week is better.
+	var been: Dictionary = w.factions[f].get_or_add("parties", {})
+	if been.values().any(func(t): return w.turn - int(t) < PARTY_REST):
+		return {}
+	var pool: Array = w.regions.keys().filter(func(id): return w.turn - int(been.get(id, -99)) >= PARTY_PLACE and sortie.can(f, kind, id)["ok"])
+	pool.sort()
+	if pool.is_empty():
+		return {}
+	var b: Dictionary = sortie.battle(f, kind, pool[w.rng.randi() % pool.size()])
+	b["week"] = true
+	been[b["region"]] = w.turn
+	return b
+
+func local_push(f: String) -> Dictionary:
+	## One of our own brigades goes for the forward trenches next door. Nobody marches here either: the district stays with its owner.
+	var last: String = str(w.factions[f].get("local", ""))
+	var pool := []
+	var ours: Array = w.armies_of(f)
+	ours.sort_custom(func(x, y): return x["id"] < y["id"])
+	for a in ours:
+		if float(a["org"]) < LOCAL_ORG or w.regions[a["region"]]["owner"] != f or not offensives.op_of_army(a["id"]).is_empty():
+			continue
+		for n in w.regions[a["region"]]["neighbors"]:
+			var foe: String = w.regions[n]["owner"]
+			if n == last or not w.factions.has(foe) or not w.at_war(f, foe) or w.armies_in(n, foe).is_empty() or w.power_in(n, f) > 0.0 or not offensives.op_on(f, n).is_empty():
+				continue
+			var b := _local([a["id"]], n, foe, true)
+			b["dug"] = mini(int(b["dug"]), 1)       # the forward trench, not the whole fortress behind it
+			b["fort"] = 0
+			b["forward"] = true
+			if _even(b, f) and showdown.odds(b, f) >= PUSH_ODDS:
+				pool.append(b)
+	if pool.is_empty():
+		return {}
+	var b: Dictionary = pool[w.rng.randi() % pool.size()]
+	w.factions[f]["local"] = b["region"]
+	return b
+
+const PUSH_ODDS := 0.5             # the staff proposes an attack of our own only when it is likely to succeed
 const LOCAL := 0.95               # how often a week without a battle brings a local attack on the player's line
 const LOCAL_ORG := 0.4            # an army more worn out than this stays in its trenches
 const LOCAL_RATIO := 2.5          # neither side goes for a hopeless fight
@@ -234,11 +305,8 @@ const LOCAL_SHAKEN := 0.1         # order lost by the side that is beaten in one
 func local_attack() -> Dictionary:
 	## The front is never quite quiet: in a week without a battle a neighbour tries the player's line. Nobody marches: the attackers go
 	## home afterwards and the district stays with its owner, a lost fight costs a trench line and men.
-	var f := ""
-	for x in w.factions:
-		if not w.factions[x].get("ai", true):
-			f = x
-	if f == "" or not w.factions[f]["alive"] or int(w.factions[f].get("sortie_t", -1)) == w.turn or w.rng.randf() >= LOCAL:
+	var f := _player()
+	if f == "" or not w.factions[f]["alive"] or int(w.factions[f].get("sortie_t", -1)) == w.turn:
 		return {}
 	var last: String = str(w.factions[f].get("local", ""))
 	var pool := []
@@ -250,7 +318,7 @@ func local_attack() -> Dictionary:
 		if not w.at_war(a["faction"], f) or not nation.active(a["faction"]) or float(a["org"]) < LOCAL_ORG or w.regions[a["region"]]["owner"] != a["faction"]:
 			continue
 		for n in w.regions[a["region"]]["neighbors"]:
-			if n == last or w.regions[n]["owner"] != f or w.armies_in(n, f).is_empty() or w.hostile_power_in(n, f) > 0.0:
+			if n == last or (w.regions[n]["owner"] != f and not (europe.on() and w.allied(f, w.regions[n]["owner"]))) or w.armies_in(n, f).is_empty() or w.hostile_power_in(n, f) > 0.0:
 				continue
 			near.get_or_add(n, []).append(id)
 			var b := _local([id], n, f)
@@ -310,6 +378,7 @@ func finish_turn() -> Array:
 	home.end_turn()          # before politics: the parliament and the allies speak before the dilemmas do
 	politics.end_turn()
 	giant.end_turn()
+	europe.end_turn()
 	staff.end_turn()
 	check_victory()
 	machines.close_week()
@@ -353,7 +422,12 @@ func income(faction: String) -> Dictionary:
 func upkeep(faction: String) -> float:
 	var u := 0.0
 	for a in w.armies_of(faction):
-		u += logistics.army_need(a)
+		if not a.has("lent"):
+			u += logistics.army_need(a)
+	if europe.on() and faction != europe.me():       # a lent army is fed by the country that lent it
+		for a in w.armies_of(europe.me()):
+			if str(a.get("lent", "")) == faction:
+				u += logistics.army_need(a)
 	return u + OCCUPATION_UPKEEP * w.land_in(occupied_hostile(faction))
 
 func mobilisation(faction: String) -> float:
@@ -383,6 +457,10 @@ func week_income(f: String) -> Dictionary:
 
 func week_supply(f: String) -> float:
 	return float(week_income(f)["supply"])
+
+func week_balance(f: String) -> float:
+	## What a week adds to the depots or takes from them, with the convoys of the last week (given away: less than nothing).
+	return week_supply(f) + float(w.factions[f].get("aid_last", 0.0)) - upkeep(f)
 
 func store_cap(f: String) -> float:
 	## What the depots of a country hold. Only the player's are counted: the others spend what they have.
@@ -508,7 +586,7 @@ func can_sail(army_id: String, to: String) -> Dictionary:
 	var a: Dictionary = w.armies[army_id]
 	var here: Dictionary = w.regions[a["region"]]
 	var there: Dictionary = w.regions[to]
-	if str(here.get("port", "")) == "" or str(there.get("port", "")) == "":
+	if not europe.ships(a["region"]) or not europe.ships(to):
 		return {"ok": false, "text": Tx.t("Both regions need a port")}
 	if here["port"] != there["port"]:
 		return {"ok": false, "text": Tx.t("Different seas")}
@@ -544,7 +622,7 @@ func can_land(army_id: String, to: String) -> Dictionary:
 	var a: Dictionary = w.armies[army_id]
 	var here: Dictionary = w.regions[a["region"]]
 	var there: Dictionary = w.regions[to]
-	if str(here.get("port", "")) == "" or str(there.get("port", "")) == "" or here["port"] != there["port"]:
+	if not europe.ships(a["region"]) or not europe.can_come_ashore(a["faction"], to):
 		return {"ok": false, "text": Tx.t("Both regions need ports on one sea")}
 	if not w.allied(a["faction"], here["owner"]):
 		return {"ok": false, "text": Tx.t("Embark in our own port")}
@@ -669,6 +747,9 @@ func make_battle(region: String) -> Dictionary:
 		"terrain": r["terrain"], "season": w.season(), "dug": dug(region) if defender == r["owner"] else 0,
 		# Forts and city blocks serve their owner only; a besieger holding out gets the ground alone.
 		"fort": fort(region) if defender == r["owner"] else 0}
+	for side in ["attacker", "defender"]:            # the common staff: where the player's troops stand beside the allies, he leads
+		if europe.on() and b[side + "s"].any(func(id): return w.armies[id]["faction"] == europe.me()):
+			b[side] = europe.me()
 	offensives.tag_battle(b)     # operation, weather, attack factor
 	field.tag_battle(b)          # the player's orders of the week
 	return b
@@ -703,28 +784,44 @@ func season_factor(season: String) -> float:
 	## What the season leaves of an attack.
 	return WINTER_ATTACK if season == "winter" else 1.0
 
-func resolve_auto(b: Dictionary) -> void:
-	## Three rounds of Lanchester-style attrition with a little noise; sets the loss shares on the battle.
-	var att := side_power(b["attackers"], true) * float(b.get("factor", 1.0)) * season_factor(b["season"])
-	var def := side_power(b["defenders"]) * defence_factor(b) * float(b.get("def_mult", 1.0))
+static func _grind(powers: Array, dug_in: bool, dice: RandomNumberGenerator) -> Array:
+	## Lanchester-style attrition with a little noise: the share of its power each side has left, [attacker, defender].
+	var att := float(powers[0])
+	var def := float(powers[1])
 	var att0 := maxf(att, 0.001)
 	var def0 := maxf(def, 0.001)
 	# Against dug-in lines a turn is a grinding assault, not a decisive battle: one round, smaller losses.
-	var dug_in: bool = int(b.get("dug", 0)) > 0
 	for i in (1 if dug_in else 3):
 		if att <= 0.0 or def <= 0.0:
 			break
-		var na: float = att - LOSS_RATE * def * w.rng.randf_range(0.8, 1.2)
-		var nd: float = def - LOSS_RATE * att * w.rng.randf_range(0.8, 1.2)
+		var na: float = att - LOSS_RATE * def * dice.randf_range(0.8, 1.2)
+		var nd: float = def - LOSS_RATE * att * dice.randf_range(0.8, 1.2)
 		att = maxf(0.0, na)
 		def = maxf(0.0, nd)
+	return [att / att0, def / def0]
+
+func commander_odds(b: Dictionary, f: String) -> float:
+	## How often f wins if the commander on the spot leads it: resolve_auto many times over, with dice of its own.
+	var dice := RandomNumberGenerator.new()
+	dice.seed = 1
+	var p: Array = showdown.powers(b)
+	var won := 0
+	for i in 200:
+		var left := _grind(p, int(b.get("dug", 0)) > 0, dice)
+		won += int((left[0] > left[1]) == (b["attacker"] == f))
+	return won / 200.0
+
+func resolve_auto(b: Dictionary) -> void:
+	## Three rounds (one against trenches) of attrition; sets the loss shares on the battle.
+	var dug_in: bool = int(b.get("dug", 0)) > 0
+	var left := _grind(showdown.powers(b), dug_in, w.rng)
 	# A beaten side breaks off and retreats before it is wiped out.
 	var cap: float = MAX_BATTLE_LOSS * (0.5 if dug_in else 1.0)
 	var waves: bool = b.get("waves", false)
-	b["attacker_loss"] = clampf((1.0 - att / att0) * float(b.get("loss_mult", 1.0)), 0.0, maxf(cap, offensives.WAVE_LOSS_CAP) if waves else cap)
-	b["defender_loss"] = clampf((1.0 - def / def0) * float(b.get("def_loss", 1.0)), 0.0, cap)
+	b["attacker_loss"] = clampf((1.0 - left[0]) * float(b.get("loss_mult", 1.0)), 0.0, maxf(cap, offensives.WAVE_LOSS_CAP) if waves else cap)
+	b["defender_loss"] = clampf((1.0 - left[1]) * float(b.get("def_loss", 1.0)), 0.0, cap)
 	# The side left with the larger share of its power holds the field.
-	b["winner"] = b["attacker"] if (att / att0) > (def / def0) else b["defender"]
+	b["winner"] = b["attacker"] if left[0] > left[1] else b["defender"]
 	b["status"] = "auto"
 
 func apply_battle(b: Dictionary) -> void:
@@ -738,7 +835,7 @@ func apply_battle(b: Dictionary) -> void:
 			side == "defender" or not b.get("waves", false))
 		_shaken(b[side + "s"], float(b[side + "_loss"]))
 	if not guard.is_empty():            # the fallen of the home guard never came out of the reserve
-		machines.enter(b["defender"], "men_gift", men - machines.people(guard))
+		machines.enter(b["defender"], "men_guard", men - machines.people(guard))
 	var loser_ids: Array = b["defenders"] if b["winner"] == b["attacker"] else b["attackers"]
 	_last_stand(b)
 	for id in loser_ids:
@@ -804,7 +901,7 @@ func _last_stand(b: Dictionary) -> void:
 	var r: Dictionary = w.regions[b["region"]]
 	if b["winner"] != b["attacker"]:
 		r.erase("stands")
-	elif not b.get("local", false) and b["attackers"].any(func(id): return w.armies.has(id) and not w.factions.get(w.armies[id]["faction"], {}).get("ai", true)):
+	elif not b.get("local", false) and b["attackers"].any(func(id): return w.armies.has(id) and (not w.factions.get(w.armies[id]["faction"], {}).get("ai", true) or (europe.on() and w.alliance_of(w.armies[id]["faction"]) == europe.PACT))):
 		r["stands"] = int(r.get("stands", 0)) + 1
 
 func _retreat(a: Dictionary, region: String) -> void:
@@ -859,6 +956,10 @@ func militia_power(region: String) -> float:
 	if r["owner"] == "":
 		return 0.0
 	var home := CORE_MILITIA if r.get("core", "") == r["owner"] else 1.0
+	if r["owner"] == europe.RISING and europe.on():
+		home *= minf(1.0, europe.size_of_rising())
+	elif events.home_rebels(r["owner"]):
+		home *= events.HOME_GUARD
 	if r.get("core", "") == r["owner"] and w.factions.has(r["owner"]) and w.factions[r["owner"]].has("war_support"):
 		# A people that backs the war defends its homeland harder (up to x1.5 at full war support).
 		home *= 1.0 + clampf((float(w.factions[r["owner"]]["war_support"]) - 50.0) / 100.0, 0.0, 0.5)
@@ -917,7 +1018,7 @@ func capture() -> Array:
 		if not keep and f != "":
 			if f != r["owner"]:
 				var guard := militia_power(id) if str(r.get("stormed", "")) != f else 0.0     # taken by storm in Defilade
-				var att: float = w.power_in(id, f)
+				var att: float = europe.power_of_side(id, f)
 				if guard > 0.0:
 					var beaten: bool = str(r.get("guard_beaten", "")) == f       # in a battle: what is left is the siege
 					var share := clampf(LOSS_RATE * guard / maxf(att, 0.001), 0.0, 1.0)
@@ -931,7 +1032,7 @@ func capture() -> Array:
 						continue
 					# Unless the guard is swept aside, taking a region costs a siege: one turn, more where it is dug in.
 					if att < guard * 6.0:
-						if r.get("siege", "") != f:
+						if not europe.same_siege(str(r.get("siege", "")), f):
 							r["siege"] = f
 							r["siege_left"] = maxi(0, DUG_SIEGE * dug(id) - offensives.siege_cut(f, id))
 							w.note("siege", Tx.t("%s besieges %s") % [w._fname(f), r["name"]], {"region": id})
@@ -989,7 +1090,7 @@ func wake(target: String, f: String, enemy: String, power: float) -> Array:
 		return open
 	for n in w.regions[target]["neighbors"]:
 		var r: Dictionary = w.regions[n]
-		if r["owner"] != enemy or not r.has("area") or w.hub(n) or w.hostile_power_in(n, f) > 0.0 or guard_at(n) > power * WAKE_POWER:
+		if r["owner"] != enemy or w.is_frozen(f, enemy) or not r.has("area") or w.hub(n) or w.hostile_power_in(n, f) > 0.0 or guard_at(n) > power * WAKE_POWER:
 			continue
 		var ours: int = r["neighbors"].filter(func(x): return w.allied(w.regions[x]["owner"], f)).size()
 		open.append([-float(ours) / r["neighbors"].size(), n])
@@ -1022,7 +1123,7 @@ func pockets() -> Array:
 			continue
 		var f: String = r["owner"]
 		if r["supplied"] or not w.factions.has(f) or str(w.factions[f].get("movement", "")) != "" or w.enemies_of(f).is_empty() \
-				or w.land_in(_pocket_of(id)) > POCKET_LAND:
+				or (not w.frozen.is_empty() and str(r.get("core", "")) == "UKR") or w.land_in(_pocket_of(id)) > POCKET_LAND:
 			r.erase("pocket_t")
 			continue
 		r["pocket_t"] = int(r.get("pocket_t", 0)) + 1
@@ -1108,6 +1209,8 @@ func attrition() -> void:
 
 func replenish(a: Dictionary, rate: float) -> int:
 	## Replacements: up to `rate` of the establishment a turn, men and supplies out of the country's reserve. Returns the men who came.
+	if events.room_for_men(a["faction"]) <= 0.0:
+		return 0
 	return machines.fill(a, ceili(rate * float(a.get("sup", 1.0)) * Machines.establishment(a) - 0.001))
 
 func check_capitulation() -> void:
@@ -1115,7 +1218,7 @@ func check_capitulation() -> void:
 	## Its wars end; occupied land stays with the occupiers; the rump state lives on.
 	for f in w.factions:
 		var fd: Dictionary = w.factions[f]
-		if not fd["alive"] or w.enemies_of(f).is_empty():
+		if not fd["alive"] or w.enemies_of(f).is_empty() or europe.landless(f):
 			continue
 		var start := maxf(1.0, float(fd.get("regions0", 1)))
 		if fd.has("war_support") and float(fd["war_support"]) >= CAPITULATE_WAR_SUPPORT:
@@ -1176,13 +1279,18 @@ func check_victory() -> void:
 func _victory_world() -> void:
 	for f in w.factions:
 		var fd: Dictionary = w.factions[f]
-		if not fd["alive"]:
+		if not fd["alive"] or (w.regions_of(f).is_empty() and europe.landless(f)):
 			continue
 		if w.regions_of(f).is_empty():
 			fd["alive"] = false
 			for e in w.enemies_of(f):
 				w.make_peace(f, e)
-			w.note("defeat", Tx.t("%s is wiped off the map") % w._fname(f))
+			if str(fd.get("movement", "")) == "":
+				w.note("defeat", Tx.t("%s is wiped off the map") % w._fname(f))
+			elif events.will_return(f) and not fd.get("home", []).is_empty():
+				w.note("defeat", Tx.t("%s is beaten, but its people have gone into hiding and may rise again") % w._fname(f))
+			else:
+				w.note("defeat", Tx.t("%s is beaten, and nobody is left in hiding") % w._fname(f))
 		elif w.regions.has(fd["capital"]) and w.regions[fd["capital"]]["owner"] != f:
 			var best := ""
 			var score := -1.0

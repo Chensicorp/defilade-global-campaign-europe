@@ -40,6 +40,9 @@ func test_the_battle_order_shows_politics() -> void:
 	var a: Dictionary = c.world.armies_of("UKR")[0]
 	a["units"] = {"rifles": 30, "tank": 4, "artillery": 8}
 	a["sup"] = 1.0
+	var foe: Dictionary = c.world.armies_of("RUS")[0]
+	foe["units"] = {"rifles": 60, "mg": 10, "at": 10}
+	foe["sup"] = 1.0
 	var b := {"region": a["region"], "attacker": "RUS", "defender": "UKR", "turn": 1, "defenders": [a["id"]], "attackers": [c.world.armies_of("RUS")[0]["id"]]}
 	var plain: int = c.bridge.battle_order(b, "UKR")["defenders"].size()
 	c.sim.politics.set_course("UKR", "call", 1, true)

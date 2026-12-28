@@ -1,6 +1,7 @@
 extends "res://tests/gc_test.gd"
 
 const Campaign := preload("res://core/gc_campaign.gd")
+const Tx := preload("res://core/gc_text.gd")
 
 func _new(player := "UKR", seed := 3):
 	var c = Campaign.new()
@@ -291,6 +292,40 @@ func test_every_incident_option_works() -> void:
 			eq(op["ask"], "", "the card is gone")
 	check(op["log"].size() > 10, "all in the chronicle")
 
+func test_an_incident_is_not_told_twice_while_others_wait() -> void:
+	var c = _new()
+	var fi = c.sim.field
+	var op := _assault(c)
+	var fit: Array = fi.incidents.keys().filter(func(k): return fi._fits(fi.incidents[k].get("when", {}), op))
+	var came := []
+	for t in 60:
+		if came.size() == fit.size():
+			break
+		c.world.turn += 1
+		op["incidents"] = []
+		op["ask"] = ""
+		fi.roll_incident(op)
+		if op["ask"] == "incident":
+			came.append(op["incident"])
+	check(fit.size() >= 4, "there is something to tell")
+	came.sort()
+	fit.sort()
+	eq(came, fit, "each comes once before any comes again")
+
+func test_an_incident_names_the_town_properly() -> void:
+	var c = _new()
+	var fi = c.sim.field
+	var op := _plan(c, "UKR")
+	op["target"] = "ukr_volnovakha"
+	var was: String = Tx.lang
+	for x in [["ru", "под Волновахой"], ["uk", "під Волновахою"]]:
+		Tx.lang = x[0]
+		check(x[1] in fi.fill(op, fi.say(fi.incidents["wounded"]["text"])), "%s: %s" % x)
+	Tx.lang = "ru"
+	op["target"] = c.world.regions.keys().filter(func(r): return not c.sim.events.radiant.words["places"].has(r))[0]
+	check("в регионе " in fi.fill(op, fi.say(fi.incidents["wounded"]["text"])), "a place without forms")
+	Tx.lang = was
+
 func test_success_can_be_exploited() -> void:
 	var c = _new()
 	var op := _assault(c)
@@ -378,3 +413,18 @@ func test_an_assault_that_can_reach_nobody_frees_its_armies() -> void:
 			c.world.set_owner(n, "RUS")
 	ops.end_turn()
 	check(ops.find(op["id"]).is_empty(), "called off")
+
+func test_peace_calls_an_assault_off() -> void:
+	## The armistice left the assault on Valuyki running: Russia, no longer an enemy, held its own land, and that counted as a liberated town.
+	var c = _new()
+	var ops = c.sim.offensives
+	var op := _plan(c, "UKR")
+	var t: String = op["target"]
+	c.world.set_owner(t, "RUS")
+	c.world.regions[t]["core"] = "RUS"
+	ops.launch(op["id"])
+	var land: int = c.world.regions_of("UKR").size()
+	c.world.make_peace("RUS", "UKR")
+	ops.end_turn()
+	eq(str(c.world.offensives_done[-1]["result"]), "cancelled")
+	eq(c.world.regions_of("UKR").size(), land, "nothing is taken after the peace")

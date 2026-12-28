@@ -135,17 +135,21 @@ static func spend(w, b: Dictionary, player: String, result: Dictionary) -> void:
 	var who: Dictionary = order["force"]["player"].duplicate()
 	for k in more:
 		who[k] = int(who.get(k, 0)) + int(more[k])
+	if not order.has("battle"):
+		order["battle"] = {"player": State.in_battle(w, _ours(b, player), order["force"]["player"], float(order.get("beside", 1.0)))}
+	var sent: Dictionary = order["battle"]["player"]
 	_bring(w, b, player, more, order["force"]["player"])
 	order["force"]["player"] = who
 	order["men"]["player"] = State.men_in(who)
-	order["battle"]["player"] = State.in_battle(w, _ours(b, player), who)
+	order["battle"]["player"] = State.joined(w, _ours(b, player), sent, more)
 
 static func _bring(w, b: Dictionary, player: String, more: Dictionary, sent: Dictionary) -> void:
 	## Whoever was called and is not of the armies here joins one of them: men out of the reserve, machines out of the depot or from next door.
 	var here: Array = _ours(b, player).filter(func(id): return w.armies.has(id))
 	if here.is_empty():
 		return
-	var to: Dictionary = w.armies[here[0]]
+	var own: Array = here.filter(func(id): return w.armies[id]["faction"] == player)      # an ally may stand first in the list
+	var to: Dictionary = w.armies[own[0] if not own.is_empty() else here[0]]
 	var have := State.available(w, here)
 	var fd: Dictionary = w.factions[player]
 	for k in more:

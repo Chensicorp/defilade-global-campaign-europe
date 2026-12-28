@@ -85,6 +85,9 @@ func _init() -> void:
 		c.step(c.advisor_orders())
 		while c.phase == c.Phase.BATTLES:
 			var b: Dictionary = c.world.pending_battles[0]
+			if b.has("sortie"):
+				c.settle(b["region"], "commander")      # a raid or an ambush has odds and losses of its own (gc_sortie)
+				continue
 			var ok: bool = rng.randf() < clampf(c.sim.showdown.odds(b, "RUS") + Player.fewer(c) + skill + 0.6 * log(_force("RUS") / _force(b["defender"] if b["attacker"] == "RUS" else b["attacker"])), 0.02, 0.98)
 			c.submit_result(b["region"], Losses.result(b, "RUS", ok, rng))
 			fought += 1

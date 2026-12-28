@@ -6,7 +6,7 @@ extends Node
 ## Files in user://gc_campaign/:
 ##   campaign.json  the campaign save (core gc_world.gd format)
 ##   status.json    what the mod is doing now (phase, summary, last battle), for tools and tests
-##   auto.json      optional automation: {"open": true, "turns": n, "fight": true, "shots": false, "speed": 1}
+##   auto.json      optional automation: {"open": true, "turns": n, "fight": true, "shots": false, "speed": 1, "officers": true}
 ##   journal/*.txt  one text file for every session (core/gc_journal.gd), the last 30 stay
 ##   packs/*.zip    generated missions, mounted with api.mount_pack()
 ##   strikes/*.reel clips of the strikes filmed on this computer (ui/gc_film.gd)
@@ -17,7 +17,7 @@ const SAVE := OUT + "/campaign.json"
 const FRONTS := ["user://campaigns/mission.json", "user://campaigns/front.json"]      # Defilade's own file of the match: missions have had their own since 0.1.274
 var PLAYER := "UKR"                       # settings.json "player"
 var SCENARIO := "world2026/scenario_crisis2027.json"  # settings.json "scenario" (scenario_europe.json = two blocs)
-const BATTLE_TIMEOUT := 1200.0      # game seconds; then the match is scored from its objectives
+const BATTLE_TIMEOUT := 2700.0      # game seconds; then the match is scored from its objectives
 # A match config left by the menu's backdrop scene (see _fight_next): the values of an ordinary match.
 const MATCH_CFG := {"backdrop": false, "spectator": false, "layout": 0, "scale_index": 0, "squads_per_team": 1, "units_per_squad": 5}
 
@@ -26,6 +26,7 @@ var _journal = null            # core/gc_journal.gd: what happened in this sessi
 var Campaign = null
 var Mission = null
 var Ground = null
+var Prep = null
 var FieldSky = null
 var Veil = null
 var _veil: CanvasLayer = null
@@ -35,7 +36,8 @@ var campaign = null
 var _layer: CanvasLayer = null
 var _root: Control = null
 var _toggle: Button = null
-var _lead: Button = null       # who leads our squads in an attack: Defilade's own AI or the player
+var _lead: Button = null       # who leads our squads: the player from the first second, or his officers when he hands them over
+var _ready_for: Button = null  # before a defence: the works are done, let the time run until they come
 var _hint: Label = null        # why an order of the player does not go through
 var _hint_until := 0
 var _news: Label = null        # how the battle stands: reinforcements on their way, they surrender
@@ -63,6 +65,7 @@ func _mod_init(api) -> void:
 	Campaign = load(MOD_DIR + "core/gc_campaign.gd")
 	Mission = load(MOD_DIR + "core/gc_mission.gd")
 	Ground = load(MOD_DIR + "core/gc_ground.gd")
+	Prep = load(MOD_DIR + "core/gc_prep.gd")
 	FieldSky = load(MOD_DIR + "core/gc_sky.gd")
 	Veil = load(MOD_DIR + "ui/gc_veil.gd")
 	Screen = load(MOD_DIR + "ui/gc_screen.gd")
@@ -177,18 +180,30 @@ func _build_ui() -> void:
 	_lead = Button.new()
 	_lead.position = Vector2(520, 11)
 	_lead.focus_mode = Control.FOCUS_NONE
-	_lead.add_theme_font_size_override("font_size", 12)
+	_lead.add_theme_font_size_override("font_size", 16)
 	_lead.pressed.connect(func(): _take_command(not _battle.get("mine", false)))
 	_lead.visible = false
 	_layer.add_child(_lead)
+	_ready_for = Button.new()
+	_ready_for.position = Vector2(800, 73)
+	_ready_for.focus_mode = Control.FOCUS_NONE
+	_ready_for.add_theme_font_size_override("font_size", 16)
+	_ready_for.pressed.connect(func(): _hurry(not _battle.get("hurry", false)))
+	_ready_for.visible = false
+	_layer.add_child(_ready_for)
+	for one in [_lead, _ready_for]:
+		one.add_theme_color_override("font_color", Color("ffe08a"))
+		one.add_theme_color_override("font_hover_color", Color.WHITE)
+		for x in [["normal", Color("2f3a24f2")], ["hover", Color("4a5a36f2")], ["pressed", Color("1f2718f2")]]:
+			one.add_theme_stylebox_override(x[0], _plate(x[1]))
 	_task = Button.new()
 	_task.focus_mode = Control.FOCUS_NONE
 	_task.add_theme_font_size_override("font_size", 12)
 	_task.pressed.connect(func(): _battle["card_until"] = 0 if _card_open() else Time.get_ticks_msec() + CARD_AGAIN)
 	_task.visible = false
 	_layer.add_child(_task)
-	_hint = _line(44)
-	_news = _line(66)
+	_hint = _line(52)
+	_news = _line(74)
 	_root = Screen.new()
 	_root.data_dir = MOD_DIR + "data"
 	_root.player = PLAYER
@@ -314,7 +329,7 @@ func _fight_next() -> void:
 	cfg.set("campaign_start", "onemap")
 	_battle = {"region": b["region"], "order": order, "men_start": {}, "roster": {}, "captives": {"BLUE": {}, "RED": {}}, "ended_at": -1.0, "started_ms": Time.get_ticks_msec(), "goals": Mission.goals(mission),
 		"tasks": load(MOD_DIR + "core/gc_text_field.gd").tasks(mission), "sides": _countries(b),
-		"plan": load(MOD_DIR + "core/gc_lead.gd").plan(mission), "player_first": load(MOD_DIR + "core/gc_lead.gd").player_leads_first(mission),
+		"plan": load(MOD_DIR + "core/gc_lead.gd").plan(mission),
 		"mission": mission, "finish": {}, "holes": Ground.holes(mission, order), "sky": str(order.get("field", {}).get("weather", campaign.sim.weather.at(b["region"])))}
 	_battle["hidden"] = load(MOD_DIR + "ui/gc_rear.gd").hide(order, mission)
 	_battle["room"] = load(MOD_DIR + "ui/gc_rear.gd").room_now()
@@ -452,7 +467,11 @@ func _watch_battle() -> void:
 			Mission.not_ours(_bodies)
 			_look_at_troops()
 			_lead.visible = true
-			_take_command(_battle["player_first"])
+			_take_command(not bool(_auto.get("officers", not _auto.is_empty())))       # an automated run has nobody to command
+			if _battle["mine"]:
+				_hint.text = load(MOD_DIR + "core/gc_text.gd").t("You are in command: pick your squads and give orders. The button above hands them to the officers.")
+				_hint.visible = true
+				_hint_until = Time.get_ticks_msec() + 15000
 			_show_panels()
 			_mark_goals()
 			_task_card()
@@ -460,6 +479,7 @@ func _watch_battle() -> void:
 			_quit.visible = true
 			_dig_holes()
 			_weather(ws[0])
+			load(MOD_DIR + "ui/gc_duds.gd").new().watch(_api.get_game(), func(x): _api.log_info("gc_campaign: " + x))
 			_battle["officers"] = load(MOD_DIR + "ui/gc_officers.gd").new()
 			_battle["rear"] = load(MOD_DIR + "ui/gc_rear.gd").start(_api.get_game(), ws[0], _battle["order"])
 			if _battle["rear"] == null and not _battle["order"]["purse"].is_empty():
@@ -470,8 +490,12 @@ func _watch_battle() -> void:
 		if not _battle.get("lines", false):
 			_battle["lines"] = load(MOD_DIR + "ui/gc_rear.gd").mend_lines(_api.get_game(), MOD_DIR)
 		if not _battle.get("mine", false):
-			for s in load(MOD_DIR + "core/gc_lead.gd").due(_battle["plan"], float(raw["t"]), func(g): return 0 if g == "GUARDS" and _battle.has("camp_down") else ws[1].call("alive", g), _foot_away(ws[0])):      # a wounded guard is no reason to stay
+			for s in load(MOD_DIR + "core/gc_lead.gd").due(_battle["plan"], float(raw["t"]), _alive.bind(ws), _foot_away(ws[0]), float(_battle["finish"].get("since", 0.0))):      # a wounded guard is no reason to stay
 				ws[1].call("give", s["group"], s["order"])
+			_search_the_place(ws, float(raw["t"]))
+		_battle["t"] = float(raw["t"])
+		_wait_for_them()
+		_press_on(ws, float(raw["t"]))
 		_officers_work(raw)
 		# Everybody who ever stood on the field: the waves come one after another, a count of one moment would miss the dead of the first.
 		Mission.enlist(_battle["roster"], raw["units"])
@@ -499,7 +523,7 @@ func _watch_battle() -> void:
 		raw["ended"] = ended
 		raw["why"] = "called off by the player"
 	var rear = _battle.get("rear")
-	if (ended == "" or ended == "<null>") and Mission.nobody_left(raw) and not (rear != null and rear.waiting()):
+	if (ended == "" or ended == "<null>") and Mission.nobody_left(raw, Mission.last_comers(_battle["mission"])) and not (rear != null and rear.waiting()):
 		# An empty gun of ours keeps the game waiting for its own time limit over a field where nobody of us is alive.
 		_battle["empty"] = int(_battle.get("empty", 0)) + 1
 		if int(_battle["empty"]) >= 15:
@@ -509,6 +533,8 @@ func _watch_battle() -> void:
 	else:
 		_battle["empty"] = 0
 	if (ended == "" or ended == "<null>") and raw["started"] and _battle.has("looked"):
+		if _battle["goals"].has("HOME"):
+			_battle["finish"]["home"] = load(MOD_DIR + "core/gc_lead.gd").share_at(ws[0].get("units"), _battle["goals"]["HOME"], 90.0)
 		var f: Dictionary = load(MOD_DIR + "core/gc_finish.gd").judge(_battle["finish"], _battle["mission"], raw["units"], float(raw["t"]),
 			func(g): return ws[1].call("alive", g), not _battle.get("mine", true))
 		if f["hands_up"] and f["end"] == "":
@@ -556,6 +582,9 @@ func _tell_the_end(f: Dictionary) -> void:
 		text = tx.t("The enemy is close." if f["first"] else "The enemy has a reserve and will counterattack.") if int(f["coming"]) < 0 \
 			else tx.t("The enemy arrives in %s." if f["first"] else "Enemy reinforcements arrive in %s.") % ("%d:%02d" % [int(f["coming"]) / 60, int(f["coming"]) % 60])
 	if _battle["order"].get("type") == "raid" and int(_standing[1]) == 0 and int(_standing[0]) > 0 and int(_battle.get("men_start", {}).get("RED", 0)) > 0:
+		_battle["camp_down"] = true
+		_battle["finish"]["razed"] = true
+	if _battle["finish"].has("razed"):
 		_battle["camp_down"] = true
 	if _battle.has("camp_down") and f["end"] == "":
 		text = tx.t("The camp is destroyed. Bring the men back to HOME.") + ("  " + text if text != "" else "")
@@ -652,6 +681,51 @@ func _input(e: InputEvent) -> void:
 		if e.pressed:
 			_say_who_leads()
 
+func _press_on(ws: Array, t: float) -> void:
+	## An attack on us goes on, whatever Defilade's general thinks of it (gc_lead.press).
+	if not str(_battle["order"].get("type", "")) in ["hold", "delay"] or _battle["goals"].is_empty() or not ws[1].get("grps") is Dictionary:
+		return
+	var groups := {}
+	var grps: Dictionary = ws[1].get("grps")
+	for g in grps:
+		groups[g] = grps[g].get("ids", []).map(func(x): return int(x))
+	var place: String = _battle["mission"]["objectives"][0]["place"]
+	for g in load(MOD_DIR + "core/gc_lead.gd").bring_up(_battle.get_or_add("armour", {}), groups, ws[0].get("units"), _battle["goals"].get(place, _battle["goals"].values()[0]), t):
+		ws[1].call("give", g, Mission.storm(place))
+		_api.log_info("gc_campaign: %s goes in with its foot" % g)
+	for g in load(MOD_DIR + "core/gc_lead.gd").press(_battle.get_or_add("press", {}), groups, ws[0].get("units"), _battle["goals"].get(place, _battle["goals"].values()[0]), t):
+		ws[1].call("give", g, Mission.storm(place))
+		_api.log_info("gc_campaign: %s stood still and is told to attack" % g)
+
+func _alive(g: String, ws: Array) -> int:
+	## In a raid only those on their feet count, on both sides: a wounded guard is no reason to stay outside, nor to stay in the camp.
+	if not g in ["GUARDS", "OUR RAIDERS"] or not ws[1].get("grps") is Dictionary or not ws[1].get("grps").has(g):
+		return ws[1].call("alive", g)
+	if g == "GUARDS" and _battle.has("camp_down"):
+		return 0
+	var ids: Array = ws[1].get("grps")[g].get("ids", []).map(func(x): return int(x))
+	var Lead = load(MOD_DIR + "core/gc_lead.gd")
+	return ws[0].get("units").filter(func(u): return int(u.get("id")) in ids).reduce(func(n, u): return n + Lead.on_feet(u), 0)
+
+func _search_the_place(ws: Array, t: float) -> void:
+	## The officers send our squads at the trench where the last of them sit (gc_lead.search).
+	var Lead = load(MOD_DIR + "core/gc_lead.gd")
+	var type := str(_battle["order"].get("type", ""))
+	var c = _api.get_game().get("campaign")
+	if not type in ["raid", "take"] or type == "raid" and (t >= Lead.HOME_AFTER or _battle.has("camp_down")) or _battle["goals"].is_empty() \
+			or not ws[1].get("grps") is Dictionary or not (c is Object) or not c.has_method("order"):
+		return
+	var ours := []
+	var theirs := []
+	var grps: Dictionary = ws[1].get("grps")
+	for g in grps:
+		if str(g).begins_with("OUR "):
+			ours.append_array(grps[g].get("ids", []).map(func(x): return int(x)))
+		elif str(g) == "GUARDS" or str(g).begins_with("ENEMY HOLDING FORCE"):
+			theirs.append_array(grps[g].get("ids", []).map(func(x): return int(x)))
+	for x in Lead.search(_battle.get_or_add("search", {}), ws[0].get("units"), ours, theirs, _battle["goals"].values()[0], t):
+		_api.log_info("gc_campaign: %d goes for the trench at %s: %s" % [x[0], x[1], c.call("order", x[0], x[1], true, false)])
+
 func _officers_work(raw: Dictionary) -> void:
 	## Trenches of both sides, and our reserve while the officers command.
 	var o = _battle["officers"]
@@ -667,6 +741,7 @@ func _officers_work(raw: Dictionary) -> void:
 	var id: String = o.call_up(rear, float(raw["t"]), men, int(_battle["men_start"].get("BLUE", 0)), str(_battle["order"].get("type", "")))
 	if id != "":
 		_api.log_info("gc_campaign: the officers call " + id)
+	_send_the_called(str(_battle["order"].get("type", "")))
 	if not rear.held().is_empty() and not ours.is_empty():
 		# To where our men are now.
 		var alive := ours.map(func(u): return u["id"])
@@ -674,6 +749,26 @@ func _officers_work(raw: Dictionary) -> void:
 		var c = _api.get_game().get("campaign")
 		if not places.is_empty() and c is Object and c.has_method("deploy_reserve_at"):
 			c.call("deploy_reserve_at", places.reduce(func(a, p): return a + p, Vector2.ZERO) / places.size())
+
+func _send_the_called(type: String) -> void:
+	## The mission's orders reach only its own groups; whoever was called stands where he got off. In an attack he goes in after the others.
+	var ws = _mission_system()
+	var c = _api.get_game().get("campaign")
+	if type != "take" or ws == null or not ws[1].get("grps") is Dictionary or not (c is Object) or not c.has_method("order") or _battle["goals"].is_empty():
+		return
+	var known := {}
+	for g in ws[1].get("grps").values():
+		for id in g.get("ids", []):
+			known[int(id)] = true
+	var goal: Vector2 = _battle["goals"].values()[0]
+	var sent: Dictionary = _battle.get_or_add("sent", {})
+	for u in ws[0].get("units"):
+		var id := int(u.get("id"))
+		if int(u.get("side")) != 0 or known.has(id) or int(u.get("order")) != 0 or not u.get("pos") is Vector2 or goal.distance_to(u.get("pos")) < 60.0 \
+				or (u.get("men").is_empty() and u.get("hulls").is_empty()) or Time.get_ticks_msec() < int(sent.get(id, 0)):
+			continue
+		sent[id] = Time.get_ticks_msec() + 20000
+		_api.log_info("gc_campaign: %d of the reserve goes in from %d m: %s" % [id, goal.distance_to(u.get("pos")), c.call("order", id, goal, true, false)])
 
 func _watch_rear() -> void:
 	var rear = _battle.get("rear")
@@ -686,6 +781,8 @@ func _watch_rear() -> void:
 		_hint.text = load(MOD_DIR + "core/gc_text.gd").t("Your armies here have none of these left.")
 		_hint.visible = true
 		_hint_until = Time.get_ticks_msec() + 4000
+	elif _hint.visible and rear.full and not _battle.get("told_full", false):
+		return          # one word at a time: who commands comes first
 	elif rear.full and not _battle.get("told_full", false) and not _officers_lead():
 		_hint.text = load(MOD_DIR + "core/gc_text.gd").t("The field is full. More can be called when losses make room.")
 		_hint.visible = true
@@ -728,8 +825,9 @@ func _foot_away(war) -> float:
 
 func _take_command(mine: bool) -> void:
 	## Full control in every battle: without it the game's general of our side sends the squads off to points a kilometre away.
-	## In an attack the officers lead until the player takes over (gc_lead.gd); given back to them, everybody gets his order anew.
+	## The player commands from the first second; handed over to the officers (gc_lead.gd), everybody gets his order anew.
 	_battle["mine"] = mine
+	_battle["finish"]["since"] = float(_battle.get("t", 0.0))
 	for s in _battle["plan"]:
 		s.erase("given")
 	_lead.text = load(MOD_DIR + "core/gc_text.gd").t("You are in command. Hand over to the officers" if mine else "The officers are in command. Take over")
@@ -738,6 +836,38 @@ func _take_command(mine: bool) -> void:
 	var c = g.get("campaign") if g else null
 	if c is Object and c.has_method("set_full_control"):
 		c.call("set_full_control", true)
+
+func _plate(c: Color) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = c
+	s.border_color = Color("ffe08a")
+	s.set_border_width_all(1)
+	s.set_corner_radius_all(3)
+	s.content_margin_left = 12.0
+	s.content_margin_right = 12.0
+	s.content_margin_top = 4.0
+	s.content_margin_bottom = 4.0
+	return s
+
+func _wait_for_them() -> void:
+	## Before a defence: the button for whoever is ready, until they are near.
+	var left: float = Prep.first_wave(_battle["mission"]) - Prep.ALERT - float(_battle.get("t", 0.0))
+	var on: bool = Prep.has(_battle["order"]) and left > 0.0
+	if _battle.get("hurry", false) and not on:
+		_hurry(false)
+	_ready_for.visible = on
+	if on:
+		_ready_for.text = load(MOD_DIR + "core/gc_text.gd").t("Stop, more time is needed" if _battle.get("hurry", false) else "Ready: let them come")
+
+func _hurry(on: bool) -> void:
+	## The whole field runs faster, so the spades and the clock of the mission stay together.
+	if on == bool(_battle.get("hurry", false)):
+		return
+	_battle["hurry"] = on
+	if on:
+		_battle["pace"] = Engine.time_scale        # the player may have set his own
+	var pace := maxf(1.0, float(_battle.get("pace", 1.0)))
+	Engine.time_scale = maxf(Prep.RUN, pace) if on else pace
 
 func _show_panels() -> void:
 	## The START button of Defilade's own menu turns the panels of a battle on; a match started past it keeps them hidden.
@@ -829,6 +959,7 @@ func _mark_goals() -> void:
 
 func _leave_match() -> void:
 	_phase = "leaving"
+	_ready_for.visible = false
 	_quit.visible = false
 	_lead.visible = false
 	_task.visible = false
@@ -864,7 +995,9 @@ func _book_battle(result: Dictionary) -> void:
 		campaign.auto_resolve_pending()
 	else:
 		result["ground"] = _ground()
-		campaign.submit_result(_battle["region"], result)
+		if campaign.submit_result(_battle["region"], result):
+			var sd = campaign.sim.showdown
+			load(MOD_DIR + "ui/gc_thanks.gd").fought(bool(sd.GRADES.get(str(sd.last.get("grade", "")), {}).get("good", false)))
 	_last = result
 	_save()
 

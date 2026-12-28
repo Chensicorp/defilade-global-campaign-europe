@@ -49,6 +49,13 @@ func _table(region: String, turn: int) -> Dictionary:
 	var p = w.regions[region].get("lonlat")
 	return NORTH[part] if not (p is Array) or float(p[1]) >= NORTH_FROM else SOUTH[part]
 
+func ground(region: String) -> String:
+	## The season as the battlefield shows it: a January battle in the rain of Valencia was fought in deep snow.
+	var p = w.regions[region].get("lonlat")
+	if w.season() == "winter" and p is Array and float(p[1]) < NORTH_FROM and str(w.regions[region].get("terrain", "")) != "mountains":
+		return "autumn"
+	return w.season()
+
 func _roll(region: String, turn: int, salt := "") -> float:
 	var p = w.regions[region].get("lonlat")
 	var cell := "0,0" if not (p is Array) else "%d,%d" % [int(floor(float(p[0]) / 8.0)), int(floor(float(p[1]) / 5.0))]

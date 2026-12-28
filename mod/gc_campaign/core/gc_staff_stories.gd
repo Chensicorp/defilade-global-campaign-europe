@@ -11,9 +11,10 @@ extends RefCounted
 ##   cut: node     where it goes when the campaign changes its path (the takeover, a change of mind)}
 ##   secret: true   (short chains) the turn of the campaign nobody announces: it begins by itself as soon as its need is met, and the deed it
 ##   leaves (known()) opens the page of the desk that speaks of it.
-## A node:  {title, image, text: ["paragraph" | {"if": [conditions], "say": "..."}], fx?, without?: the hero may be absent, options: [...]}
+## A node:  {title, image, text: ["paragraph" | {"if": [conditions], "say": "..."}], fx?, without?: the hero may be absent, options: [...],
+##     turn?: [{if: [conditions], to: node}]   looked at when the page opens: the town of the lie has been taken in the meantime}
 ##   "{town}" is the town of the lie, "{place}" a region of ours at the front.
-## An option: {need?: [conditions; the option is not on the page without them], text, say, past, after, fx, set?: [deeds], risk?: {chance, text, fx, set?, go?}, go?: [{to, in: [min, max], if?: [conditions]}], end?: "epilogue"}
+## An option: {need?: [conditions; the option is not on the page without them], text, say, past, after, fx, set?: [deeds], risk?: {chance, text, fx, set?, go?}, go?: [{to, in: [min, max], if?: [conditions]}], end?: "epilogue", ruler?: {text, after}: what is said instead when the player himself rules}
 ##   No "go" means that the story ends here; "end" is what the verdict of the campaign tells about it.
 ## A condition: a deed left by an option, a fact of gc_staff.facts() or below, "in:ID" (the man of the first day is at his desk),
 ##   a season, "month:5", or a value of number() against a border, "trust<35", "week>20"; "!" turns it round.
@@ -130,6 +131,10 @@ func fact(name: String, tale := {}) -> bool:
 			return not staff.lie_at(str(tale.get("town", ""))).is_empty()
 		"town_ours":
 			return str(tale.get("town", "")) != "" and staff._held(tale["town"])
+		"in_power":
+			return staff.in_power()
+		"making_peace":      # the ruler has opened the talks: nobody prepares an offensive
+			return staff.in_power() and staff.goal() != "europe"
 		"doubted":
 			return float(st["trust"]) < 35.0
 		"watched":
@@ -177,8 +182,8 @@ static func why(lack: String) -> String:
 
 # ------------------------------------------------------------------ the week
 
-func week() -> bool:
-	## Puts the page that is due on the player's desk. True when it did.
+func week(late := false) -> bool:
+	## Puts the page that is due on the player's desk. True when it did. late: a small card has waited long enough, no new story begins.
 	var st: Dictionary = staff.s()
 	var all_tales := tales()
 	var now: String = path()
@@ -204,6 +209,8 @@ func week() -> bool:
 		st["card_next"] = maxi(int(st["card_next"]), staff.w.turn + 1)
 		return false
 	if due.is_empty():
+		if late:
+			return false
 		var fresh := _begin(now)
 		if fresh == "":
 			fresh = _begin_short(now)
@@ -233,6 +240,8 @@ func _may_begin(id: String, now: String) -> bool:
 	return not book[id].has("secret") and _fits(id, now)
 
 func _fits(id: String, now: String) -> bool:
+	if staff.book["cards"].any(func(c): return c.get("twin", "") == id and staff.s()["seen"].has(c["id"])):
+		return false            # a small card has told the same thing
 	return fits_path(id, now) and not tales().has(id) and all(book[id].get("need", [])) and (not book[id].has("hero") or staff.original(book[id]["hero"]))
 
 func _begin_short(now: String) -> String:
@@ -275,7 +284,15 @@ func open_to(way: String, need := []) -> bool:
 	for id in ts:       # a page of a running story is due: it goes first
 		if not ts[id]["done"] and fits_path(id, now) and int(ts[id]["due"]) <= staff.w.turn:
 			return false
-	return staff.s()["ask"].is_empty() and all(need)
+	return staff.s()["ask"].is_empty() and all(need) and not staff.card_waits() and not _ready(now)
+
+func _ready(now: String) -> bool:
+	## A new story begins this week: a repeated event only fills the weeks between the stories.
+	var st: Dictionary = staff.s()
+	if int(st.get("row", 0)) >= BREATH:
+		return false
+	return (staff.w.turn >= int(st["tale_next"]) and _running(false) < LIMIT and book.keys().any(func(id): return not book[id].has("short") and _may_begin(id, now))) \
+		or (staff.w.turn >= int(st.get("short_next", int(st["start"]) + 1)) and _running(true) < SHORT_LIMIT and book.keys().any(func(id): return book[id].has("short") and _may_begin(id, now)))
 
 func came() -> void:
 	## A repeated event has taken this week: no new short chain and no small card beside it.
@@ -314,6 +331,10 @@ func _open(id: String) -> bool:
 			t["done"] = true
 			return false
 		t["node"] = story["gone"]
+	for g in node(id, t["node"]).get("turn", []):      # the world has moved on while the page was on its way
+		if all(g["if"], t):
+			t["node"] = g["to"]
+			break
 	var n := node(id, t["node"])
 	staff.apply(n.get("fx", {}), str(story.get("hero", "")))
 	staff.s()["ask"] = {"kind": "card", "card": "%s%s/%s" % [MARK, id, t["node"]], "who": str(story.get("hero", "")),
@@ -339,7 +360,7 @@ func ago(weeks: int) -> String:
 		return Words.pick("Полтора месяца назад", "Six weeks ago")
 	if weeks <= 10:
 		return Words.pick("Два месяца назад", "Two months ago")
-	return Words.pick("Этой зимой", "This winter") if staff.w.season() == "winter" and weeks < 14 else Words.pick("Давно, несколько месяцев назад,", "A long time ago, months back,")
+	return Words.pick("Этой зимой", "This winter") if staff.w.season() == "winter" and staff.w.season(staff.w.turn - weeks) == "winter" and weeks < 14 else Words.pick("Несколько месяцев назад", "A few months ago")
 
 func _file(id: String) -> String:
 	return "staff_events" if book.get(id, {}).has("short") else "staff_stories"
@@ -361,7 +382,7 @@ func card(mark: String) -> Dictionary:
 			parts.append(p["say"])
 	var names := _places(t)
 	# What may be answered was settled when the page came: the list must not change under the player's hand.
-	var all_: Array = range(n["options"].size()).map(func(i): return Lang.all(n["options"][i], _file(id)).merged({"at": i}))
+	var all_: Array = range(n["options"].size()).map(func(i): return Lang.all(n["options"][i], _file(id)).merged({"at": i}).merged(_ruled(n["options"][i], _file(id)), true))
 	var options := all_
 	var ask: Dictionary = staff.s().get("ask", {})
 	if str(ask.get("card", "")) == mark and ask.has("open"):
@@ -371,7 +392,15 @@ func card(mark: String) -> Dictionary:
 		return {"text": o["text"], "why": why(str(o["need"].filter(func(x): return ">" in str(x))[0]).get_slice(">", 0))})
 	return {"id": mark, "title": Lang.of(n["title"], _file(id)), "closed": _named(closed, names), "image": picture(str(n.get("image", ""))), "text": _named("\n\n".join(parts), names), "options": _named(options, names), "story": id}
 
+func _ruled(o: Dictionary, file: String) -> Dictionary:
+	## The same answer from the man who rules himself: nobody in the Kremlin is above him any more.
+	return Lang.all(o.get("ruler", {}), file) if staff.in_power() else {}
+
+const SNOW := {"winter_road": "mud_road", "town_winter": "panel_houses", "river_ice": "village_ru"}   # what to show when there is no snow
+const FIELD := {"wheat_field": "winter_road"}                                                       # and when there is
+
 func picture(name: String) -> String:
+	name = (FIELD if staff.w.season() == "winter" else SNOW).get(name, name)
 	if not pictures.has(name) or FileAccess.file_exists(str(staff.sim.events.folder()).path_join("images/%s.jpg" % name)):
 		return name
 	return pictures[name]
