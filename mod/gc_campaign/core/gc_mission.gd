@@ -70,7 +70,7 @@ static func _base(order: Dictionary) -> Dictionary:
 
 static func _map(order: Dictionary) -> Dictionary:
 	## The generator code, plus the front switches the game keeps next to it (campaigns/front.json "front").
-	var m := {"from": order.get("map", DEFAULT_MAP)}
+	var m := {"from": DEFAULT_MAP}
 	var look: Dictionary = order.get("look", {})
 	if not look.is_empty():
 		m["seed"] = int(look.get("map_seed", 4242))
@@ -252,6 +252,19 @@ static func gear(roster: Dictionary, units: Array) -> Dictionary:
 		n[1] += int(u.get("hulls", 0)) if int(x["hulls"]) > 0 else (1 if int(u.get("men", 0)) > 0 else 0)
 	return out
 
+static func convoy(roster: Dictionary, units: Array) -> Array:
+	## [vehicles that came, vehicles left] of theirs that no army of the map has: the carrier and the trucks of a convoy.
+	var now := {}
+	for u in units:
+		now[int(u.get("id", -1))] = int(u.get("hulls", 0))
+	var out := [0, 0]
+	for id in roster:
+		var x: Dictionary = roster[id]
+		if int(x["side"]) == 1 and int(x["hulls"]) > 0 and not GEAR.has(int(x["kind"])):
+			out[0] += int(x["hulls"])
+			out[1] += int(now.get(id, 0))
+	return out
+
 static func man_id(n) -> int:
 	## The id of this man in his unit's list ("who"). His record has an id too, but that is another count.
 	if n is Dictionary:
@@ -314,7 +327,7 @@ static func battle_result(raw: Dictionary, men_start := {}, roster := {}) -> Dic
 	return {"kind": "mission", "mission": raw.get("mission", ""), "outcome": str(raw.get("ended", "")),
 		"why": str(raw.get("why", "")), "seconds": snappedf(float(raw.get("t", 0.0)), 0.1),
 		"objectives": objectives, "required_done": required, "groups_alive": groups,
-		"men_left": men, "wounded": raw.get("wounded", {}), "prisoners": raw.get("captured", {}), "gear": gear(roster, raw.get("units", [])), "units_left": units, "men_start": men_start}
+		"men_left": men, "wounded": raw.get("wounded", {}), "prisoners": raw.get("captured", {}), "gear": gear(roster, raw.get("units", [])), "convoy": convoy(roster, raw.get("units", [])), "units_left": units, "men_start": men_start}
 
 static func zip_path_in_pack(mission_name: String) -> String:
 	return "Assets/Missions/%s/mission.json" % mission_name

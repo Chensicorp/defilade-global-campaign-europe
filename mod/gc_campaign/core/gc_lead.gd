@@ -17,6 +17,17 @@ const SHELLS := [[450.0, 120.0], [300.0, 200.0]]        # a fire mission is over
 const SHELLS_AGAIN := 80.0      # the last one is repeated while the foot lies in front of the trench: two missions left the guns idle for the five minutes that decided it
 const LOAD := 3                 # fire missions; after the fourth a mortar is empty and walks off, one ended 1800 m away (Dobruja)
 const APART := 120.0            # nobody shells a place his own men have reached
+const LIFT := 200.0             # metres: a machine of ours so near, and the guns stop. A fire mission of howitzers does not end by itself: they shelled the place from 2:40 to 7:10, our tanks had stood in it since 4:50, and 6 of our machines in 11 battles were burnt by our own shells
+const LIFT_AGAIN := 40.0
+const GATHER := 480.0           # metres from the place: out of reach of tanks dug in there (they hit ours at 405 and less)
+const ABREAST := 370.0
+const APART_BY := 30.0          # metres between two machines
+const GATHERED := 30.0
+const GATHER_MOST := 60.0       # seconds: then without the last one
+const TOLD_AGAIN := 15.0
+const CALLED_NEAR := 60.0       # metres from the line of fire: this one has come up
+const CALLED_WAIT := 75.0       # seconds the first one waits for the others: they need about 100 s from the edge, called 5 s apart
+const ON_BOARD := 25.0
 const FEW := 4                  # so many defenders left: somebody has to go and get them, or the place is never taken
 const THERE := 60.0             # metres: half of the foot stands in the place, now the ends of the trench are cleared, however many sit there
 const HUNT_FROM := 30.0         # seconds after that
@@ -81,6 +92,88 @@ static func plan(mission: Dictionary) -> Array:
 			for x in SHELLS:
 				out.append({"group": g["name"], "at": x[1], "close": x[0], "apart": APART, "march": true, "order": {"do": "FIRE MISSION", "place": goal}})
 			out[-1]["again"] = SHELLS_AGAIN
+			if against_tanks(mission) and mission.get("names", {}).has("OUR GUNS PIT"):
+				out.append({"group": g["name"], "lift": true, "again": LIFT_AGAIN, "order": {"do": "HOLD", "place": "OUR GUNS PIT"}})
+	if against_tanks(mission):
+		for s in out:
+			if s["order"]["do"] == "SUPPORT BY FIRE":
+				s["abreast"] = true
+	return out
+
+static func against_tanks(mission: Dictionary) -> bool:
+	## Only then the machines come up side by side and the guns stop for them. Without tanks there silent guns brought nothing in six battles,
+	## so that attack is the one of 1.2.0, order for order.
+	return mission.get("groups", []).any(func(g): return str(g["name"]).begins_with("ENEMY HOLDING FORCE") and g["units"].has("tanks"))
+
+static func near_the_shells(units: Array, goal: Vector2) -> bool:
+	return units.any(func(u): return int(u.get("side")) == 0 and int(u.get("kind")) in [5, 6] and u.get("pos") is Vector2 and u.get("hulls") is Array and not u.get("hulls").is_empty() \
+		and goal.distance_to(u.get("pos")) < LIFT)
+
+static func abreast(memory: Dictionary, units: Array, ids: Array, goal: Vector2, line: Vector2, t: float) -> Array:
+	## [[unit id, place]]: against dug-in tanks our machines gather out of their reach and then come up to the line side by side. Sent as a group they drive
+	## one behind the other, 20 m apart, on the same track, and three tanks shoot at the first one (Svatove: 13 of 18 tanks lost, most of them there).
+	var out := []
+	var cars := units.filter(func(u): return int(u.get("id")) in ids and u.get("pos") is Vector2 and u.get("hulls") is Array and not u.get("hulls").is_empty())
+	if cars.is_empty() or goal.distance_to(line) < 1.0 or memory.get("stage", "") == "there":
+		return out
+	var back := (line - goal).normalized()
+	var aside := back.orthogonal()
+	if not memory.has("stage"):
+		memory["stage"] = "gather"
+		memory["since"] = t
+		memory["told"] = {}
+		memory["slots"] = {}
+	for u in cars:
+		if not memory["slots"].has(int(u.get("id"))):          # from one side to the other, so that no two cross
+			var row := cars.duplicate()
+			row.sort_custom(func(a, b): return (a.get("pos") - goal).dot(aside) < (b.get("pos") - goal).dot(aside))
+			for i in row.size():
+				memory["slots"][int(row[i].get("id"))] = (i - (row.size() - 1) / 2.0) * APART_BY
+			break
+	var place := func(u, far): return goal + back * far + aside * float(memory["slots"][int(u.get("id"))])
+	if memory["stage"] == "gather":
+		var late := cars.filter(func(u): return u.get("pos").distance_to(place.call(u, GATHER)) > GATHERED)
+		var past := cars.any(func(u): return (u.get("pos") - goal).dot(back) < GATHER - 2.0 * GATHERED)          # the officers took over late: nobody drives back
+		if late.is_empty() or past or t - float(memory["since"]) >= GATHER_MOST:
+			memory["stage"] = "there"
+			return cars.map(func(u): return [int(u.get("id")), place.call(u, ABREAST)])
+		for u in late:
+			var id := int(u.get("id"))
+			if t - float(memory["told"].get(id, -INF)) >= TOLD_AGAIN:
+				memory["told"][id] = t
+				out.append([id, place.call(u, GATHER)])
+	return out
+
+static func called(memory: Dictionary, units: Array, goal: Vector2, line: Vector2, t: float, more: bool) -> Dictionary:
+	## unit id -> where whoever was called during an attack goes. Machines wait for each other on the line of fire, where nothing hits them, and drive in together:
+	## one by one they burnt one by one, six of six at Volnovakha, and the squads they carried stood alone in front of the trench. `units`: only the called ones;
+	## `more`: somebody is still on his way to the field. A squad on board goes where its machine goes, foot that walks goes straight in.
+	var out := {}
+	var cars := units.filter(func(u): return int(u.get("kind")) in [5, 6] and u.get("hulls") is Array and not u.get("hulls").is_empty())
+	if cars.is_empty() or line == Vector2.INF or goal.distance_to(line) < 1.0:
+		memory.clear()          # the next ones gather anew
+		for u in units:
+			out[int(u.get("id"))] = goal
+		return out
+	var back := (line - goal).normalized()
+	var aside := back.orthogonal()
+	var there := cars.filter(func(u): return goal.distance_to(u.get("pos")) <= goal.distance_to(line) + CALLED_NEAR)
+	if not there.is_empty() and not memory.has("since"):
+		memory["since"] = t
+	if there.size() == cars.size() and not more or memory.has("since") and t - float(memory["since"]) >= CALLED_WAIT:
+		memory["go"] = true
+	var places := {}
+	for i in cars.size():
+		var past: bool = goal.distance_to(cars[i].get("pos")) < goal.distance_to(line) - CALLED_NEAR          # the player had sent him in: nobody drives back
+		places[int(cars[i].get("id"))] = goal if memory.has("go") or past else line + aside * (i - (cars.size() - 1) / 2.0) * APART_BY
+	for u in units:
+		var id := int(u.get("id"))
+		out[id] = places.get(id, goal)
+		if not places.has(id):
+			for c in cars:
+				if c.get("pos").distance_to(u.get("pos")) <= ON_BOARD:
+					out[id] = places[int(c.get("id"))]
+					break
 	return out
 
 static func _defence(mission: Dictionary) -> Array:
@@ -221,7 +314,7 @@ static func share_at(units: Array, place: Vector2, near: float) -> float:
 			there += u.get("men").size() if place.distance_to(u.get("pos")) <= near else 0
 	return float(there) / all if all > 0 else 0.0
 
-static func due(steps: Array, t: float, alive: Callable, foot := INF, since := 0.0) -> Array:
+static func due(steps: Array, t: float, alive: Callable, foot := INF, since := 0.0, near := false) -> Array:
 	## `since`: when the officers took over. The steps to give now; each one is given once, a later one of the same group takes the place of the one before. A group that is still on its way waits for its turn.
 	var out := []
 	for s in steps:
@@ -237,6 +330,10 @@ static func due(steps: Array, t: float, alive: Callable, foot := INF, since := 0
 		if foot <= float(s.get("close", -1.0)):
 			time = true
 		if foot < float(s.get("apart", -1.0)):
+			time = false
+		if s.has("lift"):          # our machines are where the shells fall
+			time = near and steps.any(func(x): return x["group"] == s["group"] and x.has("told"))
+		elif near and s["group"] == "OUR GUNS" and steps.any(func(x): return x.has("lift")):
 			time = false
 		if s.has("few"):
 			var left := 0

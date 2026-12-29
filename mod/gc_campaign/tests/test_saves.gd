@@ -57,3 +57,18 @@ func test_a_save_of_a_newer_mod() -> void:
 	check(not Campaign.new().load_game(P, "auto", "res://data"))
 	check(Saves.note != "" and FileAccess.file_exists(P + ".old"))
 	_clean()
+
+func test_the_campaign_before_leaves_the_memory() -> void:
+	## Every part of the simulation held the whole of it and the other way round: each load kept the campaign before for good.
+	var c = _two_weeks()
+	var old := [weakref(c.world), weakref(c.sim), weakref(c.sim.events), weakref(c.sim.events.radiant), weakref(c.sim.staff), weakref(c.sim.staff.stories), weakref(c.sim.machines)]
+	check(c.load_game(P, "auto", "res://data"), "another one into the same campaign")
+	eq(old.filter(func(x): return x.get_ref() != null).size(), 0, "the week before it is gone")
+	c.step(c.advisor_orders())
+	old = [weakref(c), weakref(c.world), weakref(c.sim), weakref(c.sim.events), weakref(c.sim.staff.stories), weakref(c.sim.showdown)]
+	c = Campaign.new()
+	check(c.load_game(P, "auto", "res://data"))
+	eq(old.filter(func(x): return x.get_ref() != null).size(), 0, "a new campaign frees the old one")
+	c.step(c.advisor_orders())
+	check(c.world.turn > 1, "and the new one goes on")
+	_clean()

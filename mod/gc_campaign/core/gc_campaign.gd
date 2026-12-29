@@ -28,6 +28,10 @@ enum Phase { ORDERS, BATTLES, OVER }
 signal phase_changed(from: int, to: int)
 var phase: int = Phase.ORDERS
 
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PREDELETE and sim != null:
+		sim.release()
+
 func phase_name() -> String:
 	return Phase.keys()[phase]
 
@@ -163,6 +167,8 @@ func localise() -> void:
 func _wire(player_faction: String) -> void:
 	player = player_faction
 	localise()
+	if sim != null:
+		sim.release()
 	sim = Sim.new(world)
 	ai = AI.new(world, sim)
 	bridge = Bridge.new(world)

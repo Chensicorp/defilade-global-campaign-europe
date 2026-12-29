@@ -8,6 +8,7 @@ func _new(path := "hydra", player := "RUS"):
 	c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, player)
 	if path != "":
 		c.sim.staff.choose(path)
+	kept.append(c)
 	return c
 
 func _order(S, kind := "take") -> String:

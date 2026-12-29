@@ -194,9 +194,12 @@ func price(id: String) -> float:
 	var i := _def(id)
 	return float(_units[i]["cost"]["supply"]) if i >= 0 else INF
 
+func can_send(id: String) -> bool:
+	return Purse.can(Purse.left(purse["behind"], used()), id) and price(id) <= _money
+
 func send_for(id: String) -> bool:
 	## The officers call a unit: straight into the reserve, paid for like the player's.
-	if not Purse.can(Purse.left(purse["behind"], used()), id) or price(id) > _money:
+	if not can_send(id):
 		return false
 	var before: Array = held().map(func(h): return int(h["n"]))
 	_reserve.call("add", 0, _def(id), 0, 0)

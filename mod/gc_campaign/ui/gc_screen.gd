@@ -24,6 +24,7 @@ const Difficulty := preload("../core/gc_difficulty.gd")
 const Saves := preload("../core/gc_saves.gd")
 const Guide := preload("gc_guide.gd")
 const Thanks := preload("gc_thanks.gd")
+const CrashNote := preload("gc_crash_note.gd")
 const ArmyBar := preload("gc_army_bar.gd")
 const CommandDesk := preload("gc_command_desk.gd")
 ## Inks of the side panel (bbcode).
@@ -64,6 +65,7 @@ var _photo_cache := {}
 var _hover: Label = null
 var _bar = null                      # the armies in hand (gc_army_bar.gd)
 var _guide = null                    # the notes of the first weeks (gc_guide.gd)
+var _crash = null                    # after a session that broke off: the file for the author (gc_crash_note.gd)
 var _thanks = null                   # the request for an opinion of the mod, once after the first won battle (gc_thanks.gd)
 var can_film := false                # the map runs inside Defilade: the clips of the strikes can be filmed
 var start_due := false               # nobody has chosen a campaign yet: the first screen opens before anything else
@@ -135,6 +137,13 @@ func _ready() -> void:
 	_thanks.grow_vertical = Control.GROW_DIRECTION_BEGIN
 	_thanks.offset_left = 12
 	add_child(_thanks)
+	_crash = CrashNote.new()
+	_crash.anchor_top = 1.0
+	_crash.anchor_bottom = 1.0
+	_crash.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	_crash.offset_left = 12
+	_crash.closed.connect(refresh)
+	add_child(_crash)
 	var folder := Panel.new()            # the player's notebook beside the map
 	_folder = folder
 	folder.anchor_left = 1.0
@@ -226,6 +235,7 @@ func _dress() -> void:
 	_bar.dress()
 	_guide.dress()
 	_thanks.dress()
+	_crash.dress()
 	if _supply != null:
 		_supply.dress()              # the only desk that leaves the button of the theme free
 	_buttons["night"].set_meta("key", "LIGHT THEME" if Look.night else "DARK THEME")
@@ -546,7 +556,16 @@ func _place_guide() -> void:
 	_guide.offset_left = left
 	_thanks.offset_bottom = up
 	_thanks.offset_top = up
-	_thanks.sync(_corner_free())
+	_crash.offset_left = left
+	_crash.offset_bottom = up
+	_crash.offset_top = up
+	_crash.sync(campaign != null and not start_due and _supply == null and not _map.legend_open)
+	if _crash.visible:               # the note of the first weeks comes back when this one is closed
+		_guide.visible = false
+	_thanks.sync(_corner_free() and not _crash.visible)
+
+func tell_broken(file: String) -> void:
+	_crash.report = file
 
 func _corner_free() -> bool:
 	## The request waits while the note, the legend, a desk or a battle of the week needs the player.

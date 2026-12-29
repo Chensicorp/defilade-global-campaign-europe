@@ -386,6 +386,8 @@ const RU := {
 	"The positions have been given up, but the army is intact. The enemy suffered losses as he advanced.": "Позиции оставлены, но армия сохранена. При наступлении противник понёс потери.",
 	"THE PARTY IS BACK": "ОТРЯД ВЕРНУЛСЯ",
 	"The group carried out its task and returned.": "Отряд выполнил задание и вернулся.",
+	"THE CONVOY IS BURNT": "КОЛОННА СОЖЖЕНА",
+	"The group burnt the whole convoy but could not hold the road.": "Отряд сжёг всю колонну, но не смог удержать дорогу.",
 	"THE SORTIE FAILED": "ВЫЛАЗКА СОРВАЛАСЬ",
 	"The enemy spotted the group, and the task was not carried out.": "Противник заметил отряд, задание не выполнено.",
 	"The troops are out in good order; the enemy lost time and stores": "Войска вышли в порядке, враг потерял время и запасы",

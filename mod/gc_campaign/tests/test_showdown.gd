@@ -349,6 +349,131 @@ func test_ambush_cuts_the_road_and_keeps_the_turn() -> void:
 	eq(c.sim.showdown.last["grade"], "sortie")
 	check(not c.start_sortie("ambush", "poland_n")["ok"], "once a week")
 
+func test_the_card_of_a_raid_names_the_mortar() -> void:
+	## Belgorod: the card named six squads, 22 men, and 26 went, with a mortar.
+	var Card = load("res://ui/gc_battle_card.gd")
+	var SQUAD: Dictionary = load("res://core/gc_battle_state.gd").SQUAD
+	for kind in ["raid", "ambush"]:
+		var order: Dictionary = _sortie(kind)[0].world.pending_battles[0]["order"]
+		var named: Array = Card._party(order)
+		eq(named.has("mortar"), kind == "raid", kind)
+		eq(named.reduce(func(n, u): return n + int(SQUAD[u]), 0), int(order["men"]["player"]), "%s: the men of the list are the men who go" % kind)
+
+func test_every_raid_brings_two_mortars() -> void:
+	## Belgorod in rain: with one, 22 raiders lay 100 m from 18 guards and 18 of 26 died.
+	var c = _sortie("raid")[0]
+	var b: Dictionary = c.world.pending_battles[0]
+	for sky in ["", "clear", "rain", "fog"]:
+		b["sky"] = sky
+		var order: Dictionary = c.bridge.sortie_order(b)
+		eq(order["cover"], ["mortar", "mortar"], sky)
+		var crew: Array = Mission.from_order(order)["groups"].filter(func(g): return g["name"] == "OUR MORTAR")
+		eq(crew[0]["units"], ["mortar", "mortar"], sky)
+	eq(_sortie("ambush")[0].world.pending_battles[0]["order"]["cover"], [], "an ambush is silent")
+
+func test_a_raid_waiting_in_a_save_of_1_2_0_keeps_its_order() -> void:
+	## Its order was drawn up with one mortar: the men of the card, of the field and of the result must stay the same.
+	var SQUAD: Dictionary = load("res://core/gc_battle_state.gd").SQUAD
+	var c = _sortie("raid")[0]
+	var old: Dictionary = c.world.pending_battles[0]["order"]
+	old["cover"] = ["mortar"]
+	old["men"]["player"] = int(old["men"]["player"]) - int(SQUAD["mortar"])
+	old["sent"]["player"] = int(old["sent"]["player"]) - 1
+	var men: int = old["men"]["player"]
+	var p := "user://test_raid_1_2_0.json"
+	c.world.save_json(p)
+	var d = Campaign.new()
+	check(d.load_game(p, "auto", "res://data"), "opens")
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(p))
+	var b: Dictionary = d.world.pending_battles[0]
+	eq(b["order"]["cover"], ["mortar"], "not drawn up anew")
+	eq(int(b["order"]["men"]["player"]), men)
+	var m: Dictionary = Mission.from_order(b["order"])
+	_sound(m)
+	var sent := 0
+	for g in m["groups"]:
+		if g["side"] == "PLAYER":
+			sent += g["units"].reduce(func(n, u): return n + int(SQUAD[u]), 0)
+	eq(sent, men, "the men of the card are on the field")
+	var r: Dictionary = _result(true, men - 6, 0)
+	r["men_start"]["BLUE"] = men
+	d.submit_result("poland_n", r)
+	eq(d.sim.showdown.last["men"][0]["came"], men)
+	eq(d.sim.showdown.last["men"][0]["dead"], 6)
+
+func test_the_card_of_an_ambush_counts_the_convoy() -> void:
+	## Belgorod: a carrier and its trucks burnt, and the card said nothing of them. They belong to no army.
+	var unit := func(id, side, kind, hulls): return {"id": id, "side": side, "kind": kind, "men": 0, "who": [], "hulls": hulls}
+	var roster := {}
+	Mission.enlist(roster, [unit.call(1, 1, 14, 2), unit.call(2, 1, 17, 1), unit.call(3, 1, 17, 1), unit.call(4, 1, 5, 1), unit.call(5, 0, 14, 1), unit.call(6, 1, 0, 0)])
+	eq(Mission.convoy(roster, [unit.call(1, 1, 14, 1), unit.call(3, 1, 17, 0), unit.call(4, 1, 5, 1)]), [4, 1], "neither tanks nor our own")
+	eq(Mission.convoy({}, []), [0, 0])
+	var c = _sortie("ambush")[0]
+	var r: Dictionary = _result(true, 30, 0)
+	r["convoy"] = [4, 0]
+	c.submit_result("poland_n", r)
+	eq(c.sim.showdown.last["convoy"], [4, 0])
+	eq(c.sim.showdown.last["men"][1]["machines"], {}, "no army loses them")
+	var Card = load("res://ui/gc_battle_card.gd")
+	var Tx = load("res://core/gc_text.gd")
+	var was: String = Tx.lang
+	for x in [["ru", "колонна: подбито машин 4 из 4"], ["en", "the convoy: 4 of 4 vehicles knocked out"], ["es", "el convoy: 4 de 4 vehículos destruidos"], ["uk", "колона: підбито машин 4 із 4"]]:
+		Tx.lang = x[0]
+		eq(Card._convoy([4.0, 0.0]), x[1], x[0])
+	Tx.lang = was
+	c = _sortie("raid")[0]
+	r = _result(true, 30, 0)
+	r["convoy"] = [1, 0]
+	c.submit_result("poland_n", r)
+	check(not c.sim.showdown.last.has("convoy"), "a raid has no convoy")
+
+func test_a_burnt_convoy_counts_though_the_party_is_lost() -> void:
+	## last_result.json of the ambush at Belgorod, 2026-12-29: 4 of 4 vehicles burnt, then the road was lost and nobody came back.
+	var field := func() -> Dictionary: return {"kind": "mission", "outcome": "lost", "why": "the road is lost", "seconds": 451.7, "required_done": false,
+		"convoy": [4, 0], "gear": {"BLUE": {}, "RED": {}}, "men_start": {"BLUE": 14, "RED": 23}, "men_left": {"BLUE": 6, "RED": 18},
+		"wounded": {"BLUE": 4, "RED": 5}, "prisoners": {"BLUE": 2, "RED": 0}, "units_left": {"BLUE": 3, "RED": 5},
+		"objectives": [{"name": "AMBUSH THE CONVOY", "optional": false, "state": "done"}, {"name": "HOLD THE ROAD", "optional": false, "state": "failed"}]}
+	var c = _sortie("ambush")[0]
+	var army: String = c.world.pending_battles[0]["attackers"][0]
+	var men: int = c.sim.machines.people([army])
+	var store := float(c.world.factions["WEST"]["stock"]["supply"])
+	var cut: float = c.sim.logistics.cut("poland_n")
+	c.submit_result("poland_n", field.call())
+	var last: Dictionary = c.sim.showdown.last
+	eq(last["grade"], "sortie_burnt")
+	eq([last["men"][0]["dead"], last["men"][0]["wounded"], last["men"][0]["caught"]], [8, 4, 2], "nobody came back")
+	eq(c.sim.machines.people([army]), men - 14, "the army misses them")
+	check(c.sim.logistics.cut("poland_n") > cut, "the road is cut")
+	check(float(c.world.factions["WEST"]["stock"]["supply"]) > store, "the load is ours")
+	check(not last["news"].any(func(x): return "не удалась" in x), str(last["news"]))
+	# One vehicle got away, or the result comes from a version that did not count them: lost, as before.
+	for change in [{"convoy": [4, 1]}, {"convoy": [0, 0]}, {"convoy": null}, {"objectives": []}]:
+		c = _sortie("ambush")[0]
+		cut = c.sim.logistics.cut("poland_n")
+		var r: Dictionary = field.call()
+		r.merge(change, true)
+		if r["convoy"] == null:
+			r.erase("convoy")
+		c.submit_result("poland_n", r)
+		eq(c.sim.showdown.last["grade"], "sortie_lost", str(change))
+		eq(c.sim.logistics.cut("poland_n"), cut, str(change))
+	var won: Dictionary = field.call()
+	won["outcome"] = "won"
+	c = _sortie("ambush")[0]
+	c.submit_result("poland_n", won)
+	eq(c.sim.showdown.last["grade"], "sortie")
+	c = _sortie("ambush")[0]
+	c.settle("poland_n", "commander")
+	check(c.sim.showdown.last.get("grade", "") != "sortie_burnt", "the commander's ambush is as it was")
+	var Tx = load("res://core/gc_text.gd")
+	var g: Dictionary = c.sim.showdown.GRADES["sortie_burnt"]
+	var was: String = Tx.lang
+	for x in ["ru", "es", "uk"]:
+		Tx.lang = x
+		for t in [g["name"], g["text"]]:
+			check(Tx.t(t) != t, "%s: %s" % [x, t])
+	Tx.lang = was
+
 func test_raid_by_hand_commander_or_called_off() -> void:
 	for how in ["fight", "commander", "withdraw"]:
 		var x: Array = _sortie("raid")
@@ -470,7 +595,7 @@ func test_the_attack_comes_from_the_attackers_land() -> void:
 	eq(m["works"][0]["points"][0], [1345.0, 1632.0], "the old trench looks where it always looked")
 	var c = _battle(1)
 	var b: Dictionary = c.world.pending_battles[0]
-	eq(b["order"]["map"], c.bridge.map_code("poland_n"), "a region is always the same field")
+	eq(b["order"]["look"]["map_seed"], c.bridge.battle_look("poland_n")["map_seed"], "a region is always the same field")
 	check(b["order"]["side"] in [0, 1, 2, 3])
 	b["dug"] = 1
 	c.bridge.apply_result(b, {"outcome": "won", "men_left": {}, "men_start": {}, "ground": {"craters": [[1400.0, 1600.0, 4.0]], "wrecks": []}})
@@ -899,4 +1024,13 @@ func test_no_snow_in_the_south() -> void:
 				north = id
 	eq(c.bridge.battle_look(south)["style"], 0, south)
 	eq(c.bridge.battle_look(north)["style"], 1, north)
-	check(not c.bridge.map_code(south).begins_with("W"), c.bridge.map_code(south))
+
+func test_every_season_is_fought_on_the_field_the_places_were_measured_on() -> void:
+	## With a code of its own Defilade laid 1.5 km for winter and desert regions with a city, and attacks started beyond the edge.
+	eq(load("res://core/gc_site.gd").MAPGEN, "")
+	check(FileAccess.get_file_as_string("res://main.gd").contains('cfg.set("mapgen", load(MOD_DIR + "core/gc_site.gd").MAPGEN)'), "the order of an old save does not bring its code back")
+	var order: Dictionary = _battle(1).world.pending_battles[0]["order"]
+	check(not order.has("map"), "no code in an order")
+	var now = load("res://core/gc_mission.gd").from_order(order)
+	order["map"] = "W2-1C3T-R1H1W1-F-ABCD"      # as a battle of 1.2.0 waits in a save
+	eq(load("res://core/gc_mission.gd").from_order(order)["map"], now["map"], "a battle waiting since 1.2.0 gets the same field")

@@ -14,6 +14,7 @@ func _new(path: String):
 	c.sim.staff.choose(path if path == "hydra" else "peace" if path == "reform" else path)
 	if path in ["peace", "europe"]:
 		c.sim.staff.s()["phase"] = "power"
+	kept.append(c)
 	return c
 
 func _ways(o: Dictionary) -> Array:

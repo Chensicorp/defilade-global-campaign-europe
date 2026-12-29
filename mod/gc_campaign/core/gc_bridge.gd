@@ -17,7 +17,6 @@ const Site := preload("gc_site.gd")
 const Prep := preload("gc_prep.gd")
 const Weather := preload("gc_weather.gd")
 const MACHINES := ["tanks", "ifv", "artillery"]     # Defilade's squads that are vehicles or guns
-const DEFAULT_MAP := "W2-1C4T-R1H1W1-F-4ZK2"
 
 var w = null
 
@@ -156,8 +155,7 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 	var mine := _list(ours)
 	var theirs := _list(foes)
 	var name := "gc_t%d_%s" % [int(b["turn"]), b["region"]]
-	var order := {"name": name, "map": r.get("mapgen", DEFAULT_MAP),
-		"region": b["region"], "place": str(r["name"]), "turn": b["turn"], "beside": beside,
+	var order := {"name": name, "region": b["region"], "place": str(r["name"]), "turn": b["turn"], "beside": beside,
 		"sent": {"player": mine.size(), "enemy": theirs.size()},
 		"force": {"player": ours, "enemy": foes}, "men": {"player": State.men_in(ours), "enemy": State.men_in(foes)},
 		"battle": {"player": State.in_battle(w, b["attackers" if player_attacks else "defenders"], ours, beside), "enemy": State.in_battle(w, b["defenders" if player_attacks else "attackers"], foes)}}
@@ -183,7 +181,6 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 	order["dug"] = def_state["dug"]
 	order["state"] = State.lines(att_state if player_attacks else def_state, true) + State.lines(def_state if player_attacks else att_state, false)
 	order["look"] = battle_look(b["region"])
-	order["map"] = map_code(b["region"])
 	order["ground"] = r.get("ground", {}).duplicate(true)
 	order["side"] = side_of(b)
 	order["site"] = Site.choose(b["region"], w.seed, int(order["side"]), int(order["ground"].get("battles", 0)))
@@ -295,13 +292,14 @@ func sortie_order(b: Dictionary) -> Dictionary:
 		theirs = [["rifles", "mg", "rifles"], ["rifles", "rifles", "rifles"], ["rifles", "at", "rifles", "mg"],
 			["rifles", "mg", "rifles", "mg"], ["rifles", "mortar", "mg", "rifles", "mg"], ["rifles", "rifles", "at", "mg"]][int(b["why"])].duplicate()      # 12 men against 30 never hit one of ours (Denmark)
 		late = ["rifles", "rifles"] if int(b["why"]) % 2 == 0 else ["rifles", "mg"]
-	# In fog one mortar was not enough: the guards kept their heads up and 24 men lay 80 m from the camp until the reserve came (Moravia, five raids of seven).
-	var mortars := [] if not raid else (["mortar", "mortar"] if str(b.get("sky", "")) == "fog" else ["mortar"])
+	# One mortar was not enough: the guards kept their heads up, and the raiders lay 80 to 130 m from the camp until the reserve came
+	# (Moravia in fog, five raids of seven; Belgorod in rain, 22 on foot against 18, both raids, 18 and 19 of 26 dead).
+	var mortars := ["mortar", "mortar"] if raid else []
 	var spot := "%s|%d" % [b["region"], int(b["why"])] if hunt else ("%s|w%d" % [b["region"], int(b["turn"])] if b.get("week", false) else str(b["region"]))
 	var order := {"name": "gc_t%d_%s_%s" % [int(b["turn"]), b["region"], b["sortie"]], "region": b["region"], "turn": b["turn"],
 		"type": "raid" if raid else "ambush", "title": "%s: %s" % [Words.pick({"raid": "РЕЙД", "ambush": "ЗАСАДА", "hunt": "ОБЛАВА"}.get(kind, ""), "ROUND-UP" if kind == "hunt" else kind.to_upper()), str(r["name"]).to_upper()],
 		"player": mine, "cover": mortars, "enemy": theirs, "late": late, "sent": {"player": mine.size() + mortars.size(), "enemy": theirs.size() + late.size()},
-		"state": [], "look": battle_look(b["region"], spot), "map": map_code(b["region"], spot), "ground": r.get("ground", {}).duplicate(true),
+		"state": [], "look": battle_look(b["region"], spot), "ground": r.get("ground", {}).duplicate(true),
 		"side": (int(b["why"]) + w.seed) % 4 if hunt and raid else (side_of(b) if raid else 0)}      # an ambush waits by the road of the map: it cannot be turned
 	order["men"] = {"player": _heads(mine + order["cover"]), "enemy": _heads(theirs + late)}
 	if hunt or b.get("week", false):
@@ -336,28 +334,9 @@ func side_of(b: Dictionary) -> int:
 const SOVIET := ["RUS", "UKR", "BLR", "MDA", "GEO", "ARM", "AZE", "KAZ", "EST", "LVA", "LTU"]
 const STYLE := {"winter": 1, "spring": 0, "summer": 0, "autumn": 0}   # Defilade's match "style" (1 = snow)
 
-const STYLE_LETTER := {"winter": "W", "spring": "S", "summer": "S", "autumn": "S", "desert": "D"}
-
-func map_code(region: String, spot := "") -> String:
-	## spot: another place of the same district.
-	## Defilade map generator code: <style><size>-<1C city><nI industry><nT towns>-R1H1W1-F-<seed>.
-	## Known from the game's kept maps: W2-1C4T-R1H1W1-F-4ZK2 (winter), D2-1C1I2T-R1H1W1-F-4242 (desert).
-	var r: Dictionary = w.regions[region]
-	if r.has("mapgen"):
-		return str(r["mapgen"])
-	var t := str(r.get("terrain", "plains"))
-	var letter: String = STYLE_LETTER["desert"] if t == "desert" else STYLE_LETTER.get(Weather.new(w).ground(region), "W")
-	var towns: int = {"urban": 4, "plains": 3, "hills": 2, "forest": 2, "marsh": 2, "mountains": 1, "desert": 2}.get(t, 2)
-	var mid := ("1C" if bool(r.get("city", false)) or t == "urban" else "") + ("1I" if float(r.get("industry", 0)) / float(r.get("size", 1.0)) >= 4.0 else "") + "%dT" % towns
-	var n: int = abs(hash("%s|%d" % [spot if spot != "" else region, w.seed])) % 1679616   # 4 base-36 digits
-	var seed := ""
-	for i in 4:
-		seed = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ"[n % 36] + seed
-		n /= 36
-	return "%s2-%s-R1H1W1-F-%s" % [letter, mid, seed]
-
 func battle_look(region: String, spot := "") -> Dictionary:
 	## How the battle map looks: the game's own generator switches, picked from the region and the season.
+	## spot: another place of the same district.
 	var r: Dictionary = w.regions[region]
 	var t := str(r.get("terrain", "plains"))
 	var s: String = Weather.new(w).ground(region)
@@ -385,6 +364,13 @@ static func _crews(b: Dictionary, who: String) -> void:
 	b[who + "_people_lost"] = int(b[who + "_people_lost"]) + dead + hurt
 	b[who + "_people_wounded"] = int(b[who + "_people_wounded"]) + hurt
 
+static func convoy_burnt(b: Dictionary, result: Dictionary) -> bool:
+	## The convoy is what an ambush goes for: with every vehicle of it burnt it has succeeded, whoever holds the road afterwards.
+	## Belgorod: 4 of 4 burnt, then the road was lost with the whole party, and the card said that the task was not carried out.
+	var x: Array = result.get("convoy", [0, 0])
+	return b.get("order", {}).get("type", "") == "ambush" and int(x[0]) > 0 and int(x[1]) == 0 \
+		and result.get("objectives", []).any(func(o): return o["name"] == "AMBUSH THE CONVOY" and o["state"] == "done")
+
 func apply_result(b: Dictionary, result: Dictionary) -> void:
 	## A BattleResult (tools/mission_result.py shape) becomes losses of the armies behind it, man for man and machine for machine:
 	##   b["attacker_people_lost"] (dead, wounded and surrendered), b["attacker_people_wounded"], b["attacker_people_came"],
@@ -393,7 +379,7 @@ func apply_result(b: Dictionary, result: Dictionary) -> void:
 	var player: String = b.get("player", "")
 	Purse.spend(w, b, player, result)
 	var player_attacks: bool = b["attacker"] == player
-	var won: bool = result.get("outcome", "") == "won"
+	var won: bool = result.get("outcome", "") == "won" or convoy_burnt(b, result)
 	var left: Dictionary = result.get("men_left", {})
 	var start: Dictionary = result.get("men_start", {})
 	var hurt: Dictionary = result.get("wounded", {})
@@ -441,6 +427,8 @@ func apply_result(b: Dictionary, result: Dictionary) -> void:
 			var who := "attacker" if (side == "BLUE") == player_attacks else "defender"
 			b[who + "_machines_lost"] = lost
 			_crews(b, who)
+	if b.get("order", {}).get("type", "") == "ambush" and int(result.get("convoy", [0, 0])[0]) > 0:
+		b["convoy"] = result["convoy"]
 	# The next battle here is fought on the same field, with what this one left on it.
 	if w.regions.has(b["region"]):
 		Ground.remember(w.regions[b["region"]], result.get("ground", {}), int(b.get("dug", 0)), int(b.get("order", {}).get("side", 0)), b.get("order", {}).get("site", {}))

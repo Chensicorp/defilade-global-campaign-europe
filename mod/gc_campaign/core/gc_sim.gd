@@ -115,6 +115,17 @@ func _init(world) -> void:
 	giant = Giant.new(world, self)
 	europe = Europe.new(world, self)
 
+func release() -> void:
+	## Every part above holds this object and this object holds every part, so nothing of a finished campaign was ever freed: about 25 MB
+	## stayed in memory with each load. The campaign calls this when it goes or takes another world.
+	if events != null:
+		events.radiant.ev = null
+	if staff != null:
+		staff.stories.staff = null
+	for part in ["nation", "diplomacy", "focus", "events", "ops", "strikes", "weather", "logistics", "machines", "politics", "offensives", "command",
+			"field", "showdown", "sortie", "allies", "home", "outcome", "staff", "giant", "europe"]:
+		set(part, null)
+
 # ------------------------------------------------------------------ turn
 
 func run_turn(orders: Array) -> Dictionary:
@@ -890,6 +901,8 @@ func _shaken(ids: Array, share: float) -> void:
 func dissolve(a: Dictionary, surrendered := false) -> void:
 	## The only end of an army: its general is free or lost, its men and machines are entered in the books, and it is off the map.
 	nation.on_army_destroyed(a)
+	var men: int = Machines.men_of(a)
+	showdown.fallen[a["id"]] = {"title": command.title(a), "men": men, "away": 0 if surrendered or machines.park(a["faction"]).is_empty() else men}
 	machines.broken_army(a, surrendered)
 	w.armies.erase(a["id"])
 

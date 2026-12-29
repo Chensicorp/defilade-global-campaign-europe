@@ -251,3 +251,55 @@ func test_the_called_join_our_army_and_not_an_ally() -> void:
 	x[1]["attackers"] = [ally, x[2]["id"]]
 	Purse.spend(w, x[1], "WEST", {"called": ["rifles", "rifles", "rifles", "rifles", "rifles", "rifles"], "points": 1.0})
 	eq(Machines.men_of(w.armies[ally]), 200, "nobody of ours goes over to them")
+
+func _card_says(c) -> Array:
+	## The lines of "The bill" on the card after the battle.
+	var card = load("res://ui/gc_battle_card.gd").new()
+	var box := VBoxContainer.new()
+	card._bill(box, c.sim.showdown.last["bill"], {"wounded": 0})
+	var out: Array = box.find_children("*", "Label", true, false).map(func(l): return l.text)
+	box.free()
+	card.free()
+	return out
+
+func test_the_men_to_make_good_are_the_men_lost() -> void:
+	## The card asked for men by the price of new squads: 115 where 92 were missing.
+	var x := _narrow(1.0)
+	var a: Dictionary = x[2]
+	var y := _fight(x, [], 0.4, true)
+	check(x[0].world.armies.has(a["id"]) and y["lost"] > 0, "the army stands and has losses")
+	var need: Dictionary = x[0].sim.showdown.last["bill"]["need"]
+	eq(int(need["manpower"]), int(y["lost"]), "as many men as are missing")
+	var stock: Dictionary = x[0].world.factions["WEST"]["stock"]
+	stock["supply"] = 9000.0
+	var men := float(stock["manpower"])
+	x[0].sim.machines.fill(a, int(y["lost"]))
+	eq(int(men - float(stock["manpower"])), int(need["manpower"]), "and so many really go")
+	check(9000.0 - float(stock["supply"]) <= float(need["supply"]) + 0.01, "the supplies are enough for them")
+
+func test_the_card_says_that_the_army_is_disbanded() -> void:
+	## It said "the army has left: men 0" and not a word about the end of the army.
+	var Tx = load("res://core/gc_text.gd")
+	for l in ["ru", "en", "es", "uk"]:
+		Tx.lang = l
+		var x := _narrow(1.0)
+		var a: Dictionary = x[2]
+		a["units"] = {"rifles": 60}
+		a["strength"] = 0.2
+		a.erase("people")
+		# a country of the real map has its books of men and machines, those of this small world have none and get nobody back
+		x[0].world.factions["WEST"].merge({"base_supply": 1.0, "park": {"depot": {}, "reserve": {}, "repair": [], "part": {}, "now": {}, "weeks": []}}, true)
+		var reserve := float(x[0].world.factions["WEST"]["stock"]["manpower"])
+		var men := Machines.men_of(a)
+		var y := _fight(x, [], 0.9, false)
+		check(not x[0].world.armies.has(a["id"]), "%s: the army is gone" % l)
+		var bill: Dictionary = x[0].sim.showdown.last["bill"]
+		eq(bill.get("dissolved", []).size(), 1, "%s: the bill knows it" % l)
+		eq(int(bill["ours"]["men"]), int(y["lost"]), "%s: the survivors are not among the lost" % l)
+		var away := men - int(y["lost"])
+		eq(int(float(x[0].world.factions["WEST"]["stock"]["manpower"]) - reserve), away, "%s: they are in the reserve" % l)
+		var said := _card_says(x[0])
+		var word: String = {"ru": "распущена", "en": "disbanded", "es": "disuelve", "uk": "розформовано"}[l]
+		check(said.any(func(t): return word in t and str(away) in t), "%s: the card says so: %s" % [l, said])
+		check(not said.any(func(t): return t.contains("осталось") or t.contains("has left") or t.contains("le quedan") or t.contains("лишилося")), "%s: no army of nobody: %s" % [l, said])
+	Tx.lang = "ru"

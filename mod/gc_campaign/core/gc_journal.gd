@@ -6,10 +6,16 @@ const KEEP := 30
 const STALL := 4.0        # seconds without a tick: the player saw the game stand still
 const EVERY := 30.0       # game seconds between two lines about a battle
 const CLOSED := "session closed"
+const HEARD := 400        # lines of Defilade itself for one battle that is being loaded
+const Crash := preload("gc_crash.gd")
 
 class Errors extends Logger:
 	## Errors of the engine and of all scripts, the game's own included. Called from any thread.
 	var journal: WeakRef
+	func _log_message(message: String, _error: bool) -> void:
+		var j = journal.get_ref()
+		if j != null:
+			j.hear(message)
 	func _log_error(function: String, file: String, line: int, code: String, rationale: String, _editor: bool, type: int, traces: Array[ScriptBacktrace]) -> void:
 		var j = journal.get_ref()
 		if j == null or type == ERROR_TYPE_WARNING:
@@ -31,6 +37,8 @@ var _tick_ms := 0
 var _week := ""
 var _log_at := 0
 var _battle_t := -1.0
+var _heard := -1           # lines of Defilade written since the battle began to load; -1 = not listening
+var broken := ""           # the journal of the last session, if that broke off
 
 func open(dir: String, build: String) -> void:
 	DirAccess.make_dir_recursive_absolute(dir)
@@ -43,6 +51,7 @@ func open(dir: String, build: String) -> void:
 	_file = FileAccess.open(path, FileAccess.WRITE)
 	line("session: %s, %s, %s, memory %d MB" % [build, OS.get_name(), RenderingServer.get_video_adapter_name(), int(OS.get_memory_info().get("physical", 0)) / 1048576])
 	if not last.contains(CLOSED):
+		broken = dir.path_join(old[-1])
 		line("THE LAST SESSION DID NOT CLOSE NORMALLY: %s" % old[-1])
 	_errors = Errors.new()
 	_errors.journal = weakref(self)
@@ -76,6 +85,58 @@ func error(where: String, what: String, trace := "") -> void:
 	_lock.unlock()
 	if first:
 		line("ERROR %s%s" % [key, " | from " + trace if trace != "" else ""])
+
+func step(what: String) -> void:
+	## Written before the step is taken: after a crash the last line says what was being done.
+	line("   > " + what)
+
+func check(ok: bool, what: String) -> bool:
+	## The release build of Defilade does not report errors of scripts, so every step looks at its own result.
+	if not ok:
+		line("   CHECK FAILED: " + what)
+	return ok
+
+func listen(on: bool) -> void:
+	## While a battle loads, no tick of ours comes for half a minute: Defilade's own messages show how far it got.
+	_lock.lock()
+	_heard = 0 if on else -1
+	_lock.unlock()
+
+func hear(message: String) -> void:
+	## Called from any thread.
+	_lock.lock()
+	for one in message.split("\n", false):
+		if _heard >= 0 and _heard < HEARD and one.strip_edges() != "":
+			_heard += 1
+			line("   | " + Crash.clean(one.strip_edges()).left(180))
+	_lock.unlock()
+
+static func memory() -> String:
+	var m := OS.get_memory_info()
+	return "memory: %d MB free, %d MB with the page file" % [int(m.get("free", 0)) / 1048576, int(m.get("available", 0)) / 1048576]
+
+func surroundings(game_version: String, se: Object) -> void:
+	## Once, when all mods are loaded: what a report of a player usually leaves out.
+	line("Defilade %s, DefiladeSE %s, %s, %s, %d threads, %s" % [game_version if game_version != "" else "of an unknown version", _se_version(se), RenderingServer.get_current_rendering_driver_name(),
+		OS.get_processor_name(), OS.get_processor_count(), memory()])
+	var mods = se.get("mods") if se != null else null
+	if mods is Dictionary:
+		for id in mods:
+			var m: Dictionary = mods[id] if mods[id] is Dictionary else {}
+			var about: Dictionary = m.get("manifest", {}) if m.get("manifest") is Dictionary else {}
+			line("   mod %s %s: %s" % [id, about.get("version", "?"), m.get("status", "?")])
+
+static func _se_version(se: Object) -> String:
+	var s = se.get_script() if se != null else null
+	return str(s.get_script_constant_map().get("SE_VERSION", "?")) if s is Script else "?"
+
+static func game_version(log_path: String) -> String:
+	## From the log of the running game: "[version] v0.1.277  build 26 Dec 12:20"
+	var f := FileAccess.open(log_path, FileAccess.READ)
+	if f == null:
+		return ""
+	var m := RegEx.create_from_string("\\[version\\] ([^\\r\\n]+)").search(f.get_buffer(mini(f.get_length(), 40000)).get_string_from_utf8())
+	return m.get_string(1).strip_edges() if m != null else ""
 
 func tick(now_ms: int, phase: String) -> void:
 	if _tick_ms > 0 and now_ms - _tick_ms > STALL * 1000.0:
@@ -114,8 +175,8 @@ func battle_tick(raw: Dictionary, men: Array, panels) -> void:
 	var hulls := [0, 0]
 	for u in raw["units"]:
 		hulls[clampi(int(u["side"]), 0, 1)] += int(u["hulls"])
-	line("   %d s: ours %d men %d machines, theirs %d men %d machines, %s, panels %s, %d fps" % [int(t), men[0], hulls[0], men[1], hulls[1],
-		", ".join(raw["objectives"].map(func(o): return "%s %s" % [o["name"], o["state"]])), panels, int(Engine.get_frames_per_second())])
+	line("   %d s: ours %d men %d machines, theirs %d men %d machines, %s, panels %s, %d fps, %s" % [int(t), men[0], hulls[0], men[1], hulls[1],
+		", ".join(raw["objectives"].map(func(o): return "%s %s" % [o["name"], o["state"]])), panels, int(Engine.get_frames_per_second()), memory()])
 
 func battle_end(result: Dictionary) -> void:
 	line("BATTLE OVER: %s (%s) after %d s, men %s of %s" % [result.get("outcome", "settled by the commanders"), result.get("why", ""), int(result.get("seconds", 0)),

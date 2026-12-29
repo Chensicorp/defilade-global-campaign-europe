@@ -11,10 +11,14 @@ const EVERY := 60.0              # seconds between two calls to the reserve
 const SHARE := 0.5               # of the purse the officers may spend; the rest is the player's
 const LOST := 0.25               # of the men gone before anybody is called
 const BEGUN := 0.8               # of the enemy's trench is dug when the battle begins
+const NEXT_CAR := 5.0            # seconds, when all our machines are burnt: the new ones come together, not one a minute
+const WAVE := 3                  # so many of them at the most
+const CARS := ["ifv", "tanks"]
 const WANTED := ["ifv", "tanks", "rifles", "at", "mg"]
 
 var dug := {}                    # what has been staked: "ours", "theirs"
 var _next := 0.0
+var _wave := 0                   # machines still to be called for the wave that has begun
 
 static func lines(side: int, site := {}, ahead := AHEAD) -> Array:
 	## Before the objective, towards the quarter `side`: a PackedVector2Array for every trench of the plan, in metres of the scene.
@@ -65,12 +69,34 @@ func tick(game, order: Dictionary, mine: bool, taken: bool) -> Array:
 					tr.get("works")[c]["done"] = maxf(float(tr.get("works")[c]["done"]), BEGUN)
 	return out
 
-func call_up(rear, t: float, men: int, start: int, type := "hold") -> String:
+func call_up(rear, t: float, men: int, start: int, type := "hold", bare := false) -> String:
 	## The id of the unit sent for, or "". Nobody is called to a place that is being given up (Kharkiv: six squads one after another, 39 dead).
-	if type == "delay" or rear == null or t < _next or start <= 0 or men <= 0 or float(men) > float(start) * (1.0 - LOST):
+	## `bare`: an attack that has lost every machine it had. Nobody waits then until a quarter of the men is gone: the garrison stays whole until a machine
+	## of ours stands in its trench (Volnovakha: ours burnt at 4:50, the first new one was called at 9:00, by then 14 of 44 men were down and 4 of 24 of theirs).
+	if type == "delay" or rear == null or t < _next or start <= 0 or men <= 0:
+		return ""
+	if bare:
+		_wave = WAVE
+	if _wave > 0:          # the first one is on the field before the last one is called
+		for id in CARS:
+			if _send(rear, id):
+				_wave -= 1
+				_next = t + (NEXT_CAR if _wave > 0 else EVERY)
+				return id
+		_wave = 0
+	if float(men) > float(start) * (1.0 - LOST):
 		return ""
 	for id in WANTED:
-		if rear.points() + rear.price(id) <= float(rear.purse["supply"]) * SHARE and rear.send_for(id):
+		if _send(rear, id):
 			_next = t + EVERY
 			return id
 	return ""
+
+static func _may(rear, id: String) -> bool:
+	return rear.points() + rear.price(id) <= float(rear.purse["supply"]) * SHARE
+
+static func no_cars_to_call(rear) -> bool:
+	return rear == null or not CARS.any(func(id): return _may(rear, id) and rear.can_send(id))
+
+func _send(rear, id: String) -> bool:
+	return _may(rear, id) and rear.send_for(id)

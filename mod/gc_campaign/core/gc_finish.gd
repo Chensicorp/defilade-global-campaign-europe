@@ -14,6 +14,8 @@ const CROWD := 5                # so many times as many as they are (Silesia: 76
 const CLEARED := 90.0           # time for the place to be taken after the last men in it gave up
 const HANDS_UP := 9.0           # time to see them surrender
 const STUCK := 1080.0           # an attack that has got nowhere so long after the officers took it over is over
+const HALF := 0.5               # of the men an attack ever had on the field: with no machine left, and none to call, it is lost below that ...
+const BEATEN := 45.0            # ... when they are fewer than the enemy for so long
 const AT_HOME := 0.7            # so many of the raiders are back
 const MANY := 3                 # times as many as they are
 
@@ -144,6 +146,13 @@ static func judge(memory: Dictionary, mission: Dictionary, units: Array, t: floa
 		return out
 	if officers and attack and t - float(memory.get("since", 0.0)) >= STUCK and theirs > few(int(memory["most"])) and ours < MANY * theirs:
 		return {"end": "lost", "why": "the attack is stuck, the officers called it off", "hands_up": false}
+	# Saxony: every machine was burnt at 6:00 and there were no others. Six squads were sent for after that, one a minute, and died one by one;
+	# it was called off at 17:00 with six men left of 98. "spent" comes from main.gd, "beaten" stops the calls (gc_officers.call_up).
+	if officers and attack and memory.get("spent", false) and help.is_empty() and ours > 0 and ours <= int(memory["our_most"]) * HALF and ours < theirs:
+		if t - float(memory.get_or_add("beaten", t)) >= BEATEN:
+			return {"end": "lost", "why": "no machines are left, the officers called it off", "hands_up": false}
+	else:
+		memory.erase("beaten")
 	if officers and attack and help.is_empty() and ours > 0 and ours <= few(int(memory["our_most"])) and theirs >= MANY * ours:
 		if t - float(memory.get_or_add("ours_shaken", t)) >= SHAKEN:
 			return {"end": "lost", "why": "the officers called it off", "hands_up": false}

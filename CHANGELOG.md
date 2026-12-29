@@ -1,5 +1,24 @@
 # Changelog
 
+## 1.2.1
+
+- Campaigns started in earlier versions continue in this one. Update by deleting `mods\gc_campaign` and extracting the new archive. Tested on Defilade 0.1.281.
+- Attacks led by the officers against dug-in tanks: your vehicles come up side by side instead of one behind the other, and your howitzers stop when your own vehicles reach the target. In our test battles this cut the losses by more than half.
+- An officers' attack that has lost its last vehicle calls new ones at once, if the reserve has them, and they go in together instead of one by one. This does not decide every battle.
+- Officers call off a hopeless attack in time. With every vehicle lost, none left to call, half of the men gone and the enemy stronger, they stop sending squads in one by one.
+- Every raid now brings two mortar teams instead of one. A raid that is already waiting in your save keeps the team it was planned with.
+- An ambush that burns the whole convoy counts as a success, even if your group cannot hold the road afterwards. The report also says how many vehicles of the convoy were knocked out.
+- Winter and desert battles in regions with a city now use the full field of 2.2 km. The field was smaller there, and squads could start beyond its edge. In a running campaign the battlefield of such a region looks different after the update.
+- If Defilade closes unexpectedly, the next start shows a note with a file about what happened before. You can attach it to a report on the mod page. The names of your Windows and Steam accounts are taken out, and the mod sends nothing itself.
+- The battle report says when an army has been disbanded and how many of its men went back to the reserve.
+- Fixed: the battle report asked for more replacements than you had lost.
+- Fixed: the card of a raid did not list the mortar team.
+- Fixed: starting another campaign did not free the memory of the one before.
+
+### Known weak spot
+
+- Your officers can still lose a hard attack, and many men with it. It is better to lead important assaults yourself.
+
 ## 1.2.0
 
 - Campaigns started in 1.0.0 and 1.1.0 continue in this version. Update by deleting `mods\gc_campaign` and extracting the new archive.

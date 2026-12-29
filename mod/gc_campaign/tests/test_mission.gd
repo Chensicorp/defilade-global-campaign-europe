@@ -82,6 +82,110 @@ func test_the_armour_covers_the_foot_and_they_go_in_together() -> void:
 	order["player"] = ["rifles", "rifles"]
 	check(Lead.plan(Mission.from_order(order)).all(func(s): return s.get("at", 0.0) == 0.0), "no armour: nobody waits")
 
+func test_our_guns_stop_when_our_machines_are_there() -> void:
+	# Svatove and Volnovakha, played in Defilade: howitzers shell a place until they are told something else; their shells burnt the tanks that had taken it.
+	var Lead = load("res://core/gc_lead.gd")
+	var m: Dictionary = Mission.from_order({"name": "a", "type": "take", "place": "Belgorod", "player": ["rifles", "rifles", "rifles", "tanks", "artillery"], "enemy": ["rifles", "rifles", "tanks", "tanks"], "field": {"dug": 3}})
+	var steps: Array = Lead.plan(m)
+	var all := func(_g): return 20
+	var guns := func(list: Array) -> Array: return list.filter(func(s): return s["group"] == "OUR GUNS").map(func(s): return s["order"]["do"])
+	var foot: Array = Lead.plan(Mission.from_order({"name": "a", "type": "take", "place": "Belgorod", "player": ["rifles", "rifles", "rifles", "tanks", "artillery"], "enemy": ["rifles", "rifles"], "field": {"dug": 3}}))
+	check(not foot.any(func(s): return s.has("lift")), "against foot alone the guns go on")
+	eq(guns.call(Lead.due(foot, 130.0, all, 440.0, 0.0, true)), ["FIRE MISSION"], "also with a machine of ours in front of the trench")
+	eq(guns.call(Lead.due(steps, 10.0, all, 600.0, 0.0, true)), [], "nothing to stop yet")
+	eq(guns.call(Lead.due(steps, 130.0, all, 440.0)), ["FIRE MISSION"])
+	eq(guns.call(Lead.due(steps, 210.0, all, 150.0)), ["FIRE MISSION"])
+	eq(guns.call(Lead.due(steps, 295.0, all, 150.0, 0.0, true)), ["HOLD"], "our tanks drive in")
+	check(m["names"].has(steps.filter(func(s): return s.has("lift"))[0]["order"]["place"]), "the place of the order exists")
+	eq(guns.call(Lead.due(steps, 296.0, all, 150.0, 0.0, true)), [], "said once")
+	eq(guns.call(Lead.due(steps, 400.0, all, 150.0)), ["FIRE MISSION"], "the tanks are gone and the foot still lies there")
+	var car := func(kind, d, n := 1): return {"id": 1, "side": 0, "kind": kind, "pos": Vector2(1400, 1400 + d), "hulls": range(n), "men": []}
+	check(Lead.near_the_shells([car.call(5, 150.0)], Vector2(1400, 1400)))
+	check(not Lead.near_the_shells([car.call(5, 250.0), car.call(6, 50.0, 0), car.call(8, 50.0)], Vector2(1400, 1400)), "far away, burnt, a gun")
+
+func test_machines_come_up_side_by_side_against_tanks() -> void:
+	var Lead = load("res://core/gc_lead.gd")
+	var o := {"name": "a", "type": "take", "place": "Belgorod", "player": ["rifles", "rifles", "rifles", "tanks", "ifv"], "enemy": ["rifles", "rifles"], "field": {"dug": 3}}
+	check(not Lead.plan(Mission.from_order(o)).any(func(s): return s.has("abreast")), "no tanks there: as before")
+	o["enemy"] = ["rifles", "rifles", "tanks", "tanks"]
+	check(Lead.plan(Mission.from_order(o)).any(func(s): return s.has("abreast") and s["order"]["do"] == "SUPPORT BY FIRE"), "dug-in tanks")
+	var goal := Vector2(1400, 1640)
+	var line := Vector2(1400, 1240)
+	var car := func(id, x, y): return {"id": id, "side": 0, "kind": 5, "pos": Vector2(x, y), "hulls": [1], "men": []}
+	var units := [car.call(1, 1400, 1000), car.call(2, 1404, 980), car.call(3, 1396, 960), car.call(9, 1400, 1500)]
+	var memory := {}
+	var told: Array = Lead.abreast(memory, units, [1, 2, 3], goal, line, 130.0)
+	eq(told.size(), 3, "all of them, nobody else")
+	for x in told:
+		check(x[1].distance_to(goal) >= 479.0, "out of reach")
+	eq(Lead.abreast(memory, units, [1, 2, 3], goal, line, 135.0), [], "they are on their way")
+	for i in 2:
+		units[i]["pos"] = told.filter(func(x): return x[0] == units[i]["id"])[0][1]
+	eq(Lead.abreast(memory, units, [1, 2, 3], goal, line, 146.0).size(), 1, "the last one is told again, the others wait")
+	units[2]["pos"] = told.filter(func(x): return x[0] == 3)[0][1]
+	var go: Array = Lead.abreast(memory, units, [1, 2, 3], goal, line, 150.0)
+	eq(go.size(), 3, "all at once")
+	var xs: Array = go.map(func(x): return x[1].x)
+	xs.sort()
+	check(xs[1] - xs[0] > 25.0 and xs[2] - xs[1] > 25.0 and go.all(func(x): return absf(x[1].y - 1270.0) < 1.0), "side by side: %s" % [go])
+	eq(Lead.abreast(memory, units, [1, 2, 3], goal, line, 200.0), [], "then the plan has the word")
+	memory = {}
+	Lead.abreast(memory, [car.call(1, 1400, 900), car.call(2, 1400, 1150)], [1, 2], goal, line, 130.0)
+	eq(Lead.abreast(memory, [car.call(1, 1400, 900), car.call(2, 1400, 1150)], [1, 2], goal, line, 195.0).size(), 2, "nobody waits for ever for the last one")
+
+func test_the_called_machines_go_in_together() -> void:
+	# Volnovakha, played in Defilade: three carriers were called one by one, and one by one they burnt in front of the trench.
+	var Lead = load("res://core/gc_lead.gd")
+	var goal := Vector2(1400, 1100)
+	var line := Vector2(1417, 700)
+	var one := func(id, kind, y): return {"id": id, "kind": kind, "pos": Vector2(1417, y), "hulls": [1] if kind == 6 else [], "men": [] if kind == 6 else [1]}
+	var memory := {}
+	var to: Dictionary = Lead.called(memory, [one.call(20, 6, 380), one.call(21, 0, 380), one.call(9, 0, 480)], goal, line, 300.0, true)
+	check(to[20].distance_to(line) < 40.0 and to[21] == to[20], "the machine gathers and the squad on board with it: %s" % [to])
+	eq(to[9], goal, "foot does not wait")
+	var three := [one.call(20, 6, 695), one.call(21, 0, 695), one.call(22, 6, 600), one.call(23, 0, 600)]
+	to = Lead.called(memory, three, goal, line, 360.0, false)
+	check(to[20] != goal and to[22] != goal and to[20].distance_to(to[22]) > 25.0, "the first one waits for the second, not on the same spot")
+	three[2]["pos"].y = 690.0
+	to = Lead.called(memory, three, goal, line, 372.0, false)
+	eq(to.values(), [goal, goal, goal, goal], "now all of them")
+	eq(Lead.called(memory, [one.call(24, 6, 400)], goal, line, 380.0, false)[24], goal, "a late one follows")
+	eq(Lead.called(memory, [one.call(21, 0, 900)], goal, line, 400.0, false)[21], goal, "no machine is left")
+	check(Lead.called(memory, [one.call(26, 6, 400)], goal, line, 500.0, false)[26] != goal, "the next wave gathers anew")
+	memory = {}
+	Lead.called(memory, [one.call(20, 6, 690), one.call(22, 6, 400)], goal, line, 300.0, true)
+	eq(Lead.called(memory, [one.call(20, 6, 690), one.call(22, 6, 400)], goal, line, 376.0, true)[20], goal, "nobody waits for ever")
+	eq(Lead.called({}, [one.call(20, 6, 900)], goal, line, 300.0, true)[20], goal, "nobody drives back")
+	eq(Lead.called({}, [one.call(20, 6, 400)], goal, Vector2.INF, 300.0, true)[20], goal, "no line of fire there")
+
+func test_new_machines_are_called_at_once_when_all_are_burnt() -> void:
+	const Officers := preload("res://ui/gc_officers.gd")
+	var rear := FakeRear.new()
+	var o = Officers.new()
+	eq(o.call_up(rear, 290.0, 44, 44, "take"), "", "nobody is missing")
+	eq(o.call_up(rear, 291.0, 44, 44, "take", true), "ifv", "but every machine is")
+	eq(o.call_up(rear, 293.0, 44, 44, "take"), "", "one after the other")
+	eq([o.call_up(rear, 296.0, 44, 44, "take"), o.call_up(rear, 301.0, 44, 44, "take")], ["ifv", "ifv"], "the wave is completed while the first is already there")
+	eq(o.call_up(rear, 330.0, 20, 44, "take"), "", "then a minute's rest")
+	eq(o.call_up(rear, 362.0, 20, 44, "take"), "ifv", "and as before")
+	rear = FakeRear.new()
+	rear.dear = true
+	o = Officers.new()
+	eq(o.call_up(rear, 291.0, 44, 44, "take", true), "", "no money for machines: the foot is called when it melts")
+	eq(o.call_up(rear, 292.0, 20, 44, "take", true), "rifles")
+	eq(Officers.new().call_up(FakeRear.new(), 291.0, 20, 44, "delay", true), "", "nobody is called to a place that is given up")
+
+class FakeRear:
+	var purse := {"supply": 1000.0}
+	var dear := false
+	var spent := 0.0
+	func points() -> float: return spent
+	func price(id: String) -> float: return 100.0 if id == "ifv" and not dear else 900.0 if id in ["ifv", "tanks"] else 50.0
+	func can_send(_id: String) -> bool: return true
+	func send_for(id: String) -> bool:
+		spent += price(id)
+		return true
+
 func test_a_defence_can_be_handed_over() -> void:
 	var Lead = load("res://core/gc_lead.gd")
 	for side in 4:
@@ -239,6 +343,31 @@ func test_the_officers_call_off_a_lost_attack() -> void:
 		for y in [[10.0, 40], [200.0, 4], [216.0, 4]]:
 			out = F.judge(mem, m, [_u(0, 0, y[1]), _u(1, 0, 30)], y[0], func(_g): return 5, x[1])
 		eq(out["end"], x[2], str(x))
+
+func test_an_attack_without_machines_is_called_off_in_time() -> void:
+	# Saxony, played in Defilade: 98 men went in, one squad after another, and six were left when the officers gave up.
+	var F = load("res://core/gc_finish.gd")
+	var m: Dictionary = Mission.from_order({"name": "h", "type": "take", "defenders": ["mg"], "player": ["rifles"], "enemy": ["rifles"]})
+	var alive := func(_g): return 5
+	for x in [["lost", true, true, 24, 33], ["", false, true, 24, 33], ["", true, false, 24, 33], ["", true, true, 24, 20], ["", true, true, 40, 45]]:
+		var mem := {"spent": x[1]}
+		F.judge(mem, m, [_u(0, 0, 62), _u(1, 0, 39)], 100.0, alive, x[2])
+		eq(F.judge(mem, m, [_u(0, 0, x[3]), _u(1, 0, x[4])], 460.0, alive, x[2])["end"], "", "not at once")
+		eq(mem.has("beaten"), x[0] == "lost", "and nobody is sent for meanwhile")
+		eq(F.judge(mem, m, [_u(0, 0, x[3]), _u(1, 0, x[4])], 506.0, alive, x[2])["end"], x[0], str(x))
+	var mem := {"spent": true}
+	F.judge(mem, m, [_u(0, 0, 62), _u(1, 0, 39)], 100.0, alive, true)
+	F.judge(mem, m, [_u(0, 0, 24), _u(1, 0, 33)], 460.0, alive, true)
+	F.judge(mem, m, [_u(0, 0, 24), _u(1, 0, 20)], 480.0, alive, true)
+	eq(F.judge(mem, m, [_u(0, 0, 18), _u(1, 0, 20)], 506.0, alive, true)["end"], "", "they had the upper hand in between")
+
+func test_the_officers_know_when_no_machine_can_come() -> void:
+	const Officers := preload("res://ui/gc_officers.gd")
+	var rear := FakeRear.new()
+	check(not Officers.no_cars_to_call(rear), "there is one")
+	rear.dear = true
+	check(Officers.no_cars_to_call(rear), "none to be had")
+	check(Officers.no_cars_to_call(null), "no rear at all")
 
 func test_the_task_card_names_the_place() -> void:
 	for type in ["take", "hold", "delay"]:

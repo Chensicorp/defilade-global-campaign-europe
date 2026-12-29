@@ -27,6 +27,7 @@ extends SceneTree
 ##   --book europe   the campaign of the common staff;  --europe PAGE  its desk (staff, people);  --start europe  the choice of its country
 ##   --cabinet PAGE  a small window: focus, countries, papers, or a country id for its embassy
 ##   --supply PAGE   open the supply desk (troops, enemy)
+##   --crash         the note after a session that broke off
 ##   --thanks        the request for an opinion of the mod, as after the first won battle
 ##   --event ID      put this scenario event before the player (for screenshots of the decision window)
 
@@ -110,6 +111,9 @@ func _setup() -> void:
 		screen.choose_country()
 	if _opts.has("shot"):
 		c.world.factions.get(player, {})["guide"] = int(_opts["guide"]) if _opts.has("guide") else 99
+		screen.refresh()
+	if _opts.has("crash"):
+		screen.tell_broken("user://gc_campaign/crash/report.txt")
 		screen.refresh()
 	if _opts.has("thanks"):
 		load("res://core/gc_text.gd").cfg = "user://gc_thanks_shot.cfg"

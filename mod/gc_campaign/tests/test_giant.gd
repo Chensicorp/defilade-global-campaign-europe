@@ -6,6 +6,7 @@ const Campaign := preload("res://core/gc_campaign.gd")
 func _new(player := "UKR", seed := 3):
 	var c = Campaign.new()
 	c.new_game("res://data", "world2026/scenario_crisis2027.json", seed, player)
+	kept.append(c)
 	return c
 
 func _g(c) -> Dictionary:

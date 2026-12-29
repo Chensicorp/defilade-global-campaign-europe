@@ -27,6 +27,7 @@ const GRADES := {
 	"rout": {"name": "ROUT", "text": "Most of the force was killed or captured.", "good": false},
 	"covered": {"name": "FIGHTING WITHDRAWAL", "text": "The positions have been given up, but the army is intact. The enemy suffered losses as he advanced.", "good": true},
 	"sortie": {"name": "THE PARTY IS BACK", "text": "The group carried out its task and returned.", "good": true},
+	"sortie_burnt": {"name": "THE CONVOY IS BURNT", "text": "The group burnt the whole convoy but could not hold the road.", "good": true},
 	"sortie_lost": {"name": "THE SORTIE FAILED", "text": "The enemy spotted the group, and the task was not carried out.", "good": false},
 	"withdrawal": {"name": "WITHDRAWAL", "text": "The ground is given up without a battle.", "good": false},
 }
@@ -34,6 +35,7 @@ const GRADES := {
 var w = null
 var sim = null
 var last := {}                # the last battle fought by hand, for the card after it (not saved)
+var fallen := {}              # army id -> {title, men, away}: armies dissolved since the last bill (gc_sim.dissolve), for the same card
 
 func _init(world, simulation) -> void:
 	w = world
@@ -110,13 +112,14 @@ func side(ids: Array) -> Dictionary:
 
 func count(ids: Array) -> Dictionary:
 	## What the armies are made of right now, in the units of the country's pool: {men, tank, ifv, artillery, sup, armies: {id: strength}}.
-	var out := {"men": 0.0, "tank": 0, "ifv": 0, "artillery": 0, "sup": 0.0, "armies": {}}
+	var out := {"men": 0.0, "tank": 0, "ifv": 0, "artillery": 0, "sup": 0.0, "armies": {}, "people": {}}
 	for id in ids:
 		if not w.armies.has(id):
 			continue
 		var a: Dictionary = w.armies[id]
 		out["sup"] = float(out["sup"]) + float(a.get("sup", 1.0))
 		out["armies"][id] = float(a["strength"])
+		out["people"][id] = sim.Machines.men_of(a)
 	out["men"] = float(sim.machines.people(ids))
 	for k in State.PER_SQUAD:
 		out[k] = sim.machines.count(ids, k)
@@ -134,14 +137,21 @@ func bill(b: Dictionary, f: String, before: Array) -> void:
 		var d := {}
 		for k in ["men", "tank", "ifv", "artillery"]:
 			d[k] = maxf(0.0, float(before[i][k]) - float(now[i][k]))
+		for id in before[i]["armies"]:      # the survivors of a dissolved army went back to the reserve: they are not lost
+			if fallen.has(id):
+				d["men"] = maxf(0.0, float(d["men"]) - float(fallen[id]["away"]))
 		out.append(d)
+	# What the replacements will really take (gc_machines.fill and issue): the men missing now, not the price of new squads. A dissolved army gets none.
 	var need := {"manpower": 0.0, "supply": 0.0}
-	for id in now[0]["armies"]:
-		var gone := maxf(0.0, float(before[0]["armies"].get(id, 0.0)) - float(now[0]["armies"][id]))
-		var c: Dictionary = sim.cost_of(w.armies[id]["units"])
-		need["manpower"] += float(c["manpower"]) * gone
-		need["supply"] += 0.5 * float(c["supply"]) * gone
-	last["bill"] = {"ours": out[0], "theirs": out[1], "left": now[0], "spent": b.get("spent", {}), "sup": [before[0]["sup"], now[0]["sup"]], "need": need,
+	for id in now[0]["people"]:
+		var gone := maxi(0, int(before[0]["people"].get(id, 0)) - int(now[0]["people"][id]))
+		need["manpower"] += gone
+		need["supply"] += gone * sim.Machines.MAN_FILL
+	for k in State.PER_SQUAD if not now[0]["armies"].is_empty() else []:
+		need["supply"] += float(out[0][k]) * float(sim.Machines.ISSUE[k])
+	var dissolved: Array = before[0]["armies"].keys().filter(func(id): return fallen.has(id)).map(func(id): return fallen[id])
+	fallen = {}
+	last["bill"] = {"ours": out[0], "theirs": out[1], "left": now[0], "spent": b.get("spent", {}), "sup": [before[0]["sup"], now[0]["sup"]], "need": need, "dissolved": dissolved,
 		"pool": {"manpower": float(w.factions[f]["stock"]["manpower"]), "supply": float(w.factions[f]["stock"]["supply"])}}
 
 func view(b: Dictionary, f: String) -> Dictionary:
@@ -385,8 +395,13 @@ func _men(b: Dictionary, att: bool) -> Array:
 
 func after_sortie(b: Dictionary, r: Dictionary) -> void:
 	## The card after a raid or an ambush.
-	last = {"turn": w.turn, "region": b["region"], "grade": "sortie" if r["won"] else "sortie_lost", "attack": true, "enemy": b["defender"],
+	var grade := "sortie_lost"
+	if r["won"]:        # the battle was lost and the convoy is burnt all the same (gc_bridge.convoy_burnt)
+		grade = "sortie" if b.get("result", {}).get("outcome", "won") == "won" else "sortie_burnt"
+	last = {"turn": w.turn, "region": b["region"], "grade": grade, "attack": true, "enemy": b["defender"],
 		"news": r["news"], "odds": 0.5, "men": _men(b, true), "own_loss": float(b["attacker_loss"]), "enemy_loss": float(b["defender_loss"])}
+	if b.has("convoy"):
+		last["convoy"] = b["convoy"]
 
 func _org(ids: Array, d: float) -> void:
 	for id in ids:

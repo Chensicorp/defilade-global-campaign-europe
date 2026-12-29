@@ -10,6 +10,11 @@ extends RefCounted
 ## The plans are written as gc_battlefield.gd writes everything: about CENTRE, the enemy in the north.
 
 const CENTRE := [1417, 1640]
+## No generator code for Defilade (the match config's "mapgen"), whatever an order of an older save says. Without one it lays the field these
+## places were measured on, 2.2 km wide. A code it understands gives another one: "W2-1C3T-..." was 1.5 km (674 to 2126), its towns anywhere,
+## and an attack from the north started at y 420. Only winter and desert regions with a city had such codes; the others it did not
+## understand, so they always got the right field.
+const MAPGEN := ""
 const CITY := [1400, 1400]
 const CITY_CLEAR := 178.0        # metres from the middle of the city: nobody starts or stands ready in its streets
 const LOW := 300.0               # the played field is 282 to 2518

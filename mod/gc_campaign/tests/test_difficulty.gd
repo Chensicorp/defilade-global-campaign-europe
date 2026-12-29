@@ -22,7 +22,7 @@ func test_the_enemy_gets_less_or_more_and_the_rest_of_the_world_the_same() -> vo
 	eq(_men("general", "FRA"), _men("officer", "FRA"))
 
 func test_the_works_follow_the_level() -> void:
-	var made := D.LEVELS.map(func(l): return _new("UKR", l).sim).map(func(s): s.machines.park("RUS"); return s.machines.flow("RUS"))
+	var made := D.LEVELS.map(func(l): return _new("UKR", l)).map(func(c): c.sim.machines.park("RUS"); return c.sim.machines.flow("RUS"))
 	check(str(made[0]) != str(made[1]) and str(made[1]) != str(made[2]), str(made))
 
 func test_the_country_tires_by_the_level() -> void:
