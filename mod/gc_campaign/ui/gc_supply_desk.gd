@@ -50,8 +50,11 @@ func _build() -> void:
 	_text(head, Tx.t("SUPPLY"), 20, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_button(head, "✕", _close)
 	var st: Dictionary = campaign.world.factions[player]["stock"]
-	_text(box, Say.pick("На складах %.0f, помещается %.0f. За неделю приходит %.0f, войска расходуют %.0f", "In the depots %.0f, room for %.0f. A week brings %.0f, the troops use %.0f") % [float(st["supply"]), campaign.sim.store_cap(player),
-		campaign.sim.week_balance(player) + campaign.sim.upkeep(player), campaign.sim.upkeep(player)], 13, DIM)
+	if campaign.sim.power.on():
+		_text(box, Say.pick("На складах %.0f. За неделю приходит %.0f, войска расходуют %.0f", "In the depots %.0f. A week brings %.0f, the troops use %.0f") % [float(st["supply"]), campaign.sim.week_balance(player) + campaign.sim.upkeep(player), campaign.sim.upkeep(player)], 13, DIM)
+	else:
+		_text(box, Say.pick("На складах %.0f, помещается %.0f. За неделю приходит %.0f, войска расходуют %.0f", "In the depots %.0f, room for %.0f. A week brings %.0f, the troops use %.0f") % [float(st["supply"]), campaign.sim.store_cap(player),
+			campaign.sim.week_balance(player) + campaign.sim.upkeep(player), campaign.sim.upkeep(player)], 13, DIM)
 	if campaign.sim.nation.active(player) and campaign.sim.week_balance(player) < 0.0:
 		_text(box, Say.pick("Войска расходуют больше, чем приходит. Когда склады опустеют, солдаты начнут расходиться. Сократите армии в окне «Люди и техника». Доход зависит и от экономики: в мирное время он меньше.",
 			"The troops use more than arrives. Once the depots are empty, the soldiers will start going home. Cut the armies in MEN AND MACHINES. The income also depends on the economy: in peacetime it is smaller."), 13, BAD)

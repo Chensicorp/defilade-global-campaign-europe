@@ -4,9 +4,9 @@ extends Node
 ## sends the player's battles to the game as generated missions and takes their results back.
 ##
 ## Files in user://gc_campaign/:
-##   campaign.json  the campaign save (core gc_world.gd format)
+##   saves/         the campaigns of the player, a folder each (core/gc_saves.gd); saves_test/ in our own runs (GC_TEST), which never touch his
 ##   status.json    what the mod is doing now (phase, summary, last battle), for tools and tests
-##   auto.json      optional automation: {"open": true, "turns": n, "fight": true, "shots": false, "speed": 1, "officers": true}
+##   auto.json      automation of our test runs, read only with GC_TEST in the environment: {"open": true, "turns": n, "fight": true, "shots": false, "speed": 1, "officers": true}
 ##   journal/*.txt  one text file for every session (core/gc_journal.gd), the last 30 stay
 ##   crash/*.txt    after a session that broke off: one file for the player to send (core/gc_crash.gd), the last 5 stay
 ##   packs/*.zip    generated missions, mounted with api.mount_pack()
@@ -14,7 +14,7 @@ extends Node
 
 var MOD_DIR := "user://mods/gc_campaign/"   # the real folder comes from DefiladeSE in _mod_init
 const OUT := "user://gc_campaign"
-const SAVE := OUT + "/campaign.json"
+const OLD_SAVE := OUT + "/campaign.json"          # the only save there was before the list; it moves into saves/
 const FRONTS := ["user://campaigns/mission.json", "user://campaigns/front.json"]      # Defilade's own file of the match: missions have had their own since 0.1.274
 var PLAYER := "UKR"                       # settings.json "player"
 var SCENARIO := "world2026/scenario_crisis2027.json"  # settings.json "scenario" (scenario_europe.json = two blocs)
@@ -26,12 +26,14 @@ var _api = null
 var _broken := ""              # the file about the last session, if that broke off
 var _journal = null            # core/gc_journal.gd: what happened in this session, for whoever looks for a fault
 var Campaign = null
+var Saves = null
 var Mission = null
 var Ground = null
 var Prep = null
 var FieldSky = null
 var Veil = null
 var _veil: CanvasLayer = null
+var _curtain = null             # ui/gc_curtain.gd: hides Defilade's menu on the way to a battle and back
 var Screen = null
 var campaign = null
 
@@ -45,6 +47,8 @@ var _hint_until := 0
 var _news: Label = null        # how the battle stands: reinforcements on their way, they surrender
 var _task: Button = null       # shows and hides the task card
 var _quit: Button = null       # leaves a battle the player gives up: Defilade itself has no such button in a mission
+var _matches := true                # our attacks and defences are real Skirmish matches (ui/gc_fight.gd); settings.json {"matches": false} plays the missions of before
+var _fight = null                  # the running match
 var _tactical := true                # the player's battles wait: AUTO-RESOLVE (default) or FIGHT in Defilade; settings.json {"tactical": false} auto-resolves them silently
 var _phase := "menu"                # menu | battle | leaving | film
 var _film = null                     # ui/gc_film.gd while it films the strikes
@@ -65,6 +69,7 @@ func _mod_init(api) -> void:
 		MOD_DIR = str(api.mod_dir).trim_suffix("/") + "/"
 	DirAccess.make_dir_recursive_absolute(OUT + "/packs")
 	Campaign = load(MOD_DIR + "core/gc_campaign.gd")
+	Saves = load(MOD_DIR + "core/gc_saves.gd")
 	Mission = load(MOD_DIR + "core/gc_mission.gd")
 	Ground = load(MOD_DIR + "core/gc_ground.gd")
 	Prep = load(MOD_DIR + "core/gc_prep.gd")
@@ -80,7 +85,7 @@ func _mod_init(api) -> void:
 		_journal.open(OUT + "/journal", "build of %s" % Time.get_datetime_string_from_unix_time(FileAccess.get_modified_time(MOD_DIR + "main.gd")))
 		if _journal.broken != "":
 			_broken = load(MOD_DIR + "core/gc_crash.gd").write(_journal.broken, "user://logs", "user://sentry/reports", OUT + "/crash")
-	if Campaign == null or Mission == null or Screen == null:
+	if Campaign == null or Saves == null or Mission == null or Screen == null:
 		_api.log_warn("gc_campaign: core scripts missing under " + ProjectSettings.globalize_path(MOD_DIR))
 		return
 	_drop_old_packs()
@@ -101,6 +106,8 @@ func _exit_tree() -> void:
 		_journal = null
 
 func _mod_unload() -> void:
+	if is_instance_valid(_curtain):
+		_curtain.queue_free()
 	if _layer:
 		_layer.queue_free()
 
@@ -115,24 +122,35 @@ func _load_or_new() -> void:
 		var st = JSON.parse_string(FileAccess.get_file_as_string(st_path))
 		if st is Dictionary:
 			_tactical = bool(st.get("tactical", true))
+			_matches = bool(st.get("matches", true))
 			PLAYER = str(st.get("player", PLAYER))
 			SCENARIO = str(st.get("scenario", SCENARIO))
 			if st.get("look") is Dictionary:
 				_look_override = st["look"]
+	load(MOD_DIR + "core/gc_match.gd").on = _matches
 	campaign = Campaign.new()
-	# The save remembers which country the player chose (NEW CAMPAIGN picker); settings.json gives the default.
-	if FileAccess.file_exists(SAVE) and campaign.load_game(SAVE, "auto", MOD_DIR + "data") and campaign.player != "":
+	if OS.has_environment("GC_TEST"):
+		Saves.root = OUT + "/saves_test"
+	else:
+		Saves.root = OUT + "/saves"
+		Saves.take_over(OLD_SAVE, _started())
+	# The campaign played last goes on. The save remembers which country the player chose; settings.json gives the default.
+	var last: String = Saves.last()
+	if last != "" and Saves.open(campaign, last, MOD_DIR + "data"):
 		PLAYER = campaign.player
-		_api.log_info("gc_campaign: loaded " + SAVE)
+		_api.log_info("gc_campaign: loaded " + last)
 	else:
 		_new_campaign(int(Time.get_unix_time_from_system()) % 100000)
 	campaign.tactical_battles = _tactical
 
+func _started() -> bool:
+	return load(MOD_DIR + "core/gc_text.gd").kept("started", false)
+
 func _new_campaign(seed: int) -> void:
+	## Something to draw the first screen over. It gets a save once the player has chosen a country (or an automated run has played a week).
 	campaign = Campaign.new()
 	campaign.new_game(MOD_DIR + "data", SCENARIO, seed, PLAYER)
 	campaign.tactical_battles = _tactical
-	_save()
 	_api.log_info("gc_campaign: new campaign, seed %d" % seed)
 
 func _drop_old_packs() -> void:
@@ -142,7 +160,9 @@ func _drop_old_packs() -> void:
 			DirAccess.remove_absolute(OUT + "/packs/" + f)
 
 func _save() -> void:
-	campaign.world.save_json(SAVE)
+	if campaign.slot == "" and _root != null and _root.start_due:
+		return
+	Saves.keep(campaign)
 
 func _write(name: String, data) -> void:
 	var f := FileAccess.open(OUT.path_join(name), FileAccess.WRITE)
@@ -171,9 +191,10 @@ func _build_ui() -> void:
 	add_child(_layer)
 	_toggle = Button.new()
 	_toggle.text = load(MOD_DIR + "core/gc_text.gd").t("GLOBAL CAMPAIGN: EUROPE")
-	_toggle.position = Vector2(20, 20)
+	_toggle.position = Vector2(20, 52)      # under the button of the mod loader
 	_toggle.pressed.connect(func(): _open(true))
 	_layer.add_child(_toggle)
+	_door()
 	_quit = Button.new()
 	_quit.position = Vector2(384, 11)
 	_quit.focus_mode = Control.FOCUS_NONE      # the space bar pauses the battle, it must not press this
@@ -215,7 +236,7 @@ func _build_ui() -> void:
 	_root.tactical = _tactical
 	_root.campaign = campaign
 	_root.visible = false
-	_root.start_due = not load(MOD_DIR + "core/gc_text.gd").kept("started", false) and _auto.is_empty()
+	_root.start_due = (campaign.slot == "" or not _started()) and _auto.is_empty()
 	_root.fight_requested.connect(func(_b): _fight_next())
 	_root.can_film = true
 	if _journal != null:
@@ -225,6 +246,39 @@ func _build_ui() -> void:
 	_root.changed.connect(func(): campaign = _root.campaign; _save())
 	_layer.add_child(_root)
 	_root.tell_broken(_broken)
+	_curtain = load(MOD_DIR + "ui/gc_curtain.gd").new()
+	get_tree().root.add_child(_curtain)
+	_curtain.stuck.connect(_lost)
+	get_tree().node_added.connect(_on_node)
+
+func _on_node(n: Node) -> void:
+	## Defilade has built its menu while a battle of ours was on: the player pressed a button of the game's own. The curtain falls before the menu is drawn.
+	if _phase in ["battle", "match"] and _battle.has("looked") and not _curtain.up:
+		var s = n.get_script()
+		if s is Script and s.resource_path.ends_with("ui/tester_menu.gd"):
+			_curtain.back(_battle.get("title", ""))
+
+func _lost() -> void:
+	## The curtain hung for minutes and nobody took it down. The map is where the player can go on from; the battle, if nobody booked it, waits there.
+	_api.log_warn("gc_campaign: the way between the map and the battle was lost in phase %s" % _phase)
+	_sure(false, "the curtain is taken down by whoever hung it")
+	if _phase == "film" and _film != null:
+		_film_looks = []
+		_film_done()
+		return
+	_drop_match()
+	_battle = {}
+	_layer.visible = true
+	_phase = "menu"
+	_open(true)
+
+func _title_of(b: Dictionary) -> String:
+	## The heading of the card the player has just pressed.
+	var tx = load(MOD_DIR + "core/gc_text.gd")
+	var place := str(campaign.world.regions.get(b["region"], {}).get("name", b["region"]))
+	if b.has("sortie"):
+		return tx.t(campaign.sim.sortie.KINDS[b.get("as", b["sortie"])]["title"]) % place
+	return tx.t("Battle for %s: we attack" if _countries(b)[0] == b["attacker"] else "Battle for %s: we hold") % place
 
 func _menu_up() -> bool:
 	## Defilade's own menu is on the screen: in an ordinary battle our button would lie over its MENU and TIPS.
@@ -233,6 +287,16 @@ func _menu_up() -> bool:
 		return true
 	var t = g.get("tester_menu")       # null during a match
 	return is_instance_valid(t) and bool(t.get("visible"))
+
+func _door() -> void:
+	## The way into the campaign: a line of Defilade's menu, or the button in the corner if that menu has changed.
+	var there: bool = _phase == "menu" and (_root == null or not _root.visible) and _menu_up()
+	var row := false
+	if there:
+		for n in _menu_nodes():
+			if n.visible:
+				row = load(MOD_DIR + "ui/gc_door.gd").put(n, load(MOD_DIR + "core/gc_text.gd").t("GLOBAL CAMPAIGN: EUROPE"), func(): _open(true)) or row
+	_toggle.visible = there and not row
 
 func _menu_nodes() -> Array:
 	var out := []
@@ -275,9 +339,9 @@ func _open(on: bool) -> void:
 		_looked = true
 		_root.show_land()
 	_toggle.text = load(MOD_DIR + "core/gc_text.gd").t("GLOBAL CAMPAIGN: EUROPE")
-	_toggle.visible = not on and _phase == "menu" and _menu_up()
 	for n in _menu_nodes():
 		n.visible = not on
+	_door()
 	_refresh()
 
 func _refresh() -> void:
@@ -296,15 +360,29 @@ func _resolve_pending() -> void:
 
 func _fight_next() -> void:
 	var pending: Array = campaign.world.pending_battles
-	if pending.is_empty() or _phase != "menu":
+	if pending.is_empty() or _phase != "menu" or _curtain.up:
 		return
 	var b: Dictionary = pending[0]
+	var title := _title_of(b)
+	_curtain.going(title, " — ".join(_countries(b).map(func(f): return campaign.world._fname(f))))
+	await get_tree().process_frame          # Defilade stops for seconds while it builds the field: the curtain is drawn first
+	await get_tree().process_frame
+	_begin_battle(b)
+	if _phase == "menu":
+		_curtain.no_battle(title)
+		_open(true)
+	else:
+		_battle["title"] = title
+
+func _begin_battle(b: Dictionary) -> void:
 	var order: Dictionary = b["order"]
 	order["kits"] = load(MOD_DIR + "core/gc_kit.gd").factions(_countries(b)[0], _countries(b)[1])
 	var ours := str(b.get("player", campaign.player))
 	order["purse"] = load(MOD_DIR + "core/gc_purse.gd").of(campaign.world, b, ours, campaign.sim.logistics.army_level)
 	if _journal != null:
 		_journal.battle_start(order)
+	if _matches and _play_match(b, order):
+		return
 	_mark("the mission is written")
 	var mission: Dictionary = Mission.from_order(order)
 	_sure(not mission.get("groups", []).is_empty() and not mission.get("objectives", []).is_empty(), "the mission has groups and objectives")
@@ -371,6 +449,135 @@ func _mark(what: String) -> void:
 func _sure(ok: bool, what: String) -> bool:
 	return _journal.check(ok, what) if _journal != null else ok
 
+func _play_match(b: Dictionary, order: Dictionary) -> bool:
+	## An attack or a defence as a match of Defilade itself (core/gc_match.gd). false: this battle is a mission.
+	var Match = load(MOD_DIR + "core/gc_match.gd")
+	if Match == null or not Match.fits(order):
+		return false
+	var plan: Dictionary = Match.plan(campaign.world, b, order, order["kits"], campaign.sim.logistics.army_level)
+	_mark("a match: field %s, %s" % [plan["cfg"]["mapgen"], JSON.stringify(plan["sides"])])
+	_fight = load(MOD_DIR + "ui/gc_fight.gd").new(_api, plan)
+	add_child(_fight)
+	_fight.said.connect(_mark)
+	_fight.refused.connect(func():
+		_hint.position = Vector2(700, 186)
+		_hint.text = load(MOD_DIR + "core/gc_text.gd").t("Your armies here have none of these left.")
+		_hint.visible = true
+		_hint_until = Time.get_ticks_msec() + 4000)
+	var watch := bool(_auto.get("officers", not _auto.is_empty() or b.get("watch", false)))          # chosen on the card before the battle; an automated run has nobody to command
+	var g = _api.get_game()
+	if "_menu_backdrop" in g:
+		g.set("_menu_backdrop", false)
+	_battle = {"region": b["region"], "order": order, "plan": plan, "match": true, "sides": _countries(b), "started_ms": Time.get_ticks_msec(), "ended_at": -1.0, "mine": not watch, "captives": {"BLUE": {}, "RED": {}}}
+	if not _sure(_fight.start(watch), "Defilade starts a match of ours"):
+		_api.log_warn("gc_campaign: no Skirmish in this version of Defilade, the battle is a mission")
+		_drop_match()
+		_battle = {}
+		return false
+	_phase = "match"
+	_open(false)
+	_toggle.visible = false
+	for n in _menu_nodes():
+		n.visible = false
+	if float(_auto.get("speed", 1.0)) > 1.0:
+		Engine.time_scale = float(_auto["speed"])
+	_mark("Defilade took the match")
+	return true
+
+func _drop_match() -> void:
+	if _fight != null:
+		_fight.queue_free()
+		_fight = null
+
+func _watch_match() -> void:
+	var tx = load(MOD_DIR + "core/gc_text.gd")
+	if not _fight.up:
+		if Time.get_ticks_msec() - int(_battle["started_ms"]) > 180000:
+			_api.log_warn("gc_campaign: the match did not come up in 3 min, falling back to auto-resolve")
+			_sure(false, "the armies stand on the field 3 minutes after the start")
+			_curtain.no_field(_battle.get("title", ""))
+			_leave_match()
+		return
+	if not _battle.has("looked"):
+		_battle["looked"] = true
+		var sky = load(MOD_DIR + "ui/gc_match_sky.gd")
+		var plan: Dictionary = _battle["plan"]
+		_veil_of(str(plan.get("sky", "clear")))
+		sky.snow(_api.get_game(), str(plan.get("sky", "clear")))
+		_battle["dark"] = sky.light(_api.get_game(), float(plan.get("hour", 12.0)))
+		_quit.text = tx.t("Withdraw the troops")
+		_lead.position = Vector2(700, 150)         # under the plate with the tickets and the news of the match
+		_lead.visible = _battle["mine"]            # whoever only watches cannot take over
+		if _battle["mine"]:
+			_lead_match(true)
+		_quit.visible = true
+		_news.position = Vector2(700, 186)
+		_pause_menu()
+		_curtain.lift()
+	var wide := (_lead.size.x + 8.0 if _lead.visible else 0.0) + _quit.size.x          # in the middle, under the plate with the tickets: a long text stays clear of the map in the corner
+	_lead.position.x = roundf((get_viewport().get_visible_rect().size.x - wide) * 0.5)
+	_quit.position = Vector2(_lead.position.x + wide - _quit.size.x, _lead.position.y)
+	_news.position.x = _lead.position.x
+	var left: bool = _menu_up() or _fight.net() == null          # the player went out by the game's own menu
+	if not left and float(_battle["ended_at"]) < 0.0:
+		_battle["tally"] = _fight.tally()
+		_bodies = _api.get_soldiers() + _api.get_game().get("vehicles")
+		_name_men()
+		if int(_fight.time) / 60 != int(_battle.get("minute", -1)):
+			_battle["minute"] = int(_fight.time) / 60
+			_mark("%d min of the match: %s, %s" % [_battle["minute"], JSON.stringify(_battle["tally"]), JSON.stringify(_fight.score())])
+	var how := {}
+	if _fight.over != "":
+		how = {"outcome": _fight.over, "why": _fight.why}
+	elif _battle.get("given_up", false) or left:
+		how = {"outcome": "lost", "why": "called off by the player"}
+	if how.is_empty():
+		return
+	if float(_battle["ended_at"]) < 0.0:
+		_battle["ended_at"] = Time.get_ticks_msec()
+		_orders_over()
+		how["seconds"] = _fight.time
+		_battle["result"] = load(MOD_DIR + "core/gc_match.gd").result(_battle["plan"], _battle["order"], _battle["tally"], how)
+		_write("last_result.json", _battle["result"])
+		_book_battle(_battle["result"])
+		_api.log_info("gc_campaign: match over: %s (%s)" % [how["outcome"], how["why"]])
+	elif left or _seen_enough():
+		_leave_match()
+
+func _pause_menu() -> void:
+	## Esc and the MENU button of the game: the main menu makes them after its loading screen, a battle of ours starts past it.
+	var g = _api.get_game()
+	if "pause_menu" in g and g.get("pause_menu") == null and g.has_method("_open_pause_menu"):
+		g.call("_open_pause_menu")
+	var p = g.get("pause_menu") if "pause_menu" in g else null
+	if _sure(p is Node, "the battle has the game's own menu"):
+		_sure(load(MOD_DIR + "ui/gc_pause.gd").dress(p) == 4, "the menu of the match has the lines the campaign changes")
+
+func _seen_enough() -> bool:
+	## The battle is decided and booked. On Defilade's screen of the result the player stays as long as he likes; its button leads to the map.
+	var g = _api.get_game()
+	var there: bool = load(MOD_DIR + "ui/gc_verdict.gd").dress(g.get("hud"))
+	if there and g.get("match_over") == true and _auto.is_empty():
+		return false
+	if _battle.has("match") and _fight.over != "" and g.get("match_over") != true:          # somebody has begun it anew
+		return true
+	# The film comes before the screen, four to five seconds of it. A battle that our own rules ended (a party that came home, a withdrawal) has neither.
+	var wait := 15000 if g.get("match_over") == true and _auto.is_empty() else 5000
+	return Time.get_ticks_msec() - int(_battle["ended_at"]) > wait
+
+func _orders_over() -> void:
+	## The battle is decided: Defilade shows its film and its verdict, and there is nobody left to command.
+	for x in [_lead, _quit, _ready_for, _hint, _task]:
+		x.visible = false
+	_battle["card_until"] = 0
+	_fold_card()
+
+func _lead_match(mine: bool) -> void:
+	_battle["mine"] = mine
+	_fight.lead(mine)
+	_lead.text = load(MOD_DIR + "core/gc_text.gd").t("You are in command. Hand the squads over to the officers" if mine else "The officers are in command, you may still buy. Take over")
+	_lead.reset_size()
+
 func _plain_cfg(g: Object, cfg: Object) -> void:
 	## After a battle the game's current cfg describes the menu's backdrop scene, not a match.
 	for k in MATCH_CFG:
@@ -386,8 +593,11 @@ func _film_strikes(looks: Array) -> void:
 	if _phase != "menu" or cfg == null or looks.is_empty():
 		return
 	_film_looks = looks.slice(1)
-	_plain_cfg(g, cfg)
 	_phase = "film"
+	_curtain.filming(true)
+	await get_tree().process_frame
+	await get_tree().process_frame
+	_plain_cfg(g, cfg)
 	_open(false)
 	_toggle.visible = false
 	for n in _menu_nodes():
@@ -395,13 +605,17 @@ func _film_strikes(looks: Array) -> void:
 	_film = load(MOD_DIR + "ui/gc_film.gd").new(_api, looks[0])
 	add_child(_film)
 	_film.over.connect(_film_over)
+	_film.rolling.connect(_curtain.lift)
 	if not _film.start(cfg, OUT + "/packs"):
 		_api.log_warn("gc_campaign: the strikes cannot be filmed")
+		_film_looks = []
 		_film_done()
+		_curtain.lift()
 
 func _film_over(_filmed: int) -> void:
 	if _film.stopped():
 		_film_looks = []
+	_curtain.filming(false)
 	_to_menu(_film_done)
 
 func _film_done() -> void:
@@ -478,12 +692,21 @@ func _wounded_men() -> Dictionary:
 	return Mission.wounded(_bodies)
 
 func _watch_battle() -> void:
+	if _battle.has("looked") and _menu_up():          # the player went out by the game's own menu
+		if float(_battle["ended_at"]) < 0.0:
+			var last: Dictionary = _battle["raw"]
+			last["ended"] = "lost"
+			last["why"] = "called off by the player"
+			_judge_battle(last, true)
+		_leave_match()
+		return
 	var ws = _mission_system()
 	if ws == null:
 		if Time.get_ticks_msec() - int(_battle["started_ms"]) > 120000:
 			_api.log_warn("gc_campaign: no mission system after 2 min, falling back to auto-resolve")
 			_sure(false, "Defilade has a mission system 2 minutes after the start")
-			_finish_battle({})
+			_curtain.no_field(_battle.get("title", ""))
+			_leave_match()
 		return
 	var raw := _raw_state(ws[0], ws[1])
 	if str(raw["mission"]) != str(_battle["order"]["name"]):
@@ -516,6 +739,7 @@ func _watch_battle() -> void:
 			_mark("officers and reserve")
 			load(MOD_DIR + "ui/gc_duds.gd").new().watch(_api.get_game(), func(x): _api.log_info("gc_campaign: " + x))
 			_battle["officers"] = load(MOD_DIR + "ui/gc_officers.gd").new()
+			_battle["scouts"] = load(MOD_DIR + "ui/gc_scouts.gd").new()
 			_battle["rear"] = load(MOD_DIR + "ui/gc_rear.gd").start(_api.get_game(), ws[0], _battle["order"])
 			if _battle["rear"] == null and not _battle["order"]["purse"].is_empty():
 				_api.log_warn("gc_campaign: no economy or reserve in this version of Defilade, nobody can be called")
@@ -523,7 +747,13 @@ func _watch_battle() -> void:
 			var pits: Dictionary = load(MOD_DIR + "core/gc_pits.gd").dig(_api.get_game(), _battle["mission"])
 			if pits["dug"] + pits["left"] > 0:
 				_api.log_info("gc_campaign: tank pits %s" % JSON.stringify(pits))
+			_mark("bunkers")
+			var bunkers: Dictionary = load(MOD_DIR + "core/gc_strongpoint.gd").raise(_api.get_game(), _battle["mission"])
+			if bunkers["asked"] > 0:
+				_api.log_info("gc_campaign: bunkers %s" % JSON.stringify(bunkers))
+			_pause_menu()
 			_mark("the battle is running")
+			_curtain.lift()
 			if _journal != null:
 				_journal.listen(false)
 		if not _battle.get("lines", false):
@@ -536,6 +766,9 @@ func _watch_battle() -> void:
 			_bring_abreast(ws, float(raw["t"]))
 			_search_the_place(ws, float(raw["t"]))
 		_battle["t"] = float(raw["t"])
+		_battle["raw"] = raw
+		if _battle.get("rear") != null:
+			_battle["spent"] = _spent(_battle["rear"])
 		_wait_for_them()
 		_press_on(ws, float(raw["t"]))
 		_officers_work(raw)
@@ -588,18 +821,30 @@ func _watch_battle() -> void:
 			raw["why"] = f["why"]
 	if ended != "" and ended != "<null>":
 		if float(_battle["ended_at"]) < 0.0:
-			_battle["ended_at"] = Time.get_ticks_msec()
-			_battle["result"] = Mission.battle_result(raw, _battle["men_start"], _battle["roster"])
-			if rear != null:
-				rear.pulse()
-				_battle["result"].merge({"called": rear.on_field(), "points": rear.points(), "strikes": rear.flown})
-				_battle.erase("rear")
-			_write("last_result.json", _battle["result"])
-			_save_front()
-			_book_battle(_battle["result"])
-			_api.log_info("gc_campaign: battle over: %s (%s), surrendered: %s" % [ended, raw["why"], raw["captured"]])
-		elif Time.get_ticks_msec() - int(_battle["ended_at"]) > 5000:
+			_judge_battle(raw)
+		elif _seen_enough():
 			_leave_match()
+
+func _spent(rear) -> Dictionary:
+	return {"called": rear.on_field(), "points": rear.points(), "strikes": rear.flown}
+
+func _judge_battle(raw: Dictionary, gone := false) -> void:
+	## gone: the field is no longer there to be asked, what was seen last counts.
+	var rear = _battle.get("rear")
+	_battle["ended_at"] = Time.get_ticks_msec()
+	_orders_over()
+	_battle["result"] = Mission.battle_result(raw, _battle["men_start"], _battle["roster"])
+	if rear != null:
+		if not gone:
+			rear.pulse()
+			_battle["spent"] = _spent(rear)
+		_battle["result"].merge(_battle.get("spent", {}))
+		_battle.erase("rear")
+	_write("last_result.json", _battle["result"])
+	if not gone:
+		_save_front()
+	_book_battle(_battle["result"])
+	_api.log_info("gc_campaign: battle over: %s (%s), surrendered: %s" % [raw["ended"], raw["why"], raw["captured"]])
 
 func _hands_up() -> void:
 	## Defilade's own surrender (units/soldier.gd): they drop their weapons, raise their hands and are led off.
@@ -668,6 +913,9 @@ func _weather(war) -> void:
 				d["sky"] = int(FieldSky.SKIES.get(kind, 0))
 				d["left"] = 3600.0
 				sy.call("restore", d)
+	_veil_of(kind)
+
+func _veil_of(kind: String) -> void:
 	if FieldSky.VEIL.has(kind) and Veil != null and _veil == null:
 		var v: Array = FieldSky.VEIL[kind].duplicate()
 		if _api.get_game().get("snowfall") != null:
@@ -798,6 +1046,8 @@ func _officers_work(raw: Dictionary) -> void:
 	## Trenches of both sides, and our reserve while the officers command.
 	var o = _battle["officers"]
 	var mine: bool = _battle.get("mine", true)
+	for line in _battle["scouts"].tick(_api.get_game(), _battle["order"], not mine, float(raw["t"])):
+		_api.log_info("gc_campaign: " + line)
 	var taken: bool = raw["objectives"].any(func(x): return not x["optional"] and x["state"] == "done")
 	for name in o.tick(_api.get_game(), _battle["order"], mine, taken):
 		_api.log_info("gc_campaign: a trench is staked: " + name)
@@ -885,6 +1135,12 @@ func _say_who_leads() -> void:
 	_hint_until = Time.get_ticks_msec() + 4000
 
 func _process(_delta: float) -> void:
+	if _curtain == null:                # the windows are not built yet
+		return
+	if _phase in ["battle", "match", "leaving"]:          # nothing of ours lies over the game's own menu
+		_layer.visible = not load(MOD_DIR + "ui/gc_pause.gd").is_open(_api.get_game())
+	if _phase in ["battle", "match"] and _battle.has("looked") and not _curtain.up and _menu_up():
+		_curtain.back(_battle.get("title", ""))
 	if _phase == "battle":
 		_fold_card()
 		_watch_rear()
@@ -914,6 +1170,9 @@ func _foot_away(war) -> float:
 	return INF
 
 func _take_command(mine: bool) -> void:
+	if _phase == "match":
+		_lead_match(mine)
+		return
 	## Full control in every battle: without it the game's general of our side sends the squads off to points a kilometre away.
 	## The player commands from the first second; handed over to the officers (gc_lead.gd), everybody gets his order anew.
 	_battle["mine"] = mine
@@ -979,7 +1238,7 @@ func _give_up() -> void:
 	_quit.text = tx.t("Leave the field? The battle is lost")
 	_later(6.0, func():
 		_battle.erase("asked")
-		_quit.text = tx.t("End the battle"))
+		_quit.text = tx.t("Withdraw the troops" if _battle.get("match", false) else "End the battle"))
 
 const CARD_FIRST := 14000       # milliseconds: long enough to read two lines after DefiladeSE takes its own line away (5.5 s over the title)
 const CARD_AGAIN := 15000
@@ -1049,6 +1308,10 @@ func _mark_goals() -> void:
 
 func _leave_match() -> void:
 	_phase = "leaving"
+	if not _curtain.up:
+		_curtain.back(_battle.get("title", ""))
+		await get_tree().process_frame
+		await get_tree().process_frame
 	_mark("the field is left")
 	_ready_for.visible = false
 	_quit.visible = false
@@ -1058,12 +1321,14 @@ func _leave_match() -> void:
 	if _veil != null:
 		_veil.queue_free()
 		_veil = null
+	if _battle.get("dark", false):
+		load(MOD_DIR + "ui/gc_match_sky.gd").day_again()
 	Engine.time_scale = 1.0
 	_to_menu(func(): _finish_battle(_battle.get("result", {})))
 
 func _to_menu(then: Callable) -> void:
 	var g = _api.get_game()
-	if g and g.has_method("leave_match"):
+	if g and g.has_method("leave_match") and not _menu_up():
 		g.call("leave_match")
 		_api.log_info("gc_campaign: leave_match called")
 	_later(4.0, func():
@@ -1073,7 +1338,9 @@ func _to_menu(then: Callable) -> void:
 		if not shown and g and g.has_method("_quit_to_tester_menu"):
 			g.call("_quit_to_tester_menu")
 			_api.log_info("gc_campaign: _quit_to_tester_menu called")
-		then.call())
+		then.call()
+		if _phase == "menu":
+			_curtain.lift())
 
 func _book_battle(result: Dictionary) -> void:
 	## The outcome goes into the campaign and its save while the field is still on the screen: if Defilade falls on the way out, it stands.
@@ -1085,7 +1352,7 @@ func _book_battle(result: Dictionary) -> void:
 	if result.is_empty():
 		campaign.auto_resolve_pending()
 	else:
-		result["ground"] = _ground()
+		result["ground"] = {} if _battle.get("match", false) else _ground()       # another field, made by another generator
 		if campaign.submit_result(_battle["region"], result):
 			var sd = campaign.sim.showdown
 			load(MOD_DIR + "ui/gc_thanks.gd").fought(bool(sd.GRADES.get(str(sd.last.get("grade", "")), {}).get("good", false)))
@@ -1094,9 +1361,15 @@ func _book_battle(result: Dictionary) -> void:
 
 func _finish_battle(result: Dictionary) -> void:
 	_book_battle(result)
+	_drop_match()
+	_lead.position = Vector2(520, 11)
+	_quit.position = Vector2(384, 11)
+	_news.position = Vector2(520, 74)
+	_hint.position = Vector2(520, 52)
 	load(MOD_DIR + "ui/gc_rear.gd").show_again(_battle.get("hidden", {}))
 	load(MOD_DIR + "ui/gc_rear.gd").room_back(int(_battle.get("room", 0)))
 	_battle = {}
+	_layer.visible = true
 	_quit.visible = false
 	_lead.visible = false
 	_task.visible = false
@@ -1117,13 +1390,15 @@ func _tick() -> void:
 	if campaign == null:
 		return
 	if _journal != null:
-		_journal.tick(Time.get_ticks_msec(), "loading" if _phase == "battle" and not _battle.has("looked") else _phase)
+		_journal.tick(Time.get_ticks_msec(), "loading" if _phase in ["battle", "match"] and not _battle.has("looked") else _phase)
 		_journal.week(campaign, load(MOD_DIR + "core/gc_text.gd").lang)
 	_read_auto()
 	if _phase == "battle":
 		_watch_battle()
+	elif _phase == "match":
+		_watch_match()
 	elif _phase == "menu" and _root != null:
-		_toggle.visible = not _root.visible and _menu_up()
+		_door()
 		_automate()
 	if bool(_auto.get("shots", false)):
 		_shot()
@@ -1131,7 +1406,7 @@ func _tick() -> void:
 
 func _read_auto() -> void:
 	var p := OUT + "/auto.json"
-	if not FileAccess.file_exists(p):
+	if not OS.has_environment("GC_TEST") or not FileAccess.file_exists(p):          # our own test runs set it: a file left behind never takes a player's battle from him
 		_auto = {}
 		return
 	var d = JSON.parse_string(FileAccess.get_file_as_string(p))

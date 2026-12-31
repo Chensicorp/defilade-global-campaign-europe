@@ -297,13 +297,13 @@ func test_the_words_about_both_sides_are_honest() -> void:
 	w.add_army(foe, t, {"rifles": 8})
 	var mine: Array = [w.add_army("RUS", w.regions[t]["neighbors"][0], {"rifles": 30})]
 	var b: Dictionary = ops.balance("RUS", t, mine)
-	eq([b["theirs"], b["ours"]], [400, 1500])
+	eq([b["theirs"], b["ours"]], [160, 600])
 	check(absf(float(b["edge"]) - ops._defence(t, "RUS") / w.army_power(w.armies[mine[0]])) < 0.001, "measured as the odds measure it")
 	eq(b["why"], "guard" if c.sim.guard_at(t) >= w.hostile_power_in(t, "RUS") * c.sim.cover_at(t) else "ground")
 	var was: String = Tx.lang
 	for l in Tx.LANGS:
 		Tx.lang = l
 		var s: String = Say.balance(b)
-		check("400" in s and "1500" in s, s)
+		check("160" in s and "600" in s, s)
 		check(({"ru": "Но ", "en": "But ", "es": "Pero ", "uk": "Але "}[l] in s), "and why it is hard all the same: " + s)
 	Tx.lang = was

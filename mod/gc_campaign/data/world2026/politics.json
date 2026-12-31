@@ -4,7 +4,7 @@
   "default": {
    "mercy": 30,
    "zeal": 101,
-   "call_men": 600,
+   "call_men": 240,
    "call_stability": 50,
    "word": 0,
    "works": 0,
@@ -28,7 +28,7 @@
    "authoritarian": {
     "mercy": 0,
     "zeal": 75,
-    "call_men": 800,
+    "call_men": 320,
     "call_stability": 45,
     "word": 1,
     "friends": 1

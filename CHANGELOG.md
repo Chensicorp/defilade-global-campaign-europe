@@ -1,5 +1,29 @@
 # Changelog
 
+## 1.3.0
+
+- New separate game: A Power of Your Own. Take any of 60 countries in March 2027, with forces and an economy scaled from real figures and an invented leader. Build factories, power stations and military bases, run captured land, sign treaties, form unions, take vassals, buy land or start a war. You win with 25% or 50% of the map's economy, and there is no deadline. It has no story.
+- New: any number of games side by side, in every mode. A new campaign no longer erases the old one. Each game has its own autosave, the last five weeks and saves you name yourself.
+- Your attacks and defences are now ordinary Skirmish matches of Defilade, with its own rules, bases, lorries, reinforcements, tickets and panels. The enemy is led by Defilade's own Skirmish commander.
+- Raids and ambushes are still short special missions with one task, without bases or purchases.
+- You command every battle from the start. The officers take over only when you press the button, and you can take command back at any moment. The next battle is yours again. The card before a match also lets you choose to watch it: then you cannot take over.
+- When you hand over your side, Defilade's own commander leads it, the same one that leads the enemy.
+- One to one: a man on the map is a man on the field, and a tank is a tank. Whoever is lost in battle is missing from the army.
+- Bigger battles: our old limit is gone. A vanguard takes the field, and you call up the rest of your armies during the battle. Everything is paid for from the stores on the map, for you and for the enemy.
+- New: construction. Fortify your regions step by step, from trenches to machine-gun nests, mines and bunkers. They stand on the field when the battle comes.
+- New: drone crews on both sides.
+- Every region has its own field, and another one for each side of attack. Season, weather and the hour of the day reach the battle.
+- A loading screen covers the way from the map to the battle and back. Defilade's own menu works in battle, and its result screen leads back to the campaign map.
+- The campaign has its own line in Defilade's main menu.
+- The covered withdrawal is no longer a separate battle. "Withdraw the troops" ends a match, and whoever is alive goes home.
+- Campaigns started in earlier versions continue and move into the new list of saved games. Men and machines are counted anew once, so the numbers look smaller, but the strength of your armies stays the same. Update by deleting `mods\gc_campaign` and extracting the new archive. Tested on Defilade 0.1.283.
+
+### Known weak spots
+
+- In one of our test runs, at four times the speed, Defilade closed during the second battle in a row. We could not repeat it and do not know the cause. If it happens to you, the next start shows a file you can attach to a report.
+- If you load an older game and quit before ending a turn, the next start may open another of your games. Nothing is lost: load the one you want from the list.
+- Your officers can lose a hard battle. Lead the important ones yourself.
+
 ## 1.2.1
 
 - Campaigns started in earlier versions continue in this one. Update by deleting `mods\gc_campaign` and extracting the new archive. Tested on Defilade 0.1.281.

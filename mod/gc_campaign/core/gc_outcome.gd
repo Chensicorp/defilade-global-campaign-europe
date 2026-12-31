@@ -4,6 +4,7 @@ extends RefCounted
 ##   liberate  at war, more of the homeland is lost than foreign land is held: take all of it back
 ##   conquer   at war and holding foreign land: hold the homeland and take TAKE regions more
 ##   europe    the campaign of the common staff (gc_europe has its own ends)
+##   power     the game of its own for any country (gc_power): a share of the economy of the map, no last week
 ##   endure    at peace: come through the years of the crisis without losing the homeland
 ## The end comes with the aim reached, the fall of the country, the end of the war or the last week (WEEKS).
 ## With a campaign book (gc_home, "hold") the first aim is to stand: reach the last week with a stable country that keeps most of its
@@ -51,6 +52,10 @@ func _take(f: String) -> int:
 	return roundi(TAKE * most)
 
 func begin(f: String) -> void:
+	if sim.power.on():
+		if w.factions.has(f) and not w.factions[f].has("aim"):
+			w.factions[f]["aim"] = {"kind": "power", "start": 0, "own": 0, "need": 0, "until": 999999, "verdict": "", "card": {}, "fights": {}, "foes": [], "lost": []}
+		return
 	if w.factions.has(f) and w.factions.size() > 2:
 		sim.home.begin(f)
 		if w.factions[f].has("aim") and sim.home.active(f):
@@ -136,6 +141,8 @@ func verdict(f: String) -> String:
 	var a := aim(f)
 	if a.is_empty():
 		return ""
+	if sim.power.on():
+		return sim.power.verdict(f)
 	if sim.staff.on(f):
 		return sim.staff.verdict()          # the General Staff has its own ends
 	if sim.europe.me() == f and sim.europe.on():

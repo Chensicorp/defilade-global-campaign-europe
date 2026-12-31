@@ -7,6 +7,7 @@ extends RefCounted
 ## five minutes must not see the machines drive off alone because "their time has come".
 
 const Prep := preload("gc_prep.gd")
+const Drones := preload("gc_drones.gd")
 const FOOT_AFTER := 5.0
 const FOLLOW := 420.0           # metres: half of the foot is so near, now the armour drives to its line; it needs a third of their time
 const FOLLOW_AT := 150.0        # ... or so late
@@ -22,6 +23,7 @@ const LIFT_AGAIN := 40.0
 const GATHER := 480.0           # metres from the place: out of reach of tanks dug in there (they hit ours at 405 and less)
 const ABREAST := 370.0
 const APART_BY := 30.0          # metres between two machines
+const WIDEST := 360.0           # metres: twenty machines stand closer together, or the last ones would come up beside the field
 const GATHERED := 30.0
 const GATHER_MOST := 60.0       # seconds: then without the last one
 const TOLD_AGAIN := 15.0
@@ -88,6 +90,8 @@ static func plan(mission: Dictionary) -> Array:
 		# One group told once lay down in front of the last tank until its cartridges were gone (Donetsk): the others follow, and the word is repeated.
 		out.append({"group": hunters[i], "few": "ENEMY HOLDING FORCE", "all": garrison, "wait": HUNT_NEXT * i, "again": HUNT_AGAIN, "order": {"do": "PURSUE", "target": "ENEMY HOLDING FORCE"}})
 	for g in mission.get("groups", []):
+		if g["name"] == Drones.OURS:
+			out.append({"group": g["name"], "at": 0.0, "march": true, "order": g["auto"].duplicate()})
 		if goal != "" and g["name"] == "OUR GUNS":
 			for x in SHELLS:
 				out.append({"group": g["name"], "at": x[1], "close": x[0], "apart": APART, "march": true, "order": {"do": "FIRE MISSION", "place": goal}})
@@ -128,7 +132,7 @@ static func abreast(memory: Dictionary, units: Array, ids: Array, goal: Vector2,
 			var row := cars.duplicate()
 			row.sort_custom(func(a, b): return (a.get("pos") - goal).dot(aside) < (b.get("pos") - goal).dot(aside))
 			for i in row.size():
-				memory["slots"][int(row[i].get("id"))] = (i - (row.size() - 1) / 2.0) * APART_BY
+				memory["slots"][int(row[i].get("id"))] = (i - (row.size() - 1) / 2.0) * minf(APART_BY, WIDEST / row.size())
 			break
 	var place := func(u, far): return goal + back * far + aside * float(memory["slots"][int(u.get("id"))])
 	if memory["stage"] == "gather":

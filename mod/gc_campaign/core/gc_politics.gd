@@ -72,7 +72,7 @@ const FIRST_DILEMMA := 3
 const DILEMMA_EVERY := [4, 6]
 const DILEMMA_REPEAT := 26
 const AI_EVERY := 6
-const AI := {"mercy": 0.0, "zeal": 101.0, "call_men": 600.0, "call_stability": 45.0, "word": 0, "works": 0, "friends": 0}
+const AI := {"mercy": 0.0, "zeal": 101.0, "call_men": 240.0, "call_stability": 45.0, "word": 0, "works": 0, "friends": 0}
 
 var w = null
 var sim = null
@@ -242,7 +242,8 @@ func end_turn() -> void:
 			_stat(f, {"stability": sum(fd, "stability")})
 		_check_promise(f)
 		if _is_player(f):
-			_dilemma(f)
+			if not sim.power.on():
+				_dilemma(f)
 		elif (w.turn + absi(hash(f))) % AI_EVERY == 0:
 			_ai(f)
 
@@ -254,7 +255,7 @@ func facts(f: String) -> Dictionary:
 	var out := {"war": not w.enemies_of(f).is_empty(), "op": not sim.offensives.prepared_of(f).is_empty(), "failed": false, "success": false,
 		"promise": not promise_of(f).is_empty(), "aid": float(fd.get("aid_last", 0.0)) > 20.0,
 		"low_support": float(fd["war_support"]) < 45.0, "low_stability": float(fd["stability"]) < 45.0,
-		"few_men": float(fd["stock"]["manpower"]) < 600.0,
+		"few_men": float(fd["stock"]["manpower"]) < 240.0,
 		"hungry": w.armies_of(f).any(func(a): return float(a.get("sup", 1.0)) < 0.5)}
 	var d := last_operation(f)
 	if not d.is_empty():

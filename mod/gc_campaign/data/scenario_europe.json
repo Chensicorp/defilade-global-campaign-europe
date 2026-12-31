@@ -10,7 +10,7 @@
    "capital": "france_n",
    "stock": {
     "supply": 2400,
-    "manpower": 1600
+    "manpower": 640
    },
    "ai": true,
    "side": 0
@@ -21,7 +21,7 @@
    "capital": "moscow",
    "stock": {
     "supply": 2400,
-    "manpower": 2000
+    "manpower": 800
    },
    "ai": true,
    "side": 1

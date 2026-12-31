@@ -5,7 +5,11 @@ extends "gc_offensive_menu.gd"
 ##   open_embassy     another country: war, peace, pacts, secret operations (the actions come from gc_screen)
 ##   open_strikes     missiles and drones against the selected region and the best targets in reach
 ##   open_papers      long text: sources and authors
+##   open_saves       every campaign and every save on the disk (core/gc_saves.gd)
 
+const Saves := preload("../core/gc_saves.gd")
+
+signal load_wanted(path: String)
 signal clips_toggled(on: bool)
 signal film_wanted(seasons: int)
 
@@ -221,3 +225,108 @@ func open_papers(title: String, text: String) -> void:
 	rt.text = text
 	rt.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	list.add_child(rt)
+
+# ------------------------------------------------------------------ the saves
+
+const BOOKS := {"power": ["Своя держава", "A Power of Your Own"], "home": ["Оборона страны", "The Defence of the Country"], "staff": ["Генеральный штаб", "The General Staff"], "europe": ["Общий штаб Альянса", "The Common Staff of the Alliance"], "": ["Свободная игра", "Free play"]}
+
+var _can_save := false
+var _open_game := ""             # the campaign whose saves are all on the page
+var _sure := ""                  # what waits for a second click before it is deleted
+var _title := ""                 # the name being typed
+
+func open_saves(can_save: bool) -> void:
+	## can_save: false before the player has chosen a country, there is nothing of his to save yet.
+	_can_save = can_save
+	_open_game = campaign.slot
+	_draw_saves()
+
+func _draw_saves() -> void:
+	var was: int = _roll.scroll_vertical if is_instance_valid(_roll) else 0
+	_wipe()
+	var list := _sheet(Say.pick("Сохранения", "Saved games"), 860.0)
+	if _can_save:
+		var v := _v(_panel(list, CARD, GOLD, 12), 6)
+		_text(v, Say.pick("Сохранить игру: %s", "Save the game: %s") % _stand({"player": player, "turn": campaign.world.turn, "month": campaign.world.month, "year": campaign.world.year}), 16, GOLD)
+		var h := _h(v, 8)
+		var le := LineEdit.new()
+		le.placeholder_text = Say.pick("Название, если нужно", "A name, if you want one")
+		le.text = _title
+		le.max_length = 60
+		le.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		le.text_changed.connect(func(t): _title = t)
+		le.text_submitted.connect(func(_t): _save_now.call_deferred())
+		h.add_child(le)
+		_button(h, Say.pick("Сохранить", "Save"), _save_now, GOLD)
+		_text(v, Say.pick("Игра сохраняется и сама после каждого хода. Каждая кампания хранится отдельно, новая не стирает прежних.", "The game also saves itself after every turn. Each campaign is kept apart, a new one does not erase the others."), 13, DIM)
+	var games := Saves.games()
+	if games.is_empty():
+		_text(list, Say.pick("Сохранённых игр пока нет.", "There are no saved games yet."), 14, PALE)
+	for g in games:
+		_game_row(list, g)
+	(func(): if is_instance_valid(_roll): _roll.scroll_vertical = was).call_deferred()
+
+func _save_now() -> void:
+	if Saves.keep_as(campaign, _title):
+		_title = ""
+		_open_game = campaign.slot
+	_draw_saves()
+
+func _game_row(list: Control, g: Dictionary) -> void:
+	var now: Dictionary = g["saves"][0]
+	var ours: bool = g["slot"] == campaign.slot and _can_save
+	var v := _v(_panel(list, CARD, GOLD if ours else EDGE, 10), 4)
+	var h := _h(v, 8)
+	var about := _v(h, 0)
+	about.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text(about, _stand(now), 16, GOLD)
+	_text(about, "%s. %s" % [Say.pick(BOOKS[now["book"]][0], BOOKS[now["book"]][1]), _when(now)] if not now.has("broken") else _when(now), 13, DIM)
+	if ours:
+		_text(h, Say.pick("Идёт сейчас", "Being played"), 14, GOOD)
+	else:
+		_load_button(h, now)
+		_drop_button(h, g["slot"], Say.pick("Удалить", "Delete"), Say.pick("Удалить всю игру?", "Delete the whole game?"), func(): Saves.drop_game(g["slot"]))
+	var more: Array = g["saves"].slice(1)
+	if more.is_empty():
+		return
+	if _open_game != g["slot"]:
+		_button(v, Say.pick("Другие сохранения этой игры: %d", "Other saves of this game: %d") % more.size(), func():
+			_open_game = g["slot"]
+			_draw_saves())
+		return
+	for s in more:
+		var r := _h(v, 8)
+		var line := _v(r, 0)
+		line.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_text(line, "%s (%s)" % [s["title"], _low(_week(s))] if s["title"] != "" else _week(s), 14, Look.INK if s["kind"] == "save" else PALE)
+		_text(line, (Say.pick("Ваше сохранение", "Your save") if s["kind"] == "save" else Say.pick("Автосохранение", "Autosave")) + ". " + _when(s), 13, DIM)
+		_load_button(r, s)
+		_drop_button(r, s["path"], "✕", Say.pick("Удалить?", "Delete?"), func(): Saves.drop(s["path"]))
+
+func _load_button(h: Control, s: Dictionary) -> void:
+	_button(h, Say.pick("Загрузить", "Load"), func():
+		_close()               # first: the screen forgets this window, then shows the other campaign
+		load_wanted.emit(s["path"]), GOLD).disabled = s.has("broken")
+
+func _drop_button(h: Control, id: String, label: String, ask: String, f: Callable) -> void:
+	var asked := _sure == id
+	_button(h, ask if asked else label, func():
+		if asked:
+			f.call()
+		_sure = "" if asked else id
+		_draw_saves(), BAD if asked else DIM)
+
+func _stand(s: Dictionary) -> String:
+	return Say.pick("Файл повреждён", "The file is damaged") if s.has("broken") else "%s, %s" % [_country(s["player"]), _low(_week(s))]
+
+func _low(s: String) -> String:
+	return s.left(1).to_lower() + s.substr(1)
+
+func _week(s: Dictionary) -> String:
+	var when := Lang.date(s)
+	return "%s, %s" % [Say.pick("Неделя %d", "Week %d") % int(s["turn"]), when if Tx.lang == "en" else when.to_lower()]
+
+func _when(s: Dictionary) -> String:
+	## The player's own clock.
+	var t := Time.get_datetime_dict_from_unix_time(int(s["saved"]) + int(Time.get_time_zone_from_system()["bias"]) * 60)
+	return Say.pick("Сохранено %s", "Saved %s") % ("%02d.%02d.%d, %02d:%02d" % [t["day"], t["month"], t["year"], t["hour"], t["minute"]])

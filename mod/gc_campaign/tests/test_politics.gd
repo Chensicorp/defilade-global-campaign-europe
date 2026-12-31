@@ -38,17 +38,17 @@ func test_courses_reach_operations_and_battle() -> void:
 func test_the_battle_order_shows_politics() -> void:
 	var c = _new()
 	var a: Dictionary = c.world.armies_of("UKR")[0]
-	a["units"] = {"rifles": 30, "tank": 4, "artillery": 8}
+	a["units"] = {"rifles": 80, "tank": 4, "artillery": 8}
 	a["sup"] = 1.0
 	var foe: Dictionary = c.world.armies_of("RUS")[0]
 	foe["units"] = {"rifles": 60, "mg": 10, "at": 10}
 	foe["sup"] = 1.0
 	var b := {"region": a["region"], "attacker": "RUS", "defender": "UKR", "turn": 1, "defenders": [a["id"]], "attackers": [c.world.armies_of("RUS")[0]["id"]]}
-	var plain: int = c.bridge.battle_order(b, "UKR")["defenders"].size()
+	var plain: int = c.bridge.battle_order(b, "UKR")["men"]["player"]
 	c.sim.politics.set_course("UKR", "call", 1, true)
 	c.sim.politics.set_course("UKR", "works", 1, true)
 	var o: Dictionary = c.bridge.battle_order(b, "UKR")
-	check(o["defenders"].size() > plain, "full companies: %d > %d" % [o["defenders"].size(), plain])
+	check(int(o["men"]["player"]) > plain, "full companies, by men: a pair with a drone is two squads: %d > %d" % [int(o["men"]["player"]), plain])
 	var said := str(o["state"])
 	check(not said.contains("%") and (said.contains("the artillery fires more often") or said.contains("артиллерия стреляет чаще")), "and the player sees why, in words: " + said)
 

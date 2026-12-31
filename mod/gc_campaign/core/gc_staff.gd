@@ -45,7 +45,7 @@ const TALKS_QUIET := 1            # weeks without a change on the map before the
 const LAND_SLACK := 4             # regions fewer than at the start that still count as "the front holds"
 const GIFT := {"cash": 60.0, "knows": -8.0, "every": 4}
 const PARADE := {"cash": 50.0, "trust": 8.0, "every": 4}
-const HELP := {"cash": 50.0, "supply": 180.0, "manpower": 200.0}
+const HELP := {"cash": 50.0, "supply": 180.0, "manpower": 80.0}
 const BONUS := {"cash": 30.0, "loyal": 20.0, "every": 4}
 const SQUEEZE := {"share": 0.5, "loyal": -22.0, "every": 6}
 const FILM := {"cash": 25.0, "supply": 60.0}
@@ -64,7 +64,7 @@ const TURNED := 0.3               # a man won over still steals this much out of
 const POWER_ARMY := 78.0          # what the officers must think of us before we may try
 const POWER_DIRTY := 0.5
 const POWER_WEEKS := 36           # the new government has at least this long, even when it came late
-const VOLUNTEERS := 5000.0        # those who would not serve the old master
+const VOLUNTEERS := 2000.0        # those who would not serve the old master
 const CHEST := 1500.0
 const RETURN := {"talks": 12.0, "army": -8.0, "stability": -3.0, "every": 2}
 const RIOTS := -8.0
@@ -320,7 +320,7 @@ func _steal() -> void:
 		st["earned"]["schemes"] = float(st["earned"]["schemes"]) + got
 	st["week"] = got
 
-const WRITE_OFF := {"infantry": 0.011, "tank": 0.17, "ifv": 0.08, "artillery": 0.17}      # a man, a machine
+const WRITE_OFF := {"infantry": 0.0275, "tank": 0.5, "ifv": 0.25, "artillery": 0.5}      # a man, a machine
 
 func _write_off() -> void:
 	## One burnt tank, three written off: every loss at the front is money for the hydra.

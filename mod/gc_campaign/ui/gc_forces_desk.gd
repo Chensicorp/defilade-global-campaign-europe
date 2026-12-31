@@ -5,7 +5,7 @@ extends "gc_offensive_menu.gd"
 
 const Machines := preload("../core/gc_machines.gd")
 const ALL := ["people", "tank", "ifv", "artillery"]
-const STEPS := {"people": [50, 500], "tank": [1, 10], "ifv": [1, 10], "artillery": [1, 6]}
+const STEPS := {"people": [20, 100], "tank": [1, 5], "ifv": [1, 5], "artillery": [1, 3]}
 
 var army := ""                   # the army in hand
 var other := ""                  # where to and from: "" = the depot and the reserve, else an army next to it
@@ -69,7 +69,8 @@ func _build() -> void:
 	var box := _v(_plate, 8)
 	var head := _h(box, 8)
 	_text(head, Say.pick("ЛЮДИ И ТЕХНИКА", "MEN AND MACHINES"), 22, GOLD).size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	_text(head, Say.pick("На складах припасов: %s, помещается %s", "Supplies in the depots: %s, room for %s") % [num(float(campaign.world.factions[player]["stock"]["supply"])), num(campaign.sim.store_cap(player))], 14, DIM)
+	var have := num(float(campaign.world.factions[player]["stock"]["supply"]))
+	_text(head, Say.pick("На складах припасов: %s", "Supplies in the depots: %s") % have if campaign.sim.power.on() else Say.pick("На складах припасов: %s, помещается %s", "Supplies in the depots: %s, room for %s") % [have, num(campaign.sim.store_cap(player))], 14, DIM)
 	_button(head, "✕", _close)
 	var tabs := _h(box, 6)
 	for t in [["forces", Say.pick("Армии и склад", "Armies and the depot")], ["week", Say.pick("Что пришло и что потеряно", "What came and what was lost")]]:

@@ -269,6 +269,14 @@ func test_a_garrison_on_foot_strikes_back_in_time() -> void:
 	eq(when.call(["rifles", "rifles", "rifles", "mg"], false).has("any"), false, "not when the staff is sure")
 	eq(when.call(["rifles", "rifles", "rifles", "tanks"], true).has("any"), false)
 
+func test_the_general_of_defilade_leads_the_enemy_of_a_raid_and_not_of_an_ambush() -> void:
+	var led := func(type: String) -> Array:
+		var m: Dictionary = Mission.from_order({"name": "g", "type": type, "player": ["rifles", "at"], "enemy": ["apc", "rifles"] if type == "ambush" else ["rifles"], "late": ["mg"]})
+		check(m["triggers"].any(func(t): return t["then"].any(func(x): return x.get("send") == "THEIR RESERVE")), type + ": the reserve sets out")
+		return [m["rules"]["general"], m["groups"].filter(func(g): return g["side"] == "ENEMY" and not g.has("order")).map(func(g): return g["name"])]
+	eq(led.call("raid"), ["COUNTERATTACKS", ["THEIR RESERVE"]], "the guards hold the camp, the rest is his")
+	eq(led.call("ambush"), ["OFF", []], "he would lead the escort away from the road")
+
 func test_a_raid_goes_home_before_their_reserve() -> void:
 	var Lead = load("res://core/gc_lead.gd")
 	var m: Dictionary = Mission.from_order({"name": "r", "type": "raid", "player": ["rifles", "rifles"], "enemy": ["rifles"], "cover": ["mortar"], "late": ["rifles"]})

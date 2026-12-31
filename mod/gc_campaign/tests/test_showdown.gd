@@ -62,14 +62,21 @@ func test_every_wave_and_every_tank_counts() -> void:
 func test_the_player_picks_who_goes() -> void:
 	const State := preload("res://core/gc_battle_state.gd")
 	var have := {"rifles": 40, "mg": 6, "at": 4, "tank": 50, "ifv": 3, "artillery": 5}
-	var most: Dictionary = State.limits({"sup": 1.0, "squads": 1.0, "armour": 1.0, "guns": 1.0})
+	var full := {"sup": 1.0, "squads": 1.0, "armour": 1.0, "guns": 1.0}
+	var most: Dictionary = State.limits(full, have)
 	var own: Dictionary = State.force(have, most)
-	check(State.men_in(own) <= int(most["men"]) and State.men_in(own) > int(most["men"]) - 5, "as many as allowed: %d" % State.men_in(own))
-	eq([own["tank"], own["ifv"], own["artillery"]], [6, 3, 4], "no more than the limit, no more than there are, guns in pairs")
+	eq(int(most["all"]), 200, "Defilade's own limit and no other")
+	check(State.weight(own) <= 200 and State.weight(own) > 180, "as many as fit: %s" % own)
+	check(int(own["tank"]) > 6 and int(own["rifles"]) > 5 and int(own.get("artillery", 0)) % 2 == 0, "the army's own mix, guns in pairs: %s" % own)
+	var few := {"rifles": 9, "mg": 1, "tank": 11, "ifv": 4, "artillery": 6}
+	eq(State.force(few, State.limits(full, few)), few, "whoever has fewer than fit sends them all")
+	eq(int(State.force(few, State.limits({"sup": 0.3, "squads": 0.8, "armour": 0.5, "guns": 1.0}, few))["tank"]), 6, "half of the fuel, half of the tanks")
 	eq(State.force(have, most, {"rifles": 4, "mg": 1, "tank": 2}), {"rifles": 4, "mg": 1, "tank": 2}, "the player's word")
-	eq(int(State.force(have, most, {"rifles": 99, "tank": 99})["tank"]), 6, "the limit holds for him too")
+	var greedy: Dictionary = State.force(have, most, {"rifles": 20, "tank": 99})
+	eq([int(greedy["rifles"]), int(greedy["tank"])], [20, 20], "a hundred men leave room for twenty tanks")
+	check(State.weight(State.force(have, most, {"rifles": 99, "tank": 99, "artillery": 99})) <= 200, "the limit holds for him too")
 	check(not State.force(have, most, null, true).has("tank"), "on foot")
-	check(not State.limits({"sup": 0.1, "squads": 0.6, "armour": 0.0, "guns": 0.1}).get("tank", 0) > 0, "no fuel, no tanks")
+	check(not State.limits({"sup": 0.1, "squads": 0.6, "armour": 0.0, "guns": 0.1}, have).get("tank", 0) > 0, "no fuel, no tanks")
 	var c = _battle()
 	var got: Dictionary = c.set_force("poland_n", {"rifles": 2})
 	eq(got, {"rifles": 2})
@@ -83,10 +90,7 @@ func test_man_for_man() -> void:
 	r["wounded"] = {"BLUE": 4, "RED": 0}
 	c.bridge.apply_result(b, r)
 	eq(b["attacker_field"], {"came": 40, "dead": 10, "wounded": 4, "caught": 0}, "forty went in, thirty stand, four of them on stretchers")
-	var o: Dictionary = b["order"]
-	var all := int(o["battle"]["player"]["people"])
-	eq(all, int(o["men"]["player"]) * 10, "the field is the main sector, a tenth of the men")
-	eq(b["attacker_people_lost"], roundi(all * 10.0 / maxi(40, o["men"]["player"])) + roundi(all * 4.0 / maxi(40, o["men"]["player"])), "the rest of the battle went the same way")
+	eq([b["attacker_people_came"], b["attacker_people_lost"], b["attacker_people_wounded"]], [40, 14, 4], "and the army misses the fourteen, not a man more")
 
 func test_prisoners_are_not_dead() -> void:
 	var c = _battle()
@@ -234,7 +238,7 @@ func test_rout_and_withdrawal() -> void:
 	var c = _battle()
 	c.submit_result("poland_n", _result(false, 2, 35))
 	eq(c.sim.showdown.last["grade"], "rout")
-	eq(c.sim.showdown.last["men"][0]["field"], {"came": 40, "dead": 38, "wounded": 0, "caught": 0}, "the card tells it in men")
+	eq(c.sim.showdown.last["men"][0], {"came": 40, "dead": 38, "wounded": 0, "caught": 0, "machines": {}}, "the card tells it in men")
 	c = _battle()
 	var a: String = c.world.pending_battles[0]["attackers"][0]
 	var s := float(c.world.armies[a]["strength"])
@@ -309,7 +313,7 @@ func test_fighting_withdrawal_saves_the_army() -> void:
 	_sound(m)
 	c.submit_result("poland_n", _result(true, 20, 30))
 	eq(c.sim.showdown.last["grade"], "covered")
-	eq(c.sim.showdown.last["men"][0]["field"]["dead"], 20, "only those who stayed on the field are missing")
+	eq(c.sim.showdown.last["men"][0]["dead"], 20, "only those who stayed on the field are missing")
 	eq(b["winner"], "EAST", "the field is theirs all the same")
 
 func _sortie(kind: String):
@@ -761,7 +765,7 @@ func test_a_recruit_meets_fewer_of_them() -> void:
 	var full: Dictionary = foe.call()
 	c.world.difficulty = "recruit"
 	var few: Dictionary = foe.call()
-	check(few["enemy"] < full["enemy"] and few["player"] == full["player"], "%s -> %s" % [full, few])
+	check(few["enemy"] < full["enemy"] and few["player"] <= full["player"], "%s -> %s" % [full, few])
 
 func test_foot_against_armour_is_relieved_earlier() -> void:
 	var Bridge = load("res://core/gc_bridge.gd")
@@ -893,7 +897,7 @@ func test_the_crews_of_burnt_tanks_count() -> void:
 	r["gear"] = {"BLUE": {"tank": [2, 0], "ifv": [1, 1]}, "RED": {}}
 	c.bridge.apply_result(b, r)
 	eq([b["attacker_field"]["dead"], b["attacker_field"]["wounded"], b["attacker_field"]["crew"]], [0, 0, [2, 2]], "two tanks burnt: two men killed, two hurt, and none of the foot, who all came back")
-	check(int(b["attacker_people_lost"]) > 0 and int(b["attacker_people_wounded"]) > 0, "and the armies behind lose their crews")
+	eq([b["attacker_people_lost"], b["attacker_people_wounded"]], [4, 2], "and the army loses these four")
 
 func test_a_battle_is_worth_the_time() -> void:
 	## Hamburg: 96 of ours in the trench against 18, and nothing happened for eight minutes.
@@ -910,7 +914,11 @@ func test_a_battle_is_worth_the_time() -> void:
 		check(Bridge.worth(f["player"]) <= maxf(Bridge.SECTOR_LEAST, Bridge.STAND * Bridge.worth(f["enemy"])) + 5.0, "a sector, not the whole army: %s" % f)
 		eq(c.bridge.is_battle(b), Bridge.worth(f["enemy"]) >= Bridge.WORTH_LEAST, str(f["enemy"]))
 		eq(c.sim.showdown.clock_lines(b).size(), 2, "how long and how much of it to dig in")
-		check(float(b["order"]["beside"]) >= 1.0 and float(b["order"]["beside"]) <= 3.0, "a narrow sector does not make the battle smaller")
+		b["pick"] = c.bridge.State.available(w, [many])
+		var all: Dictionary = c.bridge.battle_order(b, "WEST")
+		check(c.bridge.State.weight(all["force"]["player"]) in range(195, 201), "but the player may send as many as Defilade takes")
+		eq(all["force"]["enemy"], f["enemy"], "and the enemy is the same, whatever he picks")
+		b.erase("pick")
 		var again: Dictionary = c.bridge.battle_order(b, "WEST")
 		eq(again["force"], f, "the same when the language changes")
 		if units["rifles"] == 12:       # poor odds on the card are poor odds on the field
@@ -996,8 +1004,6 @@ func test_an_attack_of_our_own_is_only_proposed() -> void:
 			continue
 		check(c.sim.showdown.odds(b, "RUS") >= c.sim.PUSH_ODDS, "a fair chance")
 		c.bridge.battle_order(b, "RUS")
-		var o: Dictionary = b["order"]
-		check(int(o["battle"]["player"]["people"]) < int(o["men"]["player"]) * float(o["beside"]) * 5.0, "few fight beside it: %s" % o["battle"])
 		var id: String = b["attackers"][0]
 		var before: Dictionary = c.world.armies[id].duplicate(true)
 		c.world.pending_battles = [b, b.duplicate(true)]        # the second one keeps the week from ending
@@ -1034,3 +1040,37 @@ func test_every_season_is_fought_on_the_field_the_places_were_measured_on() -> v
 	var now = load("res://core/gc_mission.gd").from_order(order)
 	order["map"] = "W2-1C3T-R1H1W1-F-ABCD"      # as a battle of 1.2.0 waits in a save
 	eq(load("res://core/gc_mission.gd").from_order(order)["map"], now["map"], "a battle waiting since 1.2.0 gets the same field")
+
+func test_the_card_before_a_match_counts_men_and_machines_only() -> void:
+	var Match = load("res://core/gc_match.gd")
+	var c = load("res://core/gc_campaign.gd").new()
+	c.new_game("res://data", "world2026/scenario_crisis2027.json", 3, "UKR")
+	c.tactical_battles = true
+	c.step([])
+	for i in 6:
+		if not c.world.pending_battles.is_empty(): break
+		c.step([])
+	var b: Dictionary = c.world.pending_battles.filter(func(x): return not x.has("sortie"))[0]
+	var sd = c.sim.showdown
+	var was: float = sd.match_odds(b, "UKR")
+	var plain: float = sd.odds(b, "UKR")
+	var had: bool = Match.on
+	Match.on = true
+	eq(sd.view(b, "UKR")["odds"], was, "a match: the armies alone")
+	Match.on = false
+	eq(sd.view(b, "UKR")["odds"], plain, "a mission: the map's own estimate")
+	Match.on = had
+	b["fort"] = int(b["fort"]) + 3
+	check(sd.odds(b, "UKR") != plain, "works count on the map")
+	eq(sd.match_odds(b, "UKR"), was, "and not in the match")
+	check(absf(sd.match_odds(b, "UKR") + sd.match_odds(b, "RUS") - 1.0) < 0.001, "both staffs count alike")
+	for id in b["attackers"] if b["attacker"] == "UKR" else b["defenders"]:
+		load("res://core/gc_machines.gd").put(c.world.armies[id], "tank", 60)
+	check(sd.match_odds(b, "UKR") > was, "more tanks, a better chance")
+	check(sd.match_odds(b, "UKR") < 0.7 and sd.match_odds(b, "RUS") > 0.3, "a match is never as good as decided")
+
+func test_a_match_offers_no_rearguard() -> void:
+	## Synelnykove: a won match gave the trenches away, because "Cover the withdrawal" had been pressed. A match has no clock to hold out for.
+	var card := FileAccess.get_file_as_string("res://ui/gc_battle_card.gd").replace("\r\n", "\n")
+	check(card.contains("	if not v[\"attack\"] and not real:"), "the button is for the missions only")
+	check(card.contains("	if real:\n		b.erase(\"delay\")"), "pressed in an old save: the match is an ordinary one")

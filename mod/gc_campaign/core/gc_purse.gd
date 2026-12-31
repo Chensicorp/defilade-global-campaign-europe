@@ -10,53 +10,55 @@ extends RefCounted
 const State := preload("gc_battle_state.gd")
 const Machines := preload("gc_machines.gd")
 const POINTS := 30.0          # points of Defilade for one supply of the map: 9000 points are 300 supplies
-const MOST := 9000.0          # the purse of Defilade's own front battles
+const MOST := 9000.0          # our own limit for a mission, where all of it lies ready at once; a match has none (points)
 const STRIKE_SUPPLY := 50     # what a strike costs on the map (gc_strikes.gd, the guided bomb)
-const MOST_STRIKES := 5
-const FRESH := 40             # men of the field the country's reserve can send into one battle, at most half of the reserve
-const ROOM := 200            # an army of this size is the largest choice in Defilade's own lobby ...
+const ROOM := Machines.SIDE  # an army of this size is the largest choice in Defilade's own lobby ...
 const FIELD := 450           # ... and this is the most it lets both sides together put on one map (army_cap.gd, MAP_MOST)
 const SPARE := 60            # there is always room for this much more than what stood there at the start
-const LENT := 4               # machines of a kind (on the field) from the depot and the armies next door
 
-## Defilade's unit -> what it takes from the army, in squads and machines of the field. Riders of an IFV are a rifle squad of ours.
+## Defilade's unit -> what it takes from the army, in squads and machines. Riders of an IFV are a rifle squad of ours.
 const TAKES := {
 	"rifles": {"rifles": 1}, "engineers": {"rifles": 1}, "support": {"rifles": 1}, "mg": {"mg": 1}, "at": {"at": 1}, "atgm": {"at": 1}, "manpads": {"at": 1},
 	"recon": {"recon": 1}, "snipers": {"recon": 1}, "mortar": {"mortar": 1}, "tanks": {"tank": 1}, "ifv": {"ifv": 1, "rifles": 1},
 	"artillery": {"artillery": 2}, "grad": {"artillery": 2},
 	"ammo_truck": {}, "digger": {}}         # no arm of the map: they cost supplies only
-static func of(w, b: Dictionary, player: String, road := Callable()) -> Dictionary:
+static func of(w, b: Dictionary, player: String, road := Callable(), key := "player") -> Dictionary:
 	## road(army) -> 0 when it is cut off (gc_logistics.army_level): then nobody comes from outside.
+	## key: "enemy" for the other side of the same battle, by the same law.
 	if b.has("sortie") or not b.has("order") or not w.factions.has(player):
 		return {}
 	var ids := _ours(b, player)
 	var have := State.available(w, ids)
-	var sent: Dictionary = b["order"].get("force", {}).get("player", {})
+	var sent: Dictionary = b["order"].get("force", {}).get(key, {})
 	var behind := {}
 	for k in have:
 		if int(have[k]) > int(sent.get(k, 0)):
 			behind[k] = int(have[k]) - int(sent.get(k, 0))
 	var here: Array = ids.filter(func(id): return w.armies.has(id))
 	if not here.is_empty() and (not road.is_valid() or here.any(func(id): return float(road.call(w.armies[id])) > 0.0)):
-		var fresh := mini(FRESH, int(float(w.factions[player]["stock"].get("manpower", 0.0)) * 0.5) / int(Machines.SCALE["people"]))
+		var fresh := int(float(w.factions[player]["stock"].get("manpower", 0.0)))
 		if fresh > 0:
 			behind["fresh"] = fresh
 		for k in Machines.KINDS:
 			var more := 0
 			for x in _lenders(w, b, player, k):
-				more += int(x[1]) / int(Machines.SCALE[k])
+				more += int(x[1])
 			if more > 0:
-				behind[k] = int(behind.get(k, 0)) + mini(more, LENT)
+				behind[k] = int(behind.get(k, 0)) + more
 	var stock := maxf(0.0, float(w.factions[player]["stock"]["supply"]))
 	var n := 0
 	if str(w.factions[player].get("movement", "")) == "":
 		var has: Dictionary = w.factions[player].get("strikes", {"mid": 2.0, "deep": 1.0})
-		n = clampi(mini(int(float(has.get("mid", 0.0))) + int(float(has.get("deep", 0.0))), int(stock / STRIKE_SUPPLY)), 0, MOST_STRIKES)
+		n = clampi(mini(int(float(has.get("mid", 0.0))) + int(float(has.get("deep", 0.0))), int(stock / STRIKE_SUPPLY)), 0, 99)
 	var points := floorf(minf(MOST, (stock - n * STRIKE_SUPPLY) * POINTS))
 	return {"supply": points, "strikes": n, "behind": behind}
 
+static func points(w, player: String) -> float:
+	## A match has its own prices for strikes and its own pace of lorries: all the stores are its purse, Skirmish knows no most.
+	return floorf(maxf(0.0, float(w.factions[player]["stock"]["supply"])) * POINTS)
+
 static func _lenders(w, b: Dictionary, player: String, kind: String) -> Array:
-	## [[army id or "" for the depot, machines of the map it can send]]: the depot, then half of what the free armies next door have.
+	## [[army id or "" for the depot, machines it can send]]: the depot, then half of what the free armies next door have.
 	var out := []
 	var depot := int(w.factions[player].get("park", {}).get("depot", {}).get(kind, 0))
 	if depot > 0:
@@ -73,7 +75,7 @@ static func _lenders(w, b: Dictionary, player: String, kind: String) -> Array:
 				near[r] = true
 	for id in w.armies:
 		var a: Dictionary = w.armies[id]
-		if a["faction"] == player and near.has(a["region"]) and not busy.has(id) and int(Machines.of(a).get(kind, 0)) / 2 >= int(Machines.SCALE[kind]):
+		if a["faction"] == player and near.has(a["region"]) and not busy.has(id) and int(Machines.of(a).get(kind, 0)) >= 2:
 			out.append([id, int(Machines.of(a)[kind]) / 2])
 	return out
 
@@ -114,34 +116,33 @@ static func men_of(rest: Dictionary, crews: Dictionary) -> int:
 		n += maxi(0, int(rest.get(k, 0))) * int(crews[k])
 	return maxi(0, n)
 
-static func spend(w, b: Dictionary, player: String, result: Dictionary) -> void:
-	## result["called"]: ids of the units that came on the field; result["points"]: points spent; result["strikes"]: strikes flown.
+static func spend(w, b: Dictionary, player: String, result: Dictionary, key := "player") -> void:
+	## result["called"]: ids of the units that came on the field; result["points"]: points spent; result["strikes"]: strikes flown;
+	## result["more"]: {men: heads, tank: machines ...} called in a match (gc_match.gd), which counts no units.
 	var points := maxf(0.0, float(result.get("points", 0.0)))
 	var flown := maxi(0, int(result.get("strikes", 0)))
 	if w.factions.has(player) and (points > 0.0 or flown > 0):
 		var fd: Dictionary = w.factions[player]
-		var cost := ceili(points / POINTS) + flown * STRIKE_SUPPLY
+		var cost := ceili(points / POINTS) + (0 if result.has("more") else flown * STRIKE_SUPPLY)          # in a match they are paid with points
 		fd["stock"]["supply"] = maxf(0.0, float(fd["stock"]["supply"]) - cost)
-		b["spent"] = {"supply": cost, "strikes": flown}
+		b["spent" if key == "player" else "spent_" + key] = {"supply": cost, "strikes": flown}
 		if flown > 0:
 			var has: Dictionary = fd.get_or_add("strikes", {"mid": 2.0, "deep": 1.0})
 			var near := mini(flown, int(float(has.get("mid", 0.0))))
 			has["mid"] = float(has.get("mid", 0.0)) - near
 			has["deep"] = maxf(0.0, float(has.get("deep", 0.0)) - (flown - near))
 	var more := force_of(result.get("called", []))
+	for k in result.get("more", {}):
+		more[k] = int(more.get(k, 0)) + int(result["more"][k])
 	if more.is_empty() or not b.has("order") or not b["order"].has("force"):
 		return
 	var order: Dictionary = b["order"]
-	var who: Dictionary = order["force"]["player"].duplicate()
+	var who: Dictionary = order["force"][key].duplicate()
 	for k in more:
 		who[k] = int(who.get(k, 0)) + int(more[k])
-	if not order.has("battle"):
-		order["battle"] = {"player": State.in_battle(w, _ours(b, player), order["force"]["player"], float(order.get("beside", 1.0)))}
-	var sent: Dictionary = order["battle"]["player"]
-	_bring(w, b, player, more, order["force"]["player"])
-	order["force"]["player"] = who
-	order["men"]["player"] = State.men_in(who)
-	order["battle"]["player"] = State.joined(w, _ours(b, player), sent, more)
+	_bring(w, b, player, more, order["force"][key])
+	order["force"][key] = who
+	order["men"][key] = State.men_in(who) + int(who.get("men", 0))
 
 static func _bring(w, b: Dictionary, player: String, more: Dictionary, sent: Dictionary) -> void:
 	## Whoever was called and is not of the armies here joins one of them: men out of the reserve, machines out of the depot or from next door.
@@ -154,16 +155,18 @@ static func _bring(w, b: Dictionary, player: String, more: Dictionary, sent: Dic
 	var fd: Dictionary = w.factions[player]
 	for k in more:
 		var short := int(more[k]) - maxi(0, int(have.get(k, 0)) - int(sent.get(k, 0)))
+		if k == "men":            # heads and not squads: all the foot of the armies here stands behind them
+			short = int(more[k]) - maxi(0, State.men_in(have) - State.men_in(sent))
 		if short <= 0:
 			continue
-		if State.SQUAD.has(k):
-			var n := mini(short * Machines.men_in(k), int(float(fd["stock"].get("manpower", 0.0))))
+		if k == "men" or State.SQUAD.has(k):
+			var n := mini(short * int(State.SQUAD.get(k, 1)), int(float(fd["stock"].get("manpower", 0.0))))
 			fd["stock"]["manpower"] = float(fd["stock"]["manpower"]) - n
 			if fd.has("park") and fd["park"].has("now"):
 				fd["park"]["now"]["men_new"] = float(fd["park"]["now"].get("men_new", 0.0)) + n
 			Machines._join(to, n)
 			continue
-		var need := short * int(Machines.SCALE[k])
+		var need := short
 		for x in _lenders(w, b, player, k):
 			var n := mini(need, int(x[1]))
 			if x[0] == "":

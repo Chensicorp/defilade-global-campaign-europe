@@ -144,6 +144,8 @@ static func person(p) -> String:
 		return ""
 	var ru := str(p.get("name_ru", ""))
 	var en := str(p.get("name", ""))
+	if Tx.lang == "uk" and p.has("name_uk"):
+		return str(p["name_uk"])
 	return ru if Tx.lang == "ru" and ru not in ["", "<null>"] else ("" if en == "<null>" else name(en))
 
 const MONTHS := ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]

@@ -39,6 +39,7 @@ var op_last := {}                # "op|country" -> turn, scenario operation cool
 var offensives := []             # [{...}] military operations under way (gc_offensive)
 var offensives_done := []        # the last finished ones, for the operations window
 var next_offensive := 0
+var power := {}                  # the game of its own for any country (gc_power.gd); {} = a campaign
 
 # ------------------------------------------------------------------ setup
 
@@ -107,6 +108,7 @@ func setup(unit_defs: Dictionary, region_data: Dictionary, scenario: Dictionary,
 	offensives_done = []
 	next_offensive = 0
 	frozen = []
+	power = {}
 	armies = {}
 	next_army = 1
 	for a in scenario.get("armies", []):
@@ -225,7 +227,7 @@ func set_owner(region: String, f: String) -> void:
 	r["taken_t"] = turn
 	r["taken_from"] = r["owner"]
 	r["owner"] = f
-	for k in ["dug_t", "siege", "siege_left", "pocket_t", "guard_t", "depot"]:
+	for k in ["dug_t", "siege", "siege_left", "pocket_t", "guard_t", "depot", "build", "calm"]:
 		r.erase(k)
 
 # ------------------------------------------------------------------ diplomacy
@@ -509,32 +511,70 @@ func next_step(from: String, to: String, faction: String) -> String:
 # ------------------------------------------------------------------ save / load
 
 func to_dict() -> Dictionary:
-	return {"version": SAVE_VERSION, "scale": Machines.SCALE["people"], "turn": turn, "month": month, "seed": seed,
+	return {"version": SAVE_VERSION, "scale": Machines.TEAM, "turn": turn, "month": month, "seed": seed,
 		"rng_state": str(rng.state), "units": units, "regions": regions, "factions": factions,
 		"armies": armies, "next_army": next_army, "wars": wars, "data_dir": data_dir, "pending_battles": pending_battles,
 		"log": log, "winner": winner, "year": year, "flags": flags, "scheduled": scheduled,
 		"events_done": events_done, "events_dir": events_dir, "player_events": player_events, "radiant": radiant, "operations": operations,
 		"hotspots": hotspots, "event_last": event_last, "op_last": op_last,
-		"offensives": offensives, "offensives_done": offensives_done, "next_offensive": next_offensive, "difficulty": difficulty, "frozen": frozen}
+		"offensives": offensives, "offensives_done": offensives_done, "next_offensive": next_offensive, "difficulty": difficulty, "frozen": frozen,
+		"power": power}
 
-func _old_numbers() -> void:
-	## Old saves count men in tenths of what stands on the map now (gc_machines.SCALE).
-	var k := float(Machines.SCALE["people"])
+func _old_numbers(scale: float) -> void:
+	## A save from before one man of the map was one man on the field (gc_machines.TEAM): counted anew once, the armies keep their squads and
+	## their strength. scale: what the save says, ten men of the map to a man on the field; 1.0: a save that did not count by heads yet.
+	var k := float(Machines.TEAM) / scale
+	var hulls := 1.0 / 3.0
 	for u in units.values():
 		if u is Dictionary and u.has("men"):
-			u["men"] = float(u["men"]) * k
-			u["cost"]["manpower"] = float(u["cost"]["manpower"]) * k
+			u["men"] = roundf(float(u["men"]) * k)
+			u["cost"]["manpower"] = roundf(float(u["cost"]["manpower"]) * k)
 	for r in regions.values():
 		if r.has("base_manpower"):
 			r["base_manpower"] = float(r["base_manpower"]) * k
+	for a in armies.values():
+		a.erase("people")           # they follow from the squads and the strength (gc_machines.men_of)
+		for kind in a.get("machines", {}):
+			a["machines"][kind] = ceili(int(a["machines"][kind]) * hulls - 0.001)
 	for f in factions.values():
-		f.erase("park")
-		f.erase("wear")
 		f["stock"]["manpower"] = roundf(float(f["stock"].get("manpower", 0.0)) * k)
 		if f.has("base_manpower"):
 			f["base_manpower"] = float(f["base_manpower"]) * k
 		if f.get("aid", {}).has("manpower"):
 			f["aid"]["manpower"] = float(f["aid"]["manpower"]) * k
+		if scale == 1.0:
+			f.erase("park")
+			f.erase("wear")
+			continue
+		if f.has("park"):
+			_old_park(f["park"], k, hulls)
+		_old_losses(f.get("losses", {}), k, hulls)
+		_old_losses(f.get("staff", {}).get("losses", {}), k, hulls)
+		for who in ["ours", "theirs"]:
+			_old_losses(f.get("aim", {}).get("card", {}).get(who, {}), k, hulls)
+		if f.get("giant", {}).has("men0"):
+			f["giant"]["men0"] = maxf(1.0, float(f["giant"]["men0"]) * k)
+
+static func _old_losses(l: Dictionary, k: float, hulls: float) -> void:
+	for kind in l:
+		l[kind] = roundf(float(l[kind]) * (k if kind == "infantry" else hulls))
+
+static func _old_park(p: Dictionary, k: float, hulls: float) -> void:
+	for store in ["depot", "reserve"]:
+		for kind in p.get(store, {}):
+			p[store][kind] = roundi(int(p[store][kind]) * hulls)
+	var over := {}          # one tank a week in the shop is a tank every third week, not none at all
+	for r in p.get("repair", []):
+		var n: float = float(r["n"]) * (k if r["kind"] == "people" else hulls) + float(over.get(r["kind"], 0.0))
+		r["n"] = int(n + 0.001)
+		over[r["kind"]] = n - int(r["n"])
+	p["repair"] = p.get("repair", []).filter(func(r): return int(r["n"]) > 0)
+	for week in [p.get("now", {})] + p.get("weeks", []):
+		for key in week:
+			if key.begins_with("men_"):
+				week[key] = roundf(float(week[key]) * k)
+			elif Machines.KINDS.any(func(kind): return key.begins_with(kind + "_")):
+				week[key] = roundf(float(week[key]) * hulls)
 
 func from_dict(d: Dictionary) -> void:
 	if int(d.get("version", 0)) != SAVE_VERSION:
@@ -564,8 +604,8 @@ func from_dict(d: Dictionary) -> void:
 			a.erase("machines")
 		armies[id] = a
 	next_army = int(d["next_army"])
-	if not d.has("scale"):
-		_old_numbers()
+	if float(d.get("scale", 1.0)) != float(Machines.TEAM):
+		_old_numbers(float(d.get("scale", 1.0)))
 	wars = d.get("wars", [])
 	_foes_mark = []
 	data_dir = str(d.get("data_dir", ""))
@@ -588,6 +628,7 @@ func from_dict(d: Dictionary) -> void:
 	next_offensive = int(d.get("next_offensive", 0))
 	difficulty = str(d.get("difficulty", "officer"))
 	frozen = d.get("frozen", [])
+	power = d.get("power", {})
 
 func apply_lang(lang: String) -> void:
 	## Region and country names in the interface language: name_en is kept, name_ru used when there is one, the other languages are found by the English.
@@ -603,9 +644,8 @@ func date_key() -> String:
 	## "2027-03": the month events use for their windows.
 	return "%04d-%02d" % [year, month]
 
-func save_json(path: String) -> bool:
-	## The order of the keys and every digit are kept: the week after a loaded save is the week it would have been.
-	return Saves.write(path, JSON.stringify(to_dict(), "\t", false, true))
+func save_json(path: String, title := "") -> bool:
+	return Saves.write(path, to_dict(), title)
 
 func load_json(path: String) -> bool:
 	var d: Dictionary = Saves.read(path, SAVE_VERSION)

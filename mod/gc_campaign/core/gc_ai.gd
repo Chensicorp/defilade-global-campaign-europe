@@ -35,6 +35,8 @@ func orders_for(faction: String) -> Array:
 	var out := []
 	choose_posture(faction)
 	sim.nation.ai_build(faction)
+	sim.works.ai_build(faction)
+	sim.estate.ai(faction)
 	out.append_array(recruit_orders(faction))
 	out.append_array(move_orders(faction))
 	# A movement only advances into the regions it claims (crisis2027/FORMAT.md, rule 1).
@@ -148,7 +150,7 @@ func recruit_orders(faction: String) -> Array:
 	if float(st["supply"]) > HEAVY_FROM and not sim.nation.active(faction):      # countries get their machines every week (gc_machines)
 		packs.append(HEAVY)
 	for p in packs:
-		var c: Dictionary = sim.cost_of(p)
+		var c: Dictionary = sim.price_of(faction, p)
 		if c["supply"] <= 0.0:
 			continue
 		var k := int(minf(floor(budget / c["supply"]), floor(manpower / maxf(1.0, c["manpower"]))))
@@ -168,7 +170,7 @@ func recruit_orders(faction: String) -> Array:
 	var best := ""
 	var worst := -INF
 	for id in w.regions_of(faction):
-		if not w.regions[id]["supplied"]:
+		if not w.regions[id]["supplied"] or not sim.estate.musters(id, pack):
 			continue
 		var gap: float = threat_at(id, faction) - w.power_in(id, faction)
 		if w.is_frontier(id, faction):

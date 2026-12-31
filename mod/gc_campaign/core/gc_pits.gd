@@ -10,6 +10,8 @@ const BACK := 28.0
 const APART := 16.0             # a pit is 5 m wide and 16 m long with its ramp
 const FLANK_FROM := [22, 9]             # past the eastern end of the trench
 const FLANK_STEP := [11.8, 10.8]        # across the way from the eastern entry
+const ROW := 9                   # so many side by side, the next ones behind them
+const ROW_BACK := 26.0
 const NEAR := 30.0              # a machine this close to its place gets the pit
 const TRIES := [[0, 0], [0, 6], [0, -6], [6, 0], [-6, 0], [0, 12], [8, 8], [-8, 8], [0, 18], [0, 24], [12, 16], [-12, 16]]
 
@@ -21,10 +23,12 @@ static func places(n: int, level: int, flank: bool, plan: Dictionary = Site.PLAN
 	var from := Site.end(plan["first"])
 	var out := []
 	for i in ahead:
-		var x := 1422.0 + (i - (ahead - 1) / 2.0) * APART
-		out.append([[x, snappedf(Site.behind(lines, x) + BACK, 0.1)], "APPROACH"])
+		var row := mini(ROW, ahead - i / ROW * ROW)
+		var x := 1422.0 + (i % ROW - (row - 1) / 2.0) * APART
+		out.append([[x, snappedf(Site.behind(lines, x) + BACK + ROW_BACK * (i / ROW), 0.1)], "APPROACH"])
 	for i in aside:
-		out.append([[from[0] + FLANK_FROM[0] + FLANK_STEP[0] * i, from[1] + FLANK_FROM[1] + FLANK_STEP[1] * i], "EAST ENTRY"])
+		var n_in := i % ROW
+		out.append([[from[0] + FLANK_FROM[0] + FLANK_STEP[0] * n_in - 0.68 * ROW_BACK * (i / ROW), from[1] + FLANK_FROM[1] + FLANK_STEP[1] * n_in + 0.73 * ROW_BACK * (i / ROW)], "EAST ENTRY"])
 	return out
 
 static func dig(game: Object, mission: Dictionary) -> Dictionary:

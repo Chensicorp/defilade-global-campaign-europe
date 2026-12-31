@@ -88,8 +88,8 @@ static func balance(b: Dictionary) -> String:
 	return t
 
 static func about(men: int) -> int:
-	## Foreign troops are known to the nearest hundred, here and on the map.
-	return maxi(100, roundi(men / 100.0) * 100)
+	## Foreign troops are known to the nearest ten, here and on the map.
+	return maxi(10, roundi(men / 10.0) * 10)
 
 static func debt(x: float) -> String:
 	return _of(x, [[40, "в порядке", "is in order"], [75, "увеличивает долг", "is running up debt"], [120, "сильно перегружена долгами", "is heavily burdened with debt"], [9999, "на грани банкротства", "is on the edge of bankruptcy"]])
@@ -191,7 +191,7 @@ const STATS := {
 	"stability": [8, "начнутся массовые беспорядки", "недовольство вырастет", "в стране станет спокойнее", "протесты прекратятся", "mass unrest will begin", "discontent will grow", "the country will become calmer", "the protests will end"],
 	"war_support": [8, "готовность воевать резко снизится", "готовность воевать снизится", "готовность воевать вырастет", "готовность воевать сильно вырастет", "willingness to fight will fall sharply", "willingness to fight will fall", "willingness to fight will grow", "willingness to fight will grow greatly"],
 	"supply": [120, "уйдёт большая часть запасов", "уйдёт часть запасов", "запасы пополнятся", "запасы сильно пополнятся", "most of the supplies will be used", "some supplies will be used", "supplies will grow", "supplies will grow greatly"],
-	"manpower": [400, "понадобятся тысячи людей", "понадобятся люди", "придёт пополнение", "придёт большое пополнение", "thousands of men will be needed", "men will be needed", "replacements will arrive", "many replacements will arrive"],
+	"manpower": [160, "понадобятся сотни людей", "понадобятся люди", "придёт пополнение", "придёт большое пополнение", "hundreds of men will be needed", "men will be needed", "replacements will arrive", "many replacements will arrive"],
 	"debt": [10, "долг сильно сократится", "долг сократится", "долг вырастет", "долг сильно вырастет", "the debt will shrink greatly", "the debt will shrink", "the debt will grow", "the debt will grow greatly"],
 	"majority": [8, "правительство потеряет много голосов в парламенте", "правительство потеряет часть голосов в парламенте", "правительство получит новые голоса в парламенте", "правительство получит много новых голосов в парламенте", "the government will lose many votes in parliament", "the government will lose some votes in parliament", "the government will gain votes in parliament", "the government will gain many votes in parliament"],
 	"weariness": [4, "усталость от войны сильно уменьшится", "усталость от войны уменьшится", "усталость от войны вырастет", "усталость от войны сильно вырастет", "war weariness will fall sharply", "war weariness will ease", "war weariness will grow", "war weariness will grow sharply"]}

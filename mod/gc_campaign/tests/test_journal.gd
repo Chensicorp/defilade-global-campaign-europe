@@ -156,6 +156,6 @@ func test_the_note_shows_the_file_until_it_is_closed() -> void:
 
 func test_every_way_into_a_battle_is_marked() -> void:
 	var src := FileAccess.get_file_as_string("res://main.gd")
-	var go := src.get_slice("func _fight_next", 1).get_slice("\nfunc ", 0)
+	var go := src.get_slice("func _begin_battle", 1).get_slice("\nfunc ", 0)
 	check(go.find("listen(true)") < go.find("\"_start_match\"") and go.find("listen(true)") > 0, "it listens before Defilade takes the match")
 	check(src.count("listen(false)") == 2, "and stops when the battle runs, or when it never came")

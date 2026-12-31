@@ -32,6 +32,7 @@ const AUTOCRAT := 0.25             # authoritarian regimes slowly warm to war ag
 const AUTOCRAT_CAP := 60.0
 
 var w = null
+var pacts = null                 # gc_pacts: in the game of its own the rulers decide there, not here
 
 func _init(world) -> void:
 	w = world
@@ -111,6 +112,8 @@ func ready_for_war(f: String) -> bool:
 
 func has_target(f: String) -> bool:
 	## Someone we would attack once ready (used by the AI to mobilise in advance).
+	if pacts != null and pacts.on():
+		return pacts.wants_war(f)
 	for t in neighbours(f):
 		if war_reason(f, t) != "":
 			return true
@@ -135,6 +138,11 @@ func _tension() -> void:
 const NO_FRONT_PEACE := 26       # turns without any contact after which two AI states end a war they cannot fight
 
 func end_turn() -> void:
+	if pacts != null and pacts.on():
+		_contacts()
+		if w.turn % CHECK_EVERY == 0:
+			_no_front_peace()
+		return
 	_tension()
 	_contacts()
 	if w.turn % CHECK_EVERY != 0:
@@ -257,6 +265,8 @@ func _name(f: String) -> String:
 	return str(w.factions.get(f, {}).get("name", f))
 
 func can_declare(f: String, target: String) -> Dictionary:
+	if pacts != null and pacts.on():
+		return pacts.can_declare(f, target)
 	if not w.factions.has(target) or target == f or not w.factions[target]["alive"]:
 		return _r(false, Tx.t("No such country"))
 	if w.at_war(f, target):
@@ -269,6 +279,8 @@ func can_declare(f: String, target: String) -> Dictionary:
 	return _r(true, Tx.t("War over our land in %s") % _name(target) if just else Words.pick("Повода для войны нет. Такое решение вызовет недовольство внутри страны.", "There are no grounds for war. Such a decision will cause discontent at home."))
 
 func declare(f: String, target: String) -> Dictionary:
+	if pacts != null and pacts.on():
+		return pacts.declare(f, target)
 	var c := can_declare(f, target)
 	if not c["ok"]:
 		return c
@@ -280,6 +292,8 @@ func declare(f: String, target: String) -> Dictionary:
 	return _r(true, Tx.t("%s declares war on %s") % [_name(f), _name(target)])
 
 func offer_peace(f: String, enemy: String) -> Dictionary:
+	if pacts != null and pacts.on():
+		return pacts.offer(f, enemy, {"kind": "peace", "terms": "line"})
 	## The enemy accepts unless its people still back the war (gc_nation.ACCEPT_PEACE) and it is winning.
 	if not w.at_war(f, enemy):
 		return _r(false, Tx.t("Not at war with %s") % _name(enemy))
@@ -320,6 +334,8 @@ func join(f: String, al: String) -> Dictionary:
 	return _r(true, Tx.t("%s joins %s") % [_name(f), Tx.t(al)])
 
 func leave(f: String) -> Dictionary:
+	if pacts != null and pacts.on():
+		return pacts.leave(f)
 	var al: String = w.alliance_of(f)
 	if al == "":
 		return _r(false, Tx.t("Not in an alliance"))

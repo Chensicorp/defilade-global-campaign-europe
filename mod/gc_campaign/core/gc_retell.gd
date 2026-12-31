@@ -36,6 +36,8 @@ const SAID := [
 	["Счета арестованных генералов конфискованы, на эти деньги закуплены припасы для армии", "The accounts of the arrested generals have been confiscated, and the money has bought supplies for the army"],
 	["Наши войска оставили регион: %s", "Our troops have left the region: %s"],
 	["Наши войска заняли регион: %s", "Our troops have occupied the region: %s"],
+	["%s: построено «%s»", "%s: %s, finished"], ["Окопы", "Trenches"], ["Окопы и проволока", "Trenches and wire"], ["Две линии окопов", "Two trench lines"],
+	["Пулемётные гнёзда и мины", "Machine-gun nests and mines"], ["Бункеры", "Bunkers"],
 	["В столице прошли беспорядки, на улицы вывели солдат", "There were riots in the capital, and soldiers were brought onto the streets"],
 	["В столице прошли беспорядки. Президент требует от вас объяснений", "There were riots in the capital. The president demands an explanation from you"],
 	["Проверка отдела закончена, нарушения устранены: %s", "The inspection of the department is complete, and the violations have been dealt with: %s"],

@@ -185,6 +185,7 @@ static func theme() -> Theme:
 	t.set_stylebox("normal", "LineEdit", box(ink("FIELD"), EDGE))
 	t.set_stylebox("focus", "LineEdit", box(Color(0, 0, 0, 0), RED))
 	t.set_color("font_color", "LineEdit", PEN)
+	t.set_color("font_placeholder_color", "LineEdit", FAINT)
 	t.set_color("caret_color", "LineEdit", INK)
 	t.set_stylebox("slider", "HSlider", box(ink("GROOVE"), EDGE, 3, 0))
 	t.set_stylebox("grabber_area", "HSlider", box(HEAD, HEAD, 3, 0))

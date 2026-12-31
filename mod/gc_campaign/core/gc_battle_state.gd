@@ -15,7 +15,8 @@ const FUEL_MIN := 0.2       # below this no vehicle moves
 const AMMO := 0.12           # stores an ordinary battle shoots away; one fought in Defilade by its length, up to 0.2
 const TROPHY := 0.3         # stores won with a destroyed enemy of equal size
 
-const Machines := preload("gc_machines.gd")                 # LIMIT: what one side can bring to one battle, men and machines
+const Machines := preload("gc_machines.gd")                 # SIDE: what one side can bring to one battle, men and machines together
+const Drones := preload("gc_drones.gd")
 const PER_SQUAD := {"tank": 1, "ifv": 1, "artillery": 2}    # machines in one squad of Defilade (units.json "hulls")
 
 const SQUAD := Machines.SQUAD                               # men in one squad of Defilade
@@ -33,65 +34,65 @@ static func men_of(w, army_ids: Array, kind: String) -> int:
 				n += float(Machines.men_of(a)) * float(a["units"].get(kind, 0)) * float(w.units[kind]["men"]) / all
 	return int(floor(n + 0.001))
 
-static func limits(cond: Dictionary, share := 1.0) -> Dictionary:
-	## The most one side can put on the field: {men, tank, ifv, artillery}; the battle around it is Machines.SCALE times bigger. An army without stores, or a badly prepared attack, sends less;
-	## a country that called up its reserves or put its works on war production can send somewhat more than Machines.LIMIT.
-	var out := {"men": int(round(Machines.to_field("people", int(Machines.LIMIT["people"])) * clampf(share * float(cond.get("squads", 1.0)), 0.0, 1.5)))}
+const SMALL := {"men": 100, "tank": 6, "ifv": 6, "artillery": 4}     # an army short of stores still finds enough for its share of so many
+
+static func limits(cond: Dictionary, have: Dictionary, share := 1.0) -> Dictionary:
+	## The most one side can put on the field: {men, tank, ifv, artillery} of each and "all" of them together (weight()). "all" is Defilade's own limit, a badly prepared attack (`share`) brings less of it. Nothing else holds back
+	## what the armies have but their stores: without fuel the machines stay behind, without shells the guns.
+	var part := clampf(share, 0.0, 1.0)
+	var out := {"all": int(round(Machines.SIDE * part)), "men": int(round(maxi(int(SMALL["men"]), mini(men_in(have), Machines.SIDE)) * clampf(part * float(cond.get("squads", 1.0)), 0.0, 1.5)))}
 	for k in PER_SQUAD:
-		out[k] = int(round(Machines.to_field(k, int(Machines.LIMIT[k])) * clampf(share, 0.0, 1.0) * share_of(cond, k)))
+		out[k] = int(round(maxi(int(SMALL[k]), int(have.get(k, 0))) * part * share_of(cond, k)))
+	return out
+
+static func weight(who: Dictionary) -> int:
+	## What they take of the room on the field, in men.
+	var n := men_in(who)
+	for k in PER_SQUAD:
+		n += int(who.get(k, 0)) * int(Machines.WEIGHS[k])
+	return n
+
+static func fit(have: Dictionary, most: Dictionary) -> Dictionary:
+	## The limits of a side that has more than finds room: less of everything, the army's own mix.
+	var came := {}
+	for k in PER_SQUAD:
+		came[k] = mini(int(have.get(k, 0)), int(most[k]))
+	var n: int = mini(men_in(have), int(most["men"])) + weight(came)
+	var room := int(most.get("all", n))
+	if n <= room:
+		return most
+	var out := {"all": room, "men": int(floor(mini(men_in(have), int(most["men"])) * float(room) / n))}
+	for k in PER_SQUAD:
+		out[k] = int(floor(int(came[k]) * float(room) / n))
 	return out
 
 static func available(w, army_ids: Array) -> Dictionary:
 	## Whole squads and machines the armies on the spot can put on the field: {rifles: squads ..., tank: machines ...}.
 	var out := {}
 	for k in SQUAD:
-		var n := men_of(w, army_ids, k) / Machines.men_in(k)
+		var n := men_of(w, army_ids, k) / int(SQUAD[k])
 		if n > 0:
 			out[k] = n
+	var crews := Drones.crews(int(out.get("rifles", 0))) if not out.has("recon") else 0
+	if crews > 0:       # some of the riflemen serve the drones
+		out["rifles"] = int(out["rifles"]) - crews
+		out["recon"] = crews
 	for k in PER_SQUAD:
 		var n := 0
 		for id in army_ids:
 			if w.armies.has(id):
 				n += int(Machines.of(w.armies[id]).get(k, 0))
 		if n > 0:
-			out[k] = Machines.to_field(k, n)
+			out[k] = n
 	return out
 
-static func in_battle(w, army_ids: Array, who: Dictionary, beside := 1.0) -> Dictionary:
-	## Those on the field stand for the whole battle: {people, tank, ifv, artillery} of the map, never more than the armies have.
-	## beside: how many more stand for them where the sector was made narrow for a fair fight (gc_bridge._beside).
-	var out := {"people": int(men_in(who) * int(Machines.SCALE["people"]) * beside)}
-	for k in PER_SQUAD:
-		var n := 0
-		for id in army_ids:
-			if w.armies.has(id):
-				n += int(Machines.of(w.armies[id]).get(k, 0))
-		if int(who.get(k, 0)) > 0:
-			out[k] = mini(n, int(int(who[k]) * int(Machines.SCALE[k]) * beside))
-	return at_most(w, army_ids, out)
-
-static func at_most(w, army_ids: Array, sent: Dictionary) -> Dictionary:
-	## Nobody loses more than he has: {people, tank ...} of the map cut down to the men and machines the armies have now.
-	var out := {}
-	for k in sent:
-		var n := 0
-		for id in army_ids:
-			if w.armies.has(id):
-				n += Machines.men_of(w.armies[id]) if k == "people" else int(Machines.of(w.armies[id]).get(k, 0))
-		out[k] = mini(int(sent[k]), n)
-	return out
-
-static func joined(w, army_ids: Array, sent: Dictionary, more: Dictionary) -> Dictionary:
-	## The same battle with the squads and machines called up during it. They stand for themselves only (Machines.SCALE), not for those who
-	## fight beside the sector: multiplied like the rest, 102 men on the field were 1918 of the map, more than both armies had (Valencia).
-	var called := {"people": men_in(more)}
-	for k in PER_SQUAD:
-		called[k] = int(more.get(k, 0))
-	var out := sent.duplicate()
-	for k in called:
-		if called[k] > 0:
-			out[k] = int(out.get(k, 0)) + called[k] * int(Machines.SCALE[k])
-	return at_most(w, army_ids, out)
+static func at_most(w, army_ids: Array, n: int, kind := "people") -> int:
+	## Nobody loses more than he has: men or machines cut down to those the armies have now.
+	var has := 0
+	for id in army_ids:
+		if w.armies.has(id):
+			has += Machines.men_of(w.armies[id]) if kind == "people" else int(Machines.of(w.armies[id]).get(kind, 0))
+	return mini(n, has)
 
 static func thin(factor: float) -> float:
 	## Share of the defenders who stand where the player strikes: he picks the place, they have the whole front to hold. The better the
@@ -103,7 +104,7 @@ static func part_of(have: Dictionary, most: Dictionary, share: float) -> Diction
 	## The limit for a side that sends only a part of those it could send.
 	if share >= 1.0:
 		return most
-	var out := {"men": int(ceil(mini(men_in(have), int(most["men"])) * share))}
+	var out := {"all": int(most.get("all", Machines.SIDE)), "men": int(ceil(mini(men_in(have), int(most["men"])) * share))}
 	for k in PER_SQUAD:
 		out[k] = int(ceil(mini(int(have.get(k, 0)), int(most[k])) * share))
 	return out
@@ -111,7 +112,10 @@ static func part_of(have: Dictionary, most: Dictionary, share: float) -> Diction
 static func force(have: Dictionary, most: Dictionary, wish = null, on_foot := false) -> Dictionary:
 	## Who goes: the player's wish where there is one, else the army's own mix; never more than there is or than the limit allows.
 	var out := {}
-	var room := int(most["men"])
+	if wish == null:
+		most = fit(have, most)
+	var whole := int(most.get("all", Machines.SIDE))
+	var room := mini(int(most["men"]), whole)
 	if wish == null:
 		var total := 0
 		for k in SQUAD:
@@ -120,6 +124,8 @@ static func force(have: Dictionary, most: Dictionary, wish = null, on_foot := fa
 		wish = {}
 		for k in SQUAD:
 			wish[k] = int(ceil(int(have.get(k, 0)) * part)) if k != "rifles" else int(have.get(k, 0))
+		if int(have.get("recon", 0)) > 0:       # one to strike and one to look, where there are men enough for it
+			wish["recon"] = mini(maxi(int(wish["recon"]), 2), mini(room, total) / Drones.MEN_A_CREW)
 		for k in PER_SQUAD:
 			wish[k] = int(most[k])
 	for k in ["mg", "at", "recon", "mortar", "rifles"]:       # the rifles fill what is left
@@ -128,7 +134,7 @@ static func force(have: Dictionary, most: Dictionary, wish = null, on_foot := fa
 			out[k] = n
 			room -= n * int(SQUAD[k])
 	for k in PER_SQUAD:
-		var n := 0 if on_foot else clampi(int(wish.get(k, 0)), 0, mini(int(have.get(k, 0)), int(most[k])))
+		var n := 0 if on_foot else clampi(int(wish.get(k, 0)), 0, mini(mini(int(have.get(k, 0)), int(most[k])), maxi(0, whole - weight(out)) / int(Machines.WEIGHS[k])))
 		n -= n % int(PER_SQUAD[k])
 		if n > 0:
 			out[k] = n

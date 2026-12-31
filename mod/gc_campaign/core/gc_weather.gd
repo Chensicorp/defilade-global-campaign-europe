@@ -73,6 +73,16 @@ func at(region: String, turn := -1) -> String:
 		turn = w.turn
 	return _pick(_table(region, turn), _roll(region, turn))
 
+const MORNING := 6.7               # at 6 and 19 the field is half as bright as by day and next to black on a dark ground
+const NOON := 12.0
+const EVENING := 18.3
+
+func hour(region: String) -> float:
+	## The hour a battle of this week begins at, the same however often it is asked. A turn is a week, so the map itself has no hour: three
+	## battles in ten start at first or last light, the others by day. No nights: Defilade can (core/gc_match.gd), but its night is black.
+	var x := _roll(region, w.turn, "|hour|" + region)
+	return MORNING if x < 0.15 else EVENING if x < 0.3 else NOON
+
 func effect(region: String, key: String) -> float:
 	return float(KINDS[at(region)][key])
 

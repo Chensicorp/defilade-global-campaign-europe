@@ -1,6 +1,5 @@
 extends RefCounted
-## Men, tanks, IFVs and guns in real numbers. What is played in Defilade is the main sector of a bigger battle: SCALE of the men and
-## machines of the battle stand behind each one on the field, to_field() and to_map() go there and back. Everything else is in numbers of the map.
+## Men, tanks, IFVs and guns one by one: whoever goes to a battle stands on the field of Defilade, whoever falls there is written off here.
 ##   army["people"]    foot soldiers, whole. army["strength"] follows from it: people / establishment(army). Crews belong to their machines.
 ##   army["machines"]  {tank | ifv | artillery: whole machines}. army["units"][kind] follows from it (platoons, rounded up).
 ##   people(ids), write_off_people(ids, n, wounded)    count(ids, kind), write_off(ids, kind, n, field_ours)
@@ -16,25 +15,28 @@ extends RefCounted
 
 const Tx := preload("gc_text.gd")
 const Words := preload("gc_staff_words.gd")
-const SCALE := {"people": 10, "tank": 3, "ifv": 3, "artillery": 3}
-const SQUAD := {"rifles": 5, "mg": 3, "at": 3, "mortar": 4, "recon": 4}     # men in a squad on the field; a unit of the map is SCALE times that
+const SQUAD := {"rifles": 5, "mg": 3, "at": 3, "mortar": 4, "recon": 4}     # men in a squad of Defilade
+const TEAM := 4                  # such squads in one infantry unit of the map: an army of the start is 100 to 200 men, one side of an ordinary Skirmish
 const SQUAD_ANY := 4
-const SQUAD_MEAN := 44.0         # men in a squad on average
+const SQUAD_MEAN := 4.4 * TEAM   # men in an infantry unit on average
 const HEALED := 0.3              # of those lost in a battle settled by the staff: wounded who will return
 const HEAL_WEEKS := 5
-const MAN_NEW := 0.8             # supplies to arm a man of a new squad ...
-const MAN_FILL := 0.4            # ... and one who fills a gap
+const MAN_NEW := 2.0             # supplies to arm a man of a new squad ...
+const MAN_FILL := 1.0            # ... and one who fills a gap
 const FAVOUR := 0.4              # share of the works the player can turn to one kind
 const KINDS := ["tank", "ifv", "artillery"]
-const PER := {"tank": 30, "ifv": 30, "artillery": 18}       # machines in one unit of the map
-const LIMIT := {"tank": 18, "ifv": 18, "artillery": 12, "people": 1000}   # what a side can bring into one battle, played or not
-const FULL := {"tank": 60, "ifv": 60, "artillery": 36}      # an army gets no more than this from the depot
-const ISSUE := {"tank": 4.0, "ifv": 2.7, "artillery": 4.0}    # supplies to put one into service
+const PER := {"tank": 10, "ifv": 10, "artillery": 6}       # machines in one unit of the map
+const SIDE := 200                 # the most one side puts on the field: the largest army of Defilade's own lobby (logistics/army_cap.gd, SIZES). The one limit of a
+                                  # battle, played or not; fewer come only when the armies have fewer or lack stores (gc_battle_state.gd)
+const THROUGH := 2 * SIDE         # ... and as many again are called up behind them before it is over: so many of a side a battle settled by the staff reaches
+const WEIGHS := {"tank": 5, "ifv": 5, "artillery": 4}       # what a machine takes of it, in men: three carriers with their riders were 15 in the game's own count
+const FULL := {"tank": 20, "ifv": 20, "artillery": 12}      # an army gets no more than this from the depot
+const ISSUE := {"tank": 12.0, "ifv": 8.0, "artillery": 12.0}    # supplies to put one into service
 const KEEP := 200.0              # supplies that are not spent on it
-const PER_SUPPLY := 3.0 / 350.0  # machines a week for one supply of the country's income
-const PER_AID := 3.0 / 250.0     # ... and for one supply of allied aid
+const PER_SUPPLY := 1.0 / 350.0  # machines a week for one supply of the country's income
+const PER_AID := 1.0 / 250.0     # ... and for one supply of allied aid
 const PEACE := 0.2               # at peace the works are slow and stop with PEACE_DEPOT of a kind in the depot
-const PEACE_DEPOT := 30
+const PEACE_DEPOT := 10
 const FIXED := [0.15, 0.4]       # share of the lost that can be repaired: the field is theirs, the field is ours
 const REPAIR_WEEKS := 4
 const SAVED := 0.5               # machines that leave a destroyed army
@@ -83,15 +85,14 @@ static func add(a: Dictionary, kind: String, n: int) -> void:
 
 static func men_in(kind: String) -> int:
 	## Men of the map in one infantry unit.
-	return int(SQUAD.get(kind, SQUAD_ANY)) * int(SCALE["people"])
+	return int(SQUAD.get(kind, SQUAD_ANY)) * TEAM
 
-static func to_field(kind: String, n: int) -> int:
-	## So many of the battle, so many on the field.
-	return maxi(1, n / int(SCALE[kind])) if n > 0 else 0
-
-static func to_map(kind: String, lost: int, came: int, sent: int) -> int:
-	## lost of came on the field: so many of those sent to the battle. All dead on the field: all who were sent.
-	return clampi(roundi(float(sent) * lost / came), 0, sent) if came > 0 else 0
+static func part(men: int, cars: Dictionary) -> float:
+	## Which part of so many men and machines a battle settled by the staff reaches (THROUGH).
+	var n := float(men)
+	for k in WEIGHS:
+		n += float(cars.get(k, 0)) * float(WEIGHS[k])
+	return minf(1.0, float(THROUGH) / maxf(1.0, n))
 
 static func establishment(a: Dictionary) -> int:
 	## Men in the army's infantry when every squad is full.
@@ -229,18 +230,22 @@ func battle(b: Dictionary, side: String, share: float, machines_too := true) -> 
 	var ids: Array = b[side + "s"]
 	var held: bool = b["winner"] == b[side]
 	var men = b.get(side + "_people_lost")
+	var cars := {}
+	for k in KINDS:
+		cars[k] = count(ids, k) if machines_too else 0       # those who stayed behind take no room
+	var room := part(people(ids), cars)
 	if men != null:
 		write_off_people(ids, int(men), int(b.get(side + "_people_wounded", 0)))
 	else:
-		var lost := wear(str(b[side]), "people", mini(people(ids), int(LIMIT["people"])) * share)
+		var lost := wear(str(b[side]), "people", people(ids) * room * share)
 		write_off_people(ids, lost, roundi(lost * HEALED))
 	var known = b.get(side + "_machines_lost")
 	for k in KINDS if machines_too else []:
 		if known != null:
 			write_off(ids, k, int(known.get(k, 0)), held)
 			continue
-		var came := mini(count(ids, k), int(LIMIT[k]))
-		if came > 0:
+		var came := int(cars[k]) * room
+		if came > 0.0:
 			write_off(ids, k, wear(str(b[side]), k, came * share), held)
 
 func broken_army(a: Dictionary, surrendered := false) -> void:
@@ -299,9 +304,10 @@ func flow(f: String) -> Dictionary:
 	var mix: Dictionary = own.get("mix", d["mix"])
 	var favour := str(w.factions[f]["park"].get("favour", ""))
 	var made: float = float(sim.nation.income(f)["supply"]) * PER_SUPPLY * running(f) * (1.0 if war else PEACE)
+	var plants: Dictionary = sim.estate.machines(f) if sim.power.on() else {}
 	var aid: float = maxf(0.0, float(w.factions[f].get("aid_last", 0.0))) * PER_AID
 	for k in KINDS:
-		out["works"][k] = made * (float(mix.get(k, 0.0)) if favour == "" else float(mix.get(k, 0.0)) * (1.0 - FAVOUR) + (FAVOUR if k == favour else 0.0))
+		out["works"][k] = made * (float(mix.get(k, 0.0)) if favour == "" else float(mix.get(k, 0.0)) * (1.0 - FAVOUR) + (FAVOUR if k == favour else 0.0)) if plants.is_empty() else float(plants[k])
 		out["allies"][k] = aid * float(d.get("allies_mix", d["mix"]).get(k, 0.0))
 		out["stores"][k] = float(own.get("per_week", {}).get(k, 0.0)) if war else 0.0
 	return out
@@ -333,7 +339,7 @@ func _week(f: String, p: Dictionary, turn: int, rate: Dictionary) -> Dictionary:
 	for s in rate:
 		out[s] = {}
 		for k in KINDS:
-			if peace and int(p["depot"].get(k, 0)) >= PEACE_DEPOT:
+			if peace and int(p["depot"].get(k, 0)) >= PEACE_DEPOT and not sim.power.on():
 				continue
 			if float(rate[s][k]) <= 0.0:
 				continue
@@ -391,7 +397,7 @@ func gift(id: String, line := "gift") -> void:
 func issue_all() -> void:
 	## After the economy: the week's supplies are in.
 	for f in w.factions:
-		if w.factions[f]["alive"] and not park(f).is_empty() and not w.enemies_of(f).is_empty() and not park(f).get("by_hand", false):
+		if w.factions[f]["alive"] and not park(f).is_empty() and (sim.power.on() or not w.enemies_of(f).is_empty()) and not park(f).get("by_hand", false):
 			issue(f)
 
 func recruits(f: String, called: float, box = null) -> Dictionary:

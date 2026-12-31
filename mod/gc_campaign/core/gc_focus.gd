@@ -14,7 +14,7 @@ const FOCUSES := {
 	"army_reform": {"name": "Army reform", "turns": 12, "text": "every army gains experience (+0.15)"},
 	"roads": {"name": "Infrastructure drive", "turns": 10, "text": "+1 infrastructure in 3 least built home regions"},
 	"western_weapons": {"name": "Western weapons", "turns": 8, "text": "a new armoured army at the capital", "only": ["UKR"]},
-	"mobilisation": {"name": "Partial mobilisation", "turns": 6, "text": "+3000 manpower now, -6 stability", "only": ["RUS"]},
+	"mobilisation": {"name": "Partial mobilisation", "turns": 6, "text": "+1200 manpower now, -6 stability", "only": ["RUS"]},
 	"nato_path": {"name": "Road to NATO", "turns": 16, "text": "join NATO when done (democracies without disputes)"},
 }
 
@@ -62,6 +62,8 @@ func cancel(f: String) -> void:
 	w.factions[f]["focus"] = {}
 
 func end_turn() -> void:
+	if sim.power.on():
+		return
 	var ids: Array = w.factions.keys()
 	ids.sort()
 	for f in ids:
@@ -117,7 +119,7 @@ func _apply(f: String, id: String) -> void:
 			for rid in w.regions_of(f):
 				for n in w.regions[rid]["neighbors"]:
 					if not w.allied(f, w.regions[n]["owner"]):
-						w.regions[rid]["fort"] = mini(3, int(w.regions[rid].get("fort", 0)) + 1)
+						sim.works.raise_fort(rid, 1)
 						break
 		"propaganda":
 			fd["war_support"] = minf(100.0, float(fd["war_support"]) + 10.0)
@@ -141,7 +143,7 @@ func _apply(f: String, id: String) -> void:
 			if w.regions.has(cap) and w.regions[cap]["owner"] == f:
 				sim.machines.gift(w.add_army(f, cap, {"tank": 3, "ifv": 3, "artillery": 2, "rifles": 4}))
 		"mobilisation":
-			fd["stock"]["manpower"] = float(fd["stock"]["manpower"]) + 3000.0
+			fd["stock"]["manpower"] = float(fd["stock"]["manpower"]) + 1200.0
 			fd["stability"] = maxf(0.0, float(fd["stability"]) - 6.0)
 		"nato_path":
 			if sim.diplomacy.can_join(f, "NATO")["ok"]:

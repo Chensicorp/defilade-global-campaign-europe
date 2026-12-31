@@ -10,12 +10,14 @@ const AI := preload("gc_ai.gd")
 const Bridge := preload("gc_bridge.gd")
 const Nation := preload("gc_nation.gd")
 const Difficulty := preload("gc_difficulty.gd")
+const Saves := preload("gc_saves.gd")
 
 var world = null
 var sim = null
 var ai = null
 var bridge = null
 var player := ""                # human faction id; "" = all factions are AI
+var slot := ""                  # the folder this campaign is saved in (gc_saves.gd); "" = not saved yet
 var every_skirmish := false     # also the small and one-sided clashes go to Defilade (gc_showdown.worth_fighting)
 var tactical_battles := false   # send the player's battles to Defilade instead of auto-resolving
 
@@ -48,7 +50,7 @@ func _sync_phase() -> void:
 		phase_changed.emit(from, next)
 
 func new_game(data_dir: String, scenario_file: String, world_seed: int, player_faction := "", regions_file := "", book := "") -> void:
-	## book: "europe" = the campaign of the common staff (gc_europe), "" = what the country has.
+	## book: "europe" = the campaign of the common staff (gc_europe), "power" = the game of its own (gc_power, with its scenario), "" = what the country has.
 	## scenario_file and regions_file are relative to data_dir; regions default to the scenario's folder.
 	world = World.new()
 	var units = World.read_json(data_dir.path_join("units.json"))
@@ -64,7 +66,14 @@ func new_game(data_dir: String, scenario_file: String, world_seed: int, player_f
 	sim.events.apply_setup()
 	if book == "europe":
 		sim.europe.begin_new(player)
+	elif book == Sim.Power.BOOK:
+		sim.power.begin_new()
 	sim.outcome.begin(player)
+
+func new_power(data_dir: String, world_seed: int, who: String, ruler := 0, goal := "full") -> void:
+	## The game of its own for any country: its ruler is one of gc_power.candidates(who, ..., world_seed).
+	new_game(data_dir, "world2026/" + Sim.Power.SCENARIO, world_seed, who, "", Sim.Power.BOOK)
+	sim.power.choose(who, ruler, world_seed, goal)
 
 static func read_scenario(data_dir: String, scenario_file: String) -> Dictionary:
 	## A scenario may build on another: {"base": "scenario.json", ...overrides}, base relative to its folder.
@@ -112,6 +121,9 @@ func photo_path(file) -> String:
 func build_infra(f: String, region: String) -> Dictionary:
 	return sim.nation.build_infra(f, region)
 
+func build(f: String, region: String, kind := "fort") -> Dictionary:
+	return sim.works.build(f, region, kind)
+
 func set_posture(f: String, p: String) -> bool:
 	return sim.nation.set_posture(f, p)
 
@@ -123,23 +135,19 @@ func load_game(path: String, player_faction := "", data_root := "") -> bool:
 	if data_root != "" and world.data_dir != "":
 		world.data_dir = data_root.path_join(str(world.data_dir).get_file())
 	if player_faction == "auto":
-		player_faction = saved_player(world)
+		player_faction = Saves.player_of(world.factions)
 	_wire(player_faction)
 	sim.europe.begin()
 	sim.outcome.begin(player)
-	# A battle that waits in a save of 1.1.0 was drawn up for the old field: no place, no time to dig in.
-	if world.pending_battles.any(func(b): return b.has("order") and b["order"].get("type", "") != "ambush" and not b["order"].has("site")):
+	# A battle that waits in a save of 1.1.0 was drawn up for the old field: no place, no time to dig in. In one of 1.2 a man stood for ten
+	# ("battle"), and whom the player picked was counted in those squads.
+	var old: Array = world.pending_battles.filter(func(b): return b.has("order") and (b["order"].has("battle") or (b["order"].get("type", "") != "ambush" and not b["order"].has("site"))))
+	for b in old:
+		if b["order"].has("battle"):
+			b.erase("pick")
+	if not old.is_empty():
 		relabel()
 	return true
-
-static func saved_player(w) -> String:
-	## The faction the player ran in a save: the one the AI does not control.
-	var ids: Array = w.factions.keys()
-	ids.sort()
-	for f in ids:
-		if not w.factions[f].get("ai", true):
-			return f
-	return ""
 
 func localise() -> void:
 	## Russian names (names_ru.json next to the scenario) where the data has none, then the interface language.
@@ -272,7 +280,7 @@ func can_queue_recruits(region: String) -> Dictionary:
 		if o["kind"] == "recruit":
 			for k in o["units"]:
 				all[k] = int(all.get(k, 0)) + int(o["units"][k])
-	var bill: Dictionary = sim.cost_of(all)
+	var bill: Dictionary = sim.price_of(player, all)
 	var stock: Dictionary = world.factions[player]["stock"]
 	if float(bill["supply"]) > float(stock["supply"]) + maxf(0.0, sim.week_balance(player)):
 		return {"ok": false, "text": Tx.pick("Не хватит припасов на складах", "The depots are short of supplies for this")}
@@ -321,7 +329,7 @@ func start_sortie(kind: String, region: String, op_id := "") -> Dictionary:
 	return chk
 
 func _draw_up(b: Dictionary) -> void:
-	## The bridge draws up both sides; how many of ours find room follows from the staff's estimate, so that the field agrees with the card.
+	## The bridge draws up both sides; how many of ours find room follows from the staff's estimate of the map (gc_showdown.odds).
 	b["chance"] = sim.showdown.odds(b, player)
 	bridge.battle_order(b, player)
 
@@ -343,8 +351,8 @@ func relabel() -> void:
 			_draw_up(b)
 			sim.showdown.dress(b, player)
 
-func set_force(region: String, pick: Dictionary) -> Dictionary:
-	## The player says who goes to a waiting battle: {rifles: squads ..., tank: machines ...}. Returns who really goes (gc_battle_state.force).
+func set_force(region: String, pick) -> Dictionary:
+	## The player says who goes to a waiting battle: {rifles: squads ..., tank: machines ...}, null: as the staff advises. Returns who really goes (gc_battle_state.force).
 	for b in world.pending_battles:
 		if b["region"] == region and not b.has("sortie"):
 			b["pick"] = pick
@@ -383,7 +391,7 @@ func submit_result(region: String, result: Dictionary) -> bool:
 	for b in world.pending_battles:
 		if b["region"] == region:
 			if not b.has("sortie"):
-				b["odds"] = sim.showdown.odds(b, player)      # what the staff said before the battle: whoever was called up during it is not in that
+				b["odds"] = sim.showdown.said(b, player)      # what the staff said before the battle: whoever was called up during it is not in that
 			bridge.apply_result(b, result)
 			var att: bool = b["attacker"] == player
 			var before := [sim.showdown.count(b["attackers"] if att else b["defenders"]), sim.showdown.count(b["defenders"] if att else b["attackers"])]

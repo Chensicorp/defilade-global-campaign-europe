@@ -6,7 +6,9 @@ extends RefCounted
 
 const FieldSky := preload("gc_sky.gd")
 const Pits := preload("gc_pits.gd")
+const Drones := preload("gc_drones.gd")
 const Site := preload("gc_site.gd")
+const Strong := preload("gc_strongpoint.gd")
 const CRATERS := [[1395, 1585], [1452, 1578], [1420, 1610], [1372, 1606], [1478, 1612]]
 const NORTH_GUNS := [1417, 910]
 const SOUTH_GUNS := [1590, 1790]        # aside: straight behind the place lies the city or a town
@@ -21,6 +23,7 @@ static func dress(m: Dictionary, order: Dictionary) -> Dictionary:
 	m["works"] = m.get("works", [])
 	m["map_edits"] = m.get("map_edits", [])
 	m["briefing"] = m.get("briefing", [])
+	Drones.post(m, order.get("type", "hold") == "take")
 	if order.get("type", "hold") == "take":
 		_take(m, d, Site.plan(order.get("site", {})))
 	else:
@@ -59,6 +62,7 @@ const FLANK_AT := "3:00"      # the foot of the attack is about to reach the tre
 
 static func _take(m: Dictionary, d: Dictionary, plan: Dictionary) -> void:
 	_works(m, "ENEMY", "START", int(d.get("dug", 0)), plan)
+	Strong.dress(m, "ENEMY", "START", int(d.get("built", 0)), plan)
 	m["names"]["EAST ENTRY"] = {"point": EAST}
 	var ours := _group(m, "OUR ASSAULT")
 	var foe := _group(m, "ENEMY HOLDING FORCE")
@@ -95,7 +99,7 @@ static func _take(m: Dictionary, d: Dictionary, plan: Dictionary) -> void:
 	_garrison(m, foe, int(d.get("dug", 0)), plan)
 	_line_up(m, ours)
 	for g in m["groups"]:
-		if g["side"] == "PLAYER":       # they go in by themselves until the player takes command (gc_lead.gd)
+		if g["side"] == "PLAYER" and g["name"] != Drones.OURS:       # they go in by themselves until the player takes command (gc_lead.gd)
 			g["auto"] = {"do": "ATTACK", "place": "OBJECTIVE"}
 	var shelling: bool = bool(d.get("barrage", false)) and not our_guns.is_empty()
 	_guns(m, "OUR GUNS", "PLAYER", our_guns, NORTH_GUNS, {"after": "0:15"} if shelling else {}, "The guns wait for your order: put their fire on the trenches, then go in behind the shells.")
@@ -147,6 +151,7 @@ static func _line_up(m: Dictionary, ours: Dictionary) -> void:
 
 static func _hold(m: Dictionary, d: Dictionary, plan: Dictionary) -> void:
 	_works(m, "PLAYER", "APPROACH", int(d.get("dug", 0)), plan)
+	Strong.dress(m, "PLAYER", "APPROACH", int(d.get("built", 0)), plan)
 	if int(d.get("dug", 0)) == 0:
 		_group(m, "OUR POSITION")["dug"] = 1       # no time to dig: shallow holes, no trench
 	m["names"]["EAST ENTRY"] = {"point": EAST}
@@ -241,6 +246,9 @@ static func _missiles(units: Array, always := false) -> Array:
 			n += 1
 	return out
 
+const IN_LINE := 20             # squads the trench of 160 m holds, as many as stood there in the biggest battles until now
+const BEHIND := [1417, 1705]    # the squads beyond that dig in behind it, in rows of eight, before the rear entry (gc_site.EDGE)
+
 static func _garrison(m: Dictionary, foe: Dictionary, level: int, plan: Dictionary) -> void:
 	## Their trench stood empty as ours once did: the whole garrison lay in a ring in the open behind it, and 93 of ours took
 	## Silesia from 57 men in three minutes without losing one. Two thirds of their squads stand in the trench now, the rest and the machines stay in the place.
@@ -248,7 +256,7 @@ static func _garrison(m: Dictionary, foe: Dictionary, level: int, plan: Dictiona
 	if level < 1 or foot.size() < 2:
 		return
 	var cars: bool = foot.size() < foe["units"].size()
-	var line: Array = _split(foot, 0.67)[1] if not cars else foot
+	var line: Array = (_split(foot, 0.67)[1] if not cars else foot).slice(0, IN_LINE)      # the rest behind it, in the place
 	if line.is_empty():
 		return
 	for u in line:
@@ -281,6 +289,11 @@ static func _man_the_line(m: Dictionary, post: Dictionary, level: int, flank: bo
 		squads = parts[0]
 		second = parts[1]
 	var places := []
+	var behind: Array = squads.slice(IN_LINE)
+	squads = squads.slice(0, IN_LINE)
+	for i in behind.size():
+		places.append([behind[i], [BEHIND[0] + 24.0 * (i % 8 - 3.5), BEHIND[1] + 22.0 * (i / 8)]])
+	places.reverse()
 	for i in squads.size():
 		places.append([squads[i], Site.along(plan["first"], (i + 0.5) / squads.size())])
 	for i in second.size():

@@ -5,6 +5,7 @@ extends CanvasLayer
 ## `over` fires when the match can be left.
 
 signal over(filmed: int)
+signal rolling              # the set stands, the first take begins
 
 const Tx := preload("../core/gc_text.gd")
 const Say := preload("gc_say.gd")
@@ -153,6 +154,7 @@ func _run() -> void:
 		_tape.format = AudioStreamWAV.FORMAT_16_BITS
 		AudioServer.add_bus_effect(bus, _tape)
 		var failed := 0
+		rolling.emit()
 		for i in _takes.size():
 			for attempt in 2:
 				if _stopped:

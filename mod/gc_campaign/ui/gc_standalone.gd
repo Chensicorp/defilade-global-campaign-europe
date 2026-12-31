@@ -4,7 +4,7 @@ extends SceneTree
 ##
 ##   godot --path mod/gc_campaign --script res://ui/gc_standalone.gd [-- options]
 ## Options (after "--"):
-##   --seed N        new campaign with this seed (default: load user://gc_standalone.json or seed 1)
+##   --seed N        new campaign with this seed (default: the campaign played last, or seed 1)
 ##   --turns N       play N turns with AI-advisor orders for the player, then stay open
 ##   --scenario F    scenario under res://data (default world2026/scenario_crisis2027.json; world2026/scenario.json = plain 2026; scenario_europe.json = old two blocs)
 ##   --player F      country id (default UKR), or none (all AI)
@@ -33,7 +33,8 @@ extends SceneTree
 
 const Campaign := preload("res://core/gc_campaign.gd")
 const Screen := preload("res://ui/gc_screen.gd")
-const SAVE := "user://gc_standalone.json"
+const Saves := preload("res://core/gc_saves.gd")
+const OLD_SAVE := "user://gc_standalone.json"          # the only save there was before the list
 
 var screen = null
 var _opts := {}
@@ -50,7 +51,8 @@ func _init() -> void:
 	if player == "none":
 		player = ""
 	var c = Campaign.new()
-	if _opts.has("seed") or _opts.has("shot") or not FileAccess.file_exists(SAVE) or not c.load_game(SAVE, player):
+	Saves.take_over(OLD_SAVE)
+	if _opts.has("seed") or _opts.has("shot") or Saves.last() == "" or not Saves.open(c, Saves.last(), "res://data"):
 		if player == "auto":
 			player = "UKR"
 		c = Campaign.new()
@@ -66,7 +68,9 @@ func _init() -> void:
 	screen.show_close = false
 	screen.campaign = c
 	if not _opts.has("shot"):   # screenshot runs never touch the player's save
-		screen.changed.connect(func(): screen.campaign.world.save_json(SAVE))
+		screen.changed.connect(func():
+			if screen.campaign.slot != "" or not screen.start_due:
+				Saves.keep(screen.campaign))
 	root.add_child(screen)
 	DisplayServer.window_set_title("Defilade — Global Campaign")
 	process_frame.connect(_on_frame)
@@ -106,7 +110,7 @@ func _setup() -> void:
 		screen.select(str(_opts["select"]))
 	if _opts.has("intro"):
 		screen.open_intro()
-	elif _opts.has("start") or (_fresh and not _opts.has("shot")):
+	elif _opts.has("start") or (_fresh and not _opts.has("shot")):          # nobody has chosen a country
 		screen.start_due = true
 		screen.choose_country()
 	if _opts.has("shot"):

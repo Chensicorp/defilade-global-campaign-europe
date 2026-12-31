@@ -13,6 +13,7 @@ const FieldSky := preload("gc_sky.gd")
 const Ground := preload("gc_ground.gd")
 const Prep := preload("gc_prep.gd")
 const Words := preload("gc_staff_words.gd")
+const Match := preload("gc_match.gd")
 const SMALL := 4.0            # power of the weaker side below which a clash is a skirmish
 const ONE_SIDED := 4.0        # ... or our superiority that leaves nothing to decide
 const WITHDRAW_LOSS := 0.04
@@ -59,6 +60,18 @@ func worth_fighting(b: Dictionary, f: String) -> bool:
 
 func odds(b: Dictionary, f: String) -> float:
 	return chance(ratio(b, f))
+
+const MATCH_PULL := 0.25      # a match is less sure than the map: twice the army won about two of three (docs/research/10), and beyond twice the tickets do not grow
+
+func match_odds(b: Dictionary, f: String) -> float:
+	## What the card says before a match of Defilade: men and machines of the armies that meet, in the measure of its tickets. Ground, works and fatigue
+	## belong to the automatic battle, a match hardly knows them (docs/research/10).
+	var has := Match.armies(w, b, f)
+	return 0.5 + MATCH_PULL * log(clampf(has[0] / has[1], 1.0 / Match.MOST, Match.MOST))
+
+func said(b: Dictionary, f: String) -> float:
+	## The estimate for whoever fights it by hand: a match, or a mission on the ground of the map.
+	return match_odds(b, f) if Match.on and Match.fits(b.get("order", {})) else odds(b, f)
 
 static func chance(superiority: float) -> float:
 	## One scale for the staff's estimate of an operation and for the card before its battle.
@@ -157,8 +170,8 @@ func bill(b: Dictionary, f: String, before: Array) -> void:
 func view(b: Dictionary, f: String) -> Dictionary:
 	var att: bool = b["attacker"] == f
 	return {"attack": att, "ours": side(b["attackers"] if att else b["defenders"]), "theirs": side(b["defenders"] if att else b["attackers"]),
-		"have": [count(b["attackers"] if att else b["defenders"]), count(b["defenders"] if att else b["attackers"])], "force": b.get("order", {}).get("force", {}), "men": b.get("order", {}).get("men", {}), "battle": b.get("order", {}).get("battle", {}),
-		"enemy": b["defender"] if att else b["attacker"], "odds": odds(b, f), "ratio": ratio(b, f), "stakes": stakes(b, f), "op": _op(b) if b.has("op") else {},
+		"have": [count(b["attackers"] if att else b["defenders"]), count(b["defenders"] if att else b["attackers"])], "force": b.get("order", {}).get("force", {}), "men": b.get("order", {}).get("men", {}),
+		"enemy": b["defender"] if att else b["attacker"], "odds": said(b, f), "ratio": ratio(b, f), "stakes": stakes(b, f), "op": _op(b) if b.has("op") else {},
 		"weather": str(b.get("weather", "clear")), "field": b.get("order", {}).get("field", {})}
 
 func works(b: Dictionary) -> int:
@@ -166,6 +179,10 @@ func works(b: Dictionary) -> int:
 	## both; without the second a fortress of the map was open ground in Defilade (Zaporizhzhia, "little hope", taken without a loss).
 	var r: Dictionary = w.regions[b["region"]]
 	return clampi(maxi(int(b.get("dug", 0)), int(r.get("fort", 0)) if b["defender"] == r["owner"] else 0), 0, 1 if b.get("forward", false) else 3)
+
+func strongpoints(b: Dictionary) -> int:
+	## Machine-gun nests and bunkers the builders have put up there (gc_works.gd). The forward trench of a local attack has none.
+	return sim.works.strongpoints(b["region"]) if b["defender"] == w.regions[b["region"]]["owner"] and not b.get("forward", false) else 0
 
 func _armour(b: Dictionary, who: String) -> bool:
 	var f: Dictionary = b.get("order", {}).get("force", {}).get(who, {})
@@ -175,6 +192,9 @@ func clock_lines(b: Dictionary) -> Array:
 	## How long a defence lasts and how much of that is left to dig in. The card has it at the top: in a small window the rest is scrolled for.
 	var order: Dictionary = b.get("order", {})
 	var out := []
+	if Match.on and Match.fits(order):
+		return [Words.pick("Обычный бой Defilade: побеждает тот, у кого останутся билеты. Обычно это 15–30 минут", "An ordinary battle of Defilade: whoever still has tickets wins. It usually takes 15 to 30 minutes")
+			+ ". " + Words.pick("Убитый стоит 1 билет, потерянная база 25: охраняйте свою и берите чужую", "A man killed costs 1 ticket, a lost base 25: guard yours and go for theirs")]      # rts_conquest.gd: MAN_COST, BASE_COST
 	if order.has("hold"):
 		out.append(Tx.t("Hold for %s minutes") % Prep.stand(order))
 		if Prep.has(order):
@@ -190,6 +210,8 @@ func field_lines(b: Dictionary, f: String) -> Array:
 	var before := int(b.get("order", {}).get("ground", {}).get("battles", 0))
 	if before > 0:
 		out.append([0, Tx.t("Battles fought in this district before: %d") % before])
+	if Match.on and Match.fits(b.get("order", {})):
+		return out + _match_lines(b, att, lines)
 	var sky := str(d.get("weather", "clear"))
 	if sky in FieldSky.HIDES:
 		out.append([1 if att else -1, Tx.t("Nobody sees far: we start closer to them") if att else Tx.t("Nobody sees far: they come up close unseen")])
@@ -198,6 +220,9 @@ func field_lines(b: Dictionary, f: String) -> Array:
 	var old := int(d.get("old_trench", 0))
 	out.append([0, Tx.t(["We attack from the north", "We attack from the east", "We attack from the south", "We attack from the west"][int(b.get("order", {}).get("side", 0))] if att
 		else ["They come from the north", "They come from the east", "They come from the south", "They come from the west"][int(b.get("order", {}).get("side", 0))])])
+	for i in int(d.get("built", 0)):
+		out.append([-1 if att else 1, [Words.pick("Пулемётных гнёзд: %d, перед ними мины и ежи", "Machine-gun nests: %d, with mines and tank traps in front") % sim.works.NESTS,
+			Words.pick("Бункеров в окопах: %d", "Bunkers in the trenches: %d") % sim.works.BUNKERS][i]])
 	if att:
 		out.append([-1, Tx.t("They are dug in, trench lines: %d") % lines] if lines > 0 else [1, Tx.t("They have no trenches")] if old == 0 else [-1, Tx.t("They sit in the trench of an earlier battle")])
 		if b.has("guard"):
@@ -236,6 +261,20 @@ func field_lines(b: Dictionary, f: String) -> Array:
 		out.append([0, str(x)])
 	return out
 
+func _match_lines(b: Dictionary, att: bool, lines: int) -> Array:
+	## A match has its own beginning on both sides: only what the map itself puts on the field is worth a line.
+	var good := -1 if att else 1
+	var out := [[good, Words.pick("Все точки сначала у противника: их нужно брать", "The enemy holds every point at the start: they have to be taken") if att else Words.pick("Все точки сначала наши: их нужно удержать", "Every point is ours at the start: they have to be held")]]
+	if lines > 0:
+		out.append([good, Tx.t("They are dug in, trench lines: %d" if att else "Our trench lines: %d") % lines])
+	for i in int(b.get("order", {}).get("field", {}).get("built", 0)):
+		out.append([good, [Words.pick("Мины и ежи у ближнего к врагу посёлка, пулемётных гнёзд у следующего: %d", "Mines and tank traps before the town nearest to the enemy, machine-gun nests before the next one: %d") % sim.works.NESTS,
+			Words.pick("Бункеров там же: %d", "Bunkers in the same place: %d") % sim.works.BUNKERS][i]])
+	if att and b.has("guard"):
+		out.append([1, Words.pick("Армии здесь нет, район обороняет ополчение без бронетехники", "No army stands here: the district is defended by a home guard without armour")])
+	out.append([0, Words.pick("Постройки, подкрепления и машины оплачивает запас армии. Кончится запас, кончатся и закупки", "Buildings, reinforcements and machines are paid for from the army's stores. When the stores run out, so do the purchases")])
+	return out
+
 static func few_hulls(order: Dictionary) -> bool:
 	## Assaults played against 12 to 14 machines: 12 of ours and more won five of five, 10 and fewer won none.
 	var f: Dictionary = order.get("force", {})
@@ -258,7 +297,7 @@ func dress(b: Dictionary, f: String) -> void:
 	# Nobody has dug here this time, but a trench of an earlier battle is still a trench.
 	var lines := works(b)
 	var old := mini(1, Ground.trench_at(sim.w.regions[b["region"]].get("ground", {}), b.get("order", {}).get("site", {}))) if lines == 0 else 0
-	var d := {"dug": lines, "old_trench": old, "plan": plan, "weather": str(b.get("weather", "clear")),
+	var d := {"dug": lines, "built": strongpoints(b), "old_trench": old, "plan": plan, "weather": str(b.get("weather", "clear")), "hour": sim.weather.hour(b["region"]),
 		"our_guns": _guns(ours, b["attackers"] if att else b["defenders"], f),
 		"their_guns": _guns(theirs, b["defenders"] if att else b["attackers"], b["defender"] if att else b["attacker"])}
 	if att:
@@ -312,7 +351,7 @@ func judge(b: Dictionary, f: String) -> void:
 	b["grade"] = g
 	b["fought"] = f
 	if not b.has("odds"):
-		b["odds"] = odds(b, f)
+		b["odds"] = said(b, f)
 
 func after(b: Dictionary) -> void:
 	## The map moves. Called once the losses and the retreat are done, before the turn is finished.
@@ -389,9 +428,9 @@ func _nobody_back(b: Dictionary, att: bool) -> bool:
 	return not x.is_empty() and int(x["came"]) > 0 and int(x["came"]) <= int(x["dead"]) + int(x["wounded"]) + int(x["caught"])
 
 func _men(b: Dictionary, att: bool) -> Array:
-	## [ours, theirs]: {came, dead, wounded} of the whole battle and "field": the same and the burnt machines on the player's sector; empty when nobody counted.
+	## [ours, theirs]: {came, dead, wounded, caught} of the foot, crew [dead, wounded] and the burnt machines; empty when nobody counted.
 	return ["attacker" if att else "defender", "defender" if att else "attacker"].map(func(x):
-		return {"came": int(b[x + "_people_came"]), "dead": maxi(0, int(b[x + "_people_lost"]) - int(b[x + "_people_wounded"]) - int(b.get(x + "_people_caught", 0))), "caught": int(b.get(x + "_people_caught", 0)), "wounded": int(b[x + "_people_wounded"]), "field": b.get(x + "_field", {}), "machines": b.get(x + "_machines_lost", {})} if b.has(x + "_people_came") else {})
+		return b[x + "_field"].merged({"machines": b.get(x + "_machines_lost", {})}) if b.has(x + "_people_came") else {})
 
 func after_sortie(b: Dictionary, r: Dictionary) -> void:
 	## The card after a raid or an ambush.

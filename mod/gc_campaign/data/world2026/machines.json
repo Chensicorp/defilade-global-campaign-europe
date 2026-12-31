@@ -3,7 +3,7 @@
  "mix": {"tank": 0.3, "ifv": 0.4, "artillery": 0.3},
  "allies_mix": {"tank": 0.25, "ifv": 0.45, "artillery": 0.3},
  "countries": {
-  "UKR": {"mix": {"tank": 0.15, "ifv": 0.45, "artillery": 0.4}, "depot": {"tank": 36, "ifv": 30, "artillery": 18}, "reserve": {"tank": 36, "ifv": 30, "artillery": 30}, "per_week": {"tank": 0.75, "ifv": 0.6, "artillery": 0.6}},
-  "RUS": {"mix": {"tank": 0.4, "ifv": 0.35, "artillery": 0.25}, "depot": {"tank": 30, "ifv": 60, "artillery": 18}, "reserve": {"tank": 180, "ifv": 150, "artillery": 120}, "per_week": {"tank": 3.0, "ifv": 2.4, "artillery": 1.8}}
+  "UKR": {"mix": {"tank": 0.15, "ifv": 0.45, "artillery": 0.4}, "depot": {"tank": 12, "ifv": 10, "artillery": 6}, "reserve": {"tank": 12, "ifv": 10, "artillery": 10}, "per_week": {"tank": 0.25, "ifv": 0.2, "artillery": 0.2}},
+  "RUS": {"mix": {"tank": 0.4, "ifv": 0.35, "artillery": 0.25}, "depot": {"tank": 10, "ifv": 20, "artillery": 6}, "reserve": {"tank": 60, "ifv": 50, "artillery": 40}, "per_week": {"tank": 1, "ifv": 0.8, "artillery": 0.6}}
  }
 }

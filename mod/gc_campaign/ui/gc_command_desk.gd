@@ -113,7 +113,7 @@ func open_split(id: String) -> void:
 		var sl := HSlider.new()
 		sl.name = k
 		sl.max_value = all
-		sl.step = 10 if k == "people" else 1
+		sl.step = 5 if k == "people" else 1
 		sl.custom_minimum_size = Vector2(330, 30)
 		sl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		g.add_child(sl)

@@ -670,6 +670,7 @@ func _draw_marks(geo: bool) -> void:
 			draw_arc(p, 20.0, 0, TAU, 24, Color(1, 0.6, 0.1), 2.0)
 		if _scale() > 26.0 and not geo:
 			draw_string(font, p + Vector2(-70, 26), str(r["name"]), HORIZONTAL_ALIGNMENT_CENTER, 140, 11, Color(1, 1, 1, 0.85))
+	_draw_works()
 	_draw_offensives()
 	_draw_strikes()
 	# Army counters
@@ -699,6 +700,43 @@ func _draw_marks(geo: bool) -> void:
 					draw_string(font, pos_of(cap) + Vector2(-60, 24), str(w.factions[f].get("name", f)), HORIZONTAL_ALIGNMENT_CENTER, 120, 11, Color(1, 1, 1, 0.9))
 	_draw_tags()
 	_legend()
+
+const WORKS_FROM := 16.0         # scale from which a district has room for the sign of its fortress
+
+func _draw_works() -> void:
+	## Nests and bunkers: a fort beside the counter, dark for ours, red for the enemy's next to our land; pale while it is being built.
+	if _scale() < WORKS_FROM:
+		return
+	var w = campaign.world
+	var k = campaign.sim.works
+	var slots := _slots()
+	var beside := {}                 # region -> right edge of its counters
+	for s in slots:
+		beside[s["at"]] = maxf(float(beside.get(s["at"], 0.0)), s["rect"].end.x - pos_of(s["at"]).x)
+	for id in w.regions:
+		var ours: bool = w.allied(campaign.player, w.regions[id]["owner"]) if campaign.player != "" else true
+		var n: int = k.strongpoints(id)
+		var building: bool = w.regions[id]["owner"] == campaign.player and not k.project(id).is_empty()
+		if n == 0 and not building:
+			continue
+		if not ours and not w.regions[id]["neighbors"].any(func(x): return w.allied(campaign.player, w.regions[x]["owner"])):
+			continue
+		var at := pos_of(id) + Vector2(float(beside.get(id, 6.0)) + 15.0, 1)
+		for x in [at, Vector2(2.0 * pos_of(id).x - at.x, at.y)]:       # on the left when the counter of a neighbour stands on the right
+			if not slots.any(func(s): return s["rect"].intersects(Rect2(x - Vector2(12, 8), Vector2(24, 16)))):
+				at = x
+				break
+		fort_sign(at, n, building, Color(0.34, 0.17, 0.07) if ours else Color(0.66, 0.10, 0.07))
+
+func fort_sign(c: Vector2, n: int, building: bool, col: Color) -> void:
+	## One battlement for the nests, two for the bunkers.
+	draw_rect(Rect2(c - Vector2(12, 8), Vector2(24, 16)), Color(0.945, 0.91, 0.82))
+	draw_rect(Rect2(c - Vector2(12, 8), Vector2(24, 16)), Color(0.10, 0.24, 0.50) if building else col, false, 1.5)
+	if n == 0:
+		col = Color(col, 0.35)
+	draw_rect(Rect2(c + Vector2(-9, 1), Vector2(18, 4)), col)
+	for x in ([-3.0] if n < 2 else [-8.0, 2.0]):
+		draw_rect(Rect2(c + Vector2(x, -5), Vector2(6, 6)), col)
 
 func _draw_offensives() -> void:
 	## Military operations: our own plans in gold, uncovered enemy ones in red; dashed while they are prepared.
@@ -836,6 +874,7 @@ func _legend_rows() -> Array:
 	rows.append(["line", Color(1.0, 0.82, 0.3), Tx.t("Our operation (dashed: being prepared)")])
 	rows.append(["line", Color(1.0, 0.25, 0.15), Tx.t("Enemy operation we have uncovered")])
 	rows.append(["star", Color(1, 0.85, 0.2), Tx.t("Capital")])
+	rows.append(["fort", Color(0.34, 0.17, 0.07), Say.pick("Укреплённый район (синяя рамка: строится)", "Fortified district (blue frame: being built)")])
 	rows.append(["counter", Color(0.8, 0.8, 0.8), Say.pick("Армия и число её солдат", "An army and the number of its men")])
 	rows.append(["line", Color(1, 0.95, 0.3), Say.pick("Путь нашей армии", "The road of our army")])
 	return rows
@@ -851,6 +890,8 @@ func _legend_draw(rows: Array, p: Vector2) -> void:
 					draw_line(p + Vector2(i * 6, 12), p + Vector2(i * 6 + 8, 0), row[1], 1.5)
 			"line":
 				draw_line(p + Vector2(0, 6), p + Vector2(22, 6), row[1], 3.0)
+			"fort":
+				fort_sign(p + Vector2(11, 6), 1, false, row[1])
 			"star":
 				_star(p + Vector2(11, 6), 7.0, row[1])
 			"hotspot":
@@ -889,6 +930,7 @@ func _slots() -> Array:
 			var row := i / 3
 			var in_row := mini(wide, here.size() - row * 3)
 			here[i]["rect"] = Rect2(pos_of(r) + Vector2((i % 3 - in_row * 0.5) * (box.x + 2), 1 - box.y * 0.5 - row * (box.y + 2)), box)
+			here[i]["at"] = r
 			out.append(here[i])
 	return out
 

@@ -42,8 +42,8 @@ const ELECTION_TURNS := 208
 const DEMOCRACIES := ["full_democracy", "flawed_democracy", "hybrid"]
 const AID_MAX := 0.20              # MODEL.md: an ally may give up to 20% of its supply a turn
 const AID_LEVELS := [0.0, 0.06, 0.12, 0.20]
-const AID_MANPOWER := 4.0          # our addition: each 4 supply of aid also bring a man (training, volunteers)
-const MEN := 10.0                  # men of the map in one manpower of the country data
+const AID_MANPOWER := 10.0         # our addition: each 10 supply of aid also bring a man (training, volunteers)
+const MEN := 4.0                   # men of the map in one manpower of the country data
 const AID_DEFAULT := 0.06          # AI donors; tuned so Western aid to Ukraine starts near half its own supply
 const GENERAL_STEP := 0.03         # +3% power per level
 const TRAIT_BONUS := 0.10
@@ -68,6 +68,8 @@ const OWN_NAMES := {"TUR": ["Yilmaz", "Demir", "Kaya", "Aydin", "Arslan"], "AZE"
 	"UKR": ["Bondar", "Kravchuk", "Lysenko", "Melnyk", "Moroz", "Savchenko", "Tkachenko"]}
 
 var w = null
+var power = null                 # gc_power and gc_estate when the simulation is there
+var estate = null
 var surnames := Callable()       # {surname: its Russian spelling} for the generals of a country; set by gc_europe.gd
 
 func _init(world) -> void:
@@ -181,6 +183,8 @@ func debt_mult(f: String) -> float:
 	return 0.75 if d > 150.0 else (0.9 if d > 100.0 else 1.0)
 
 func income(f: String) -> Dictionary:
+	if power != null and power.on():
+		return estate.income(f)
 	var s := 0.0
 	var m := 0.0
 	for id in w.regions_of(f):
@@ -427,12 +431,18 @@ func _crises(f: String) -> void:
 	elif float(fd["stability"]) < COLLAPSE_STABILITY and fd.get("giant", {}).get("fate", "x") in ["", "stood"]:
 		fd["giant"]["riots"] = true       # a blow to the giant, its end comes otherwise (gc_giant)
 		fd["stability"] = 40.0
+	elif float(fd["stability"]) < COLLAPSE_STABILITY and power != null and power.on():
+		power.new_ruler(f, "fall")
+		fd["stability"] = 40.0
+		fd["falls"] = int(fd.get("falls", 0)) + 1
 	elif float(fd["stability"]) < COLLAPSE_STABILITY:
 		fd["leader"] = {"name": "New government", "name_ru": "Новое правительство", "title": "caretaker", "photo": ""}
 		fd["stability"] = 40.0
 		fd["falls"] = int(fd.get("falls", 0)) + 1
 		w.note("government", Tx.t("The government of %s falls") % _n(f), {"faction": f})
 	var foes: Array = w.enemies_of(f)
+	if power != null and power.on():
+		return                            # peace and elections: gc_pacts, gc_power
 	if not foes.is_empty() and float(fd["war_support"]) < SUE_FOR_PEACE and int(fd.get("peace_offer", -99)) + PEACE_OFFER_EVERY <= w.turn:
 		# Peace takes two: each enemy accepts unless its own people still back the war.
 		fd["peace_offer"] = w.turn
@@ -513,8 +523,9 @@ func general_of(a: Dictionary) -> Variant:
 func general_factor(a: Dictionary, attacking: bool) -> float:
 	## Multiplier on an army's battle power from its general.
 	var g = general_of(a)
+	var skill: float = power.gift(a["faction"], "skill") if power != null else 1.0
 	if g == null:
-		return 1.0
+		return skill
 	var k := 1.0 + GENERAL_STEP * int(g["level"])
 	match str(g["trait"]):
 		"assault":
@@ -534,7 +545,7 @@ func general_factor(a: Dictionary, attacking: bool) -> float:
 			k += TRAIT_BONUS * tanks / maxf(total, 0.001)
 		"air":
 			k += TRAIT_BONUS * 0.5
-	return k
+	return k * skill
 
 func staff_bonus(f: String) -> float:
 	## Organisation recovery bonus for the whole country when one of its generals is a staff officer.

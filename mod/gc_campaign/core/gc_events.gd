@@ -24,9 +24,9 @@ const RERISE_HOME := 1            # ... in the player's own country: beaten twic
 const HOME_BAND := 30.0           # the power at which such a band has all the men it will find
 const HOME_GUARD := 0.5           # ... and the part of the townsfolk who stand up for it
 const RERISE_AFTER := 6           # turns underground at least
-const RISE_FORT := 2.0            # a rising digs in at once
+const RISE_FORT := 2              # a rising digs in at once
 const MOVEMENT_DEFAULT := {"color": "#6b6b6b", "type": "rebels",
-	"stock": {"supply": 200.0, "manpower": 300.0}}
+	"stock": {"supply": 200.0, "manpower": 120.0}}
 
 var w = null
 var sim = null
@@ -627,7 +627,7 @@ func effect(ef: Dictionary, this: String, here: String, host := "") -> void:
 				w.regions[r]["infra"] = clampi(int(w.regions[r].get("infra", 3)) + int(ef.get("add", 0)), 1, 5)
 		"fort":
 			if w.regions.has(r):
-				w.regions[r]["fort"] = clampf(float(w.regions[r].get("fort", 0)) + float(ef.get("add", 0)), 0.0, 3.0)
+				sim.works.raise_fort(r, int(ef.get("add", 0)))
 		"army":
 			# Only on land it may stand on; otherwise at its capital.
 			var f := who(ef.get("faction", "THIS"), this, here, host)
@@ -722,7 +722,7 @@ func ensure_movement(id: String) -> void:
 	var st: Dictionary = m.get("stock", {})
 	var name := str(m.get("name_ru", m.get("name", "Повстанцы")))
 	w.factions[id] = {"name": name, "color": str(m.get("color", "#6b6b6b")), "capital": "",
-		"stock": {"supply": float(st.get("supply", 200)), "manpower": float(st.get("manpower", 300))},
+		"stock": {"supply": float(st.get("supply", 200)), "manpower": float(st.get("manpower", 120))},
 		"ai": true, "alive": true, "alliance": "", "movement": str(m.get("type", m.get("kind", "rebels"))),
 		"sponsor": str(m.get("sponsor", "")), "regions0": 1.0, "text": str(m.get("text", ""))}
 	Lang.names(w.factions[id], name, str(m.get("name", "")))
@@ -734,7 +734,7 @@ func ensure_movement(id: String) -> void:
 
 const SPREAD_CHANCE := 0.04     # per turn, a fighting movement sparks a rising in a restless claimed region next to it
 const SPREAD_EVERY := 10          # ... at most once in this many turns
-const SPREAD_COST := {"supply": 60.0, "manpower": 100.0}
+const SPREAD_COST := {"supply": 60.0, "manpower": 40.0}
 
 func _spread() -> void:
 	## Risings spread: next door, in a region the movement claims, where the state is weak, people riot or a
@@ -786,7 +786,7 @@ func _disarm(m: String, f: String, only: String) -> void:
 			for a in w.armies_in(id, m):
 				sim.dissolve(a)
 			w.set_owner(id, f)
-			w.regions[id]["fort"] = 0.0
+			sim.works.set_fort(id, 0)
 	if only == "":
 		w.factions[m]["lives"] = 0
 	if w.regions_of(m).is_empty():      # no word of a defeat: they went home
@@ -865,7 +865,7 @@ func rise(movement: String, region: String, units: Dictionary) -> bool:
 		fd["home"].append(region)
 	w.set_owner(region, movement)
 	w.regions[region]["unrest"] = 0
-	w.regions[region]["fort"] = maxf(RISE_FORT, float(w.regions[region].get("fort", 0)))
+	sim.works.set_fort(region, clampi(sim.works.level(region), RISE_FORT, sim.works.EARTH))
 	if fd["capital"] == "" or not w.regions.has(fd["capital"]) or w.regions[fd["capital"]]["owner"] != movement:
 		fd["capital"] = region
 	if owner != "" and w.factions.has(owner):

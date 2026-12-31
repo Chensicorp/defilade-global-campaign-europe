@@ -65,17 +65,15 @@ func test_the_called_and_the_spent_leave_the_map() -> void:
 	var c = x[0]
 	var b: Dictionary = x[1]
 	var order: Dictionary = b["order"]
-	var tanks := int(Machines.of(x[2])["tank"])
 	var men := int(order["men"]["player"])
-	var sent := int(order["battle"]["player"].get("tank", 0))
 	var field := int(order["force"]["player"].get("tank", 0))
 	c.submit_result("poland_n", {"outcome": "won", "men_left": {"BLUE": men, "RED": 0}, "men_start": {"BLUE": men + 10, "RED": 5},
 		"gear": {"BLUE": {"tank": [field + 2, field]}, "RED": {}}, "called": ["rifles", "rifles", "tanks", "tanks"], "points": 3500.0, "strikes": 3})
 	eq(int(order["men"]["player"]), men + 10, "two squads more in the battle")
-	eq(int(order["battle"]["player"]["tank"]), mini(tanks, sent + 6), "two tanks of the field are six of the map")
+	eq(int(order["force"]["player"]["tank"]), field + 2, "and two tanks more")
 	eq(b["spent"], {"supply": 117 + 150, "strikes": 3}, "points and strikes in supplies")
-	eq(int(b["attacker_machines_lost"]["tank"]), 6, "both burnt")
-	eq(int(b["attacker_people_lost"]), 112, "ten men of the field and the crews of six tanks")
+	eq(int(b["attacker_machines_lost"]["tank"]), 2, "both burnt")
+	eq(int(b["attacker_people_lost"]), 14, "ten men of the field and the crews of two tanks")
 	check(float(c.world.factions["WEST"]["strikes"]["mid"]) < 2.0, "the strikes are gone")
 
 func test_the_card_after_the_battle_quotes_the_staff_as_it_spoke() -> void:
@@ -109,7 +107,7 @@ func test_the_reserve_of_the_country_comes_too() -> void:
 	var a: Dictionary = x[2]
 	w.factions["WEST"]["stock"]["manpower"] = 1000.0
 	var p := Purse.of(w, x[1], "WEST")
-	eq(p["behind"]["fresh"], Purse.FRESH, "men of the reserve, but not all of them")
+	eq(p["behind"]["fresh"], 1000, "every man of the reserve can be called")
 	eq(Purse.of(w, x[1], "WEST", func(_a): return 0.0)["behind"].get("fresh", 0), 0, "nobody passes a cut road")
 	var order: Dictionary = x[1]["order"]
 	order["force"]["player"] = State.available(w, [a["id"]])        # everybody is in already
@@ -127,8 +125,8 @@ func test_a_line_to_a_lost_cursor_is_not_drawn() -> void:
 
 # ------------------------------------------------------------------ the called and the losses (Valencia: 1918 men in the battle, 656 back, both armies gone)
 
-func _narrow(beside: float, all_in := true) -> Array:
-	## The battle of _battle() on a narrow sector; nothing else waits to end the week, so the stores stay as the battle left them.
+func _narrow(all_in := true) -> Array:
+	## The battle of _battle(); nothing else waits to end the week, so the stores stay as the battle left them.
 	var x := _battle()
 	var c = x[0]
 	var b: Dictionary = x[1]
@@ -139,8 +137,6 @@ func _narrow(beside: float, all_in := true) -> Array:
 	if all_in:
 		o["force"]["player"] = State.available(c.world, [a["id"]])
 	o["men"]["player"] = State.men_in(o["force"]["player"])
-	o["beside"] = beside
-	o["battle"]["player"] = State.in_battle(c.world, b["attackers"], o["force"]["player"], beside)
 	return [c, b, a]
 
 func _fight(x: Array, called: Array, share: float, won: bool, hulls := {}) -> Dictionary:
@@ -161,61 +157,54 @@ func _fight(x: Array, called: Array, share: float, won: bool, hulls := {}) -> Di
 	var side := "attacker" if att else "defender"
 	var lost := int(b[side + "_people_lost"])
 	check(lost <= int(b[side + "_people_came"]), "no more lost than came")
-	eq(c.sim.machines.people(ids) + int(fd["stock"]["manpower"]) + lost, before, "everybody is in the army, in the reserve or among the lost")
+	# A broken army without a park (gc_machines.broken_army) loses its last men too: those who had no place in a drone crew of four.
+	var rest: int = 0 if ids.any(func(id): return w.armies.has(id)) else men.values().reduce(func(x1, y): return x1 + y, 0) + State.men_in(Purse.force_of(called)) - lost
+	check(rest >= 0 and rest <= 20, "hardly anybody is left behind: %d" % rest)
+	eq(c.sim.machines.people(ids) + int(fd["stock"]["manpower"]) + lost + rest, before, "everybody is in the army, in the reserve or among the lost")
 	if ids.all(func(id): return w.armies.has(id)):
 		eq(int(c.sim.showdown.last["bill"]["ours"]["men"]), lost, "the card says what the map lost")
 	return {"came": int(b[side + "_people_came"]), "lost": lost, "machines": b[side + "_machines_lost"], "ids": ids}
 
 func test_the_called_stand_for_themselves_only() -> void:
-	var x := _narrow(2.0, false)
+	var x := _narrow(false)
 	var o: Dictionary = x[1]["order"]
 	x[2]["units"] = {"rifles": 60, "mg": 6, "at": 6}
 	x[2]["strength"] = 1.0
 	x[2].erase("people")
-	o["battle"]["player"] = State.in_battle(x[0].world, x[1]["attackers"], {"rifles": 10}, 2.0)
 	o["force"]["player"] = {"rifles": 10}
 	o["men"]["player"] = 50
 	var r := _fight(x, ["rifles", "rifles"], 0.5, true)
-	eq(r["came"], 1100, "fifty men twice over and ten called ones")
-	eq(r["lost"], 550, "half of them")
+	eq(r["came"], 60, "fifty men and ten called ones")
+	eq(r["lost"], 30, "half of them")
 
 func test_no_army_loses_more_than_it_has() -> void:
 	for won in [true, false]:
 		for share in [0.0, 0.2, 0.6, 1.0]:
 			for n in [0, 6, 13]:
-				var x := _narrow(2.6)
+				var x := _narrow()
 				var called := []
 				for i in n:
 					called.append(["rifles", "mg", "mortar", "at"][i % 4])
 				var r := _fight(x, called, share, won)
-				check(r["came"] <= 2360 + 50 * n, "came %d" % r["came"])
+				check(r["came"] <= 944 + 5 * n, "came %d" % r["came"])
 				if share <= 0.6:
 					check(x[0].world.armies.has(x[2]["id"]), "an army with four men out of ten left is an army (%s, %s, %d)" % [won, share, n])
 
 func test_called_machines_are_counted_one_by_one() -> void:
-	var x := _narrow(3.0)
+	var x := _narrow()
 	var tanks := int(Machines.of(x[2])["tank"])
 	x[1]["order"]["force"]["player"]["tank"] = 4
-	x[1]["order"]["battle"]["player"]["tank"] = 24
 	var r := _fight(x, ["tanks", "tanks"], 0.1, true, {"tank": [6, 0]})
-	eq(int(r["machines"]["tank"]), 30, "four stood for twenty-four, two called ones for six")
-	eq(int(Machines.of(x[2])["tank"]), tanks - 30, "and the map lost the same")
-	x = _narrow(3.0)
+	eq(int(r["machines"]["tank"]), 6, "four of the first and two called ones")
+	eq(int(Machines.of(x[2])["tank"]), tanks - 6, "and the map lost the same")
+	x = _narrow()
 	x[1]["order"]["force"]["player"]["tank"] = 20
-	x[1]["order"]["battle"]["player"]["tank"] = 60
 	r = _fight(x, ["tanks"], 0.1, true, {"tank": [21, 0]})
-	check(int(r["machines"]["tank"]) <= tanks + 3, "no more tanks burnt than there were: %d" % int(r["machines"]["tank"]))
-
-func test_called_in_an_attack_of_one_brigade() -> void:
-	## An attack for a trench is a small one (gc_bridge.PUSH_PART); calling two squads must not make a big battle of it.
-	var x := _narrow(2.0)
-	x[1]["local"] = true
-	x[1]["order"]["battle"]["player"] = {"people": 480}
-	eq(_fight(x, ["rifles", "rifles"], 0.2, false)["came"], 580, "480 and ten called ones")
+	check(int(r["machines"]["tank"]) <= tanks + 1, "no more tanks burnt than there were: %d" % int(r["machines"]["tank"]))
 
 func test_called_in_a_fighting_withdrawal() -> void:
 	for won in [true, false]:
-		var x := _narrow(2.0)
+		var x := _narrow()
 		var b: Dictionary = x[1]
 		# The same troops defend now and leave.
 		for k in [["attacker", "defender"], ["attackers", "defenders"]]:
@@ -226,31 +215,19 @@ func test_called_in_a_fighting_withdrawal() -> void:
 		_fight(x, ["rifles", "rifles", "rifles", "mg"], 0.3, won)
 		check(x[0].world.armies.has(x[2]["id"]), "they are out")
 
-func test_a_battle_drawn_up_by_an_older_version() -> void:
-	for had in [true, false]:
-		var x := _narrow(1.0)
-		var o: Dictionary = x[1]["order"]
-		o.erase("beside")
-		if not had:
-			o.erase("battle")
-		var r := _fight(x, ["rifles", "rifles"], 0.5, false)
-		check(r["came"] <= 2360 + 100 and r["lost"] <= r["came"], "%s" % r)
-		check(x[0].world.armies.has(x[2]["id"]), "half of them are left")
-
 func test_an_army_that_shrank_after_the_battle_was_drawn_up() -> void:
-	var x := _narrow(2.0)
-	Machines.set_men(x[2], 900)
+	var x := _narrow()
+	Machines.set_men(x[2], 300)
 	var r := _fight(x, [], 0.5, true)
-	eq(r["came"], 900, "all who are left")
-	eq(r["lost"], 450, "half of them")
+	check(r["lost"] <= 300, "nobody falls twice: %s" % r)
 
 func test_the_called_join_our_army_and_not_an_ally() -> void:
-	var x := _narrow(1.0)
+	var x := _narrow()
 	var w = x[0].world
 	var ally: String = w.add_army("EAST", x[2]["region"], {"rifles": 4})
 	x[1]["attackers"] = [ally, x[2]["id"]]
 	Purse.spend(w, x[1], "WEST", {"called": ["rifles", "rifles", "rifles", "rifles", "rifles", "rifles"], "points": 1.0})
-	eq(Machines.men_of(w.armies[ally]), 200, "nobody of ours goes over to them")
+	eq(Machines.men_of(w.armies[ally]), 80, "nobody of ours goes over to them")
 
 func _card_says(c) -> Array:
 	## The lines of "The bill" on the card after the battle.
@@ -264,7 +241,7 @@ func _card_says(c) -> Array:
 
 func test_the_men_to_make_good_are_the_men_lost() -> void:
 	## The card asked for men by the price of new squads: 115 where 92 were missing.
-	var x := _narrow(1.0)
+	var x := _narrow()
 	var a: Dictionary = x[2]
 	var y := _fight(x, [], 0.4, true)
 	check(x[0].world.armies.has(a["id"]) and y["lost"] > 0, "the army stands and has losses")
@@ -282,7 +259,7 @@ func test_the_card_says_that_the_army_is_disbanded() -> void:
 	var Tx = load("res://core/gc_text.gd")
 	for l in ["ru", "en", "es", "uk"]:
 		Tx.lang = l
-		var x := _narrow(1.0)
+		var x := _narrow()
 		var a: Dictionary = x[2]
 		a["units"] = {"rifles": 60}
 		a["strength"] = 0.2

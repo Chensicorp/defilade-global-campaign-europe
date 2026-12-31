@@ -90,10 +90,10 @@ func test_tanks_do_not_attack_without_infantry() -> void:
 			b = {"region": theirs["region"], "attacker": "UKR", "defender": "RUS", "attackers": [ours["id"]], "defenders": [theirs["id"]], "factor": 1.0, "turn": 1}
 		var f: Dictionary = c.bridge.battle_order(b, "UKR")["force"]["enemy"]
 		return int(f.get("tank", 0)) + int(f.get("ifv", 0))
-	eq(hulls.call(30, true), 2, "hardly a man left to go with them")
-	check(hulls.call(30, false) == 4, "a garrison without men has a few more, not all of them")
+	eq(hulls.call(3, true), 2, "hardly a man left to go with them")
+	eq(hulls.call(3, false), 4, "a garrison without men has a few more, not all of them")
 	theirs["units"]["rifles"] = 10
-	check(hulls.call(500, true) >= 10, "an attack with its infantry is as strong as before")
+	check(hulls.call(200, true) >= 10, "an attack with its infantry is as strong as before")
 
 func test_names_in_both_languages() -> void:
 	var lang: String = D.Words.Tx.lang

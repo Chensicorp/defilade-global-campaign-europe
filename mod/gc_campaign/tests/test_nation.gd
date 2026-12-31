@@ -194,12 +194,12 @@ func test_vehicles_lost_for_good_and_losses_counted() -> void:
 	var w = c.world
 	var a: Dictionary = w.armies[w.add_army("RUS", "rus_moscow", {"rifles": 4, "tank": 4})]
 	c.sim._apply_loss([a["id"]], 0.33)   # 39.6 of 120
-	eq(int(a["machines"]["tank"]), 81, "tanks are counted one by one")
+	eq(int(a["machines"]["tank"]), 27, "tanks are counted one by one")
 	eq(int(a["units"]["tank"]), 3, "three platoons, one of them thin")
 	c.sim._apply_loss([a["id"]], 0.3)   # 0.6 + 24.3
-	eq(int(a["machines"]["tank"]), 57, "a part of a tank is carried over")
+	eq(int(a["machines"]["tank"]), 19, "a part of a tank is carried over")
 	var L: Dictionary = w.factions["RUS"]["losses"]
-	eq(int(L["tank"]), 63, "losses tallied")
+	eq(int(L["tank"]), 21, "losses tallied")
 	check(float(L["infantry"]) > 0.0, "infantry losses tallied")
 
 func test_player_diplomacy_and_politics() -> void:

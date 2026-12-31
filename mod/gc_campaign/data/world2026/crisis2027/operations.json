@@ -18,7 +18,7 @@
    ],
    "cost": {
     "supply": 250,
-    "manpower": 600
+    "manpower": 240
    },
    "cooldown": 10,
    "ai": 3,
@@ -82,7 +82,7 @@
    ],
    "cost": {
     "supply": 180,
-    "manpower": 400
+    "manpower": 160
    },
    "cooldown": 8,
    "ai": 2,
@@ -139,7 +139,7 @@
    ],
    "cost": {
     "supply": 60,
-    "manpower": 100
+    "manpower": 40
    },
    "cooldown": 4,
    "ai": 3,
@@ -199,7 +199,7 @@
    ],
    "cost": {
     "supply": 300,
-    "manpower": 500
+    "manpower": 200
    },
    "cooldown": 16,
    "ai": 1,
@@ -353,7 +353,7 @@
    "when": [],
    "cost": {
     "supply": 80,
-    "manpower": 200
+    "manpower": 80
    },
    "cooldown": 4,
    "ai": 2,
@@ -620,7 +620,7 @@
    ],
    "cost": {
     "supply": 150,
-    "manpower": 300
+    "manpower": 120
    },
    "cooldown": 12,
    "ai": 1,

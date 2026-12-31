@@ -8,6 +8,7 @@ extends SceneTree
 const Campaign := preload("res://core/gc_campaign.gd")
 const Tx := preload("res://core/gc_text.gd")
 const Look := preload("res://ui/gc_style.gd")
+const Saves := preload("res://core/gc_saves.gd")
 
 var screen = null
 var who := "UKR"
@@ -18,6 +19,7 @@ var seen := {}
 var russian := {}
 var _window: SubViewport = null
 var europe := false
+var power := false
 var _quoted := RegEx.create_from_string("[«“]([^»”]+)[»”]")
 var _cyr := RegEx.create_from_string("[А-Яа-яЁё]{3,}")
 var _ru := RegEx.create_from_string("[ЫыЭэЁёЪъ]|(?<!\\p{L})(и|что|из|или|если|нет|бы)(?![\\p{L}-])|(?!Defilade|Nexus)\\b[A-Za-z]{4,}")          # what has no place on a Ukrainian screen
@@ -26,12 +28,15 @@ func _init() -> void:
 	var a := OS.get_cmdline_user_args()
 	who = a[0] if a.size() > 0 else who
 	europe = who.ends_with("+europe")          # POL+europe: the campaign of the common staff
-	who = who.trim_suffix("+europe")
+	power = who.ends_with("+power")            # EGY+power: the game of its own
+	who = who.trim_suffix("+europe").trim_suffix("+power")
 	lang = a[1] if a.size() > 1 else lang
 	var wh: PackedStringArray = (a[2] if a.size() > 2 else "1280x720").split("x")
 	weeks = int(a[3]) if a.size() > 3 else weeks
-	Tx.cfg = "user://ui_walk_%s_%s_%s.cfg" % [who, lang, europe]          # never the player's own settings
+	Tx.cfg = "user://ui_walk_%s_%s_%s.cfg" % [who, lang, "europe" if europe else ("power" if power else "")]          # never the player's own settings
 	DirAccess.remove_absolute(Tx.cfg)
+	Saves.root = Tx.cfg.trim_suffix(".cfg") + "_saves"
+	_forget_saves()
 	Tx.lang = lang
 	Tx.unknown = {}
 	_window = SubViewport.new()           # a headless root window has no size of its own
@@ -48,6 +53,9 @@ func _init() -> void:
 	screen.fight_requested.connect(func(_b):          # the game would play it; here the staff does
 		screen.campaign.auto_resolve_pending()
 		screen.refresh())
+	screen.changed.connect(func():          # as main.gd does
+		if screen.campaign.slot != "" or not screen.start_due:
+			Saves.keep(screen.campaign))
 	_window.add_child(screen)
 	process_frame.connect(_walk, CONNECT_ONE_SHOT)
 
@@ -65,6 +73,16 @@ func _walk() -> void:
 		await _wait()
 		_look("common staff")
 		screen._event_dlg._go(who)
+	elif power:
+		screen._event_dlg._open_power()
+		await _wait()
+		_look("a power of your own")
+		screen._event_dlg._land = who
+		screen._event_dlg._ruler = 1
+		screen._event_dlg._build()
+		await _wait()
+		_look("a power of your own, " + who)
+		_press(screen._event_dlg, 0, true)
 	elif who in ["UKR", "RUS"]:
 		_press(screen._event_dlg, 0 if who == "UKR" else 1, true)
 	else:
@@ -80,6 +98,8 @@ func _walk() -> void:
 	_need(screen._guide.visible, "the chief of staff's first note is on the map")
 	_look("map")
 	await _desks()
+	if power:
+		await _reign()
 	for i in weeks:
 		if screen.campaign.world.winner != "":
 			break
@@ -96,6 +116,7 @@ func _walk() -> void:
 		_look("map")
 	var played: int = screen.campaign.world.turn - 1
 	await _again()
+	_forget_saves()
 	DirAccess.remove_absolute(Tx.cfg)
 	for k in Tx.unknown:
 		_note("no %s: %s" % [lang, k])
@@ -155,6 +176,7 @@ func _desks() -> void:
 			await _cards(x[0])
 	await _armies()
 	await _hints()
+	await _saves()
 	_need(screen._guide.visible, "the chief of staff still has something to say when the supply desk opens")
 	screen.open_supply()
 	await _wait()
@@ -170,6 +192,94 @@ func _desks() -> void:
 	_need(not screen._guide.visible or screen._map.get_global_rect().grow(1.0).encloses(screen._guide.get_global_rect()), "the note leaves the map")
 	screen.open_supply()
 	await _wait()
+
+func _reign() -> void:
+	## The three pages of the ruler's desk: every region, a building, every kind of neighbour, a treaty, a letter, captured land.
+	var c = screen.campaign
+	var w = c.world
+	w.factions[who]["stock"]["supply"] = 5000.0
+	screen.open_power("country")
+	await _wait()
+	_look("the country")
+	screen._event_dlg.tab = "land"
+	for id in w.regions_of(who).slice(0, 4):
+		screen._event_dlg.region = id
+		screen._event_dlg._build()
+		await _wait()
+		_look("a region")
+	screen._event_dlg._do(c.build(who, str(w.factions[who]["capital"]), "admin"))
+	await _wait()
+	_look("a building")
+	var near: Array = c.sim.diplomacy.neighbours(who).filter(func(f): return f != who)
+	if not near.is_empty():
+		var id: String = w.regions_of(near[0])[0]
+		var was: String = w.regions[id]["owner"]
+		w.set_owner(id, who)
+		c.sim.estate.on_capture(id)
+		screen._event_dlg.region = id
+		screen._event_dlg._build()
+		await _wait()
+		_look("captured land")
+		w.set_owner(id, was)
+		c.sim.pacts._write(near[0], who, {"kind": "trade"})
+		c.sim.pacts._write(near[-1], who, {"kind": "energy", "n": 1})
+	screen._event_dlg.tab = "world"
+	for f in near.slice(0, 4) + ["DEU", "RUS"].filter(func(x): return x != who):
+		screen._event_dlg.other = f
+		screen._event_dlg._build()
+		await _wait()
+		_look("a country")
+		var o := {"kind": "trade"}
+		screen._event_dlg._open = JSON.stringify(o)
+		screen._event_dlg._do(c.sim.pacts.offer(who, f, o))
+		await _wait()
+		_look("a treaty")
+	if not near.is_empty() and c.sim.pacts.can_declare(who, near[-1])["ok"]:
+		screen._event_dlg.other = near[-1]
+		screen._event_dlg._do(c.sim.pacts.declare(who, near[-1]))
+		await _wait()
+		_look("a war")
+	screen._event_dlg._close()
+	await _cards("the ruler's desk")
+
+func _forget_saves() -> void:
+	if DirAccess.dir_exists_absolute(ProjectSettings.globalize_path(Saves.root)):
+		for g in Saves.games():
+			Saves.drop_game(g["slot"])
+		DirAccess.remove_absolute(ProjectSettings.globalize_path(Saves.root))
+
+func _saves() -> void:
+	## A save under a name, another campaign beside it, and back to the first through the list on the first screen.
+	var slot: String = screen.campaign.slot
+	_need(slot != "" and Saves.games().size() == 1, "the campaign has saved itself")
+	screen.open_saves()
+	await _wait()
+	_look("open_saves")
+	screen._event_dlg._title = "Defilade 1"
+	screen._event_dlg._save_now()
+	await _wait()
+	_look("saved")
+	_need(Saves.games()[0]["saves"].any(func(s): return s["title"] == "Defilade 1"), "the player's save is in the list")
+	screen._event_dlg._close()
+	await _cards("open_saves")
+	screen.player = "POL" if who != "POL" else "FRA"
+	screen.new_campaign(7)
+	await _cards("another campaign")
+	_need(Saves.games().size() == 2 and screen.campaign.slot != slot, "the new campaign stands beside the first")
+	screen.choose_country()
+	await _wait()
+	_look("start with saves")
+	screen._event_dlg._saves()
+	await _wait()
+	_look("two campaigns")
+	screen._event_dlg._sure = slot          # the first click on "delete"
+	screen._event_dlg._draw_saves()
+	await _wait()
+	_look("delete a campaign")
+	screen._event_dlg._close()
+	screen.load_saved(Saves.games().filter(func(g): return g["slot"] == slot)[0]["saves"][0]["path"])
+	await _cards("back to the first campaign")
+	_need(screen.player == who and screen.campaign.player == who and screen.campaign.slot == slot, "the first campaign goes on")
 
 func _armies() -> void:
 	## Through the clicks of the map: pick, march, divide, join, give to a front, enter an enemy district.

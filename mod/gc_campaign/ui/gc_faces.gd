@@ -9,7 +9,7 @@ const EAST := ["RUS", "BLR"]
 ## Rows of the sheets by country: first cells for the generals, the last row (42-48) is civilians.
 const EUR := {"NOR": 0, "FIN": 1, "SWE": 2, "DNK": 3, "EST": 4, "LVA": 5, "LTU": 6, "DEU": 7, "AUT": 8, "POL": 9, "CZE": 10, "HUN": 11, "SVK": 12, "CHE": 13,
 	"FRA": 14, "BEL": 15, "NLD": 16, "GBR": 17, "IRL": 18, "ESP": 21, "PRT": 22, "ITA": 23, "GRC": 25, "SRB": 28, "HRV": 29, "BIH": 30, "ALB": 31, "BGR": 32, "ROU": 33, "MKD": 34}
-const SOUTH := {"TUR": 0, "ARM": 7, "GEO": 8, "AZE": 9, "ISR": 14, "LBN": 15, "SYR": 16, "JOR": 17, "IRQ": 21, "SAU": 22, "IRN": 23, "EGY": 35, "LBY": 36, "TUN": 37, "DZA": 38, "MAR": 39, "PSE": 19}
+const SOUTH := {"TUR": 0, "ARM": 7, "GEO": 8, "AZE": 9, "ISR": 14, "LBN": 15, "SYR": 16, "JOR": 17, "IRQ": 21, "SAU": 22, "IRN": 23, "EGY": 35, "LBY": 36, "TUN": 37, "DZA": 38, "MAR": 39, "PSE": 19, "KWT": 20}
 
 ## Three men were painted in a tunic of the First World War, with a standing collar: these are shown in their place.
 const OLD_TUNICS := {"staff_09": "rus_40", "eur_00": "eur_26", "eur_06": "eur_30"}
@@ -33,7 +33,22 @@ static func general(g: Dictionary, f: String) -> String:
 		return _file("south", (int(SOUTH[f]) + n * 7) % 42)
 	return _file("eur", (int(EUR.get(f, absi(hash(f)) % 42)) + n * 7) % 42)
 
+## The men among the civilians of the sheets: invented rulers (core/gc_power.gd) take one of the six.
+const OFFICERS := {"eur": [1, 7, 12, 19, 25, 31], "south": [0, 5, 14, 20, 28, 39], "ukr": [1, 6, 8, 12, 29, 36], "rus": [30, 33, 38, 40, 44, 47]}
+const CIVIL := {"eur": [42, 43, 44, 45, 47, 48], "south": [42, 43, 45, 46, 47, 48], "ukr": [42, 43, 44, 46, 47, 48]}
+
+static func ruler(l: Dictionary, f: String) -> String:
+	## A general at the head of a country keeps his uniform, everybody else wears a suit.
+	var n := int(l.get("face", 0))
+	var sheet := "ukr" if f == "UKR" else ("south" if SOUTH.has(f) else "eur")
+	if str(l["mind"]) != "general":
+		return _file(sheet, CIVIL[sheet][n % 6])
+	sheet = "rus" if f in EAST else sheet
+	return _file(sheet, OFFICERS[sheet][n % 6])
+
 static func leader(l: Dictionary, f: String) -> String:
+	if l.has("mind"):
+		return ruler(l, f)
 	var real := str(l.get("photo", ""))
 	if real not in ["", "<null>"]:
 		return real

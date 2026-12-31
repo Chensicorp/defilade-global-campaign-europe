@@ -10,7 +10,7 @@
    "type": "extremist",
    "stock": {
     "supply": 500,
-    "manpower": 600
+    "manpower": 240
    },
    "claims": [
     "syr_aleppo",
@@ -24,7 +24,7 @@
    "type": "extremist",
    "stock": {
     "supply": 400,
-    "manpower": 500
+    "manpower": 200
    },
    "claims": [
     "irq_mosul"
@@ -37,7 +37,7 @@
    "type": "extremist",
    "stock": {
     "supply": 300,
-    "manpower": 400
+    "manpower": 160
    },
    "claims": []
   },
@@ -48,7 +48,7 @@
    "type": "extremist",
    "stock": {
     "supply": 350,
-    "manpower": 450
+    "manpower": 180
    },
    "claims": [
     "dza_sahara",
@@ -62,7 +62,7 @@
    "type": "extremist",
    "stock": {
     "supply": 300,
-    "manpower": 400
+    "manpower": 160
    },
    "claims": [
     "rus_stavropol",
@@ -76,7 +76,7 @@
    "type": "extremist",
    "stock": {
     "supply": 250,
-    "manpower": 250
+    "manpower": 100
    },
    "claims": []
   },
@@ -87,7 +87,7 @@
    "type": "separatist",
    "stock": {
     "supply": 700,
-    "manpower": 900
+    "manpower": 360
    },
    "claims": [
     "lby_sirte"
@@ -100,7 +100,7 @@
    "type": "separatist",
    "stock": {
     "supply": 450,
-    "manpower": 700
+    "manpower": 280
    },
    "claims": [
     "irn_tabriz"
@@ -113,7 +113,7 @@
    "type": "separatist",
    "stock": {
     "supply": 450,
-    "manpower": 700
+    "manpower": 280
    },
    "claims": [
     "tur_east"
@@ -126,7 +126,7 @@
    "type": "separatist",
    "stock": {
     "supply": 500,
-    "manpower": 500
+    "manpower": 200
    },
    "claims": []
   },
@@ -137,7 +137,7 @@
    "type": "separatist",
    "stock": {
     "supply": 350,
-    "manpower": 400
+    "manpower": 160
    },
    "claims": []
   },
@@ -148,7 +148,7 @@
    "type": "separatist",
    "stock": {
     "supply": 350,
-    "manpower": 400
+    "manpower": 160
    },
    "claims": []
   },
@@ -159,7 +159,7 @@
    "type": "separatist",
    "stock": {
     "supply": 450,
-    "manpower": 500
+    "manpower": 200
    },
    "claims": []
   },
@@ -170,7 +170,7 @@
    "type": "separatist",
    "stock": {
     "supply": 300,
-    "manpower": 300
+    "manpower": 120
    },
    "claims": []
   },
@@ -181,7 +181,7 @@
    "type": "separatist",
    "stock": {
     "supply": 500,
-    "manpower": 500
+    "manpower": 200
    },
    "claims": [
     "ita_venice",
@@ -195,7 +195,7 @@
    "type": "separatist",
    "stock": {
     "supply": 400,
-    "manpower": 600
+    "manpower": 240
    },
    "claims": [
     "rus_orenburg",
@@ -209,7 +209,7 @@
    "type": "rebels",
    "stock": {
     "supply": 350,
-    "manpower": 600
+    "manpower": 240
    },
    "claims": [
     "fra_toulouse"
@@ -222,7 +222,7 @@
    "type": "rebels",
    "stock": {
     "supply": 400,
-    "manpower": 500
+    "manpower": 200
    },
    "claims": [
     "deu_berlin"
@@ -235,7 +235,7 @@
    "type": "rebels",
    "stock": {
     "supply": 450,
-    "manpower": 600
+    "manpower": 240
    },
    "claims": [
     "ita_sicily",
@@ -249,7 +249,7 @@
    "type": "grey",
    "stock": {
     "supply": 600,
-    "manpower": 600
+    "manpower": 240
    },
    "claims": [
     "nor_trondheim"
@@ -263,7 +263,7 @@
    "type": "separatist",
    "stock": {
     "supply": 150,
-    "manpower": 50
+    "manpower": 20
    },
    "claims": [],
    "sponsor": "SRB"
@@ -275,7 +275,7 @@
    "type": "separatist",
    "stock": {
     "supply": 150,
-    "manpower": 50
+    "manpower": 20
    },
    "claims": [],
    "sponsor": "RUS"
@@ -287,7 +287,7 @@
    "type": "separatist",
    "stock": {
     "supply": 150,
-    "manpower": 50
+    "manpower": 20
    },
    "claims": [],
    "sponsor": "RUS"
@@ -299,7 +299,7 @@
    "type": "separatist",
    "stock": {
     "supply": 150,
-    "manpower": 50
+    "manpower": 20
    },
    "claims": [],
    "sponsor": "TUR"
@@ -311,7 +311,7 @@
    "type": "separatist",
    "stock": {
     "supply": 150,
-    "manpower": 50
+    "manpower": 20
    },
    "claims": [],
    "sponsor": "SRB"
@@ -323,7 +323,7 @@
    "type": "rebels",
    "stock": {
     "supply": 350,
-    "manpower": 450
+    "manpower": 180
    },
    "claims": [
     "lby_sirte"

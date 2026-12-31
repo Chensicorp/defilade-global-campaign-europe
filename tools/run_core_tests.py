@@ -15,12 +15,14 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GODOT = "godot"      # on PATH; or set the GODOT variable, or pass --godot
 
 
-WALKS = ["UKR ru 1280x720 6", "RUS ru 1280x720 6", "UKR en 1280x720 6", "RUS en 1280x720 6", "UKR es 1280x720 6", "RUS es 1280x720 6", "UKR uk 1280x720 6", "RUS uk 1280x720 6", "POL ru 1600x900 4", "POL+europe ru 1280x720 6", "ESP+europe es 1280x720 6", "LTU+europe uk 1280x720 6"]
+WALKS = ["UKR ru 1280x720 6", "RUS ru 1280x720 6", "UKR en 1280x720 6", "RUS en 1280x720 6", "UKR es 1280x720 6", "RUS es 1280x720 6", "UKR uk 1280x720 6", "RUS uk 1280x720 6", "POL ru 1600x900 4", "POL+europe ru 1280x720 6", "ESP+europe es 1280x720 6", "LTU+europe uk 1280x720 6",
+         "EGY+power ru 1280x720 3", "LUX+power uk 1280x720 3", "RUS+power es 1280x720 2", "DEU+power en 1600x900 2"]
 
 
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--godot", default=os.environ.get("GODOT", GODOT))
+    ap.add_argument("--jobs", type=int, default=min(8, max(2, (os.cpu_count() or 4) // 2)), help="Godots at a time")
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")      # the notes quote Russian texts
     proj = os.path.join(ROOT, "mod", "gc_campaign")
@@ -35,8 +37,8 @@ def main() -> int:
         return subprocess.run([a.godot, "--headless", "--path", proj, "--script", "res://tests/ui_walk.gd", "--", *args.split()],
                               capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=300)
 
-    # One Godot process per test file and per walk, eight at a time.
-    with ThreadPoolExecutor(min(8, max(2, (os.cpu_count() or 4) // 2))) as pool:
+    # One Godot process per test file and per walk, --jobs at a time.
+    with ThreadPoolExecutor(a.jobs) as pool:
         walks = pool.map(walk, WALKS)
         procs = list(pool.map(run, files)) + list(walks)
     out = "\n".join(p.stdout + p.stderr for p in procs)

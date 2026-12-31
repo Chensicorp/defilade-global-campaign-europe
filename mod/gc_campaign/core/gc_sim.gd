@@ -15,7 +15,7 @@ const LOSS_RATE := 0.18          # share of power lost per battle round at even 
 const OUT_OF_SUPPLY_LOSS := 0.08 # strength lost per turn without supply
 const ORG_RECOVERY := 0.15
 const STRENGTH_RECOVERY := 0.05  # strength an army abroad can buy back per turn
-const MANPOWER_PER_POP := 10.0
+const MANPOWER_PER_POP := 4.0
 const SUPPLY_PER_INDUSTRY := 22.0
 const STORE_WEEKS := 8.0          # the player's depots hold the supplies of so many weeks; the rest of a week's convoys has nowhere to go
 const STORE_LEAST := 4000.0
@@ -56,9 +56,13 @@ var home = null                  # gc_home: weariness, parliament and elections 
 var giant = null                 # gc_giant: Russia cracks in the campaign for Ukraine, and how it ends
 var europe = null
 var staff = null                 # gc_staff: the campaign of the Russian General Staff
+var power = null                 # gc_power: the game of its own for any country, gc_estate and gc_pacts belong to it
+var estate = null
+var pacts = null
 var outcome = null               # gc_outcome: the player's aim and the end of the campaign
 var politics = null              # gc_politics: courses, promises, dilemmas of the player
 var logistics = null             # gc_logistics: supply routes, depots, the armies' own stores
+var works = null                 # gc_works: construction in the districts, the only owner of their fortifications
 var command = null              # gc_command: the orders of the player's armies, their fronts
 var machines = null              # gc_machines: tanks, IFVs and guns one by one, what comes and what is lost every week
 var ops = null                   # gc_ops: special operations, hybrid war, riots
@@ -87,8 +91,12 @@ const Europe := preload("gc_europe.gd")
 const Allies := preload("gc_allies.gd")
 const Home := preload("gc_home.gd")
 const Staff := preload("gc_staff.gd")
+const Power := preload("gc_power.gd")
+const Estate := preload("gc_estate.gd")
+const Pacts := preload("gc_pacts.gd")
 const Machines := preload("gc_machines.gd")
 const Command := preload("gc_command.gd")
+const Works := preload("gc_works.gd")
 const Words := preload("gc_staff_words.gd")
 
 func _init(world) -> void:
@@ -101,6 +109,7 @@ func _init(world) -> void:
 	strikes = Strikes.new(world, self)
 	weather = Weather.new(world)
 	logistics = Logistics.new(world, self)
+	works = Works.new(world, self)
 	machines = Machines.new(world, self)
 	politics = Politics.new(world, self)
 	offensives = Offensive.new(world, self)
@@ -110,6 +119,12 @@ func _init(world) -> void:
 	sortie = Sortie.new(world, self)
 	allies = Allies.new(world, self)
 	home = Home.new(world, self)
+	power = Power.new(world, self)
+	estate = Estate.new(world, self)
+	pacts = Pacts.new(world, self)
+	nation.power = power
+	nation.estate = estate
+	diplomacy.pacts = pacts
 	outcome = Outcome.new(world, self)
 	staff = Staff.new(world, self)
 	giant = Giant.new(world, self)
@@ -122,8 +137,8 @@ func release() -> void:
 		events.radiant.ev = null
 	if staff != null:
 		staff.stories.staff = null
-	for part in ["nation", "diplomacy", "focus", "events", "ops", "strikes", "weather", "logistics", "machines", "politics", "offensives", "command",
-			"field", "showdown", "sortie", "allies", "home", "outcome", "staff", "giant", "europe"]:
+	for part in ["nation", "diplomacy", "focus", "events", "ops", "strikes", "weather", "logistics", "works", "machines", "politics", "offensives", "command",
+			"field", "showdown", "sortie", "allies", "home", "outcome", "staff", "giant", "europe", "power", "estate", "pacts"]:
 		set(part, null)
 
 # ------------------------------------------------------------------ turn
@@ -384,6 +399,7 @@ func finish_turn() -> Array:
 	ops.end_turn()
 	strikes.end_turn()
 	logistics.end_turn()
+	works.end_turn()
 	offensives.end_turn()
 	field.end_turn()
 	home.end_turn()          # before politics: the parliament and the allies speak before the dilemmas do
@@ -391,6 +407,7 @@ func finish_turn() -> Array:
 	giant.end_turn()
 	europe.end_turn()
 	staff.end_turn()
+	power.end_turn()
 	check_victory()
 	machines.close_week()
 	w.next_week()
@@ -439,7 +456,7 @@ func upkeep(faction: String) -> float:
 		for a in w.armies_of(europe.me()):
 			if str(a.get("lent", "")) == faction:
 				u += logistics.army_need(a)
-	return u + OCCUPATION_UPKEEP * w.land_in(occupied_hostile(faction))
+	return u * power.pay(faction) + OCCUPATION_UPKEEP * w.land_in(occupied_hostile(faction))
 
 func mobilisation(faction: String) -> float:
 	## Total war: income grows as a faction loses the victory points it started with.
@@ -475,7 +492,7 @@ func week_balance(f: String) -> float:
 
 func store_cap(f: String) -> float:
 	## What the depots of a country hold. Only the player's are counted: the others spend what they have.
-	if w.factions[f].get("ai", true):
+	if w.factions[f].get("ai", true) or power.on():
 		return INF
 	return maxf(STORE_LEAST, STORE_WEEKS * (week_supply(f) + float(w.factions[f].get("aid_last", 0.0))))
 
@@ -514,7 +531,8 @@ func economy() -> void:
 				var left := maxi(ceili(0.2 * Machines.establishment(a)), Machines.men_of(a) - ceili(0.05 * Machines.establishment(a)))
 				machines.write_off_people([a["id"]], Machines.men_of(a) - left)      # unpaid, they go home
 				a["org"] = maxf(0.1, float(a["org"]) - 0.1)
-			st["supply"] = 0.0
+			if not power.on():               # there the debt stays
+				st["supply"] = 0.0
 
 func cost_of(unit_counts: Dictionary) -> Dictionary:
 	var s := 0.0
@@ -525,16 +543,22 @@ func cost_of(unit_counts: Dictionary) -> Dictionary:
 		m += float(c["manpower"]) * int(unit_counts[k])
 	return {"supply": s, "manpower": m}
 
+func price_of(faction: String, unit_counts: Dictionary) -> Dictionary:
+	## The same for this country: some rulers get it cheaper.
+	var c := cost_of(unit_counts)
+	c["supply"] *= power.gift(faction, "recruit")
+	return c
+
 func can_recruit(faction: String, region: String, unit_counts: Dictionary) -> bool:
 	if not w.regions.has(region):
 		return false
 	var r: Dictionary = w.regions[region]
-	if r["owner"] != faction or not r["supplied"]:
+	if r["owner"] != faction or not r["supplied"] or not estate.musters(region, unit_counts):
 		return false
 	for k in unit_counts:
 		if not w.units.has(k) or int(unit_counts[k]) <= 0:
 			return false
-	var c := cost_of(unit_counts)
+	var c := price_of(faction, unit_counts)
 	var st: Dictionary = w.factions[faction]["stock"]
 	return float(st["supply"]) >= c["supply"] and float(st["manpower"]) >= c["manpower"] and machines.can_equip(faction, unit_counts)
 
@@ -542,7 +566,7 @@ func recruit(faction: String, region: String, unit_counts: Dictionary, into := "
 	## New units join an army of the faction in the region, or form a new one. into: the army the player chose, "new" = an army of their own.
 	if not can_recruit(faction, region, unit_counts):
 		return ""
-	var c := cost_of(unit_counts)
+	var c := price_of(faction, unit_counts)
 	var st: Dictionary = w.factions[faction]["stock"]
 	st["supply"] = float(st["supply"]) - c["supply"]
 	st["manpower"] = float(st["manpower"]) - c["manpower"]
@@ -1087,6 +1111,8 @@ func hand_over(id: String, f: String) -> void:
 		taker = core
 	nation.on_capture(id, old, taker)
 	logistics.on_capture(id, taker)
+	works.on_capture(id)
+	estate.on_capture(id)
 	w.set_owner(id, taker)
 	r["unrest"] = UNREST_TURNS
 	w.note("capture", Tx.t("%s takes %s from %s%s") % [w._fname(f), r["name"], w._fname(old),
@@ -1170,8 +1196,8 @@ func pockets() -> Array:
 	return out
 
 const MOVEMENT_SUPPLY := 20.0       # a fighting movement's income per region it holds, on top of the land
-const MOVEMENT_MANPOWER := 40.0
-const MOVEMENT_MANPOWER_REGION := 20.0
+const MOVEMENT_MANPOWER := 16.0
+const MOVEMENT_MANPOWER_REGION := 8.0
 const PARTISAN_CHANCE := 0.02      # per turn, an occupied region of a country still fighting rises against the occupier
 const PARTISAN_ORG := 0.1           # ... and the occupier's armies there lose this much organisation
 const OCCUPATION_UPKEEP := 2.0      # supply a turn for each such region held

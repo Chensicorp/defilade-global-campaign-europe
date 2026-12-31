@@ -14,7 +14,7 @@ const OPS := {
 		"text": "the target loses 150 supply and its region riots for 2 turns"},
 	"disinfo": {"name": "Disinformation", "supply": 100, "men": 0, "expose": 0.2,
 		"text": "the target loses 5 stability and 5 war support"},
-	"unmarked": {"name": "Unmarked soldiers", "supply": 300, "men": 400, "expose": 0.6,
+	"unmarked": {"name": "Unmarked soldiers", "supply": 300, "men": 160, "expose": 0.6,
 		"text": "a border region of the target rises as a separatist republic backed by us"},
 	"arm_rebels": {"name": "Arm the insurgents", "supply": 150, "men": 0, "expose": 0.35,
 		"text": "a movement at war with the target gets a new army"},
@@ -42,9 +42,14 @@ func _init(world, simulation) -> void:
 func ready_in(f: String) -> int:
 	return maxi(0, int(w.factions[f].get("op_turn", -999)) + COOLDOWN - w.turn)
 
+func price(f: String, op: String) -> int:
+	return roundi(float(OPS[op]["supply"]) * sim.power.gift(f, "ops"))
+
 func can_run(f: String, op: String, target: String) -> Dictionary:
 	if not OPS.has(op) or not w.factions.has(f) or not w.factions.has(target):
 		return {"ok": false, "text": Tx.t("Unknown")}
+	if sim.power.on() and op in ["unmarked", "arm_rebels"]:       # there are no movements in that game: captured land rises by itself
+		return {"ok": false, "text": Tx.t("No suitable region")}
 	var o: Dictionary = OPS[op]
 	if o.get("own", false) != (target == f):
 		return {"ok": false, "text": Tx.t("Only on our own land") if o.get("own", false) else Tx.t("Not against ourselves")}
@@ -53,11 +58,11 @@ func can_run(f: String, op: String, target: String) -> Dictionary:
 	if ready_in(f) > 0:
 		return {"ok": false, "text": Tx.one(Tx.t("Agents busy for %d more turns") % ready_in(f))}
 	var st: Dictionary = w.factions[f]["stock"]
-	if float(st["supply"]) < float(o["supply"]) or float(st["manpower"]) < float(o["men"]):
-		return {"ok": false, "text": Tx.t("Needs %d supply%s") % [o["supply"], (Tx.t(" and %d men") % o["men"]) if int(o["men"]) > 0 else ""]}
+	if float(st["supply"]) < price(f, op) or float(st["manpower"]) < float(o["men"]):
+		return {"ok": false, "text": Tx.t("Needs %d supply%s") % [price(f, op), (Tx.t(" and %d men") % o["men"]) if int(o["men"]) > 0 else ""]}
 	if _target_region(f, op, target) == "" and op != "disinfo" and op != "cyber":
 		return {"ok": false, "text": Tx.t("No suitable region")}
-	return {"ok": true, "text": Words.pick("%s. Со складов уйдёт %d. %s", "%s. Supplies: %d. %s") % [Tx.t(o["name"]), o["supply"], Words.pick("Скорее всего, следов не найдут." if float(o["expose"]) < 0.28 else ("Могут и поймать за руку." if float(o["expose"]) < 0.5 else "Все поймут, чья это работа."), "Most likely nobody will find a trace." if float(o["expose"]) < 0.28 else ("We may be caught red-handed." if float(o["expose"]) < 0.5 else "Everybody will know whose work it is."))]}
+	return {"ok": true, "text": Words.pick("%s. Со складов уйдёт %d. %s", "%s. Supplies: %d. %s") % [Tx.t(o["name"]), price(f, op), Words.pick("Скорее всего, следов не найдут." if float(o["expose"]) < 0.28 else ("Могут и поймать за руку." if float(o["expose"]) < 0.5 else "Все поймут, чья это работа."), "Most likely nobody will find a trace." if float(o["expose"]) < 0.28 else ("We may be caught red-handed." if float(o["expose"]) < 0.5 else "Everybody will know whose work it is."))]}
 
 func _target_region(f: String, op: String, target: String) -> String:
 	var best := ""
@@ -105,7 +110,7 @@ func run(f: String, op: String, target: String) -> Dictionary:
 		return {"ok": false, "text": chk["text"], "exposed": false}
 	var o: Dictionary = OPS[op]
 	var fd: Dictionary = w.factions[f]
-	fd["stock"]["supply"] = float(fd["stock"]["supply"]) - float(o["supply"])
+	fd["stock"]["supply"] = float(fd["stock"]["supply"]) - price(f, op)
 	fd["stock"]["manpower"] = float(fd["stock"]["manpower"]) - float(o["men"])
 	fd["op_turn"] = w.turn
 	var td: Dictionary = w.factions[target]
@@ -125,11 +130,12 @@ func run(f: String, op: String, target: String) -> Dictionary:
 			if td.has("stability"):
 				td["stability"] = maxf(0.0, float(td["stability"]) - 5.0)
 				td["war_support"] = maxf(0.0, float(td["war_support"]) - 5.0)
+			sim.estate.stir(target, 10.0)
 			text = Tx.t("a wave of fakes in %s") % w._fname(target)
 		"unmarked":
 			var mid := "sep_%s_%s" % [f.to_lower(), target.to_lower()]
 			sim.events.movements[mid] = {"name": "%s separatists" % _name(target, "name_en"), "name_ru": "Сепаратисты (%s)" % _name(target, "name_ru"), "color": _sep_colour(f),
-				"kind": "separatism", "sponsor": f, "stock": {"supply": 300, "manpower": 400}, "aid": {"supply": 60, "manpower": 40}}
+				"kind": "separatism", "sponsor": f, "stock": {"supply": 300, "manpower": 160}, "aid": {"supply": 60, "manpower": 16}}
 			sim.events.rise(mid, reg, {"rifles": 4, "ifv": 1, "artillery": 1})
 			text = Tx.t("men without insignia take %s") % w.regions[reg]["name"]
 		"arm_rebels":
@@ -168,6 +174,8 @@ func end_turn() -> void:
 	_ai()
 
 func _unrest() -> void:
+	if sim.power.on():
+		return                  # there order decides (gc_estate)
 	var ids: Array = w.regions.keys()
 	ids.sort()
 	for id in ids:
@@ -183,11 +191,11 @@ func _unrest() -> void:
 			if w.rng.randf() < RIOT_CHANCE * k:
 				r["unrest"] = 4
 				w.note("riot", Tx.t("Riots in %s (%s)") % [r["name"], w._fname(f)], {"region": id, "faction": f})
-		elif stab < RISE_BELOW and id != w.factions[f]["capital"] and w.rng.randf() < RISE_CHANCE * k:
+		elif stab < RISE_BELOW and not sim.power.on() and id != w.factions[f]["capital"] and w.rng.randf() < RISE_CHANCE * k:
 			var mid := "rebels_" + f.to_lower()
 			if not sim.events.movements.has(mid):
 				sim.events.movements[mid] = {"name": "%s rebels" % _name(f, "name_en"), "name_ru": "Повстанцы (%s)" % _name(f, "name_ru"), "color": "#5a5a5a", "kind": "unrest",
-					"stock": {"supply": 150, "manpower": 250}}
+					"stock": {"supply": 150, "manpower": 100}}
 			sim.events.rise(mid, id, {"rifles": 3})
 
 # ------------------------------------------------------------------ scenario operations (operations.json)
@@ -325,6 +333,8 @@ func _ai() -> void:
 
 func _hybrid(f: String) -> bool:
 	## Authoritarian powers in a pact wage hybrid war; flags from the scenario can switch it for anyone.
+	if sim.power.on():
+		return sim.power.mind(f) == "schemer"
 	if w.flags.has("hybrid_" + f.to_lower()):
 		return true
 	return sim.diplomacy.authoritarian(f) and w.alliance_of(f) != ""
@@ -335,6 +345,8 @@ func _rival(f: String) -> String:
 	en = en.filter(func(e): return w.factions[e].has("base_supply"))
 	if not en.is_empty():
 		return en[w.rng.randi() % en.size()]
+	if sim.power.on():
+		return sim.pacts.least_liked(f)
 	var mine: String = w.alliance_of(f)
 	var near := []
 	var far := []

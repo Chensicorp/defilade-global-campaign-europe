@@ -84,9 +84,9 @@ func test_a_region_changes_hands_whole() -> void:
 	var c = _game("UKR", 5)
 	var w = c.world
 	var id := "ukr_sumy"
-	w.regions[id].merge({"dug_t": 9, "siege": "RUS", "siege_left": 2, "pocket_t": 1, "guard_t": 99, "depot": {"owner": "UKR", "store": 100.0}}, true)
+	w.regions[id].merge({"dug_t": 9, "siege": "RUS", "siege_left": 2, "pocket_t": 1, "guard_t": 99, "depot": {"owner": "UKR", "store": 100.0}, "build": {"kind": "fort"}}, true)
 	w.set_owner(id, "RUS")
-	for k in ["dug_t", "siege", "siege_left", "pocket_t", "guard_t", "depot"]:
+	for k in ["dug_t", "siege", "siege_left", "pocket_t", "guard_t", "depot", "build"]:
 		check(not w.regions[id].has(k), k)
 	eq([w.regions[id]["owner"], w.regions[id]["taken_from"], int(w.regions[id]["taken_t"])], ["RUS", "UKR", int(w.turn)])
 
@@ -112,6 +112,7 @@ const OWNERS := [
 	["\\[\"(taken_t|taken_from)\"\\] = ", {"gc_world.gd": 2}],
 	["const MONTHS\\b", {"gc_lang.gd": 1}],
 	["ru not in \\[\"\", \"<null>\"\\]", {"gc_lang.gd": 1}],                  # Lang.person
+	["\\[\"fort\"\\] = ", {"gc_works.gd": 1, "gc_world.gd": 1, "gc_sim.gd": 1}],    # set_fort; the start of the campaign; a battle for the forward trench
 	["TERRAIN_DEFENCE", {"gc_sim.gd": 2}],                                   # sim.cover
 	["WINTER_ATTACK", {"gc_sim.gd": 2}],                                     # sim.season_factor
 	["const TRUCE_TURNS\\b", {"gc_world.gd": 1}],

@@ -7,6 +7,7 @@ const Supply := preload("gc_text_supply.gd")
 const Politics := preload("gc_text_politics.gd")
 const Home := preload("gc_text_home.gd")
 const Staff := preload("gc_text_staff.gd")
+const Coin := preload("gc_coin.gd")   # money instead of supplies in the game of its own
 const Es := preload("gc_text_es.gd")
 const Uk := preload("gc_text_uk.gd")
 const BOOKS := {"es": Es.ES, "uk": Uk.UK}      # languages told by the English text of the code
@@ -36,7 +37,8 @@ static func by(en: String, to := lang) -> String:
 
 static func pick(ru: String, en: String) -> String:
 	## A phrase that stands in the code in Russian and English side by side.
-	return ru if lang == "ru" else by(en)
+	var said := ru if lang == "ru" else by(en)
+	return Coin.say(said, en, lang) if Coin.open else said
 
 static func kept(key: String, otherwise):
 	var cf := ConfigFile.new()
@@ -50,10 +52,10 @@ static func keep(key: String, value) -> void:
 	cf.save(cfg)
 
 ## Keys whose own words are not what an English player should read: codes, and labels too long for their button.
-const EN := {"news:all": "all", "news:main": "main", "news:off": "none", "AUTO ORDERS (AI ADVISOR)": "ADVISOR", "DIPLOMACY & AGENTS": "DIPLOMACY",
+const EN := {"COUNTRY AND ECONOMY": "THE COUNTRY", "news:all": "all", "news:main": "main", "news:off": "none", "AUTO ORDERS (AI ADVISOR)": "ADVISOR", "DIPLOMACY & AGENTS": "DIPLOMACY",
 	"OPERATIONS HEADQUARTERS": "OPERATIONS", "RECRUIT IN SELECTED": "RECRUIT", "Focus: %s (%d)": "%s (%d wk)",
 	"BACK TO DEFILADE": "CLOSE THE MAP",
-	"mg": "machine guns", "at": "anti-tank", "ifv": "IFVs", "tank": "tanks", "artillery": "guns", "mortar": "mortars", "rifles": "riflemen", "infantry": "infantry",
+	"mg": "machine guns", "at": "anti-tank", "recon": "drones", "ifv": "IFVs", "tank": "tanks", "artillery": "guns", "mortar": "mortars", "rifles": "riflemen", "infantry": "infantry",
 	"apc": "APC", "ammo_truck": "ammunition truck", "turn %d: %s": "week %d: %s"}
 
 static func t(s: String) -> String:
@@ -163,7 +165,7 @@ const RU := {
 	"Western weapons": "Западное оружие",
 	"a new armoured army at the capital": "новая бронетанковая армия у столицы",
 	"Partial mobilisation": "Частичная мобилизация",
-	"+3000 manpower now, -6 stability": "+3000 людей сразу, −6 стабильности",
+	"+1200 manpower now, -6 stability": "+1200 людей сразу, −6 стабильности",
 	"Road to NATO": "Путь в НАТО",
 	"join NATO when done (democracies without disputes)": "вступление в НАТО по завершении (демократии без споров)",
 	"Sabotage": "Диверсия",
@@ -205,7 +207,7 @@ const RU := {
 	"artillery": "артиллерия",
 	"apc": "БТР",
 	"mech": "мотопехота",
-	"recon": "разведка",
+	"recon": "дроны",
 	"sf": "спецназ",
 	"veteran": "ветеран",
 	"elite": "элита",
@@ -355,6 +357,7 @@ const RU := {
 	"neutrals": "нейтралы",
 	"GLOBAL CAMPAIGN: EUROPE": "ГЛОБАЛЬНАЯ КАМПАНИЯ: ЕВРОПА",
 	"FIGHT THE BATTLE": "ПОВЕСТИ БОЙ САМОМУ",
+	"Withdraw the troops": "Отвести войска",
 	"End the battle": "Закончить бой",
 	"Tasks": "Задачи",
 	"The enemy is beaten. The battle is over.": "Противник разбит. Бой окончен.",
@@ -371,6 +374,8 @@ const RU := {
 	"Ready: let them come": "Готовы: пусть идут",
 	"Stop, more time is needed": "Стоп, нужно ещё время",
 	"The officers are in command. Take over": "Командуют офицеры. Взять команду",
+	"You are in command. Hand the squads over to the officers": "Командуете вы. Передать отряды офицерам",
+	"The officers are in command, you may still buy. Take over": "Командуют офицеры, покупать можете и вы. Взять команду",
 	"You are in command. Hand over to the officers": "Командуете вы. Передать офицерам",
 	"The officers are in command. To give orders, press the button above.": "Командуют офицеры. Чтобы отдавать приказы, нажмите кнопку выше.",
 	"Leave the field? The battle is lost": "Уйти с поля? Бой проигран",
@@ -384,8 +389,9 @@ const RU := {
 	"CREDITS": "ИСТОЧНИКИ",
 	"DARK THEME": "ТЁМНАЯ ТЕМА", "LIGHT THEME": "СВЕТЛАЯ ТЕМА",
 	"NEW CAMPAIGN": "НОВАЯ КАМПАНИЯ",
+	"SAVED GAMES": "СОХРАНЕНИЯ",
 	"BACK TO DEFILADE": "ЗАКРЫТЬ КАРТУ",
-	"BUILD ROADS": "СТРОИТЬ ДОРОГИ",
+	"CONSTRUCTION": "СТРОЙКА",
 	"PROGRAMME": "ПРОГРАММА",
 	"New campaign: choose your country": "Новая кампания: выберите страну",
 	"Start": "Начать",
@@ -484,7 +490,6 @@ const RU := {
 	"Focus: %s (%d)": "%s (%d нед.)",
 	"Programme: none": "Программа: нет",
 	"Aid: %d%%": "Помощь: %d%%",
-	"Roads: %.0f": "Дороги: %.0f",
 	"Share of supply sent to %s; click to change": "Доля снабжения для: %s; щёлкните, чтобы изменить",
 	"English": "English",
 	"Русский": "Русский",
@@ -508,6 +513,8 @@ const RU := {
 	"MAIN STORY": "ГЛАВНОЕ",
 	"HYBRID WAR": "ГИБРИДНАЯ ВОЙНА",
 	"ECONOMY": "ЭКОНОМИКА",
+	"COUNTRY AND ECONOMY": "СТРАНА",
+	"OTHER COUNTRIES": "ДРУГИЕ СТРАНЫ",
 	"POLITICS": "ПОЛИТИКА",
 	"SEPARATISM": "СЕПАРАТИЗМ",
 	"JIHADISM": "ДЖИХАДИЗМ",

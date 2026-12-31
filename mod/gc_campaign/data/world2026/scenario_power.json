@@ -1,0 +1,7 @@
+{
+ "_note": "A game of its own for any country: the world as it is, without the story of the crisis. gc_power.gd sets the forces, the economies and the leaders from power.json.",
+ "base": "scenario.json",
+ "name": "Power",
+ "start_month": 3,
+ "start_year": 2027
+}

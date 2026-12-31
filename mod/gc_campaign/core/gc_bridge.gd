@@ -14,6 +14,7 @@ const Ground := preload("gc_ground.gd")
 const Layout := preload("gc_layout.gd")
 const Purse := preload("gc_purse.gd")
 const Site := preload("gc_site.gd")
+const Drones := preload("gc_drones.gd")
 const Prep := preload("gc_prep.gd")
 const Weather := preload("gc_weather.gd")
 const MACHINES := ["tanks", "ifv", "artillery"]     # Defilade's squads that are vehicles or guns
@@ -27,36 +28,47 @@ func _list(who: Dictionary) -> Array:
 	## {rifles: 6, tank: 4 ...} as Defilade's squads.
 	var out := []
 	for k in ["rifles", "mg", "at", "recon", "mortar", "tank", "ifv", "artillery"]:
+		if k == "recon":
+			out.append_array(Drones.units(int(who.get(k, 0))))
+			continue
 		for i in int(who.get(k, 0)) / int(State.PER_SQUAD.get(k, 1)):
 			out.append(w.units.get(k, {}).get("mission", k))
 	return out
 
 func _party(ids: Array, cap: int, cond: Dictionary) -> Array:
 	## A raiding party or the guards of a camp: at most `cap` squads on foot, the army's own mix.
-	var who: Dictionary = State.force(State.available(w, ids), {"men": 5 * cap, "tank": 0, "ifv": 0, "artillery": 0}, null, true)
+	var have := State.available(w, ids)
+	if have.has("recon"):       # a raid is over before a drone is in the air, and its odds were counted without them
+		have["rifles"] = int(have.get("rifles", 0)) + int(have["recon"])
+		have.erase("recon")
+	var who: Dictionary = State.force(have, {"men": 5 * cap, "tank": 0, "ifv": 0, "artillery": 0}, null, true)
 	return _list(who).slice(0, cap)
 
 func room(b: Dictionary, side: String) -> Dictionary:
 	## What one side of a battle has on the spot and the most it can send: {have, most, on_foot}.
 	var ids: Array = b[side + "s"]
 	var on_foot: bool = side == "attacker" and bool(b.get("waves", false))
-	# A well-prepared attack brings its full force, a botched one arrives piecemeal (gc_offensive factor); infantry waves are more men and no armour.
+	# The player sends whatever he has: the only limits are Defilade's own and his stores. Their attack arrives piecemeal when it was botched (gc_offensive factor).
 	var share := 1.0
-	if side == "attacker":
-		share = 1.5 if on_foot else clampf(float(b.get("factor", 1.0)), 0.6, 1.0)
-	var out := {"have": State.available(w, ids), "most": State.limits(State.condition(w, ids, b[side]), share), "on_foot": on_foot}
-	if b.has("sector") and b[side] == b.get("player", ""):
-		out["most"] = _on_sector(out, b["sector"])
-	return out
+	if side == "attacker" and not on_foot and b[side] != b.get("player", ""):
+		share = clampf(float(b.get("factor", 1.0)), 0.6, 1.0)
+	var have := State.available(w, ids)
+	var most := State.limits(State.condition(w, ids, b[side]), have, share)
+	if on_foot:
+		most.merge({"tank": 0, "ifv": 0, "artillery": 0}, true)
+	return {"have": have, "most": most, "on_foot": on_foot}
 
-const WIDE := {"storm": 2.5, "stand": 0.7, "foot": 0.6, "hulls": 4}      # how much of our army the sector stood for before the field was made fair: the campaign still pays for that many
+func advice(b: Dictionary, side: String) -> Dictionary:
+	## Whom the staff would send of ours: enough for a fair fight with those who are there. They go when the player says nothing.
+	var x := room(b, side)
+	return State.force(x["have"], _on_sector(x, b["sector"]) if b.has("sector") else x["most"], null, x["on_foot"])
+
 const HULL := 5                 # a machine with its crew fights like a squad
 const STAND := 0.6              # our defence on the field against the attackers: they choose the place, the rest of our army holds other sectors
 const HULLS_OVER := 1          # ... with so many machines more than he brings: ten of them in pits against foot from the sea were no fight
 const STAND_FOOT := 0.5         # ... when he comes on foot: a trench stops foot, 63 of ours lost three men to 88
 const POOR := 0.55              # ... and only this part of all these with no chance at all in the staff's estimate, the whole from GOOD on:
 const GOOD := 0.8               # with 0.44 on the card ninety of ours still took Silesia from 57 without trouble
-const PUSH_PART := 0.4          # of the men and machines of a big battle behind those on the field: an attack of our own for a trench
 const STORM := 3.0              # their attack against our defenders
 const STORM_OURS := 1.8         # ... and ours against theirs
 const STORM_ARMOUR := 1.4      # ... when ours bring machines and the garrison has none: a tank, a carrier and two guns opened Silesia for the men behind them
@@ -89,12 +101,6 @@ static func _on_sector(x: Dictionary, sector: Dictionary) -> Dictionary:
 		out["artillery"] = maxi(int(State.PER_SQUAD["artillery"]), int(out["artillery"]))
 	return out
 
-static func _beside(x: Dictionary, narrow: Dictionary, wide: Dictionary) -> float:
-	## Fewer of ours on the field for a fair fight must not make the war cheaper: the whole battle beside it stays as big as it was.
-	## Without this a weak player of the General Staff won three campaigns out of six.
-	var n := func(s: Dictionary) -> float: return worth(State.force(x["have"], _on_sector(x.duplicate(), s), null, x["on_foot"]))
-	return clampf(n.call(wide) / maxf(1.0, n.call(narrow)), 1.0, 3.0)
-
 func is_battle(b: Dictionary) -> bool:
 	## Whether enough of them, and in a defence enough of ours, come to the field to make a battle of it. Nobody loses his capital without being asked.
 	var ours := worth(b["order"]["force"]["player"])
@@ -109,13 +115,13 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 	var def_state: Dictionary = State.condition(w, b["defenders"], b["defender"])
 	# Real men and machines: whoever goes to the field is missing from the army if he does not come back.
 	var who := {}
-	var beside := 1.0
 	b["player"] = player
 	b.erase("sector")
 	# The enemy first: how many of ours find room on the sector depends on him.
 	for side in ["defender", "attacker"] if player_attacks else ["attacker", "defender"]:
 		var x := room(b, side)
 		if b[side] != player:
+			x["most"] = State.fit(x["have"], x["most"])
 			var share := Difficulty.foe_on_field(w)      # an easier campaign: the others stay in their army
 			if player_attacks and not b.has("guard"):       # a home guard is all in its own town
 				share *= State.thin(float(b.get("factor", 1.0)))
@@ -130,7 +136,7 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 				var come := worth(State.force(x["have"], x["most"], null, x["on_foot"]))
 				if come > maxf(SECTOR_LEAST, STORM * held):
 					x["most"] = State.part_of(x["have"], x["most"], maxf(SECTOR_LEAST, STORM * held) / come)
-		who[side] = State.force(x["have"], x["most"], b.get("pick") if b[side] == player else null, x["on_foot"])
+		who[side] = State.force(x["have"], x["most"], b["pick"], x["on_foot"]) if b[side] == player and b.get("pick") != null else (advice(b, side) if b[side] == player else State.force(x["have"], x["most"], null, x["on_foot"]))
 		if b[side] != player and not player_attacks:
 			_mortar(who[side], _has_guns(b["attackers"]) and float(att_state["guns"]) >= 0.4)       # the same measure as gc_showdown._guns
 		if who[side].is_empty():
@@ -146,8 +152,6 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 				"hulls": HULLS_STORM + his if player_attacks else HULLS_OVER + his if his > 0 else 0}
 			if player_attacks:
 				b["sector"]["guns"] = int(State.PER_SQUAD["artillery"])
-			beside = _beside(ready, b["sector"], {"worth": maxf(SECTOR_LEAST, worth(who[side]) * float(WIDE["storm"] if player_attacks else WIDE["stand"] if his > 0 else WIDE["foot"]) * full),
-				"hulls": int(WIDE["hulls"]) + his if player_attacks else b["sector"]["hulls"]})
 	var ours: Dictionary = who["attacker" if player_attacks else "defender"]
 	var foes: Dictionary = who["defender" if player_attacks else "attacker"]
 	if player_attacks and _hulls(ours) > 0:
@@ -155,14 +159,9 @@ func battle_order(b: Dictionary, player: String) -> Dictionary:
 	var mine := _list(ours)
 	var theirs := _list(foes)
 	var name := "gc_t%d_%s" % [int(b["turn"]), b["region"]]
-	var order := {"name": name, "region": b["region"], "place": str(r["name"]), "turn": b["turn"], "beside": beside,
+	var order := {"name": name, "region": b["region"], "place": str(r["name"]), "turn": b["turn"],
 		"sent": {"player": mine.size(), "enemy": theirs.size()},
-		"force": {"player": ours, "enemy": foes}, "men": {"player": State.men_in(ours), "enemy": State.men_in(foes)},
-		"battle": {"player": State.in_battle(w, b["attackers" if player_attacks else "defenders"], ours, beside), "enemy": State.in_battle(w, b["defenders" if player_attacks else "attackers"], foes)}}
-	if player_attacks and b.get("local", false):       # one brigade for a trench: fewer fight beside it than in a battle for a district
-		for side in order["battle"]:
-			for k in order["battle"][side]:
-				order["battle"][side][k] = int(ceil(int(order["battle"][side][k]) * PUSH_PART))
+		"force": {"player": ours, "enemy": foes}, "men": {"player": State.men_in(ours), "enemy": State.men_in(foes)}}
 	if player_attacks:
 		order["type"] = "take"
 		order["title"] = (Words.pick("ВЗЯТЬ ТРАНШЕИ: %s", "TAKE THE TRENCHES: %s") if b.get("local", false) else Words.pick("ВЗЯТЬ: %s", "TAKE %s")) % str(r["name"]).to_upper()
@@ -221,8 +220,8 @@ func _has_guns(ids: Array) -> bool:
 
 static func _mortar(foe: Dictionary, shells := false) -> void:
 	## An attack on foot with nothing that fires over the trench lay down 150 m short of it for six minutes: one of its squads serves a mortar.
-	## shells: their army has guns and something to fire, so the battle is told of shelling (field "barrage"). Fewer than six guns are
-	## less than the pair Defilade has in a squad (3 of the map are 1 there) and stay behind: 67 men with a tank and a carrier shelled nobody and killed none of our 32 (Lithuania). Machines or not, a
+	## shells: their army has guns and something to fire, so the battle is told of shelling (field "barrage"). A single gun is
+	## less than the pair Defilade has in a squad and stays behind: 67 men with a tank and a carrier shelled nobody and killed none of our 32 (Lithuania). Machines or not, a
 	## squad serves a mortar then, of eight or more two.
 	var rifles := int(foe.get("rifles", 0))
 	if int(foe.get("mortar", 0)) + int(foe.get("artillery", 0)) > 0 or rifles < 4 or (_hulls(foe) > 0 and not shells):
@@ -358,11 +357,8 @@ static func _crews(b: Dictionary, who: String) -> void:
 	if hulls.call(on_field) > 0:        # apart from the foot: thirteen went in, seven machines burnt, and the card buried all thirteen who stood in the trench alive (Bakhmut)
 		on_field["crew"] = [CREW_DEAD * hulls.call(on_field), CREW_HURT * hulls.call(on_field)]
 	var n: int = hulls.call(b[who + "_machines_lost"])
-	var left := maxi(0, int(b[who + "_people_came"]) - int(b[who + "_people_lost"]))
-	var dead := mini(n * CREW_DEAD, left)
-	var hurt := mini(n * CREW_HURT, left - dead)
-	b[who + "_people_lost"] = int(b[who + "_people_lost"]) + dead + hurt
-	b[who + "_people_wounded"] = int(b[who + "_people_wounded"]) + hurt
+	b[who + "_people_lost"] = int(b[who + "_people_lost"]) + n * (CREW_DEAD + CREW_HURT)
+	b[who + "_people_wounded"] = int(b[who + "_people_wounded"]) + n * CREW_HURT
 
 static func convoy_burnt(b: Dictionary, result: Dictionary) -> bool:
 	## The convoy is what an ambush goes for: with every vehicle of it burnt it has succeeded, whoever holds the road afterwards.
@@ -378,14 +374,13 @@ func apply_result(b: Dictionary, result: Dictionary) -> void:
 	##   b["attacker_loss"], b["defender_loss"]: how badly each side was mauled, a share of those who went; for the grade, the stores, the order
 	var player: String = b.get("player", "")
 	Purse.spend(w, b, player, result)
+	if result.has("enemy"):          # a match: they live on their stores as we do
+		Purse.spend(w, b, b["defender"] if b["attacker"] == player else b["attacker"], result["enemy"], "enemy")
 	var player_attacks: bool = b["attacker"] == player
 	var won: bool = result.get("outcome", "") == "won" or convoy_burnt(b, result)
 	var left: Dictionary = result.get("men_left", {})
 	var start: Dictionary = result.get("men_start", {})
 	var hurt: Dictionary = result.get("wounded", {})
-	var all: Dictionary = b.get("order", {}).get("battle", {})
-	for key in all:        # the armies may have fewer by now than when the battle was drawn up
-		all[key] = State.at_most(w, b["attackers"] if (key == "player") == player_attacks else b["defenders"], all[key])
 	for side in ["BLUE", "RED"]:
 		var who := "attacker" if (side == "BLUE") == player_attacks else "defender"
 		var came := int(start.get(side, 0))
@@ -395,38 +390,28 @@ func apply_result(b: Dictionary, result: Dictionary) -> void:
 		var dead := clampi(came - int(left.get(side, 0)), 0, came)
 		var caught := clampi(int(result.get("prisoners", {}).get(side, 0)), 0, came - dead)      # they surrendered: gone for their army
 		var wounded := clampi(int(hurt.get(side, 0)), 0, came - dead - caught)
-		# The field is the main sector: the rest of the battle went the same way (Machines.SCALE). A raid is one party, man for man.
-		var order: Dictionary = b.get("order", {})
-		var key := "player" if side == "BLUE" else "enemy"
-		var sent: Dictionary = order.get("battle", {}).get(key, {})
-		var there := maxi(came, int(order.get("men", {}).get(key, 0)))       # a reserve that never came up lost nobody
+		var lost := dead + wounded + caught
+		if b.get("order", {}).has("force"):        # a camp or an escort belongs to no army
+			lost = State.at_most(w, b[who + "s"], lost)
 		b[who + "_field"] = {"came": came, "dead": dead, "wounded": wounded, "caught": caught}
-		if sent.is_empty():
-			b[who + "_people_came"] = came
-			b[who + "_people_lost"] = dead + wounded + caught
-			b[who + "_people_caught"] = caught
-			b[who + "_people_wounded"] = wounded
-		else:
-			b[who + "_people_came"] = int(sent["people"])
-			b[who + "_people_caught"] = Machines.to_map("people", caught, there, int(sent["people"]))
-			b[who + "_people_wounded"] = mini(int(sent["people"]) - int(b[who + "_people_caught"]), Machines.to_map("people", wounded, there, int(sent["people"])))
-			b[who + "_people_lost"] = mini(int(sent["people"]), Machines.to_map("people", dead, there, int(sent["people"])) + int(b[who + "_people_wounded"]) + int(b[who + "_people_caught"]))
+		b[who + "_people_came"] = came
+		b[who + "_people_lost"] = lost
+		b[who + "_people_wounded"] = mini(wounded, lost)
+		b[who + "_people_caught"] = mini(caught, lost - int(b[who + "_people_wounded"]))
 		b[who + "_loss"] = (dead + caught + WOUNDED * wounded) / came
 	# Machines are counted one by one.
 	if result.has("gear"):
 		for side in ["BLUE", "RED"]:
+			var who := "attacker" if (side == "BLUE") == player_attacks else "defender"
 			var lost := {}
 			for k in result["gear"].get(side, {}):
 				var g: Array = result["gear"][side][k]
-				var key := "player" if side == "BLUE" else "enemy"
-				var sent: Dictionary = b.get("order", {}).get("battle", {}).get(key, {})
-				var burnt := maxi(0, int(g[0]) - int(g[1]))
-				var there := maxi(int(g[0]), int(b.get("order", {}).get("force", {}).get(key, {}).get(k, 0)))
-				lost[k] = burnt if sent.is_empty() else Machines.to_map(k, burnt, there, int(sent.get(k, 0)))
-				b.get_or_add(("attacker" if (side == "BLUE") == player_attacks else "defender") + "_field", {})[k] = burnt
-			var who := "attacker" if (side == "BLUE") == player_attacks else "defender"
+				lost[k] = maxi(0, int(g[0]) - int(g[1]))
+				b.get_or_add(who + "_field", {})[k] = lost[k]
 			b[who + "_machines_lost"] = lost
 			_crews(b, who)
+			if b.get("order", {}).has("force") and b.has(who + "_people_lost"):
+				b[who + "_people_lost"] = State.at_most(w, b[who + "s"], int(b[who + "_people_lost"]))
 	if b.get("order", {}).get("type", "") == "ambush" and int(result.get("convoy", [0, 0])[0]) > 0:
 		b["convoy"] = result["convoy"]
 	# The next battle here is fought on the same field, with what this one left on it.

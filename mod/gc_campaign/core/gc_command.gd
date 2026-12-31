@@ -10,7 +10,7 @@ extends RefCounted
 
 const Words := preload("gc_staff_words.gd")
 const Machines := preload("gc_machines.gd")
-const PART_MEN := 80             # fewer men than this are not an army of their own
+const PART_MEN := 32             # fewer men than this are not an army of their own
 const HOLD := 0.8                # a district keeps its army while the others there hold this part of the threat
 
 var w = null

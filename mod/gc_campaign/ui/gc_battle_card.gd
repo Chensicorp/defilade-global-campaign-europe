@@ -19,6 +19,9 @@ func open_battle(b: Dictionary, waiting: int) -> void:
 		under.append(Tx.t("Operation “%s”") % Tx.t(v["op"]["name"]))
 	under.append(Tx.t(str(campaign.world.regions[region]["terrain"])))
 	under.append(Tx.t(str(campaign.sim.weather.KINDS.get(v["weather"], {}).get("name", v["weather"]))))
+	var hour := float(v["field"].get("hour", 12.0))
+	if Match.on and Match.fits(b["order"]) and hour != 12.0:
+		under.append(Say.pick("раннее утро", "early morning") if hour < 12.0 else Say.pick("вечерние сумерки", "nightfall"))
 	if waiting > 1:
 		under.append(Tx.t("battles this week: %d") % waiting)
 	_text(box, " · ".join(under), 14, DIM, true)
@@ -28,7 +31,8 @@ func open_battle(b: Dictionary, waiting: int) -> void:
 	var row := _h(box, 16)
 	_side(row, player, v["ours"], v["have"][0], GOOD)
 	v["theirs"]["guard"] = b.has("guard")
-	_side(row, v["enemy"], v["theirs"], v["have"][1], BAD, v["battle"].get("enemy", {}))
+	v["theirs"]["more"] = Match.on and Match.fits(b["order"]) and not b.has("guard")
+	_side(row, v["enemy"], v["theirs"], v["have"][1], BAD, v["force"].get("enemy", {}))
 	_pick(box, b, v)
 	_bar(box, Tx.t("Chances of success"), v["odds"], Say.odds(float(v["odds"])), GOOD if float(v["odds"]) >= 0.55 else (GOLD if float(v["odds"]) >= 0.4 else BAD))
 	_text(box, Say.pick("Если поручить бой командиру: %s", "If you leave it to the commander: %s") % Say.odds(campaign.sim.commander_odds(b, player)), 13, DIM, true)
@@ -45,11 +49,21 @@ func open_battle(b: Dictionary, waiting: int) -> void:
 	_text(s, Tx.t("What is at stake"), 14, GOLD)
 	for x in v["stakes"]:
 		_text(s, "·  " + str(x), 13, PALE)
-	_wide(_foot, Say.pick("Командовать боем самому. Решительную победу можно одержать только так.", "Command the battle yourself. A decisive victory is possible only this way."), func():
+	var real: bool = Match.on and Match.fits(b["order"])
+	if real:
+		b.erase("delay")          # pressed before battles were matches, in an old save: a match that is won holds the ground
+	_wide(_foot, Say.pick("Командовать боем самому.", "Command the battle yourself.") if real else Say.pick("Командовать боем самому. Решительную победу можно одержать только так.", "Command the battle yourself. A decisive victory is possible only this way."), func():
+		b.erase("watch")
 		fight.emit(region)
 		_close(), GOLD)
-	if not v["attack"]:
+	if real:
+		_wide(_foot, Say.pick("Наблюдать за боем: командуют офицеры. Взять команду по ходу боя нельзя.", "Watch the battle: the officers are in command. You cannot take over once it has begun."), func():
+			b["watch"] = true
+			fight.emit(region)
+			_close())
+	if not v["attack"] and not real:          # a match has no clock to hold out for: won or lost, the ground would be given up
 		_wide(_foot, Say.pick("Прикрыть отход: задержать противника, пока армия отступает", "Cover the withdrawal: hold the enemy while the army pulls back"), func():
+			b.erase("watch")
 			campaign.order_delay(region)
 			fight.emit(region)
 			_close())
@@ -136,6 +150,7 @@ func _bill(box: Control, x: Dictionary, counted := {}) -> void:
 			int(x["pool"]["manpower"]), int(x["pool"]["supply"])], 14, PALE if float(x["pool"]["manpower"]) >= float(x["need"]["manpower"]) else BAD)
 
 const Machines := preload("../core/gc_machines.gd")
+const Match := preload("../core/gc_match.gd")
 
 func _cars(x: Dictionary) -> String:
 	var out := ""
@@ -160,7 +175,7 @@ static func _convoy(x: Array) -> String:
 	return Say.pick("колонна: подбито машин %d из %d", "the convoy: %d of %d vehicles knocked out") % [int(x[0]) - int(x[1]), int(x[0])]
 
 func _whole(x: Dictionary) -> Array:
-	return [int(x["came"]), int(x["dead"]), int(x["wounded"]), int(x["came"]) - int(x["dead"]) - int(x["wounded"]) - int(x.get("caught", 0)), _caught(x) + _burnt(x.get("machines", {}))]
+	return [int(x["came"]), int(x["dead"]), int(x["wounded"]), int(x["came"]) - int(x["dead"]) - int(x["wounded"]) - int(x.get("caught", 0)), _caught(x) + _burnt(x.get("machines", {})) + _crew(x)]
 
 const ARMS := ["rifles", "mg", "at", "recon", "mortar", "tank", "ifv", "artillery"]
 
@@ -181,11 +196,13 @@ func _pick(box: Control, b: Dictionary, v: Dictionary) -> void:
 	box.add_child(grid)
 	var show := {}
 	var write := func():
-		var all: Dictionary = b["order"]["battle"]["player"]
-		head.text = Say.pick("Кого послать. В сражение идёт: людей %d%s", "Whom to send. To the battle: men %d%s") % [int(all["people"]), _cars(all)]
-		under.text = Say.pick("На вашем участке из них: людей %d%s. Остальные бьются рядом, доля потерь у них та же. На участок помещается до %d человек.", "On your sector: men %d%s. The rest fight next to you and lose the same share. Up to %d men fit on the sector.") % [State.men_in(who), _cars(who), int(most["men"])]
+		head.text = Say.pick("Кого послать. В бой идёт: людей %d%s", "Whom to send. To the battle: men %d%s") % [State.men_in(who), _cars(who)]
+		under.text = Say.pick("Остальные ждут в резерве, их можно вызвать во время боя. На поле помещается до %d человек с каждой стороны, машина занимает место пяти; занято: %d.", "The rest wait in reserve and can be called up during the battle. The field has room for %d men on each side, a machine takes the room of five; taken: %d.") % [int(most["all"]), State.weight(who)]
+		if Match.on and Match.fits(b["order"]):
+			var first: Dictionary = Match.vanguard(who)
+			under.text = Say.pick("Сразу на поле выйдет авангард: людей %d%s. Остальные ждут в резерве, их вызывают во время боя, как в обычном Skirmish.", "The vanguard takes the field at once: men %d%s. The rest wait in reserve and are called up during the battle, as in an ordinary Skirmish.") % [State.men_in(first), _cars(first)]
 		for k in show:
-			var per: int = Machines.men_in(k) if State.SQUAD.has(k) else int(Machines.SCALE[k])
+			var per: int = int(State.SQUAD.get(k, 1))
 			var there: int = int(have.get(k, 0)) * per if State.SQUAD.has(k) else int(v["have"][0][k])
 			show[k].text = Say.pick("%d из %d", "%d of %d") % [mini(there, int(who.get(k, 0)) * per), there]
 	var change := func(k: String, d: int):
@@ -193,7 +210,7 @@ func _pick(box: Control, b: Dictionary, v: Dictionary) -> void:
 		wish[k] = maxi(0, int(wish.get(k, 0)) + d * int(State.PER_SQUAD.get(k, 1)))
 		if State.men_in(wish) == 0:
 			return        # somebody has to hold the ground
-		if d > 0 and State.men_in(wish) > int(most["men"]):
+		if d > 0 and (State.men_in(wish) > int(most["men"]) or State.weight(wish) > int(most["all"])):
 			return
 		who.clear()
 		who.merge(campaign.set_force(str(b["region"]), wish))
@@ -211,6 +228,14 @@ func _pick(box: Control, b: Dictionary, v: Dictionary) -> void:
 		show[k].custom_minimum_size.x = 82
 		show[k].horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		_button(cell, "+", change.bind(k, 1)).custom_minimum_size.x = 26
+	var send := func(wish):
+		var gone: Dictionary = campaign.set_force(str(b["region"]), wish)
+		who.clear()
+		who.merge(gone)
+		write.call()
+	var both := _h(box, 8)
+	_button(both, Say.pick("Послать всех, кто поместится", "Send everybody who fits"), func(): send.call(State.force(have, most, null, room["on_foot"])))
+	_button(both, Say.pick("Как советует штаб", "As the staff advises"), func(): send.call(null))
 	write.call()
 
 func _side(row: Control, f: String, s: Dictionary, have: Dictionary, col: Color, sent := {}) -> void:
@@ -230,7 +255,9 @@ func _side(row: Control, f: String, s: Dictionary, have: Dictionary, col: Color,
 			cars.append("%s %d" % [Tx.t(k), int(have[k])])
 	_text(v, Say.pick("Техника: %s", "Machines: %s") % (", ".join(cars) if not cars.is_empty() else Say.pick("нет", "none")), 13, PALE)
 	if not sent.is_empty():
-		_text(v, Say.pick("В сражение пойдёт: людей %d%s", "They will send: men %d%s") % [int(sent["people"]), _cars(sent)], 13, col)
+		_text(v, Say.pick("В бой пойдёт: людей %d%s", "They will send: men %d%s") % [campaign.bridge.State.men_in(sent), _cars(sent)], 13, col)
+		if s.get("more", false):
+			_text(v, Say.pick("По ходу боя к ним могут подойти резервы", "Reserves may join them during the battle"), 13, col)
 
 func _general(box: Control, g: Dictionary, f: String) -> void:
 	var row := _h(box, 10)
@@ -256,12 +283,7 @@ func open_result(d: Dictionary) -> void:
 			continue
 		var x: Dictionary = men[i]
 		_text(box, Say.pick("Наши", "Ours") if i == 0 else Say.pick("Враг", "The enemy"), 15, GOLD)
-		var y: Dictionary = x.get("field", {})
-		if not y.is_empty() and int(y["came"]) != int(x["came"]):
-			_text(box, "·  " + Say.pick("на вашем участке: вошло %d, погибло %d, ранено %d%s", "on your sector: went in %d, dead %d, wounded %d%s") % [int(y["came"]), int(y["dead"]), int(y["wounded"]), _caught(y) + _burnt(y) + _crew(y)], 14, DIM)
-			_text(box, "·  " + Say.pick("во всём сражении: вошло %d, погибло %d, ранено %d, вернулось %d%s", "in the whole battle: went in %d, dead %d, wounded %d, came back %d%s") % _whole(x), 14, PALE)
-		else:
-			_text(box, "·  " + Say.pick("вошло %d, погибло %d, ранено %d, вернулось %d%s", "went in %d, dead %d, wounded %d, came back %d%s") % _whole(x), 14, PALE)
+		_text(box, "·  " + Say.pick("вошло %d, погибло %d, ранено %d, вернулось %d%s", "went in %d, dead %d, wounded %d, came back %d%s") % _whole(x), 14, PALE)
 	if d.has("convoy"):
 		_text(box, "·  " + _convoy(d["convoy"]), 14, PALE)
 	if d.has("bill"):
@@ -320,6 +342,9 @@ func open_aim() -> void:
 	var o = campaign.sim.outcome
 	var a: Dictionary = o.aim(player)
 	var box := _card()
+	if str(a["kind"]) == "power":
+		_reign(box)
+		return
 	_text(box, _country(player), 16, PALE, true)
 	_text(box, Tx.t(AIMS[aim_key(a)][0]), 28, GOLD, true)
 	var war: bool = not campaign.world.enemies_of(player).is_empty()
@@ -338,6 +363,26 @@ func open_aim() -> void:
 			Say.pick("Без припасов техника не поедет, а артиллерии нечем будет стрелять. Перед атакой нужно проверить склады и дороги.", "Without supplies the vehicles will not move and the artillery will have nothing to fire. The depots and roads must be checked before an attack."),
 			Say.pick("Местные командиры способны удержать фронт, но решительную победу принесут только бои под вашим командованием. Потери восполняются медленно, поэтому берегите людей и технику».", "The local commanders can hold the front, but only battles under your command will bring a decisive victory. Losses are replaced slowly, so spare the men and the equipment.”")]:
 		_text(says, x, 14, PALE)
+	_wide(_foot, Tx.t("To the map"), _close, GOLD).alignment = HORIZONTAL_ALIGNMENT_CENTER
+
+func _reign(box: Control) -> void:
+	## The first card of the game of its own: who rules, how large the country is, what to begin with.
+	var p = campaign.sim.power
+	var l: Dictionary = campaign.world.factions[player]["leader"]
+	_text(box, _country(player), 28, GOLD, true)
+	var row := _h(box, 14)
+	Look.photo(row, texture.call(campaign.photo_path(Faces.leader(l, player))) if texture.is_valid() else null, 140.0, -2.0).clip = true
+	var v := _v(row, 5)
+	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	_text(v, "%s, %s" % [_gname(l), p.mind_name(p.mind(player)).to_lower()], 18, GOLD)
+	_text(v, p.mind_text(p.mind(player)), 14, PALE)
+	_text(v, Say.pick("Старых союзов больше нет, у каждой страны новый лидер. Россия и Украина воюют, остальные пока живут в мире. Расширять страну можно войной, союзами, деньгами и договорами.",
+		"The old alliances are gone, and every country has a new leader. Russia and Ukraine are at war, the others live in peace for now. A country can grow by war, unions, money and treaties."), 14, PALE)
+	_bar(box, Say.pick("Доля экономики", "Share of the economy"), p.share(player) / p.goal(), Say.pick("%.1f%% из %d%%", "%.1f%% of %d%%") % [100.0 * p.share(player), roundi(100.0 * p.goal())], GOLD)
+	for x in [Say.pick("«Страна»: казна, налоги, государственный строй, энергия.", "THE COUNTRY: the treasury, taxes, system of government, energy."),
+			Say.pick("«Стройка»: заводы, администрации, электростанции и военные базы в каждой области. Новые войска можно набирать там, где есть база.", "CONSTRUCTION: factories, administrations, power stations and military bases in every region. New troops can be raised where there is a base."),
+			Say.pick("«Другие страны»: договоры, союзы, покупка земель, война и мир. Ответ виден до того, как вы отправите предложение.", "OTHER COUNTRIES: treaties, unions, buying land, war and peace. You see the answer before you send the offer.")]:
+		_text(box, x, 14, PALE)
 	_wide(_foot, Tx.t("To the map"), _close, GOLD).alignment = HORIZONTAL_ALIGNMENT_CENTER
 
 static func aim_key(a: Dictionary) -> String:
@@ -368,10 +413,17 @@ func open_verdict(d: Dictionary, again: Callable) -> void:
 	var tale: String = campaign.sim.giant.epilogue() if player == campaign.sim.giant.hero() else (campaign.sim.europe.epilogue() if eu != "" else "")
 	if tale != "":
 		_text(box, tale, 15, PALE, true)
-	if tale == "" or v in ["hollow", "lost"]:
+	var reign: bool = campaign.sim.power.on()
+	if reign:
+		_text(box, Say.pick("Ваша страна стала сильнейшей на карте. Можно закончить на этом или играть дальше.", "Your country has become the strongest on the map. You can stop here or play on.") if v == "victory"
+			else Say.pick("Вся страна потеряна.", "The whole country is lost."), 15, PALE, true)
+	elif tale == "" or v in ["hollow", "lost"]:
 		var at_home: bool = v == "defeat" and campaign.sim.outcome.fell_at_home(player)
 		_text(box, Tx.t(EUROPE[eu][1] if eu != "" else (NO_GOVERNMENT if at_home else VERDICTS[v][1])), 15, PALE, true)
-	_bar(box, Say.pick("Ключевые города", "Key towns"), float(d["have"]) / maxf(1.0, float(a["need"])), Tx.t("%d of %d, %d at the start") % [int(d["have"]), int(a["need"]), int(a["start"])], GOLD)
+	if reign:
+		_bar(box, Say.pick("Доля экономики", "Share of the economy"), campaign.sim.power.share(player) / campaign.sim.power.goal(), Say.pick("%.1f%% из %d%%", "%.1f%% of %d%%") % [100.0 * campaign.sim.power.share(player), roundi(100.0 * campaign.sim.power.goal())], GOLD)
+	else:
+		_bar(box, Say.pick("Ключевые города", "Key towns"), float(d["have"]) / maxf(1.0, float(a["need"])), Tx.t("%d of %d, %d at the start") % [int(d["have"]), int(a["need"]), int(a["start"])], GOLD)
 	_hold(box, a, false)
 	if int(d.get("traded", 0)) > 0:
 		_text(box, Tx.t("Exchanged for enemy land you held: %d more") % int(d["traded"]), 14, GOOD)

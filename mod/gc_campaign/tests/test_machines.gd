@@ -18,7 +18,7 @@ func _army(c, tanks: int) -> Dictionary:
 func test_fifty_minus_ten_is_forty() -> void:
 	var c = _new()
 	var a := _army(c, 50)
-	eq(int(a["units"]["tank"]), 2, "two platoons, one of them thin")
+	eq(int(a["units"]["tank"]), 5, "five platoons")
 	var b := {"attacker": "UKR", "defender": "RUS", "winner": "RUS", "attackers": [a["id"]], "defenders": [], "attacker_machines_lost": {"tank": 10}}
 	c.sim.machines.battle(b, "attacker", 0.0)
 	eq(int(a["machines"]["tank"]), 40)
@@ -28,10 +28,12 @@ func test_fifty_minus_ten_is_forty() -> void:
 
 func test_an_automatic_battle_keeps_the_limit() -> void:
 	var c = _new()
-	var a := _army(c, 60)
+	var a := _army(c, 20)
 	var b := {"attacker": "UKR", "defender": "RUS", "winner": "RUS", "attackers": [a["id"]], "defenders": []}
 	c.sim.machines.battle(b, "attacker", 1.0)
-	eq(int(a["machines"]["tank"]), 60 - int(c.sim.Machines.LIMIT["tank"]))
+	eq(int(a["machines"]["tank"]), 0, "twenty tanks of the field find room, all of them fight")
+	eq(c.sim.Machines.part(300, {"tank": 20}), 1.0, "three hundred men and twenty tanks all come, some of them called up later")
+	eq(c.sim.Machines.part(700, {"tank": 20}), 0.5, "with seven hundred men half of them stays out")
 
 func test_the_forecast_comes_true() -> void:
 	var c = _new()
@@ -108,28 +110,100 @@ func test_an_old_save_gets_its_machines() -> void:
 	var d = Campaign.new()
 	check(d.load_game("user://old_machines.json", "UKR", "res://data"))
 	var a: Dictionary = d.world.armies_of("UKR")[1]
-	eq(int(d.sim.Machines.of(a)["ifv"]), int(a["units"].get("ifv", 0)) * 30)
+	eq(int(d.sim.Machines.of(a)["ifv"]), int(a["units"].get("ifv", 0)) * 10)
 	eq(d.sim.Machines.men_of(a), d.sim.Machines.establishment(a))
-	eq(float(d.world.factions["UKR"]["stock"]["manpower"]), 350.0, "men by heads")
+	eq(float(d.world.factions["UKR"]["stock"]["manpower"]), 35.0 * d.sim.Machines.TEAM, "men by heads")
 	d.sim.machines.park("UKR")
-	eq(int(d.world.factions["UKR"]["losses"]["tank"]), 60, "platoons lost before are counted as machines")
+	eq(int(d.world.factions["UKR"]["losses"]["tank"]), 20, "platoons lost before are counted as machines")
 	d.step([])
 	DirAccess.remove_absolute(ProjectSettings.globalize_path("user://old_machines.json"))
+
+func _of_1_2(d: Dictionary) -> Dictionary:
+	## The same campaign as 1.2 saved it: ten men of the map for one on the field, three machines for one.
+	var k := 10.0 / Machines.TEAM
+	d["scale"] = 10
+	for u in d["units"].values():
+		if u is Dictionary and u.has("men"):
+			u["men"] = float(u["men"]) * k
+			u["cost"]["manpower"] = float(u["cost"]["manpower"]) * k
+	for a in d["armies"].values():
+		a["people"] = roundi(int(a.get("people", 0)) * k)
+		for m in a.get("machines", {}):
+			a["machines"][m] = int(a["machines"][m]) * 3
+	for f in d["factions"].values():
+		f["stock"]["manpower"] = float(f["stock"].get("manpower", 0.0)) * k
+		for m in f.get("park", {}).get("depot", {}):
+			f["park"]["depot"][m] = int(f["park"]["depot"][m]) * 3
+	return d
+
+func _written(d: Dictionary) -> String:
+	var path := "user://old_scale.json"
+	var out := FileAccess.open(path, FileAccess.WRITE)
+	out.store_string(JSON.stringify(d, "", false, true))
+	out.close()
+	return path
+
+func test_a_save_of_1_2_is_counted_anew_once() -> void:
+	var c = _new()
+	for t in 6:
+		c.step(c.advisor_orders())
+	var path := _written(_of_1_2(c.world.to_dict().duplicate(true)))
+	for time in 2:               # opened, saved and opened again
+		var d = Campaign.new()
+		check(d.load_game(path, "UKR", "res://data"))
+		eq(d.world.armies.size(), c.world.armies.size(), "no army is lost")
+		for id in c.world.armies:
+			var was: Dictionary = c.world.armies[id]
+			var now: Dictionary = d.world.armies[id]
+			check(absi(Machines.men_of(now) - Machines.men_of(was)) <= 1, "%s: %d men and now %d" % [id, Machines.men_of(was), Machines.men_of(now)])
+			eq(now["units"], was["units"], "%s: the same squads" % id)
+			eq(Machines.of(now), Machines.of(was), "%s: the same machines" % id)
+		for f in c.world.factions:
+			check(absf(float(d.world.factions[f]["stock"]["manpower"]) - float(c.world.factions[f]["stock"]["manpower"])) <= 1.0, "%s: the reserve" % f)
+			if c.world.factions[f].has("park"):
+				for k in Machines.KINDS:
+					eq(int(d.world.factions[f]["park"]["depot"].get(k, 0)), int(c.world.factions[f]["park"]["depot"].get(k, 0)), "%s: %s in the depot" % [f, k])
+		eq(int(d.world.units["rifles"]["men"]), int(c.world.units["rifles"]["men"]))
+		check(d.world.save_json(path))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+
+func test_a_battle_waiting_in_a_save_of_1_2_is_drawn_up_anew() -> void:
+	var c = _new()
+	c.tactical_battles = true
+	for t in 12:
+		c.step([])
+		if c.world.pending_battles.any(func(b): return not b.has("sortie")):
+			break
+	var there: Array = c.world.pending_battles.filter(func(b): return not b.has("sortie"))
+	check(not there.is_empty(), "a battle waits")
+	var old := _of_1_2(c.world.to_dict().duplicate(true))
+	for b in old["pending_battles"]:
+		if not b.has("sortie"):
+			b["order"]["battle"] = {"player": {"people": 480}, "enemy": {"people": 300}}
+			b["pick"] = {"rifles": 1}
+	var path := _written(old)
+	var d = Campaign.new()
+	check(d.load_game(path, "UKR", "res://data"))
+	for b in d.world.pending_battles:
+		if not b.has("sortie"):
+			check(not b["order"].has("battle") and not b.has("pick"), "nobody fights beside the field any more")
+			check(int(b["order"]["men"]["player"]) > 5, "and the staff sends its men: %s" % b["order"]["men"])
+	DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 
 func test_a_hundred_went_and_fifty_came_back() -> void:
 	var c = _new()
 	var M = c.sim.machines
 	var a: Dictionary = c.world.armies_of("UKR")[1]
 	a["units"] = {"rifles": 40}
-	eq(M.people([a["id"]]), 2000)
-	var b := {"attacker": "UKR", "defender": "RUS", "winner": "RUS", "attackers": [a["id"]], "defenders": [], "attacker_people_lost": M.to_map("people", 50, 100, 1000), "attacker_people_wounded": 200}
+	eq(M.people([a["id"]]), 800)
+	var b := {"attacker": "UKR", "defender": "RUS", "winner": "RUS", "attackers": [a["id"]], "defenders": [], "attacker_people_lost": 50, "attacker_people_wounded": 20}
 	M.battle(b, "attacker", 0.9)
-	eq(M.people([a["id"]]), 1500, "half of the field fell: half of the thousand sent to the battle is missing")
-	eq(int(c.world.factions["UKR"]["losses"]["infantry"]), 500)
+	eq(M.people([a["id"]]), 750, "fifty fell on the field, fifty are missing from the army")
+	eq(int(c.world.factions["UKR"]["losses"]["infantry"]), 50)
 	var had := float(c.world.factions["UKR"]["stock"]["manpower"])
 	c.world.turn += M.HEAL_WEEKS
 	M.arrive()
-	eq(float(c.world.factions["UKR"]["stock"]["manpower"]), had + 200, "the wounded return to the reserve")
+	eq(float(c.world.factions["UKR"]["stock"]["manpower"]), had + 20, "the wounded return to the reserve")
 
 func test_losses_are_shared_and_exact() -> void:
 	var c = _new()

@@ -68,7 +68,6 @@ const TEAM := ["chief", "field", "minister", "diplomat", "interior", "spy"]     
 const AROUND := ["rival", "reporter", "captain", "rebel"]
 const ERRAND_EVERY := 4
 const FOILED := 0.8                # the next blow after the intelligence has spoilt its loading
-const FORT_MAX := 5.0
 const CREWS_MAX := 5
 const KEEPS_WEEKS := 6.0
 
@@ -191,7 +190,7 @@ func _settle(m: String, f: String) -> void:
 			for a in w.armies_in(id, m):
 				sim.dissolve(a)
 			w.set_owner(id, f)
-			w.regions[id]["fort"] = 0.0
+			sim.works.set_fort(id, 0)
 	w.factions[m].erase("losses")          # they went home, nobody fell
 	if w.regions_of(m).is_empty():
 		w.make_peace(m, f)
@@ -208,7 +207,7 @@ func begin() -> void:
 	var f := me()
 	var name: Dictionary = book().get("words", {}).get("rising", {})
 	sim.events.movements[RISING] = {"name_ru": str(name.get("ru", {}).get("nom", "Вольные округа")), "name": str(name.get("en", {}).get("nom", "Free Districts")),
-		"color": "#7a4b2a", "type": "separatist", "sponsor": FOE, "stock": {"supply": 300.0, "manpower": 400.0},
+		"color": "#7a4b2a", "type": "separatist", "sponsor": FOE, "stock": {"supply": 300.0, "manpower": 160.0},
 		"claims": w.regions.keys().filter(func(id): return str(w.regions[id].get("core", "")) == f)}
 	w.unborn = {RISING: [sim.events.movements[RISING]["name_ru"], sim.events.movements[RISING]["name"]]}
 	var d = sim.events._read(sim.events.folder().path_join("europe_events.json"))
@@ -433,7 +432,7 @@ func _pay(supply: float) -> void:
 	if w.factions.has(RISING) and w.factions[RISING]["alive"]:
 		var st: Dictionary = w.factions[RISING]["stock"]
 		st["supply"] = float(st["supply"]) + supply
-		st["manpower"] = float(st["manpower"]) + supply
+		st["manpower"] = float(st["manpower"]) + 0.4 * supply
 
 func may_rise(region: String) -> bool:
 	## A small country loses one town to a revolt; the others have to be taken in battle.
@@ -462,7 +461,7 @@ func _hotbed() -> void:
 		var n := clampi(roundi((3.0 + float(s["hot"]) / 25.0) * size_of_rising()), 2, 8)
 		if r != str(w.factions[me()]["capital"]) and sim.events.rise(RISING, r, {"rifles": n, "mg": 1, "at": 1, "mortar": 1}):
 			if size_of_rising() < 0.8:      # few hands to dig with
-				w.regions[r]["fort"] = minf(1.0, float(w.regions[r].get("fort", 0)))
+				sim.works.set_fort(r, mini(1, sim.works.level(r)))
 			_tell("eu_rising", r)
 		else:
 			w.regions[r]["unrest"] = maxi(int(w.regions[r].get("unrest", 0)), 6)
@@ -1106,7 +1105,7 @@ func can_send(who: String) -> Dictionary:
 		return {"ok": false, "text": Words.pick("Следующее поручение можно дать через %s.", "The next assignment can be given in %s.") % Words.weeks(left)}
 	if who == "chief" and w.regions[place("GATE")]["owner"] != me():
 		return {"ok": false, "text": Words.pick("Этот район занят противником.", "The enemy holds this district.")}
-	if who == "chief" and float(w.regions[place("GATE")].get("fort", 0.0)) >= FORT_MAX:
+	if who == "chief" and sim.works.level(place("GATE")) >= sim.works.FORT_MAX:
 		return {"ok": false, "text": Words.pick("Там уже построено всё, что можно.", "Everything that can be built there has been built.")}
 	return {"ok": true, "text": ""}
 
@@ -1120,8 +1119,7 @@ func send(who: String) -> Dictionary:
 	s["errands"][who] = int(s["errands"].get(who, 0)) + 1
 	match who:
 		"chief":
-			var r: Dictionary = w.regions[place("GATE")]
-			r["fort"] = minf(FORT_MAX, float(r.get("fort", 0.0)) + 1.0)
+			sim.works.raise_fort(place("GATE"), 1, sim.works.FORT_MAX)
 			c["text"] = Words.pick("Сапёры строят укрепления. Начальник штаба просит не забирать оттуда бригады.", "The engineers are building fortifications. The chief of staff asks you not to take brigades away from there.")
 		"field":
 			for a in w.armies_of(f):

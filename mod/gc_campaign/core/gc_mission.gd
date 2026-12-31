@@ -147,7 +147,10 @@ const RAID_HOME := [1190, 1412]      # 320 m from the camp, on its flank: from 1
 
 static func raid_mission(order: Dictionary) -> Dictionary:
 	## In, destroy the camp, out again before their reserve closes the way.
+	## Defilade's own general leads the enemy (docs/research/07). One order of ours is left: the guards HOLD the camp, without it he took them out to
+	## our men and the camp stood when these came home (four raids of four). An ambush keeps our orders: he led the escort away from the road.
 	var m := _base(order)
+	m["rules"]["general"] = "COUNTERATTACKS"
 	m["names"] = {"CAMP": {"zone": OBJECTIVE, "r": 55}, "HOME": {"zone": RAID_HOME, "r": 45}, "EAST ENTRY": {"point": Battlefield.EAST}}
 	m["groups"] = [
 		{"name": "OUR RAIDERS", "side": "PLAYER", "units": order["player"], "at": "HOME", "auto": {"do": "ATTACK", "place": "CAMP"}},
@@ -162,7 +165,7 @@ static func raid_mission(order: Dictionary) -> Dictionary:
 		m["triggers"].append({"name": "OUR MORTAR IS READY", "when": {"after": "0:12"}, "then": [{"radio": "The mortar waits for your order: put its fire on the camp, go in while they keep their heads down."}]})
 	if not order.get("late", []).is_empty():
 		m["groups"].append({"name": "THEIR RESERVE", "side": "ENEMY", "units": order["late"], "at": "CAMP",
-			"arrive": {"from": "EAST ENTRY", "walk": "EAST ENTRY"}, "order": {"do": "COUNTERATTACK", "place": "CAMP"}})
+			"arrive": {"from": "EAST ENTRY", "walk": "EAST ENTRY"}})
 		m["triggers"].append({"name": "THEIR RESERVE", "when": {"after": "5:30"}, "then": [{"send": "THEIR RESERVE"}, {"radio": "Their reserve is coming from the east. Get out!"}]})
 	m["briefing"] = [{"from": "HOME", "draw": "arrow", "to": "CAMP", "ink": "blue"},
 		{"note": "Their camp. Destroy it and come home.", "on": "CAMP", "ink": "black", "objective": "RAID THE CAMP"}]

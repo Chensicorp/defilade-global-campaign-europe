@@ -85,6 +85,28 @@ static func surnames(faction: String) -> Dictionary:
 		out[pair.get_string(2)] = pair.get_string(1)
 	return out
 
+## Kazakh rulers for a country whose soldiers have Russian names in the lists above: first names, surnames, the same in Ukrainian.
+const KAZAKH := ["Ержан/Yerzhan Нурлан/Nurlan Арман/Arman Данияр/Daniyar Тимур/Timur Асхат/Askhat", "Ахметов/Akhmetov Омаров/Omarov Ибраев/Ibraev Касымов/Kasymov Нургалиев/Nurgaliev Байжанов/Baizhanov Серикбаев/Serikbaev",
+	"Єржан Нурлан Арман Даніяр Тимур Асхат", "Ахметов Омаров Ібраєв Касимов Нургалієв Байжанов Серікбаєв"]
+
+static func invent(faction: String, dice: RandomNumberGenerator, not_these := []) -> Dictionary:
+	## A person who does not exist: {name, name_ru, name_uk}. not_these: surnames that are taken, by their English spelling.
+	var p: String = PEOPLE.get(faction, "ara")
+	var kaz := faction == "KAZ"
+	var firsts: PackedStringArray = (KAZAKH[0] if kaz else NAMES[p][0]).split(" ")
+	var i := dice.randi() % firsts.size()
+	var last := {}
+	if kaz or surnames(faction).is_empty():
+		for x in (KAZAKH[1] if kaz else NAMES[p][1]).split(" "):
+			last[x.get_slice("/", 1)] = x.get_slice("/", 0)
+	else:
+		last = surnames(faction)
+	var free: Array = last.keys().filter(func(x): return not x in not_these)
+	var en: String = free[dice.randi() % free.size()]
+	var uk: String = KAZAKH[3].split(" ")[last.keys().find(en)] if kaz else ukrainian(en)
+	return {"name": "%s %s" % [firsts[i].get_slice("/", 1), en], "name_ru": "%s %s" % [firsts[i].get_slice("/", 0), last[en]],
+		"name_uk": "%s %s" % [(KAZAKH[2] if kaz else Uk.UK[p][0]).split(" ")[i], uk if uk != "" else en]}
+
 static func of(faction: String, id: int) -> Array:
 	## [first, last] in the capitals and the language of the campaign; the same man always gets the same name.
 	var lists: Array = NAMES[PEOPLE.get(faction, "ara")]
